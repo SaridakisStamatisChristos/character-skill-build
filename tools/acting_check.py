@@ -3626,6 +3626,7 @@ def check_opaque50c(folder, c, scales, label):
 # cảnh có `window.__pov51` (probe() của runtime/phone51.js: thân máy, màn hình, chữ đang hiện, hai lớp tay, đầu ngón cái — px của khung).
 POV_EDGE51 = 2           # chữ / máy lấn ra ngoài khung hay vào dải phụ đề ≤ chừng ấy px
 POV_TAP51 = 0.07         # đầu ngón cái cách đích lúc chạm ≤ chừng ấy × bề ngang máy
+POV_COVER51 = 0.03       # chữ trên màn hình nằm dưới các ngón bám mép ≤ chừng ấy diện tích (ngón cái chạm thì được che)
 POV_GRIP51 = 0.02        # ngón tay trước phủ qua mép máy ≥ chừng ấy × bề ngang máy (bám mép, không lơ lửng cạnh máy)
 
 
@@ -3673,6 +3674,15 @@ def check_pov51(folder, moments):
         worst = min(grip, key=lambda g: min(g[1], g[2]))
         row('the hand holds the phone edge', all(g[1] >= POV_GRIP51 and g[2] >= 0.05 for g in grip),
             f'fingers over the edge {worst[1] * 100:.0f} % of the phone width (≥ {POV_GRIP51 * 100:g} %), palm {worst[2] * 100:.0f} % below its bottom at {worst[0]:g} s (least over {len(grip)} moments)')
+        # Các ngón bám mép (không phải ngón cái) không che chữ trên màn hình: phần chữ nằm dưới khung các ngón ≤ POV_COVER51.
+        cover = []
+        for r in rows:
+            for x in r['probe']['texts']:
+                area = max(1, (x['x1'] - x['x0']) * (x['y1'] - x['y0']))
+                hid = sum(max(0, min(x['x1'], f['x1']) - max(x['x0'], f['x0'])) * max(0, min(x['y1'], f['y1']) - max(x['y0'], f['y0'])) for f in r['probe'].get('fingerBoxes') or [])
+                cover.append((hid / area, r['t'], x['text']))
+        worst = max(cover, default=(0, 0, ''))
+        row('the fingers on the edge cover no screen text', worst[0] <= POV_COVER51, f'at most {worst[0] * 100:.1f} % of a text box under the fingers (≤ {POV_COVER51 * 100:g} %' + (f', "{worst[2]}" at {worst[1]:g} s)' if worst[0] > 0 else ')'))
         if pov['taps']:
             misses = []
             for tap, t in zip(pov['taps'], pov['tapTimes']):

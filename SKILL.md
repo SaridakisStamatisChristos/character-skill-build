@@ -224,7 +224,7 @@ clips for every voice file.
    the notification slides in with a buzz, the thumb taps it, it opens into a chat (bubbles one by one, "typing…", the quick reply chip, the reply).
    Keys: `screen` (`lock` / `home` / `chat`), `time`, `date`, `app`, `avatar`, `reply`, `hand` (`left`), `size`, `top`, `x`, `dim`, `labels`, `steps`
    (own flow — `references/actions.md` → `phoneView`), `avoid` ([y0, y1] px: the video's own subtitle band — the screen must clear it and the scene's
-   captions, or the build stops), `yaw`, `pitch`, `ahead`, `lens`, `near`. The turn gets `["readPhone", <flow length>]` unless it has a "do"; a "say"
+   captions, or the build stops; portrait default: centred at 43 % of the height, moved just below the scene's own captions if they overlap), `yaw`, `pitch`, `ahead`, `lens`, `near`. The turn gets `["readPhone", <flow length>]` unless it has a "do"; a "say"
    is spoken over it. On a `together` entry (a narrator over the shot) name the person with `"holder"`. Pair with the third-person phone actions
    before / after: `["notify", "Tin nhắn mới", 1]`, `["readPhone", 1]` (new: reads a phone held at the chest, its back to us). No real app logos — a
    generic message app; fake data only. Scripts: "[xem điện thoại]", "[mở tin nhắn: PHÒNG KHÁM THÚ Y MẪU | Nhắc lịch: … | nút: Xác nhận | trả lời: Dạ]".

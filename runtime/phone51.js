@@ -106,7 +106,7 @@ export function createPhoneView(root, options = {}) {
   // ── HÌNH HỌC (px của khung) ──
   const Hp = Math.round(H * size), Wp = Math.round(Hp * ASPECT);
   const left = Math.round(W * (options.x != null ? +options.x : 0.5) - Wp / 2);
-  const top = Math.round(H * (options.top != null ? +options.top : portrait ? 0.25 : 0.05));
+  const top = Math.round(H * (options.top != null ? +options.top : portrait ? 0.43 - size / 2 : 0.05));      // dọc: giữa máy ở 43 % chiều cao khung
   if (left < 0 || left + Wp > W || top < 0 || top + Hp > H) throw new Error(`[character] phoneView: the phone (${Wp} × ${Hp} px at ${left}, ${top}) does not fit in the ${W} × ${H} frame — lower "size" or move "top" / "x"`);
   const bezel = Math.round(Wp * 0.034), R = Math.round(Wp * 0.15), Ws = Wp - 2 * bezel, Hs = Hp - 2 * bezel;
   const u = Ws / 16.5;                         // đơn vị chữ của giao diện (~ 1/20 bề ngang màn hình) — to hơn điện thoại thật cho khung video đọc được
@@ -131,6 +131,8 @@ export function createPhoneView(root, options = {}) {
   const below = H - top;                      // tới mép dưới khung (đơn vị px, gốc ở đỉnh máy)
   const palm = `<path d="M ${X(0.28)} ${Y(0.6)} C ${X(0.55)} ${Y(0.52)} ${X(1.02)} ${Y(0.55)} ${X(1.13)} ${Y(0.68)} C ${X(1.2)} ${Y(0.8)} ${X(1.16)} ${Y(0.96)} ${X(1.02)} ${Y(1.06)}
       C ${X(0.86)} ${Y(1.13)} ${X(0.5)} ${Y(1.13)} ${X(0.36)} ${Y(1.05)} C ${X(0.24)} ${Y(0.96)} ${X(0.18)} ${Y(0.7)} ${X(0.28)} ${Y(0.6)} Z"/>`;
+  // Khối bàn tay ló ra ở mép trái dưới (chân các ngón, gò út) nối dọc mép dưới máy với lòng bàn tay — các ngón mọc từ đó.
+  const heel = `<path d="M ${X(0.02)} ${Y(0.66)} C ${X(-0.11)} ${Y(0.68)} ${X(-0.15)} ${Y(0.84)} ${X(-0.1)} ${Y(0.96)} C ${X(-0.05)} ${Y(1.06)} ${X(0.2)} ${Y(1.1)} ${X(0.45)} ${Y(1.08)} L ${X(0.45)} ${Y(0.9)} Z"/>`;
   const armW = Wp * 0.5, ax = Wp * 0.76, ay = Hp * 1.02, bx = ax + Wp * 0.34, by = below + Wp * 0.3;        // cẳng tay: từ cổ tay chéo xuống phải
   const arm = (w) => { const dx = bx - ax, dy = by - ay, l = Math.hypot(dx, dy), nx = -dy / l * w / 2, ny = dx / l * w / 2;
     return `<path d="M ${num(ax + nx)} ${num(ay + ny)} L ${num(bx + nx)} ${num(by + ny)} L ${num(bx - nx)} ${num(by - ny)} L ${num(ax - nx)} ${num(ay - ny)} Z"/>`; };
@@ -139,7 +141,8 @@ export function createPhoneView(root, options = {}) {
   const sleevePath = (() => { const dx = bx - ax, dy = by - ay, l = Math.hypot(dx, dy), w = armW * 1.12, nx = -dy / l * w / 2, ny = dx / l * w / 2;
     return `<path d="M ${num(cx0 + nx)} ${num(cy0 + ny)} L ${num(bx + nx)} ${num(by + ny)} L ${num(bx - nx)} ${num(by - ny)} L ${num(cx0 - nx)} ${num(cy0 - ny)} Z"/>`; })();
   const back = svgOf(
-    twice(arm(armW) + palm, skin)
+    twice(arm(armW) + palm + heel, skin)
+    + `<path d="M ${X(0.0)} ${Y(0.7)} L ${X(-0.035)} ${Y(0.72)} L ${X(-0.04)} ${Y(0.97)} L ${X(0.0)} ${Y(1.0)} Z" fill="${skinShadow}"/>`
     // Bóng của máy đổ xuống lòng bàn tay ngay dưới mép dưới máy — tông bóng duy nhất.
     + `<path d="M ${X(0.3)} ${Y(1.0)} L ${X(1.0)} ${Y(1.0)} L ${X(0.98)} ${Y(1.045)} C ${X(0.7)} ${Y(1.06)} ${X(0.45)} ${Y(1.055)} ${X(0.33)} ${Y(1.035)} Z" fill="${skinShadow}"/>`
     + (longSleeve ? twice(sleevePath, sleeve) + `<path d="${(() => { const dx = bx - ax, dy = by - ay, l = Math.hypot(dx, dy), w = armW * 1.12, nx = -dy / l * w / 2, ny = dx / l * w / 2, k = 0.07;
@@ -204,7 +207,7 @@ export function createPhoneView(root, options = {}) {
     + (avatarKind === 'paw' ? `<svg viewBox="0 0 24 24" width="66%" height="66%"><path d="${PAW}" fill="#fff"/></svg>` : esc(initials)) + '</div>';
   const appIcon = (d) => `<div style="flex:none;width:${num(d)}px;height:${num(d)}px;border-radius:${num(d * 0.26)}px;background:linear-gradient(#ffb661,#f08a3c);display:flex;align-items:center;justify-content:center">`
     + `<svg viewBox="0 0 24 24" width="64%" height="64%"><path d="M4 5h16v11H10l-5 4v-4H4z" fill="#fff"/><circle cx="8.5" cy="10.5" r="1.2" fill="#f08a3c"/><circle cx="12" cy="10.5" r="1.2" fill="#f08a3c"/><circle cx="15.5" cy="10.5" r="1.2" fill="#f08a3c"/></svg></div>`;
-  const banner = el('div', `position:absolute;left:${num(Ws * 0.04)}px;right:${num(Ws * 0.04)}px;top:${num(Hs * 0.6)}px;box-sizing:border-box;padding:${num(u * 0.75)}px ${num(u * 0.8)}px;border-radius:${num(u * 1.25)}px;`
+  const banner = el('div', `position:absolute;left:${num(Ws * 0.06)}px;right:${num(Ws * 0.04)}px;top:${num(Hs * 0.6)}px;box-sizing:border-box;padding:${num(u * 0.75)}px ${num(u * 0.8)}px ${num(u * 0.75)}px ${num(u * 1.0)}px;border-radius:${num(u * 1.25)}px;`
     + `background:rgba(250,250,252,.93);box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;z-index:8`, '', scr);
   banner.dataset.pov51Banner = '';
   const bannerHead = el('div', `display:flex;align-items:center;gap:${num(u * 0.5)}px;margin-bottom:${num(u * 0.35)}px`, appIcon(u * 1.25), banner);
@@ -226,7 +229,7 @@ export function createPhoneView(root, options = {}) {
   t(`font-weight:800;font-size:${num(u * 0.86)}px;line-height:1.1;color:#11161d;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden`, from, names);
   t(`font-size:${num(u * 0.72)}px;color:#2f9e8f`, labels.online, names);
   const view = el('div', `position:absolute;left:0;right:0;top:${num(headH)}px;bottom:${num(inputH)}px;overflow:hidden`, '', chat);
-  const list = el('div', `position:absolute;left:0;right:0;top:0;padding:${num(u * 0.8)}px ${num(u * 0.7)}px;box-sizing:border-box;display:flex;flex-direction:column;gap:${num(u * 0.55)}px`, '', view);
+  const list = el('div', `position:absolute;left:0;right:0;top:0;padding:${num(u * 0.8)}px ${num(u * 0.75)}px ${num(u * 0.8)}px ${num(u * 1.1)}px;box-sizing:border-box;display:flex;flex-direction:column;gap:${num(u * 0.55)}px`, '', view);
   const today = t(`align-self:center;font-size:${num(u * 0.72)}px;color:#6b7480;background:rgba(255,255,255,.75);padding:${num(u * 0.15)}px ${num(u * 0.7)}px;border-radius:${num(u)}px`, labels.today, list);
   const inputBar = el('div', `position:absolute;left:0;right:0;bottom:0;height:${num(inputH)}px;background:#fff;display:flex;align-items:center;gap:${num(u * 0.5)}px;padding:0 ${num(u * 0.7)}px ${num(u * 0.6)}px;box-sizing:border-box;z-index:4`, '', chat);
   const field = el('div', `flex:1;height:${num(u * 1.9)}px;border-radius:${num(u)}px;background:#eef1f4;display:flex;align-items:center;padding:0 ${num(u * 0.8)}px`, '', inputBar);
@@ -242,7 +245,7 @@ export function createPhoneView(root, options = {}) {
     b.dataset.pov51Bubble = mine ? 'out' : 'in';
     return b;
   };
-  const dots = el('div', `position:absolute;left:${num(u * 0.7)}px;top:0;padding:${num(u * 0.6)}px ${num(u * 0.85)}px;border-radius:${num(u * 1.05)}px;border-bottom-left-radius:${num(u * 0.3)}px;background:#fff;display:flex;gap:${num(u * 0.35)}px;opacity:0`,
+  const dots = el('div', `position:absolute;left:${num(u * 1.1)}px;top:0;padding:${num(u * 0.6)}px ${num(u * 0.85)}px;border-radius:${num(u * 1.05)}px;border-bottom-left-radius:${num(u * 0.3)}px;background:#fff;display:flex;gap:${num(u * 0.35)}px;opacity:0`,
     [0, 1, 2].map(() => `<i style="display:block;width:${num(u * 0.5)}px;height:${num(u * 0.5)}px;border-radius:50%;background:#9aa3ad"></i>`).join(''), list);
   dots.dataset.pov51Typing = '';
   // Gợn sóng của cú chạm.
@@ -250,13 +253,20 @@ export function createPhoneView(root, options = {}) {
   ripple.dataset.pov51Ripple = '';
 
   // ── TAY TRƯỚC: ba đầu ngón bám mép trái, gò bàn tay ở mép phải, ngón cái (xoay quanh gốc) ──
-  // Ba ngón (giữa, áp út, út) vòng qua mép trái: mỗi ngón nghiêng xuống một chút, ngón dưới ngắn hơn; móng ở đầu ngón, nếp đốt một tông bóng.
-  const FING = [[0.5, 0.2, 7], [0.595, 0.19, 10], [0.685, 0.165, 14]];
-  const fingerAt = ([y, w0], body) => { const w = Wp * w0, h = Hp * 0.072, x0 = -Wp * 0.1; return body(x0, Y(y), w, h); };
-  const rot = (y, a) => ` transform="rotate(${a} 0 ${Y(y)})"`;
-  const fingers = FING.map((f) => fingerAt(f, (x0, y0, w, h) => `<rect x="${num(x0)}" y="${num(y0)}" width="${num(w)}" height="${num(h)}" rx="${num(h / 2)}"${rot(f[0], f[2])}/>`)).join('');
-  const nails = FING.map((f) => fingerAt(f, (x0, y0, w, h) => `<g${rot(f[0], f[2])}><path d="M ${num(x0 + w - h * 0.6)} ${num(y0 + h * 0.24)} q ${num(h * 0.34)} 0 ${num(h * 0.34)} ${num(h * 0.26)} q 0 ${num(h * 0.26)} ${num(-h * 0.34)} ${num(h * 0.26)} z" fill="${shade(skin, 0.35)}"/>`
-      + `<path d="M ${num(x0 + w * 0.42)} ${num(y0 + h * 0.2)} v ${num(h * 0.6)}" stroke="${skinShadow}" stroke-width="${num(sw * 0.8)}" stroke-linecap="round"/></g>`)).join('');
+  // BỐN NGÓN vòng từ SAU máy qua mép trái: mỗi ngón là một nét bo tròn hai đốt — đốt ngoài mép (chếch xuống về phía lòng bàn tay ở dưới), khớp
+  // ở ngay mép, đốt đầu ngón úp lên mặt trước (thon hơn, có móng). Ngón dưới nhỏ và ngắn dần; các ngón chồng mép lên nhau, mỗi ngón một đường
+  // viền riêng (thấy rõ kẽ ngón). Vẽ bằng nét (stroke) đầu tròn: lần viền dày màu viền, lần màu da mảnh hơn — một khối liền, viền đều.
+  const FING = [[0.49, 0.068, 0.05], [0.553, 0.066, 0.046], [0.615, 0.061, 0.04], [0.672, 0.052, 0.03]];      // [giữa ngón (phần chiều cao máy), bề dày, đầu ngón vào trong mép (phần bề ngang)]
+  const finger = ([yc, h0, tip]) => {
+    const h = Hp * h0, y = Y(yc), base = `M ${X(-0.15)} ${num(y + Hp * 0.03)} L ${X(-0.012)} ${num(y)}`, end = `M ${X(-0.012)} ${num(y)} L ${X(tip)} ${num(y + Hp * 0.003)}`;
+    const line = (d, w, c) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${num(w)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    return `<g data-pov51-finger>${line(base, h + sw * 2, outline)}${line(end, h * 0.9 + sw * 2, outline)}${line(base, h, skin)}${line(end, h * 0.9, skin)}`
+      // một tông bóng: mép dưới đốt ngoài, nếp khớp ở mép máy; móng sáng ở đầu ngón
+      + line(`M ${X(-0.13)} ${num(y + Hp * 0.03 + h * 0.3)} L ${X(-0.03)} ${num(y + h * 0.3)}`, h * 0.22, skinShadow)
+      + `<path d="M ${X(-0.004)} ${num(y - h * 0.3)} q ${num(-h * 0.12)} ${num(h * 0.3)} 0 ${num(h * 0.6)}" fill="none" stroke="${skinShadow}" stroke-width="${num(sw * 0.9)}" stroke-linecap="round"/>`
+      + `<rect x="${num(X(tip) - h * 0.42)}" y="${num(y + Hp * 0.003 - h * 0.24)}" width="${num(h * 0.5)}" height="${num(h * 0.48)}" rx="${num(h * 0.2)}" fill="${shade(skin, 0.38)}"/></g>`;
+  };
+  const fingers = [...FING].reverse().map(finger).join('');          // ngón dưới vẽ trước, ngón trên chồng lên
   // NGÓN CÁI HAI ĐỐT (động học ngược hai khớp): gốc ở gò bàn tay mép phải gần đáy; đốt gần dài L1, đốt xa L2 (có móng). Trạng thái là
   // CHỖ ĐẦU NGÓN (tx, ty — px của máy, hệ tay phải): tween chỗ ấy thì đầu ngón đi thẳng tới đích (vuốt cuộn là một đường thẳng).
   const pivot = { x: Wp * 1.03, y: Hp * 0.87 }, L1 = Wp * 0.37, L2 = Wp * 0.36, tw = Wp * 0.2, PAD = tw * 0.32;      // PAD: bụng ngón (chỗ chạm) cách đầu ngón
@@ -266,7 +276,7 @@ export function createPhoneView(root, options = {}) {
   const distDetail = `<ellipse cx="${num(L2 - tw * 0.36)}" cy="0" rx="${num(tw * 0.26)}" ry="${num(tw * 0.22)}" fill="${shade(skin, 0.3)}" stroke="${skinShadow}" stroke-width="${num(sw * 0.6)}"/>`
     + `<path d="M ${num(tw * 0.05)} ${num(-tw * 0.3)} q ${num(-tw * 0.1)} ${num(tw * 0.3)} 0 ${num(tw * 0.6)}" stroke="${skinShadow}" stroke-width="${num(sw * 0.9)}" fill="none" stroke-linecap="round"/>`;
   const proxDetail = `<path d="M ${num(tw * 0.1)} ${num(tw * 0.32)} L ${num(L1 * 0.95)} ${num(tw * 0.3)}" stroke="${skinShadow}" stroke-width="${num(sw * 1.8)}" fill="none" stroke-linecap="round" opacity=".75"/>`;
-  const front = svgOf(`<g data-pov51-fingers>${twice(fingers, skin)}${nails}</g>`
+  const front = svgOf(`<g data-pov51-fingers>${fingers}</g>`
     + `<g data-pov51-thumb><g fill="${outline}" stroke="${outline}" stroke-width="${num(sw * 2)}" stroke-linejoin="round">${thenar}<g data-k="p1">${prox}</g><g data-k="d1">${dist}</g></g>`
     + `<g fill="${skin}">${thenar}<g data-k="p2">${prox}${proxDetail}</g><g data-k="d2">${dist}${distDetail}<circle data-pov51-tip="" cx="${num(L2 - PAD)}" cy="0" r="1" fill="none"/></g></g></g>`);
   const frontEl = el('div', 'position:absolute;left:0;top:0;z-index:2', front, grip);
@@ -499,7 +509,7 @@ export function createPhoneView(root, options = {}) {
       const texts = [...root.querySelectorAll('.t51')].filter((e) => e.textContent.trim() && seen(e)).map((e) => ({ text: e.textContent.trim().slice(0, 40), ...box(e) }))
         .filter((r) => r.x1 > screenBox.x0 && r.x0 < screenBox.x1 && r.y1 > screenBox.y0 && r.y0 < screenBox.y1);
       const thumbBox = box(thumbG), tipEl = frontEl.querySelector('[data-pov51-tip]'), tb = box(tipEl);
-      return { shown: seen(root), phone: box(body), screen: screenBox, texts, back: box(backEl.querySelector('svg > g')), front: box(frontEl.querySelector('svg > g')), fingers: box(frontEl.querySelector('[data-pov51-fingers]')), hand: hand, thumb: thumbBox, tip: { x: num((tb.x0 + tb.x1) / 2), y: num((tb.y0 + tb.y1) / 2) },
+      return { shown: seen(root), phone: box(body), screen: screenBox, texts, back: box(backEl.querySelector('svg > g')), front: box(frontEl.querySelector('svg > g')), fingers: box(frontEl.querySelector('[data-pov51-fingers]')), fingerBoxes: [...frontEl.querySelectorAll('[data-pov51-finger]')].map(box), hand: hand, thumb: thumbBox, tip: { x: num((tb.x0 + tb.x1) / 2), y: num((tb.y0 + tb.y1) / 2) },
                chat: seen(chat), banner: seen(banner), bubbles: [...list.querySelectorAll('[data-pov51-bubble]')].filter(seen).length, ripple: seen(ripple) ? box(ripple) : null,
                frame: { w: W, h: H } };
     },

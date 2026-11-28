@@ -228,7 +228,7 @@ A 3D SET — a room with depth and a camera that changes angle; the characters s
                hand (flat, their skin and sleeve) holds a phone in the lower middle with a real HTML screen: lock screen → the notification slides in
                with a buzz → the thumb taps it → it opens into a chat (bubbles one by one with "typing…", the quick-reply "chip", the "reply"); then the
                camera cuts back. Keys: "screen" ("lock" | "home" | "chat"), "time" / "date" (lock-screen clock, none unless given), "app", "avatar"
-               ("paw" | "initials"), "hand" ("right" | "left"), "size" (phone height / frame height), "top", "x", "labels" (interface words),
+               ("paw" | "initials"), "hand" ("right" | "left"), "size" (phone height / frame height), "top" (portrait: centred at 43 % by default — moved just below the scene's captions if they overlap), "x", "labels" (interface words),
                "steps" (own flow: ["wait", s] ["banner", {"text": …}] ["open"] ["tap", "chip" | [x, y]] ["typing", s] ["message", t] ["reply", t]
                ["chip", t] ["choose"] ["scroll", 0.2] ["screen", "home"]), "avoid" (subtitle bands [y0, y1] px the screen must clear, as well as the
                scene's captions), camera "yaw", "pitch", "ahead", "lens", "near". The turn gets ["readPhone", <flow length>] unless it has a "do"; a "say"

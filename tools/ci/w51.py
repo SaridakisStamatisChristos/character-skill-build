@@ -7,7 +7,7 @@ from .common import *  # noqa: F401,F403
 CLINIC = 'PHÒNG KHÁM THÚ Y MẪU'
 REMIND = 'Nhắc lịch: bé Mít tiêm mũi 2 ngày 15/12 lúc 9:00. Vui lòng xác nhận giúp phòng khám ạ.'
 NEEDLES = ('phone POV', 'the phone is in the frame', 'the screen text is inside the frame and clear of the subtitle bands', 'the hand holds the phone edge',
-           'the thumb taps its targets on the screen', 'the holder is hidden during the shot and back after', 'the notification opens into the chat')
+           'the thumb taps its targets on the screen', 'the fingers on the edge cover no screen text', 'the holder is hidden during the shot and back after', 'the notification opens into the chat')
 
 POV51 = {
     # Khung dọc, phòng khách buổi chiều: điện thoại rung → cúi xem → góc nhìn: thông báo, chạm mở, chat, "Xác nhận" → cắt về.

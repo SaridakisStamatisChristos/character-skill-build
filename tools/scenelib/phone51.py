@@ -47,7 +47,7 @@ def phone_box(st, spec):
     portrait = height > width
     size = float(spec.get('size', 0.52 if portrait else 0.86))
     Hp = round(height * size); Wp = round(Hp * ASPECT)
-    left = round(width * float(spec.get('x', 0.5)) - Wp / 2); top = round(height * float(spec.get('top', 0.25 if portrait else 0.05)))
+    left = round(width * float(spec.get('x', 0.5)) - Wp / 2); top = round(height * float(spec.get('top', 0.43 - size / 2 if portrait else 0.05)))          # dọc: giữa máy ở 43 % (như runtime)
     bezel = round(Wp * BEZEL)
     return {'x0': left, 'y0': top, 'x1': left + Wp, 'y1': top + Hp}, {'x0': left + bezel, 'y0': top + bezel, 'x1': left + Wp - bezel, 'y1': top + Hp - bezel}
 
@@ -152,6 +152,14 @@ def page_code(st):
     for pov in povs:
         n, spec, holder = pov['n'], pov['spec'], pov['holder']
         if band:
+            # Phụ đề của chính cảnh (khung dọc 3D: 17–24 % chiều cao) chồng lên màn hình ở chỗ mặc định: hạ máy xuống ngay dưới nó (cả góc nhìn
+            # một chỗ cố định) — trừ khi kịch bản tự cho "top", khi ấy báo lỗi.
+            if 'top' not in spec and pov['screen']['y0'] < band[1] and pov['screen']['y1'] > band[0]:
+                phone, _ = phone_box(st, spec)
+                spec = pov['spec'] = dict(spec, top=round((band[1] + 12 - (pov['screen']['y0'] - phone['y0'])) / st.height, 4))
+                phone, pov['screen'] = phone_box(st, spec)
+                if phone['y1'] > st.height: fail(f'{pov["where"]}: the phone does not fit between the captions ({band[0]}–{band[1]} px) and the bottom of the frame — lower "size", or turn the captions off ("captions": false)')
+                _clear(pov['screen'], pov['bands'], pov['where'])
             _clear(pov['screen'], [band], pov['where'])
             pov['bands'] = [band] + pov['bands']
         body.append(f'  <div id="pov51-{n}" class="clip pov51" data-start="0" data-duration="__TOTAL__" data-track-index="{track[0]}" data-layout-ignore=""></div>')
