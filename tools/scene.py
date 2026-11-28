@@ -222,6 +222,18 @@ A 3D SET — a room with depth and a camera that changes angle; the characters s
                the phone high at arm's length, a V sign, a flash; with "with" the other person (leans in, V sign) or pet (tilts its
                head) does their part at the same time and steps up beside the taker), ["yawnStretch"] (a wide yawn, both arms up, a shake
                of the head). In a vertical frame the sign and the gap come out narrower so the hands stay in the frame.
+  script       FIRST-PERSON PHONE SHOT (wave 51, 3D sets): `"view": { "phone": { "from": "PHÒNG KHÁM THÚ Y MẪU", "messages": ["Nhắc lịch: …", "…"],
+               "chip": "Xác nhận", "reply": "Dạ, em cảm ơn", "avoid": [1480, 1640] } }` on the turn of a person holding a phone (put away is fine)
+               — for that turn the camera is at their eyes (looking into the room, darkened a little: "dim" 0–0.7), they are hidden, and their own
+               hand (flat, their skin and sleeve) holds a phone in the lower middle with a real HTML screen: lock screen → the notification slides in
+               with a buzz → the thumb taps it → it opens into a chat (bubbles one by one with "typing…", the quick-reply "chip", the "reply"); then the
+               camera cuts back. Keys: "screen" ("lock" | "home" | "chat"), "time" / "date" (lock-screen clock, none unless given), "app", "avatar"
+               ("paw" | "initials"), "hand" ("right" | "left"), "size" (phone height / frame height), "top", "x", "labels" (interface words),
+               "steps" (own flow: ["wait", s] ["banner", {"text": …}] ["open"] ["tap", "chip" | [x, y]] ["typing", s] ["message", t] ["reply", t]
+               ["chip", t] ["choose"] ["scroll", 0.2] ["screen", "home"]), "avoid" (subtitle bands [y0, y1] px the screen must clear, as well as the
+               scene's captions), camera "yaw", "pitch", "ahead", "lens", "near". The turn gets ["readPhone", <flow length>] unless it has a "do"; a "say"
+               is spoken over it. On a "together" entry (a narrator over the shot) say whose phone with "holder". Before / after, in third person:
+               ["notify", "Tin nhắn mới", 1], ["readPhone", 1.2] (reads a phone held at the chest, its back to the viewer).
   script       `"phone": true` on a turn with `say`: the line is spoken on the phone (needs "holds": "phone").
                With `say`, the whole line is spoken with that face; without it, it is an expression beat
                before the turn's actions.

@@ -10,6 +10,7 @@ from .schema import GSAP_FILE
 from .timing import read_timings
 from .util import HERE, ROOT, fail, js
 from .feed50c import STEPS as FEED50C_STEPS          # đợt 50 C
+from . import phone51          # đợt 51
 
 
 def copy_runtime(st):
@@ -122,7 +123,7 @@ def finish(st):
     # Thời gian của cảnh cho tools/film.py (phụ đề .srt của cả phim): tổng độ dài và từng câu thoại.
     json.dump({'duration': total, 'lines': timings.get('lines', [])}, open(os.path.join(out, 'timings.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     if stage_set is not None:
-        json.dump(light_moments(timings, stage_set, power_ops, sky_ops, lamp_ops, gear_ops, names), open(os.path.join(out, 'moments.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        json.dump(light_moments(timings, stage_set, power_ops, sky_ops, lamp_ops, gear_ops, names) + phone51.moments(st, timings), open(os.path.join(out, 'moments.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     if outro: final = final.replace('__OUTRO_START__', f'{timings["outro"]:.2f}').replace('__OUTRO_DUR__', f'{max(0.5, total - timings["outro"]):.2f}')
     # Dấu vân tay của nội dung vừa sinh: lần chạy sau biết tệp có bị sửa tay hay chưa.
     final = final.replace('</html>\n', f'</html>\n<!-- scene.py:{fingerprint(final)} -->\n')
@@ -133,7 +134,9 @@ def finish(st):
         print(f'  {voice["file"]}: {voice["who"]} at {line["start"]:.2f} s ({voice["length"]:.2f} s)')
     notes += framing_notes(timings.get('framing', []))
     notes += shot_notes(timings.get('shots', []))
-    notes += quiet_notes(timings, [note['turn'] for note in toasts] + [pop['turn'] for pop in popups])
+    # Đợt 51: suốt góc nhìn cầm điện thoại, chữ trên màn hình là thứ đang hiện (như một câu thoại).
+    pov_lines = [{'start': m['pov51']['start'], 'end': m['pov51']['end']} for m in phone51.moments(st, timings)]
+    notes += quiet_notes(dict(timings, lines=sorted(timings.get('lines', []) + pov_lines, key=lambda line: float(line['start']))) if pov_lines else timings, [note['turn'] for note in toasts] + [pop['turn'] for pop in popups])
     for note in notes: print(f'  ! {note}')
     if preset_note: print(f'  · {preset_note}')
     print(f'next: sh tools/peek.sh {os.path.relpath(target)}      # timings, warnings and a contact sheet')

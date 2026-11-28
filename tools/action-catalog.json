@@ -73,6 +73,8 @@
     { "label": "yawnStretch", "steps": ["yawnStretch"] },
     { "label": "notify", "steps": [["notify", "Nhắc lịch tái khám: Thứ Bảy 9:00", 1.8]], "items": { "R": "phone" } },
     { "label": "notify → showPhone", "steps": [["notify", ["Kết quả xét nghiệm", "Bé Milo khỏe mạnh"], 1.2], ["showPhone", 1.4]], "items": { "R": "phone" } },
+    { "label": "notify → readPhone (đợt 51)", "steps": [["notify", "Tin nhắn mới", 1.0], ["readPhone", 2.2]], "items": { "R": "phone" } },
+    { "label": "readPhone from a put-away phone (đợt 51)", "steps": [["readPhone", 2.4]], "items": { "R": "phone" }, "itemsHidden": true },
     { "label": "typing", "steps": [["typing", 2]] },
     { "label": "clap", "steps": [["clap", 4]] },
     { "label": "countFingers", "steps": [["countFingers", 3]] },

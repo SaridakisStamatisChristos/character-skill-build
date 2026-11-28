@@ -83,6 +83,9 @@ Một tệp kịch bản:
             cùng lúc (quay mèo): lời dẫn: Mèo thích chui hộp. | mèo: [chui hộp]       hay      lời dẫn (lồng tiếng) → mèo: [chui hộp] | Mèo thích chui hộp.
       Người dẫn chỉ nói (không [hành động], không tâm trạng); "giọng …" nếu muốn có tiếng đọc (voice-tts), không thì phụ đề ước lượng giờ.
     thông báo: Tiêu đề | nội dung      thẻ thông báo của ứng dụng trượt vào khung ở lượt kế tiếp
+    tên: [xem điện thoại]              cúi đọc điện thoại cầm trước ngực (lưng máy quay ra ngoài) — cũng "đọc điện thoại", "đọc tin nhắn"
+    tên: [mở tin nhắn: Người gửi | tin 1 | tin 2 | nút: Xác nhận | trả lời: Dạ em cảm ơn]   GÓC NHÌN CẦM ĐIỆN THOẠI suốt lượt (bối cảnh 3D):
+                                       bàn tay của chính người ấy cầm máy, thông báo trượt vào, chạm mở, khung chat; rồi cắt về (tự có điện thoại)
   Dòng bắt đầu bằng # là ghi chú. Hành động / tâm trạng viết tiếng Việt hay tên gốc (wave, happy…) đều được.
 
   "mở đầu: hook | Tiêu đề | dòng phụ" — chữ lớn bật lên trên cảnh đầu đang diễn, thay cho thẻ tĩnh (video ngắn).
@@ -243,6 +246,11 @@ PRESENTER_WORDS = {'to cỡ này': ['showSize', 'big'], 'to thế này': ['showS
 # (mặc định 300 đơn vị khung sang phải). Dây tự móc nếu chưa móc, quai dây tự giao (tools/scene.py). "dắt" một mình vẫn là móc dây (`leash`).
 WALK_49C = re.compile(r'^dắt(?: [^\s\d]+)? đi(?: dạo)?(?: (sang trái|sang phải|về bên trái|về bên phải))?(?: (\d+))?$')
 TARGETED_PRESENTER = {'selfie': 'takeSelfie', 'chụp ảnh tự sướng': 'takeSelfie', 'chụp hình': 'takeSelfie', 'chụp ảnh': 'takeSelfie', 'tự sướng': 'takeSelfie'}
+# ĐỢT 51 — ĐIỆN THOẠI: "[xem điện thoại]" / "[đọc điện thoại]" / "[đọc tin nhắn]" — người cúi đọc máy trước ngực (`readPhone`); "[mở tin nhắn: Người gửi | tin 1
+# | tin 2 | nút: Xác nhận | trả lời: Dạ em cảm ơn]" — GÓC NHÌN CẦM ĐIỆN THOẠI suốt lượt: thông báo trên màn hình khoá → chạm mở → khung chat (tools/scene.py
+# `"view": { "phone": … }`). Người ấy tự có điện thoại (cất sẵn).
+PERSON_ACTIONS.update({'xem điện thoại': ['readPhone', 2], 'đọc điện thoại': ['readPhone', 2], 'đọc tin nhắn': ['readPhone', 2], 'nhìn điện thoại': ['readPhone', 2]})
+PHONE_POV51 = re.compile(r'^\[\s*(mở tin nhắn|xem tin nhắn|mở điện thoại|góc nhìn điện thoại)\s*:\s*(.+?)\s*\]$', re.IGNORECASE)
 SIGN_TEXT = re.compile(r'(' + '|'.join(SIGN_WORDS) + r')\s*:\s*("[^"]*"|[^,\]]*)', re.IGNORECASE)
 
 
@@ -458,6 +466,20 @@ def build_parsed(head, cast, lines, base, soft_boxes=False):
             mood = table.get(mood_word) or (mood_word if mood_word in table.values() else None)
             if not mood: raise ScriptError(f'{where}: tâm trạng "{mood_word}" chưa có — dùng: {", ".join(table)}')
             turn['mood'] = mood
+        pov51 = PHONE_POV51.match(rest)          # đợt 51: góc nhìn cầm điện thoại
+        if pov51:
+            if pet: raise ScriptError(f'{where}: {m.group(1).strip()} là thú — không cầm điện thoại')
+            if who in narrator_labels: raise ScriptError(f'{where}: người dẫn không hiện hình không cầm điện thoại')
+            parts = [part.strip() for part in pov51.group(2).split('|') if part.strip()]
+            phone = {'from': parts[0] if parts else ''}
+            for part in parts[1:]:
+                low = part.lower()
+                if low.startswith('trả lời:'): phone['reply'] = part.split(':', 1)[1].strip()
+                elif low.startswith('nút:'): phone['chip'] = part.split(':', 1)[1].strip()
+                else: phone.setdefault('messages', []).append(part)
+            if not phone['from'] or not phone.get('messages'): raise ScriptError(f'{where}: "{pov51.group(1)}" cần người gửi và ít nhất một tin — "[mở tin nhắn: PHÒNG KHÁM THÚ Y MẪU | Nhắc lịch: bé Mít tiêm mũi 2 ngày 15/12]"')
+            turn['view'] = {'phone': phone}
+            return turn
         if rest.startswith('['):
             if not rest.endswith(']'): raise ScriptError(f'{where}: thiếu "]"')
             # ĐỢT 39 C: chữ trên bảng ("giơ bảng: Giảm 20%") có thể chứa dấu cách và "|" — rút ra trước khi tách theo dấu phẩy.
@@ -529,6 +551,10 @@ def build_parsed(head, cast, lines, base, soft_boxes=False):
     # "bác sĩ → mèo: tiêm" dừng hẳn với lỗi "not holding a syringe").
     needs = {'inject': 'syringe', 'leash': 'leash', 'readChart': 'clipboard', 'handOverBag': 'bag',
              'takeSelfie': 'phone'}      # đợt 39 C — điện thoại cất sẵn, lấy ra lúc chụp
+    needs.update({'readPhone': 'phone'})          # đợt 51
+    for turn in script:          # đợt 51: góc nhìn cầm điện thoại — người ấy tự có điện thoại cất sẵn
+        who = next((c for c in characters if isinstance(turn, dict) and isinstance(turn.get('view'), dict) and 'phone' in turn['view'] and c['name'] == turn.get('who')), None)
+        if who and not who.get('holds') and not who.get('species'): who['holds'], who['holdsHidden'] = 'phone', True
     needs.update({'payByQR': 'phone', 'payByCard': 'card', 'giveChange': 'cash', 'stampCard': 'stampcard', 'pourDrink': {'kind': 'cup', 'open': True}})       # đợt 39 A
     for turn in (t for entry in script for t in (entry.get('together', []) if isinstance(entry, dict) and 'together' in entry else [entry])):
         for step in turn.get('do', []) if isinstance(turn, dict) else []:

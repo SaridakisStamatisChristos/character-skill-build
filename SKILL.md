@@ -218,6 +218,16 @@ clips for every voice file.
    `["giveChange", "@customer"]` (counts notes, hands them over), `["stampCard"]` / `["stampCard", "@customer"]`, `["pourDrink"]`, `["wipeCounter", 2]`.
    The other person's part is added at the same time and the two step to the right distance; an adult kneels or crouches to a child.
    Script words: "đập tay", "ôm", "vỗ vai" / "an ủi", "thì thầm" / "nói nhỏ", "đưa túi thuốc" / "đưa thuốc".
+   **First-person phone shot (đợt 51):** `"view": { "phone": { "from": "PHÒNG KHÁM THÚ Y MẪU", "messages": ["Nhắc lịch: …"], "chip": "Xác nhận" } }` on the
+   turn of a person who holds a phone (put away is fine) cuts to their eyes for that turn and back after: the camera at eye height looking into
+   the room (darkened a little), the person hidden, their own hand (flat, their skin and sleeve) holding a phone in the lower middle — lock screen,
+   the notification slides in with a buzz, the thumb taps it, it opens into a chat (bubbles one by one, "typing…", the quick reply chip, the reply).
+   Keys: `screen` (`lock` / `home` / `chat`), `time`, `date`, `app`, `avatar`, `reply`, `hand` (`left`), `size`, `top`, `x`, `dim`, `labels`, `steps`
+   (own flow — `references/actions.md` → `phoneView`), `avoid` ([y0, y1] px: the video's own subtitle band — the screen must clear it and the scene's
+   captions, or the build stops), `yaw`, `pitch`, `ahead`, `lens`, `near`. The turn gets `["readPhone", <flow length>]` unless it has a "do"; a "say"
+   is spoken over it. On a `together` entry (a narrator over the shot) name the person with `"holder"`. Pair with the third-person phone actions
+   before / after: `["notify", "Tin nhắn mới", 1]`, `["readPhone", 1]` (new: reads a phone held at the chest, its back to us). No real app logos — a
+   generic message app; fake data only. Scripts: "[xem điện thoại]", "[mở tin nhắn: PHÒNG KHÁM THÚ Y MẪU | Nhắc lịch: … | nút: Xác nhận | trả lời: Dạ]".
    `scene.py` warns when a view leaves someone half out of the frame — frame them in or leave them out.
    Light: `"set": { "light": "night", "lamps": [ … ] }` (`day`, `evening`, `night`), `"window": true` on a
    back-wall panel, `"lamp": "on"` on a turn — lamps glow (and flicker when switched on), light the room and the

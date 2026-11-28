@@ -30,6 +30,8 @@ import { COLOR_KEYS, PERSON_STATE_KEYS, PET_STATE_KEYS, HAND_SHAPES, CONFIG_GROU
 import { createSet, OVERVIEW, CAMERA_LIMITS } from './set3d.js';
 import { COMBOS, isCombo, expandCombo, combo } from './combos.js';
 import CUSTOM_CHARACTERS from '../characters/index.js';
+// đợt 51: góc nhìn cầm điện thoại (bàn tay + điện thoại + giao diện HTML)
+import { createPhoneView, phoneSteps51 } from './phone51.js';
 
 export const VERSION = '0.87.0';
 /** Tên biến toàn cục của bản dựng IIFE. */
@@ -1037,3 +1039,12 @@ dangKyDau(RigSVG, 'vet');
 for (const character of CUSTOM_CHARACTERS) registerCharacter(character);
 
 export { RigSVG, RigThu, createProp, createSet, OVERVIEW, CAMERA_LIMITS, COMBOS, combo, expandCombo };
+
+/**
+ * ĐỢT 51 — GÓC NHÌN CẦM ĐIỆN THOẠI (POV): bàn tay của người cầm (màu da, tay áo theo `holder`) giữ một điện thoại giữa — dưới khung,
+ * màn hình là giao diện HTML thật (màn hình khoá + thông báo, khung chat, màn hình chính). Xem runtime/phone51.js.
+ *   const pov = VGCharacter.phoneView($('pov'), { width: 1080, height: 1920, holder: chu, from: 'PHÒNG KHÁM THÚ Y MẪU', messages: ['…'] });
+ *   tl.add(pov.play(), 4); tl.add(set.cut(set.eyeOf(chu)), 4); tl.add(set.hide(chu, pov.duration), 4);
+ */
+export function phoneView(element, options = {}) { return createPhoneView(element, options); }
+export { phoneSteps51 };
