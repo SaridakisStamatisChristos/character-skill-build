@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+**Phone view: a first-person shot of a phone in the hand** (wave 51). A turn's `"view": { "phone": { … } }` cuts to the
+holder's eyes in the 3D set and hides the holder for that turn, then cuts back.
+
+- **The hand and the phone**: the hand is drawn flat in the house style, its skin and sleeve taken from the holder. It
+  sways calmly; four fingers wrap the far edge and the thumb taps (with a ripple) and scrolls.
+- **The screen** is HTML: a lock screen with a notification banner that expands into a generic chat thread (typing,
+  bubbles, an optional chip and reply), or a home screen of generic icons. There are no real app logos, and no time,
+  chip or reply unless the script gives them.
+- **Framing**: the phone is about 52 % of the frame height, centred at 43 % in portrait. It moves below the scene's own
+  captions automatically; `"avoid": [y0, y1]` keeps it clear of a video's subtitle band.
+- **Runtime**: `VGCharacter.phoneView(el, opts)`, `set.eyeOf(rig)`, `set.hide(rig, seconds)`, and a new person action
+  `readPhone(hold)`.
+- **Script words**: "xem điện thoại", "[mở tin nhắn: Người gửi | tin …]".
+- **Checks**: `acting_check` measures the phone in frame, the text clear of the subtitles and the fingers, the thumb on
+  its target, and the holder hidden then shown. The CI case `tools/ci/w51.py` covers portrait, landscape, seeking and
+  refused scripts.
+
 **Exam room, pet shop, feeding and the pet carrier** (wave 50). Ten new person actions and one pet pose. Each comes
 with script steps, Vietnamese script words, catalog rows, `tools/acting_check.py` measurements and CI cases
 (`tools/ci/w50a.py`, `w50b.py`, `w50c.py`). New hand tools and parts are created on first use, so the markup of every
