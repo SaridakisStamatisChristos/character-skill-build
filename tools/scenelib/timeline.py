@@ -1,6 +1,7 @@
 """Phases 7 and 8 of a build: host setup code, cards, the conversation lines and the camera code of the timeline."""
 import os, re
 from . import feed50c          # đợt 50 C
+from . import phone51          # đợt 51
 from .actions import CARE_REACH, CARE_ACTIONS, GESTURES, WHOLE_BODY
 from .assets import _svg, copy_asset
 from .schema import CARD_KEYS
@@ -224,6 +225,7 @@ def cards_and_camera(st):
     for comment, code in ([('  // pets that start seated', '{ together: [' + ', '.join(seated_pets) + '] }' if len(seated_pets) > 1 else seated_pets[0])] if seated_pets else []) + turns:
         if comment: lines.append('    ' + comment)
         lines.append(f'      {code},')
+    lines = phone51.fill_lines(st, lines)          # đợt 51: độ dài bước đọc máy = luồng màn hình
     # MỘT DÒNG, cố định một chỗ (khung ngang: sát đáy, giữa khung): câu dài được chia thành các cụm vừa một dòng, cụm
     # nào hiện đúng lúc lời nói tới cụm ấy. Hộp chữ hai ba dòng che mất nhân vật thấp và cử chỉ tay. Bề ngang một chữ
     # ≈ 0,55 cỡ chữ; trừ lề trong 60px.
@@ -279,9 +281,13 @@ def cards_and_camera(st):
         # Máy quay áp ở MỌI khung kể cả khi bộ dựng tua bằng seek() (tắt onUpdate) — không có thì hình chớp lúc máy lia.
         drive_code = "\n    set.drive(tl);       // the camera is applied on every frame, also when the renderer seeks without callbacks"
         moves, autos = [], False
+        n51 = None          # đợt 51: view trước là góc nhìn điện thoại số mấy
         for view in views:
             values = ', '.join(f'{key}: {value:g}' for key, value in view['values'].items())
             if view.get('start'): aim = js(start)
+            elif view.get('pov51'):          # đợt 51: mắt người cầm điện thoại, đo ở đầu lượt
+                pov = next(p for p in st.povs51 if p['n'] == view['pov51'])
+                aim = f"eyeAt51({pov['n']}, T0 + talk.turns[{view['turn']}].start, {pov['holder']}, {js(pov.get('eye', {}))})"
             elif view.get('auto'):
                 # Góc tự động: tính lúc dựng, ở đúng lúc lượt (gốc) của nó bắt đầu — vị trí của mọi người lúc ấy.
                 autos = True
@@ -291,6 +297,8 @@ def cards_and_camera(st):
                 opts = (f", {{ avoid: [], span: [T0 + talk.turns[{first['turn']}].start, T0 + talk.turns[{first['turn']}].end]" + (f", fill: {auto['fill']:g}" if auto.get('fill') else '') + ' }') if auto.get('alone') else (f", {{ fill: {auto['fill']:g} }}" if auto.get('fill') else '')
                 aim = f"{{ ...frameAt(T0 + talk.turns[{first['turn']}].start, [{', '.join(auto['on'])}], {js(auto['size'])}{opts})" + (f", {values}" if values else '') + ' }'
             else: aim = f'{{ {values} }}'
+            if n51 and not view.get('pov51'): aim = f"{{ ...back51[{n51}], ...{aim} }}"          # đợt 51: cắt về sau góc nhìn điện thoại — lấy lại ống kính
+            n51 = view.get('pov51')
             call = f"set.cut({aim})" if view['cut'] else f"set.move({aim}, {view['dur']:g}, {js(view['ease'])})"
             # ĐỢT 44 B: góc cận TỰ ĐỘNG của con vật (`alone`) ở lượt ĐẦU cảnh (chó đuổi đuôi mở cảnh): giữ góc toàn mở đầu của đạo diễn tự động
             # 1,6 s (≤ nửa lượt) rồi mới cắt vào — không thì góc mở đầu là góc cận ấy, sofa / TV lẹm ở mép (người chấm hỏi về đồ đạc ở đó).
@@ -298,6 +306,8 @@ def cards_and_camera(st):
                 moves.append(f"    tl.add({call}, Math.min(T0 + talk.turns[0].start + 1.6, T0 + (talk.turns[0].start + talk.turns[0].end) / 2));      // after the opening shot")
                 continue
             moves.append(f"    tl.add({call}, T0 + talk.turns[{view['turn']}].start);")
+        pov_code = phone51.page_code(st)          # đợt 51
+        if pov_code: moves.insert(0, pov_code); moves.append("    tl.seek(0, false); set.update();          // đợt 51: sau khi đo mắt người cầm máy")
         for op in lamp_ops:
             if not lamp_names: fail(f'{op["where"]}: "lamp" — the set has no lamps (add set.lamps, or a "lamp" cutout)')
             name = op['name'] if op['name'] is not None else lamp_names[0]

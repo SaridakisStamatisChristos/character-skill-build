@@ -5,6 +5,7 @@ from .camera import CAMERA_SPEED, NORMAL_LENS, check_camera
 from .schema import CAMERA_KEYS, VIEW_KEYS, VIEW_SIZES
 from .sets import ROOM_DEFAULTS
 from .util import fail, js, known
+from . import phone51          # đợt 51
 
 # Moods strong enough for the auto director to frame the speaker alone, close (beat_of).
 STRONG = ('angry', 'crying', 'surprised', 'worried', 'sad', 'laughing', 'embarrassed')
@@ -37,6 +38,7 @@ def view_of(st, turn, where):
     view = turn.get('view')
     if view is None: return
     if stage_set is None: fail(f'{where}: "view" moves the camera of a 3D set — add "set" at the top of the scene file')
+    if isinstance(view, dict) and 'phone' in view: return phone51.view(st, turn, where)          # đợt 51: góc nhìn cầm điện thoại
     # GÓC MÁY TỰ ĐỘNG: `"view": "close"` (cận vào chính người / con vật của lượt, rồi trở lại góc trước ở lượt sau),
     # hay `{ "on": "dog" | ["vet", "dog"], "size": "close" | "medium" | "full", "back": true }`. Máy tính lúc dựng, trong
     # trình duyệt (set.frameOn): đo hình vẽ thật của từng nhân vật, dời để không ai bị mép khung cắt đôi.

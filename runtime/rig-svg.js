@@ -42,6 +42,8 @@ import leash49c from './person/leash49c.js';
 import shop50b from './person/shop50b.js';
 // đợt 50 C
 import feed50c from './person/feed50c.js';
+// đợt 51
+import phone51 from './person/phone51.js';
 
 // Các động tác nằm theo nhóm trong runtime/person/ (mỗi tệp một nhóm); lớp ở đây giữ phần lõi: dựng SVG, vẽ (`apDung`),
 // đổi màu / dáng, tư thế nghỉ, và các bảng tên động tác.
@@ -2211,4 +2213,7 @@ RigSVG.DONG_TAC.push('palpate', 'useUltrasound', 'lookMicroscope');      // đ�
 leash49c(RigSVG);       // đợt 49 C
 shop50b(RigSVG);       // đợt 50 B
 feed50c(RigSVG);        // đợt 50 C
+phone51(RigSVG);        // đợt 51
+// ĐỢT 51 — ĐỌC ĐIỆN THOẠI (`readPhone`, runtime/person/phone51.js): dáng nối với góc nhìn cầm điện thoại (runtime/phone51.js) — cần một điện thoại.
+RigSVG.WITH_ITEM.push('readPhone');      // đợt 51
 export { veKhuonMat, beRongTaiY, veChanMay };

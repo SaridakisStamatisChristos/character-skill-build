@@ -86,6 +86,9 @@ export function createSet(view, { origin = null, camera: initial = {} } = {}) {
   const backdrop = [], props = [], actors = [], layers = [], focused = [], surfaces = [];
   let ghostCount = 0;                                    // bàn tay vuốt chép lên trên con vật (đợt 32)
   let frame = null, room = null;                     // room: bề ngang sàn [xMin, xMax] — ra ngoài là ra khỏi phòng
+  // Đợt 51 — góc nhìn cầm điện thoại: những quãng một nhân vật được ẨN (người cầm máy — máy quay ở mắt họ), và bề sâu sàn [zMin, zMax].
+  const hidden51 = [];
+  let depth51 = null;
   let trial = null;                                  // máy THỬ (đợt 32): `direct` đo đồ đạc ở mép một góc chưa đặt — đè lên máy của timeline
 
   // ĐỢT 46: xếp chèn nhị phân, ổn định, tự viết — kết quả là hàm của (mảng, hàm so sánh) kể cả khi hàm so sánh không bắc cầu
@@ -318,6 +321,7 @@ export function createSet(view, { origin = null, camera: initial = {} } = {}) {
       // trải từ sát máy tới chân tường sau. Hoạ tiết nối liền qua các dải nhờ dời `background-position` cho khớp.
       const depth = z[1] - z[0], strips = clamp(Math.round(depth / 150), 1, 12), each = depth / strips;
       room = room ? [Math.min(room[0], x[0]), Math.max(room[1], x[1])] : [x[0], x[1]];
+      depth51 = depth51 ? [Math.min(depth51[0], z[0]), Math.max(depth51[1], z[1])] : [z[0], z[1]];          // đợt 51
       for (let k = 0; k < strips; k++) {
         const strip = face(layer(0), x[1] - x[0], each + 0.5, `translate3d(${x[0]}px, ${-y}px, ${z[0] + k * each}px) rotateX(90deg)`,
           paint(style, '#a9c4cb') + `;background-position-y:${(-k * each).toFixed(2)}px`, [(x[0] + x[1]) / 2, y, z[0] + (k + 0.5) * each],
@@ -648,6 +652,49 @@ export function createSet(view, { origin = null, camera: initial = {} } = {}) {
       return mark(values, 0, 'none');
     },
 
+    // ── ĐỢT 51 — GÓC NHÌN THỨ NHẤT (người cầm điện thoại nhìn màn hình) ──
+    /**
+     * MÁY QUAY Ở MẮT một người (tính ngay lúc gọi, theo chỗ người ấy đang đứng / ngồi): cao ngang mắt (đo trên hình vẽ cái đầu), hơi
+     * chúc xuống (`pitch`, mặc định 10°), nhìn vào trong phòng; nghiêng theo hướng người ấy quay mặt (`yaw` mặc định −25° × hướng).
+     * Người 2D luôn quay mặt về ống kính, nên mắt "nhìn vào phòng" là mắt lùi `ahead` về phía ống kính (mặc định 0,7 chiều cao
+     * người): đồ đạc ngay sau lưng người ấy (cái sofa đang ngồi) cách máy một quãng, không choán khung. Trả về bộ số máy quay cho
+     * `set.cut`. `lens` mặc định 1,2 × cạnh ngắn của khung (góc nhìn rộng vừa mắt người).
+     */
+    eyeOf(rig, { ahead = null, yaw = null, pitch = 10, lens = null, zoom = 1, distance = 600 } = {}) {
+      const actor = actors.find((item) => item.rig === rig);
+      if (!actor) throw new Error('[character] set.eyeOf(rig): rig must be placed in the set with set.place()');
+      set.update();
+      const host = actor.host, hidden = host.style.display === 'none';
+      if (hidden) host.style.display = '';
+      const at = set.project(actor.where, actor.spot.y, actor.spot.z), box = view.getBoundingClientRect();
+      const headEl = rig.el && rig.el.dau, head = headEl ? headEl.getBoundingClientRect() : null;
+      if (hidden) host.style.display = 'none';
+      const sy = view.clientHeight / (box.height || view.clientHeight);
+      // Mắt ở 58 % chiều cao hình cái đầu tính từ đỉnh (tóc ở trên, cằm ở dưới).
+      const eyeY = head && head.height && at.scale ? actor.spot.y + (at.y - ((head.top + head.height * 0.58) - box.top) * sy) / at.scale : actor.spot.y + (actor.height || 600) * 0.8;
+      const facing = (rig.s && typeof rig.s.huong === 'number' ? (rig.s.huong === actor.wrote ? actor.base : rig.s.huong) : 0) || 0;
+      const turn = clamp(yaw != null ? yaw : -25 * facing, -CAMERA_LIMITS.yaw, CAMERA_LIMITS.yaw), tilt = clamp(pitch, CAMERA_LIMITS.pitch[0], CAMERA_LIMITS.pitch[1]);
+      const back = ahead != null ? ahead : 0.7 * (actor.height || 600), Y = turn * Math.PI / 180, P = tilt * Math.PI / 180;
+      let ex = actor.where + back * Math.sin(Y), ez = actor.spot.z + back * Math.cos(Y);
+      if (room) ex = clamp(ex, room[0] + 60, room[1] - 60);
+      if (depth51) ez = clamp(ez, depth51[0] + 120, depth51[1] - 40);
+      const W = view.clientWidth, H = view.clientHeight;
+      return { x: +(ex - distance * Math.sin(Y) * Math.cos(P)).toFixed(1), y: +(eyeY - distance * Math.sin(P)).toFixed(1), z: +(ez - distance * Math.cos(Y) * Math.cos(P)).toFixed(1),
+               yaw: +turn.toFixed(2), pitch: +tilt.toFixed(2), distance, lens: lens != null ? lens : Math.round(1.2 * Math.min(W, H)), zoom, blur: 0 };
+    },
+    /**
+     * ẨN một nhân vật trong `duration` giây (một tween rỗng đặt vào timeline: `tl.add(set.hide(chu, 6), 12)`) — người cầm máy khi
+     * máy quay ở mắt họ. `near`: suốt quãng ấy mọi tấm hình (nhân vật, đồ vật) cách mắt máy dưới chừng ấy px cũng ẩn (quá sát ống kính).
+     */
+    hide(rig, duration, { near = 0 } = {}) {
+      const actor = actors.find((item) => item.rig === rig);
+      if (!actor) throw new Error('[character] set.hide(rig, duration): rig must be placed in the set with set.place()');
+      if (!(typeof duration === 'number' && duration > 0)) throw new Error(`[character] set.hide(rig, duration): duration must be a positive number of seconds — got ${duration}`);
+      const tween = gsap.to({ v: 0 }, { v: 1, duration, ease: 'none' });
+      hidden51.push({ actor, tween, near: Math.max(0, +near || 0) });
+      return tween;
+    },
+
     /**
      * GẮN bối cảnh vào timeline chính để máy quay được áp ở MỌI khung, kể cả khi bộ dựng tua bằng `seek(t)` — lệnh này
      * TẮT callback của GSAP, nên `onUpdate: set.update` không chạy và khung ấy mang góc máy của lần vẽ trước. Bộ dựng
@@ -729,6 +776,9 @@ export function createSet(view, { origin = null, camera: initial = {} } = {}) {
         }
       }
       const pull = camera.lens - camera.distance, [cx, cy] = centre();
+      // Đợt 51: các quãng ẩn đang chạy ở thời điểm này của timeline (người cầm máy) và tầm gần của chúng.
+      const live51 = hidden51.length ? hidden51.filter((h) => { const p = h.tween.parent; if (!p || p === gsap.globalTimeline) return false; const local = p.time() - h.tween.startTime(); return local >= 0 && local < h.tween.duration(); }) : [];
+      const near51 = live51.reduce((most, h) => Math.max(most, h.near), 60);
       const moves = `rotateX(${-camera.pitch}deg) rotateY(${-camera.yaw}deg) translate3d(${-camera.x}px, ${camera.y}px, ${-camera.z}px)`;
       view.style.perspective = camera.lens + 'px';
       view.style.perspectiveOrigin = `${cx}px ${cy}px`;
@@ -944,7 +994,7 @@ export function createSet(view, { origin = null, camera: initial = {} } = {}) {
         if (!actor.content) actor.content = contentOf(host);
         const [cx0, cy0, cx1, cy1] = actor.content, w = actor.width * at.scale, h = actor.height * at.scale;
         const left = at.x - w / 2, top = at.y - h * (actor.ground || 1);
-        const away = camera.lens - at.depth < 60 || left + cx0 * w > view.clientWidth || left + cx1 * w < 0 || top + cy0 * h > view.clientHeight || top + cy1 * h < 0;
+        const away = camera.lens - at.depth < near51 || live51.some((h) => h.actor === actor) || left + cx0 * w > view.clientWidth || left + cx1 * w < 0 || top + cy0 * h > view.clientHeight || top + cy1 * h < 0;
         actor.frame = away ? null : { left, top, w, h };                                                // khung host trên màn hình (cho `framing()`)
         if ((host.style.display === 'none') !== away) host.style.display = away ? 'none' : '';          // `display`, không `visibility`: `check` vẫn đo phần tử bị ẩn bằng visibility
         if (!away && actor.rig && typeof actor.rig.redrawSign === 'function') actor.rig.redrawSign();      // đợt 39 C: bảng chữ / chớp sáng đặt theo bàn tay — host vừa hiện lại thì vẽ lại

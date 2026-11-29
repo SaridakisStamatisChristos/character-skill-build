@@ -15,6 +15,7 @@ from .moments import record_moments
 from .views import beat_of
 from . import leash49c          # đợt 49 C — dắt chó đi dạo
 from . import exam50a          # đợt 50 A — phòng khám: kính hiển vi, xe đẩy siêu âm
+from . import phone51          # đợt 51 — góc nhìn cầm điện thoại
 
 
 def write_turns(st):
@@ -26,6 +27,7 @@ def write_turns(st):
     for index, entry in enumerate(script):
         where = f'script[{index}]'
         _return_to_view(emitted, entry, views, where)
+        phone51.prepare(st, entry, where)          # đợt 51: "view": { "phone": … } — người cầm máy đọc máy suốt lượt
         collect_shows(base, entry, flat, layout, shows, where)
         flat += len(entry['together']) + len(entry.get('_narrator_turns', [])) if isinstance(entry, dict) and isinstance(entry.get('together'), list) else 1
         backs = []                                          # (người, quãng) — lùi lại sau lượt này
@@ -70,6 +72,7 @@ def write_turns(st):
         leash49c.after(entry, names)          # đợt 49 C: chỗ đứng mới của người dắt và con vật
         _step_back_after(backs, emitted, entry, names, turned_back, turns)
         _director_beat(beats, director, emitted, entry, first_turn, names, st)
+        phone51.after(st, where)          # đợt 51: góc nhìn điện thoại kéo dài tới lượt kế
 
 
 def _return_to_view(emitted, entry, views, where):

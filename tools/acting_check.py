@@ -3065,6 +3065,7 @@ def check_one_scene(folder):
     global DOG_TARGETS
     DOG_TARGETS = {c['target'] for c in checks if c.get('kind') == 'petAct' and c.get('name') in DOG_ACTS and c.get('target')}
     results += check_people_framed(folder, moments, shots)
+    results += check_pov51(folder, moments)          # đợt 51
     results += check_clerk(folder, moments, shots)       # đợt 44 B
     if TORSO_CHECK: results += check_torso(folder, moments, shots)
     for c in checks:
@@ -3618,6 +3619,88 @@ def check_opaque50c(folder, c, scales, label):
     worst = min(vals, key=lambda tv: tv[1])
     return [{'scene': folder, 'what': f'{label} — the pet stays fully opaque', 'ok': worst[1] >= 0.999, 'note': f'least opacity {worst[1]:.3f} at {worst[0]:g} s over {len(vals)} moments (want 1)'}]
 
+
+
+# ═══════════════════════════════════════════════ ĐỢT 51 — GÓC NHÌN CẦM ĐIỆN THOẠI (`"view": { "phone": … }`)
+# Mốc `pov51` trong moments.json (tools/scenelib/phone51.py): lúc đầu / cuối góc nhìn, người cầm máy, các dải phụ đề phải tránh. Trang của
+# cảnh có `window.__pov51` (probe() của runtime/phone51.js: thân máy, màn hình, chữ đang hiện, hai lớp tay, đầu ngón cái — px của khung).
+POV_EDGE51 = 2           # chữ / máy lấn ra ngoài khung hay vào dải phụ đề ≤ chừng ấy px
+POV_TAP51 = 0.07         # đầu ngón cái cách đích lúc chạm ≤ chừng ấy × bề ngang máy
+POV_COVER51 = 0.03       # chữ trên màn hình nằm dưới các ngón bám mép ≤ chừng ấy diện tích (ngón cái chạm thì được che)
+POV_GRIP51 = 0.02        # ngón tay trước phủ qua mép máy ≥ chừng ấy × bề ngang máy (bám mép, không lơ lửng cạnh máy)
+
+
+def check_pov51(folder, moments):
+    """Đo từng góc nhìn cầm điện thoại: máy trong khung; chữ trên màn hình trong khung, ngoài dải phụ đề; bàn tay bám mép máy (ngón trước
+    phủ qua mép, lòng tay sau ló dưới đáy máy); ngón cái chạm đúng đích ở mỗi cú chạm; người cầm máy ẨN suốt góc nhìn và HIỆN lại sau đó;
+    thông báo mở ra khung chat (nếu luồng có "open")."""
+    povs = [m['pov51'] for m in moments if isinstance(m.get('pov51'), dict)]
+    if not povs: return []
+    out = []
+    html = open(os.path.join(folder, 'index.html'), encoding='utf-8').read()
+    found = re.search(r'data-composition-id="([^"]+)"', html)
+    script = ("(() => { const tl = window.__timelines[%s], all = window.__pov51 || [], out = []; for (const pov of all) { const tap = (pov.taps || []).map((t) => pov.start + t.t + 0.07);"
+              " const times = [pov.start + 0.45, (pov.start + pov.end) / 2, pov.end - 0.15, ...tap], rows = [];"
+              " const hostOf = () => [...window.__set.view.querySelectorAll('[data-name]')].find((e) => e.dataset.name === pov.holder);"
+              " for (const t of times.concat([pov.end + 0.3])) { tl.seek(Math.min(t, tl.duration() - 0.01), false); window.__set.update(); const h = hostOf();"
+              " rows.push({ t: +t.toFixed(3), probe: pov.probe(), holderShown: !!h && h.style.display !== 'none' && getComputedStyle(h).display !== 'none' }); }"
+              " out.push({ name: pov.name, holder: pov.holder, start: pov.start, end: pov.end, bands: pov.bands, taps: pov.taps, tapTimes: tap, rows }); } tl.seek(0, false); window.__set.update(); return out; })()"
+              % json.dumps(found.group(1) if found else ''))
+    try: got = scene_page(folder).evaluate(script)
+    except RuntimeError as error: return [{'scene': folder, 'what': 'phone POV — measured', 'ok': False, 'note': str(error)[-300:]}]
+    for pov in got or []:
+        label = f"{pov['holder']} phone POV {pov['start']:.1f}–{pov['end']:.1f} s"
+        rows, after = pov['rows'][:-1], pov['rows'][-1]
+        row = lambda what, ok, note: out.append({'scene': folder, 'what': f'{label} — {what}', 'ok': ok, 'note': note})
+        W, H = rows[0]['probe']['frame']['w'], rows[0]['probe']['frame']['h']
+        bad = [(r['t'], r['probe']['phone']) for r in rows if not r['probe']['shown'] or r['probe']['phone']['x0'] < -POV_EDGE51 or r['probe']['phone']['y0'] < -POV_EDGE51
+               or r['probe']['phone']['x1'] > W + POV_EDGE51 or r['probe']['phone']['y1'] > H + POV_EDGE51]
+        p0 = rows[0]['probe']['phone']
+        row('the phone is in the frame', not bad, f'phone {p0["x1"] - p0["x0"]:.0f} × {p0["y1"] - p0["y0"]:.0f} px ({(p0["y1"] - p0["y0"]) / H * 100:.0f} % of the frame height) at {p0["x0"]:.0f}, {p0["y0"]:.0f}'
+            + (f'; out of the frame / not shown at {bad[0][0]:g} s' if bad else f', inside at {len(rows)} moments'))
+        texts = [(r['t'], x) for r in rows for x in r['probe']['texts']]
+        outside = [(t, x) for t, x in texts if x['x0'] < -POV_EDGE51 or x['y0'] < -POV_EDGE51 or x['x1'] > W + POV_EDGE51 or x['y1'] > H + POV_EDGE51]
+        under = [(t, x, b) for t, x in texts for b in pov['bands'] or [] if x['y1'] > b[0] + POV_EDGE51 and x['y0'] < b[1] - POV_EDGE51]
+        lowest = max((x['y1'] for _, x in texts), default=0)
+        row('the screen text is inside the frame and clear of the subtitle bands', bool(texts) and not outside and not under,
+            (f'{len(texts)} text boxes, lowest edge {lowest:.0f} px; bands ' + ', '.join(f'{b[0]:g}–{b[1]:g}' for b in pov['bands'] or []) if not outside and not under else
+             f'"{(outside or under)[0][1]["text"]}" at {(outside or under)[0][0]:g} s: {(outside or under)[0][1]["y0"]:.0f}–{(outside or under)[0][1]["y1"]:.0f} px' + (f' under the band {under[0][2]}' if under else ' outside the frame')) if texts else 'no text on the screen')
+        grip = []
+        for r in rows:
+            # Ngón tay trước bám mép phía ngoài (tay phải: mép trái): thò ra ngoài mép VÀ phủ vào trong mép.
+            pr = r['probe']; ph, fg, bk = pr['phone'], pr['fingers'], pr['back']; wp = ph['x1'] - ph['x0']
+            over = min(fg['x1'] - ph['x0'], ph['x0'] - fg['x0']) if pr.get('hand') != 'left' else min(ph['x1'] - fg['x0'], fg['x1'] - ph['x1'])
+            grip.append((r['t'], over / wp, (bk['y1'] - ph['y1']) / wp))
+        worst = min(grip, key=lambda g: min(g[1], g[2]))
+        row('the hand holds the phone edge', all(g[1] >= POV_GRIP51 and g[2] >= 0.05 for g in grip),
+            f'fingers over the edge {worst[1] * 100:.0f} % of the phone width (≥ {POV_GRIP51 * 100:g} %), palm {worst[2] * 100:.0f} % below its bottom at {worst[0]:g} s (least over {len(grip)} moments)')
+        # Các ngón bám mép (không phải ngón cái) không che chữ trên màn hình: phần chữ nằm dưới khung các ngón ≤ POV_COVER51.
+        cover = []
+        for r in rows:
+            for x in r['probe']['texts']:
+                area = max(1, (x['x1'] - x['x0']) * (x['y1'] - x['y0']))
+                hid = sum(max(0, min(x['x1'], f['x1']) - max(x['x0'], f['x0'])) * max(0, min(x['y1'], f['y1']) - max(x['y0'], f['y0'])) for f in r['probe'].get('fingerBoxes') or [])
+                cover.append((hid / area, r['t'], x['text']))
+        worst = max(cover, default=(0, 0, ''))
+        row('the fingers on the edge cover no screen text', worst[0] <= POV_COVER51, f'at most {worst[0] * 100:.1f} % of a text box under the fingers (≤ {POV_COVER51 * 100:g} %' + (f', "{worst[2]}" at {worst[1]:g} s)' if worst[0] > 0 else ')'))
+        if pov['taps']:
+            misses = []
+            for tap, t in zip(pov['taps'], pov['tapTimes']):
+                r = next(x for x in rows if abs(x['t'] - round(t, 3)) < 1e-3)
+                ph, tip = r['probe']['phone'], r['probe']['tip']; wp = ph['x1'] - ph['x0']; k = wp / max(1, ph['x1'] - ph['x0'])
+                d = ((ph['x0'] + tap['x'] * k - tip['x']) ** 2 + (ph['y0'] + tap['y'] * k - tip['y']) ** 2) ** 0.5 / wp
+                misses.append((t, d))
+            far = max(misses, key=lambda m: m[1])
+            row('the thumb taps its targets on the screen', far[1] <= POV_TAP51, f'{len(misses)} tap{"" if len(misses) == 1 else "s"}; the tip is at most {far[1] * 100:.1f} % of the phone width from the target (≤ {POV_TAP51 * 100:g} %, at {far[0]:.2f} s)')
+        else: row('the thumb taps its targets on the screen', None, 'no tap in this flow')
+        shown = [r['t'] for r in rows if r['holderShown']]
+        row('the holder is hidden during the shot and back after', not shown and after['holderShown'] and not after['probe']['shown'],
+            f'hidden at {len(rows)} moments, shown again at {after["t"]:g} s' if not shown and after['holderShown'] else
+            (f'{pov["holder"]} seen at {shown[0]:g} s' if shown else f'not back at {after["t"]:g} s (holder shown {after["holderShown"]}, phone still shown {after["probe"]["shown"]})'))
+        end = rows[2]['probe']
+        if any(r['probe']['chat'] for r in rows) or end['chat']:
+            row('the notification opens into the chat', end['chat'] and end['bubbles'] >= 1, f'chat shown at {rows[2]["t"]:g} s with {end["bubbles"]} bubble{"" if end["bubbles"] == 1 else "s"}')
+    return out
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Measure the acting of 3D scenes: hands reaching, feet on the floor, pets put down and in view, furniture at the frame edges, medium shots narrower than full ones.')

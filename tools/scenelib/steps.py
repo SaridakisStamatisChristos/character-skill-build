@@ -419,7 +419,7 @@ def turn_code(st, turn, where):
     # Lượt KHÔNG LỜI có máy quay LIA tới (không cắt): động tác tay đợi máy dừng rồi mới bắt đầu. Bắt đầu cùng lúc thì
     # người diễn còn nằm ở mép khung khi động tác đang diễn (bản thử quầy lễ tân: bà cụ bấm điện thoại bị cắt nửa người).
     view = turn.get('view')
-    if stage_set is not None and turn.get('do') and 'say' not in turn and isinstance(view, dict) and 'on' not in view and not view.get('cut') and not view.get('wide'):
+    if stage_set is not None and turn.get('do') and 'say' not in turn and isinstance(view, dict) and 'on' not in view and 'phone' not in view and not view.get('cut') and not view.get('wide'):          # đợt 51: góc nhìn điện thoại là một lần cắt
         steps.append(f"{float(view.get('dur', 1.5)):g}")
     for step in turn.get('do', []):
         steps.append(step_code(st, step, where, who['name']))
