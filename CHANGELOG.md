@@ -2,9 +2,11 @@
 
 ## Unreleased
 
-**Cleanup: action groups register themselves** (wave 52 A). No action, pose or drawing changes: the markup of every
-catalog row, sampled at six moments for twelve characters (people and pets), is identical to `main`, and so are the
-action lists, in the same order.
+**Cleanup: action groups register themselves** (wave 52 A). No action, pose or drawing changes. The action lists and
+`list()` are identical to `main`, in the same order. So is the markup of every catalog row, sampled at six moments, for
+all 12 pets and 7 people (`vet`, `nurse`, `surgeon`, `barista`, `boy`, `granny`, `pharmacist`). The one exception is
+`useUltrasound`, which is not deterministic on `main` either: two runs of `main` differ in the last decimals of the
+crouch.
 
 - **Groups declare what they add.** `mix(Rig, class { … }, { lists, keep, labels })` (new `runtime/mix.js`, one copy for
   people and pets instead of two):
