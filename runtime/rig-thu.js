@@ -41,8 +41,8 @@ import species from './pet/species.js';
 import tricks from './pet/tricks.js';
 import mood from './pet/mood.js';
 import grooming from './pet/grooming.js';
-import leash49c from './pet/leash49c.js';
-import exam50a from './pet/exam50a.js';
+import leash from './pet/leash.js';
+import exam from './pet/exam.js';
 
 // Các động tác nằm theo nhóm trong runtime/pet/ (mỗi tệp một nhóm); lớp ở đây giữ phần lõi: dựng SVG, vẽ (`apDung`),
 // đổi màu / dáng, tư thế nghỉ, và các bảng tên động tác.
@@ -1154,7 +1154,5 @@ export class RigThu {
   }
 
 }
-for (const install of [poses, play, basic, species, tricks, mood, grooming]) install(RigThu);
-leash49c(RigThu);       // đợt 49 C
-exam50a(RigThu);        // đợt 50 A
-RigThu.STANCE.push('lieOnSide'); RigThu.TEN_DONG_TAC.lieOnSide = 'Nằm nghiêng';      // đợt 50 A: thế giữ của cả ba loài (`standUp` để dậy)
+// Mỗi nhóm tự khai các động tác nó thêm vào danh sách nào (runtime/mix.js). THỨ TỰ cài là thứ tự của các danh sách — nhóm mới thêm vào CUỐI.
+for (const install of [poses, play, basic, species, tricks, mood, grooming, leash, exam]) install(RigThu);
