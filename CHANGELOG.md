@@ -2,6 +2,30 @@
 
 ## Unreleased
 
+**Cleanup: action groups register themselves** (wave 52 A). No action, pose or drawing changes: the markup of every
+catalog row, sampled at six moments for twelve characters (people and pets), is identical to `main`, and so are the
+action lists, in the same order.
+
+- **Groups declare what they add.** `mix(Rig, class { … }, { lists, keep, labels })` (new `runtime/mix.js`, one copy for
+  people and pets instead of two):
+  - `lists` — the action lists each new action joins (`EXCHANGE: ['serveBowl']`). The ten `static { this.….push(…) }`
+    blocks and three module-level pushes scattered through `rig-svg.js` / `rig-thu.js` are gone.
+  - `keep` — state keys the return to rest (`_khep`) must leave alone: a bowl set down, gloves on, a trimmed coat, a
+    pet in its cage. `_khep` used to name each of them by hand, so a new action that forgot to add its key there had
+    its state silently snap back. They are now `RigSVG.KEEP`, filled by the groups.
+  - `labels` — a pet action's display name.
+  - `mix` refuses a list the rig does not have, a listed action without a method, and an unknown key.
+  - Both rigs install every group in one loop, in a fixed order (the order of the lists).
+- **Files named by feature, not by wave**: `runtime/person/{exam,leash,shop,feeding,phone}.js` (were `exam50a`,
+  `leash49c`, `shop50b`, `feed50c`, `phone51`), `runtime/pet/{exam,leash}.js`, `runtime/shop-items.js`, and the
+  first-person phone shot `runtime/phone-view.js` (was `runtime/phone51.js`, a name it shared with the `readPhone`
+  group). Identifiers keep their wave suffixes for now.
+- **Catalog and script words**: a `carry → handOverPet (pet → person)` demo row (the owner takes the cat). New script
+  words "đi đều" / "diễu hành" (`march`), "đi thong thả" / "tản bộ" (`stroll`), "bước tại chỗ" / "dậm chân tại chỗ"
+  (`stepInPlace`), "bồn chồn" / "lo âu" (`worry`).
+- **Docs**: README counts (17 people, 12 pets, 12 expressions) and the group list. `shopCheckout` is added to the
+  combo table in `references/actions.md`.
+
 **Phone view: a first-person shot of a phone in the hand** (wave 51). A turn's `"view": { "phone": { … } }` cuts to the
 holder's eyes in the 3D set and hides the holder for that turn, then cuts back.
 
