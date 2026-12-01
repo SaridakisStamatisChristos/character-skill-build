@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {mechanicalPresets,mechanicalCatalog,validateMechanical,validateMechanicalAction,mechanicalPose,solveMechanicalJoint,drawMechanical} from '../foundry/b82-mechanics.mjs';
+import {mechanicalPresets,mechanicalCatalog,validateMechanical,validateMechanicalAction,mechanicalPose,solveMechanicalJoint,renderMechanicalFrame} from '../foundry/b82-mechanics.mjs';
 import {validateStage,stageWorld,stageLocal,stageOrder,transferAnchor,measureContact} from '../foundry/b83-stage.mjs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const stored=JSON.parse(read('foundry/collections/b82-mechanics.json')),defs=mechanicalPresets(),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
@@ -32,12 +32,12 @@ test('independent forward geometry oracle and deterministic reversed/random seek
         const flex=180-Math.acos(Math.max(-1,Math.min(1,(u.x*v.x+u.y*v.y)/(Math.hypot(u.x,u.y)*Math.hypot(v.x,v.y)))))*180/Math.PI;
         assert.ok(Math.abs(flex-l.flex)<1e-8);assert.ok(flex<=(l===p.arm?150:125)+1e-8);
       }
-      assert.doesNotMatch(drawMechanical(d,p),/NaN|undefined|Infinity|<script/);
+      assert.doesNotMatch(renderMechanicalFrame(d,name,args,i/100),/NaN|undefined|Infinity|<script/);
       total++;
     }
     for(let i=100;i>=0;i--)assert.deepEqual(mechanicalPose(d,name,args,i/100),snapshots[i]);
     for(let i=0;i<=100;i++){const j=(i*37)%101;assert.deepEqual(mechanicalPose(d,name,args,j/100),snapshots[j]);}
-    assert.notDeepEqual(drawMechanical(d,snapshots[0]),drawMechanical(d,snapshots[37]),name+' visibly changes');
+    assert.notDeepEqual(renderMechanicalFrame(d,name,args,0),renderMechanicalFrame(d,name,args,.37),name+' visibly changes');
   }
   assert.ok(maxErr<1e-8);console.log(JSON.stringify({mechanicalFrames:total,maxLengthError:maxErr}));
 });
@@ -74,4 +74,19 @@ test('stage round-trip, floor, deterministic depth, cross-rig anchor transfer',(
   for(const mutate of [s=>s.actors.push(s.actors[0]),s=>s.actors[0].left=1199,s=>s.actors[0].scale=0,s=>s.actors[0].depth=NaN,s=>s.floor=Infinity,s=>s.actors[0].frame.ground=999,s=>s.actors[0].script='evil']){const s=structuredClone(stage);mutate(s);assert.throws(()=>validateStage(s));}
   assert.throws(()=>stageWorld(stage,'missing',{x:0,y:0}),/unknown/);
   assert.throws(()=>measureContact({x:0,y:0},{x:1,y:0},99),/tolerance/);
+});
+
+test('continuous mechanical turn and fail-closed public rendering',()=>{
+  for(const d of defs){
+    let before=mechanicalPose(d,'turn',['left'],0);
+    for(let i=1;i<=200;i++){
+      const after=mechanicalPose(d,'turn',['left'],i/200);
+      assert.ok(dist(before.arm.joint,after.arm.joint)<2,'elbow must not flip across turn midpoint');
+      before=after;
+    }
+  }
+  assert.throws(()=>solveMechanicalJoint({x:0,y:0},{x:30,y:0},40,40,1,NaN));
+  const d=defs[0];
+  assert.throws(()=>renderMechanicalFrame({...d,palette:{...d.palette,shell:'"><script>'}},'idle',[2],0));
+  assert.throws(()=>renderMechanicalFrame(d,'reach',[{x:1,y:1}],1));
 });

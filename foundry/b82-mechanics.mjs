@@ -28,7 +28,7 @@ const M82=(()=>{
   function solve(a,b,l1,l2,bend,maxFlex){
     point(a,'joint origin');point(b,'joint endpoint');
     const d=dist(a,b);
-    if(!within(l1,1,100)||!within(l2,1,100)||![-1,1].includes(bend)||d<Math.abs(l1-l2)+1e-6||d>l1+l2-1e-6)throw Error('unreachable mechanical joint');
+    if(!within(l1,1,100)||!within(l2,1,100)||![-1,1].includes(bend)||!within(maxFlex,0,180)||d<Math.abs(l1-l2)+1e-6||d>l1+l2-1e-6)throw Error('unreachable mechanical joint');
     const cos=(l1*l1+l2*l2-d*d)/(2*l1*l2),flex=180-Math.acos(Math.max(-1,Math.min(1,cos)))*180/Math.PI;
     if(flex>maxFlex+1e-9)throw Error('mechanical joint flex limit');
     const along=(l1*l1-l2*l2+d*d)/(2*d),h=Math.sqrt(Math.max(0,l1*l1-along*along)),ux=(b.x-a.x)/d,uy=(b.y-a.y)/d;
@@ -71,7 +71,7 @@ const M82=(()=>{
     let target=rest;
     if(name==='reach')target=pt(mix(rest.x,a[1].x,smooth(f)),mix(rest.y,a[1].y,smooth(f)));
     if(name==='signal')target=pt(rest.x+turn*24*env,rest.y-79*env);
-    const arm=solve(shoulder,target,...s.arm,turn<0?-1:1,150);
+    const arm=solve(shoulder,target,...s.arm,1,150);
     const mood=name==='mood'?a[1]:'neutral',level=name==='mood'?env:0;
     const anchors={gripper:arm.end,head,ground:pt(x,292),dock:pt(x,body.y+13)};
     return {profile:d.profile,x,body,head,turn,legs,arm,wheel,anchors,mood,level,blink:name==='idle'?Math.pow(Math.sin(Math.PI*f*3),24):0};
@@ -113,9 +113,10 @@ const M82=(()=>{
     let current=pose(d,'idle',[2],0);
     function seek(name,args,f){const next=pose(d,name,args,f);svg.innerHTML=draw(d,next);current=next;return clone(next);}
     seek('idle',[2],0);
-    return Object.freeze({definition:d,svg,seek,pose:()=>clone(current),anchor:name=>{if(!own(current.anchors,name))throw Error('unknown mechanical anchor');return clone(current.anchors[name]);},fingerprint:sha256(canonical({profile:d.profileDigest,palette:d.palette}))});
+    return Object.freeze({definition:clone(d),svg,seek,pose:()=>clone(current),anchor:name=>{if(!own(current.anchors,name))throw Error('unknown mechanical anchor');return clone(current.anchors[name]);},fingerprint:sha256(canonical({profile:d.profileDigest,palette:d.palette}))});
   }
-  return Object.freeze({definitions,catalog,validate,validateAction,pose,create,solve,draw});
+  const render=(input,name,args,f)=>{const d=validate(input);return draw(d,pose(d,name,args,f));};
+  return Object.freeze({definitions,catalog,validate,validateAction,pose,create,solve,render});
 })();
 export const mechanicalPresets=M82.definitions;
 export const mechanicalCatalog=M82.catalog;
@@ -124,4 +125,4 @@ export const validateMechanicalAction=M82.validateAction;
 export const mechanicalPose=M82.pose;
 export const createMechanicalActor=M82.create;
 export const solveMechanicalJoint=M82.solve;
-export const drawMechanical=M82.draw;
+export const renderMechanicalFrame=M82.render;
