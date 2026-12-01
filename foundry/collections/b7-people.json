@@ -1,0 +1,1676 @@
+[
+  {
+    "schemaVersion": 1,
+    "characterId": "ace_b7_amira",
+    "revision": 1,
+    "displayName": "Amira Sable",
+    "family": "human",
+    "species": "human",
+    "baseRig": "default",
+    "seed": 7005,
+    "provenance": {
+      "author": "Aether Character Foundry",
+      "license": "MIT",
+      "source": "Original curated fictional design using existing MIT rig templates"
+    },
+    "morphology": {
+      "bodyPreset": "adult",
+      "hairPreset": "ponytail",
+      "faceDetail": "none",
+      "proportions": {
+        "headSize": 1.15,
+        "legScale": 1,
+        "torsoWidth": 0.95,
+        "upperArmLength": 1.1,
+        "armThickness": 0.9,
+        "handSize": 0.94,
+        "stoop": 0,
+        "legGap": 16
+      },
+      "faceShape": {
+        "halfWidth": 45,
+        "chinLength": 52,
+        "jawSquareness": -0.2,
+        "foreheadWidth": 1.02,
+        "chinWidth": 0.85
+      },
+      "brows": {
+        "halfLength": 13,
+        "thickness": 3.5,
+        "arch": 4
+      },
+      "features": {
+        "eyeSize": 1,
+        "eyeSpacing": 23,
+        "noseSize": 0.95,
+        "mouthWidth": 1.12
+      },
+      "colors": {
+        "skin": "#80543c",
+        "skinShadow": "#593829",
+        "hair": "#292321",
+        "hairHighlight": "#51433d",
+        "iris": "#43332b"
+      }
+    },
+    "wardrobe": {
+      "outfitId": "scrubs",
+      "shoes": "closed",
+      "accessories": [],
+      "colors": {
+        "top": "#318a87",
+        "topShadow": "#24615f",
+        "trousers": "#355554",
+        "shoes": "#293c43"
+      }
+    },
+    "voice": {
+      "voiceId": "unassigned",
+      "language": "en",
+      "rate": 0.97,
+      "style": "Neutral"
+    },
+    "acting": {
+      "defaultPose": {
+        "smile": 0.12
+      },
+      "expression": "worried",
+      "motionRanges": {
+        "smile": [
+          -1,
+          1
+        ]
+      },
+      "handedness": "right",
+      "tags": [
+        "adult",
+        "medic",
+        "professional"
+      ]
+    },
+    "capabilities": {
+      "skeleton": "biped",
+      "actions": [
+        "express",
+        "idle",
+        "nod",
+        "sitDown",
+        "standUp",
+        "walk",
+        "wave"
+      ],
+      "slots": [
+        "face_wear",
+        "hands",
+        "head_wear",
+        "held_left",
+        "held_right"
+      ]
+    },
+    "assets": [
+      {
+        "id": "base:default",
+        "digest": "95820685158052ea5d21d06327616250745ee42b2abb26c20086a0847b789334",
+        "slot": "base"
+      },
+      {
+        "id": "body:adult",
+        "digest": "7411569085643a170c61b816e95d7b0742635f27c790ad439fff31ed752248e7",
+        "slot": "body"
+      },
+      {
+        "id": "hair:ponytail",
+        "digest": "81165ba6e71c75485bf6720b36d9b89e80a033f287216633fd05dc8ed5b445fe",
+        "slot": "hair"
+      },
+      {
+        "id": "outfit:scrubs",
+        "digest": "aab492124e863982f7ecc9e481ed6b5d3c2bf0a8b757a3fd117df6c8173bdcdf",
+        "slot": "outfit"
+      },
+      {
+        "id": "shoes:closed",
+        "digest": "aab492124e863982f7ecc9e481ed6b5d3c2bf0a8b757a3fd117df6c8173bdcdf",
+        "slot": "shoes"
+      }
+    ],
+    "visualFingerprint": "65ae6f5fb4bdf8a6cf47a3e52f6344325a3f44b992eb904c04802525b3654e3d"
+  },
+  {
+    "schemaVersion": 1,
+    "characterId": "ace_b7_basil",
+    "revision": 1,
+    "displayName": "Basil Quill",
+    "family": "human",
+    "species": "human",
+    "baseRig": "default",
+    "seed": 7012,
+    "provenance": {
+      "author": "Aether Character Foundry",
+      "license": "MIT",
+      "source": "Original curated fictional design using existing MIT rig templates"
+    },
+    "morphology": {
+      "bodyPreset": "stocky",
+      "hairPreset": "bald",
+      "faceDetail": "moustache",
+      "proportions": {
+        "headSize": 1.14,
+        "legScale": 0.8,
+        "torsoWidth": 1.2,
+        "upperArmLength": 0.92,
+        "armThickness": 1.18,
+        "handSize": 1.11,
+        "stoop": 0.35,
+        "legGap": 23
+      },
+      "faceShape": {
+        "halfWidth": 56,
+        "chinLength": 63,
+        "jawSquareness": 0.5,
+        "foreheadWidth": 1.15,
+        "chinWidth": 1.06
+      },
+      "brows": {
+        "halfLength": 13,
+        "thickness": 2.5,
+        "arch": 1
+      },
+      "features": {
+        "eyeSize": 0.83,
+        "eyeSpacing": 24,
+        "noseSize": 1.42,
+        "mouthWidth": 1.12
+      },
+      "colors": {
+        "skin": "#c89776",
+        "skinShadow": "#98674d",
+        "hair": "#aaa6a0",
+        "hairHighlight": "#e2ddd7",
+        "iris": "#466474"
+      }
+    },
+    "wardrobe": {
+      "outfitId": "shirt",
+      "shoes": "closed",
+      "accessories": [],
+      "colors": {
+        "top": "#486b83",
+        "topShadow": "#304d62",
+        "trousers": "#47484b",
+        "shoes": "#2f343b"
+      }
+    },
+    "voice": {
+      "voiceId": "unassigned",
+      "language": "en",
+      "rate": 0.88,
+      "style": "Neutral"
+    },
+    "acting": {
+      "defaultPose": {
+        "smile": 0.12
+      },
+      "expression": "thinking",
+      "motionRanges": {
+        "smile": [
+          -1,
+          1
+        ]
+      },
+      "handedness": "right",
+      "tags": [
+        "elder",
+        "everyday",
+        "sailor"
+      ]
+    },
+    "capabilities": {
+      "skeleton": "biped",
+      "actions": [
+        "express",
+        "idle",
+        "nod",
+        "sitDown",
+        "standUp",
+        "walk",
+        "wave"
+      ],
+      "slots": [
+        "face_wear",
+        "hands",
+        "head_wear",
+        "held_left",
+        "held_right"
+      ]
+    },
+    "assets": [
+      {
+        "id": "base:default",
+        "digest": "95820685158052ea5d21d06327616250745ee42b2abb26c20086a0847b789334",
+        "slot": "base"
+      },
+      {
+        "id": "body:stocky",
+        "digest": "7411569085643a170c61b816e95d7b0742635f27c790ad439fff31ed752248e7",
+        "slot": "body"
+      },
+      {
+        "id": "face:moustache",
+        "digest": "6510730376b96a7e24008b7eb0ba74fc0bddedabc851221cabb645a067023e1e",
+        "slot": "face"
+      },
+      {
+        "id": "hair:bald",
+        "digest": "81165ba6e71c75485bf6720b36d9b89e80a033f287216633fd05dc8ed5b445fe",
+        "slot": "hair"
+      },
+      {
+        "id": "outfit:shirt",
+        "digest": "aab492124e863982f7ecc9e481ed6b5d3c2bf0a8b757a3fd117df6c8173bdcdf",
+        "slot": "outfit"
+      },
+      {
+        "id": "shoes:closed",
+        "digest": "aab492124e863982f7ecc9e481ed6b5d3c2bf0a8b757a3fd117df6c8173bdcdf",
+        "slot": "shoes"
+      }
+    ],
+    "visualFingerprint": "4a5e27abc269afe4dfb2be0ce6a1fa93227733640ad625acec7c525701a54941"
+  },
+  {
+    "schemaVersion": 1,
+    "characterId": "ace_b7_dario",
+    "revision": 1,
+    "displayName": "Dario Stone",
+    "family": "human",
+    "species": "human",
+    "baseRig": "default",
+    "seed": 7008,
+    "provenance": {
+      "author": "Aether Character Foundry",
+      "license": "MIT",
+      "source": "Original curated fictional design using existing MIT rig templates"
+    },
+    "morphology": {
+      "bodyPreset": "tall",
+      "hairPreset": "sidePart",
+      "faceDetail": "moustache",
+      "proportions": {
+        "headSize": 0.98,
+        "legScale": 1.15,
+        "torsoWidth": 1.03,
+        "upperArmLength": 1.08,
+        "armThickness": 1.02,
+        "handSize": 1.04,
+        "stoop": 0,
+        "legGap": 18
+      },
+      "faceShape": {
+        "halfWidth": 43,
+        "chinLength": 66,
+        "jawSquareness": 0.6,
+        "foreheadWidth": 0.92,
+        "chinWidth": 0.99
+      },
+      "brows": {
+        "halfLength": 13,
+        "thickness": 3.5,
+        "arch": 1
+      },
+      "features": {
+        "eyeSize": 0.9,
+        "eyeSpacing": 22,
+        "noseSize": 1.28,
+        "mouthWidth": 1.05
+      },
+      "colors": {
+        "skin": "#b6815e",
+        "skinShadow": "#8c5c43",
+        "hair": "#302825",
+        "hairHighlight": "#594039",
+        "iris": "#445d62"
+      }
+    },
+    "wardrobe": {
+      "outfitId": "suit",
+      "shoes": "closed",
+      "accessories": [],
+      "colors": {
+        "top": "#39516b",
+        "topShadow": "#273b50",
+        "trousers": "#333d49",
+        "shoes": "#252b33"
+      }
+    },
+    "voice": {
+      "voiceId": "unassigned",
+      "language": "en",
+      "rate": 0.96,
+      "style": "Neutral"
+    },
+    "acting": {
+      "defaultPose": {
+        "smile": 0.12
+      },
+      "expression": "confused",
+      "motionRanges": {
+        "smile": [
+          -1,
+          1
+        ]
+      },
+      "handedness": "right",
+      "tags": [
+        "adult",
+        "engineer",
+        "professional"
+      ]
+    },
+    "capabilities": {
+      "skeleton": "biped",
+      "actions": [
+        "express",
+        "idle",
+        "nod",
+        "sitDown",
+        "standUp",
+        "walk",
+        "wave"
+      ],
+      "slots": [
+        "face_wear",
+        "hands",
+        "head_wear",
+        "held_left",
+        "held_right"
+      ]
+    },
+    "assets": [
+      {
+        "id": "base:default",
+        "digest": "95820685158052ea5d21d06327616250745ee42b2abb26c20086a0847b789334",
+        "slot": "base"
+      },
+      {
+        "id": "body:tall",
+        "digest": "7411569085643a170c61b816e95d7b0742635f27c790ad439fff31ed752248e7",
+        "slot": "body"
+      },
+      {
+        "id": "face:moustache",
+        "digest": "6510730376b96a7e24008b7eb0ba74fc0bddedabc851221cabb645a067023e1e",
+        "slot": "face"
+      },
+      {
+        "id": "hair:sidePart",
+        "digest": "81165ba6e71c75485bf6720b36d9b89e80a033f287216633fd05dc8ed5b445fe",
+        "slot": "hair"
+      },
+      {
+        "id": "outfit:suit",
+        "digest": "aab492124e863982f7ecc9e481ed6b5d3c2bf0a8b757a3fd117df6c8173bdcdf",
+        "slot": "outfit"
+      },
+      {
+        "id": "shoes:closed",
+        "digest": "aab492124e863982f7ecc9e481ed6b5d3c2bf0a8b757a3fd117df6c8173bdcdf",
+        "slot": "shoes"
+      }
+    ],
+    "visualFingerprint": "2b218c076ec156303e5bde1371240c0774d9eb616c6ae6a1fdc56a7efdae29a0"
+  },
+  {
+    "schemaVersion": 1,
+    "characterId": "ace_b7_iris",
+    "revision": 1,
+    "displayName": "Iris Thorn",
+    "family": "human",
+    "species": "human",
+    "baseRig": "default",
+    "seed": 7011,
+    "provenance": {
+      "author": "Aether Character Foundry",
+      "license": "MIT",
+      "source": "Original curated fictional design using existing MIT rig templates"
+    },
+    "morphology": {
+      "bodyPreset": "adult",
+      "hairPreset": "bob",
+      "faceDetail": "wrinkles",
+      "proportions": {
+        "headSize": 1.22,
+        "legScale": 0.78,
+        "torsoWidth": 1.12,
+        "upperArmLength": 0.88,
+        "armThickness": 1.03,
+        "handSize": 1.02,
+        "stoop": 0.58,
+        "legGap": 19
+      },
+      "faceShape": {
+        "halfWidth": 49,
+        "chinLength": 54,
+        "jawSquareness": 0.1,
+        "foreheadWidth": 1.1,
+        "chinWidth": 1.1
+      },
+      "brows": {
+        "halfLength": 13,
+        "thickness": 2.5,
+        "arch": 4
+      },
+      "features": {
+        "eyeSize": 0.82,
+        "eyeSpacing": 21,
+        "noseSize": 1.18,
+        "mouthWidth": 0.9
+      },
+      "colors": {
+        "skin": "#edc9a7",
+        "skinShadow": "#bb8e70",
+        "hair": "#a9a7a4",
+        "hairHighlight": "#dedbd5",
+        "iris": "#536454"
+      }
+    },
+    "wardrobe": {
+      "outfitId": "plainCoat",
+      "shoes": "closed",
+      "accessories": [],
+      "colors": {
+        "top": "#6a805a",
+        "topShadow": "#4a6041",
+        "trousers": "#5a5150",
+        "shoes": "#393a31"
+      }
+    },
+    "voice": {
+      "voiceId": "unassigned",
+      "language": "en",
+      "rate": 0.86,
+      "style": "Neutral"
+    },
+    "acting": {
+      "defaultPose": {
+        "smile": 0.12
+      },
+      "expression": "happy",
+      "motionRanges": {
+        "smile": [
+          -1,
+          1
+        ]
+      },
+      "handedness": "right",
+      "tags": [
+        "elder",
+        "everyday",
+        "gardener"
+      ]
+    },
+    "capabilities": {
+      "skeleton": "biped",
+      "actions": [
+        "express",
+        "idle",
+        "nod",
+        "sitDown",
+        "standUp",
+        "walk",
+        "wave"
+      ],
+      "slots": [
+        "face_wear",
+        "hands",
+        "head_wear",
+        "held_left",
+        "held_right"
+      ]
+    },
+    "assets": [
+      {
+        "id": "base:default",
+        "digest": "95820685158052ea5d21d06327616250745ee42b2abb26c20086a0847b789334",
+        "slot": "base"
+      },
+      {
+        "id": "body:adult",
+        "digest": "7411569085643a170c61b816e95d7b0742635f27c790ad439fff31ed752248e7",
+        "slot": "body"
+      },
+      {
+        "id": "face:wrinkles",
+        "digest": "6510730376b96a7e24008b7eb0ba74fc0bddedabc851221cabb645a067023e1e",
+        "slot": "face"
+      },
+      {
+        "id": "hair:bob",
+        "digest": "81165ba6e71c75485bf6720b36d9b89e80a033f287216633fd05dc8ed5b445fe",
+        "slot": "hair"
+      },
+      {
+        "id": "outfit:plainCoat",
+        "digest": "aab492124e863982f7ecc9e481ed6b5d3c2bf0a8b757a3fd117df6c8173bdcdf",
+        "slot": "outfit"
+      },
+      {
+        "id": "shoes:closed",
+        "digest": "aab492124e863982f7ecc9e481ed6b5d3c2bf0a8b757a3fd117df6c8173bdcdf",
+        "slot": "shoes"
+      }
+    ],
+    "visualFingerprint": "f85676f948cb22566369e7ce998424ea0cbf46617e399800557d4b9655aa417c"
+  },
+  {
+    "schemaVersion": 1,
+    "characterId": "ace_b7_lina",
+    "revision": 1,
+    "displayName": "Lina Moss",
+    "family": "human",
+    "species": "human",
+    "baseRig": "default",
+    "seed": 7001,
+    "provenance": {
+      "author": "Aether Character Foundry",
+      "license": "MIT",
+      "source": "Original curated fictional design using existing MIT rig templates"
+    },
+    "morphology": {
+      "bodyPreset": "child",
+      "hairPreset": "pigtails",
+      "faceDetail": "none",
+      "proportions": {
+        "headSize": 1.55,
+        "legScale": 0.48,
+        "torsoWidth": 0.83,
+        "upperArmLength": 0.75,
+        "armThickness": 0.9,
+        "handSize": 0.78,
+        "stoop": 0,
+        "legGap": 12
+      },
+      "faceShape": {
+        "halfWidth": 51,
+        "chinLength": 42,
+        "jawSquareness": -0.3,
+        "foreheadWidth": 1.18,
+        "chinWidth": 0.85
+      },
+      "brows": {
+        "halfLength": 10,
+        "thickness": 3.5,
+        "arch": 4
+      },
+      "features": {
+        "eyeSize": 1.18,
+        "eyeSpacing": 24,
+        "noseSize": 0.72,
+        "mouthWidth": 0.83
+      },
+      "colors": {
+        "skin": "#e8b88b",
+        "skinShadow": "#bd865c",
+        "hair": "#573b2c",
+        "hairHighlight": "#936044",
+        "iris": "#51482a"
+      }
+    },
+    "wardrobe": {
+      "outfitId": "dress",
+      "shoes": "closed",
+      "accessories": [],
+      "colors": {
+        "top": "#447f66",
+        "topShadow": "#2e5948",
+        "trousers": "#535f48",
+        "shoes": "#513c32"
+      }
+    },
+    "voice": {
+      "voiceId": "unassigned",
+      "language": "en",
+      "rate": 1.08,
+      "style": "Neutral"
+    },
+    "acting": {
+      "defaultPose": {
+        "smile": 0.25
+      },
+      "expression": "surprised",
+      "motionRanges": {
+        "smile": [
+          -1,
+          1
+        ]
+      },
+      "handedness": "right",
+      "tags": [
+        "child",
+        "everyday",
+        "explorer"
+      ]
+    },
+    "capabilities": {
+      "skeleton": "biped",
+      "actions": [
+        "express",
+        "idle",
+        "nod",
+        "sitDown",
+        "standUp",
+        "walk",
+        "wave"
+      ],
+      "slots": [
+        "face_wear",
+        "hands",
+        "head_wear",
+        "held_left",
+        "held_right"
+      ]
+    },
+    "assets": [
+      {
+        "id": "base:default",
+        "digest": "95820685158052ea5d21d06327616250745ee42b2abb26c20086a0847b789334",
+        "slot": "base"
+      },
+      {
+        "id": "body:child",
+        "digest": "7411569085643a170c61b816e95d7b0742635f27c790ad439fff31ed752248e7",
+        "slot": "body"
+      },
+      {
+        "id": "hair:pigtails",
+        "digest": "81165ba6e71c75485bf6720b36d9b89e80a033f287216633fd05dc8ed5b445fe",
+        "slot": "hair"
+      },
+      {
+        "id": "outfit:dress",
+        "digest": "aab492124e863982f7ecc9e481ed6b5d3c2bf0a8b757a3fd117df6c8173bdcdf",
+        "slot": "outfit"
+      },
+      {
+        "id": "shoes:closed",
+        "digest": "aab492124e863982f7ecc9e481ed6b5d3c2bf0a8b757a3fd117df6c8173bdcdf",
+        "slot": "shoes"
+      }
+    ],
+    "visualFingerprint": "57c83feb023c4ef296bab26deb29559c202a257abe4a7da7225ec12d9e9a3b2d"
+  },
+  {
+    "schemaVersion": 1,
+    "characterId": "ace_b7_milo",
+    "revision": 1,
+    "displayName": "Milo Ash",
+    "family": "human",
+    "species": "human",
+    "baseRig": "default",
+    "seed": 7004,
+    "provenance": {
+      "author": "Aether Character Foundry",
+      "license": "MIT",
+      "source": "Original curated fictional design using existing MIT rig templates"
+    },
+    "morphology": {
+      "bodyPreset": "teen",
+      "hairPreset": "tufts",
+      "faceDetail": "none",
+      "proportions": {
+        "headSize": 1.23,
+        "legScale": 0.95,
+        "torsoWidth": 0.9,
+        "upperArmLength": 1.11,
+        "armThickness": 0.92,
+        "handSize": 1.02,
+        "stoop": 0,
+        "legGap": 17
+      },
+      "faceShape": {
+        "halfWidth": 40,
+        "chinLength": 59,
+        "jawSquareness": 0.4,
+        "foreheadWidth": 0.94,
+        "chinWidth": 0.87
+      },
+      "brows": {
+        "halfLength": 13,
+        "thickness": 3.5,
+        "arch": 4
+      },
+      "features": {
+        "eyeSize": 0.95,
+        "eyeSpacing": 22,
+        "noseSize": 1.05,
+        "mouthWidth": 1.03
+      },
+      "colors": {
+        "skin": "#b98465",
+        "skinShadow": "#925c45",
+        "hair": "#4c3525",
+        "hairHighlight": "#976b43",
+        "iris": "#4f6440"
+      }
+    },
+    "wardrobe": {
+      "outfitId": "hoodie",
+      "shoes": "closed",
+      "accessories": [],
+      "colors": {
+        "top": "#436c9f",
+        "topShadow": "#294b73",
+        "trousers": "#35434b",
+        "shoes": "#30343c"
+      }
+    },
+    "voice": {
+      "voiceId": "unassigned",
+      "language": "en",
+      "rate": 1.06,
+      "style": "Neutral"
+    },
+    "acting": {
+      "defaultPose": {
+        "smile": 0.12
+      },
+      "expression": "laughing",
+      "motionRanges": {
+        "smile": [
+          -1,
+          1
+        ]
+      },
+      "handedness": "right",
+      "tags": [
+        "athlete",
+        "everyday",
+        "teen"
+      ]
+    },
+    "capabilities": {
+      "skeleton": "biped",
+      "actions": [
+        "express",
+        "idle",
+        "nod",
+        "sitDown",
+        "standUp",
+        "walk",
+        "wave"
+      ],
+      "slots": [
+        "face_wear",
+        "hands",
+        "head_wear",
+        "held_left",
+        "held_right"
+      ]
+    },
+    "assets": [
+      {
+        "id": "base:default",
+        "digest": "95820685158052ea5d21d06327616250745ee42b2abb26c20086a0847b789334",
+        "slot": "base"
+      },
+      {
+        "id": "body:teen",
+        "digest": "7411569085643a170c61b816e95d7b0742635f27c790ad439fff31ed752248e7",
+        "slot": "body"
+      },
+      {
+        "id": "hair:tufts",
+        "digest": "81165ba6e71c75485bf6720b36d9b89e80a033f287216633fd05dc8ed5b445fe",
+        "slot": "hair"
+      },
+      {
+        "id": "outfit:hoodie",
+        "digest": "aab492124e863982f7ecc9e481ed6b5d3c2bf0a8b757a3fd117df6c8173bdcdf",
+        "slot": "outfit"
+      },
+      {
+        "id": "shoes:closed",
+        "digest": "aab492124e863982f7ecc9e481ed6b5d3c2bf0a8b757a3fd117df6c8173bdcdf",
+        "slot": "shoes"
+      }
+    ],
+    "visualFingerprint": "58f531adb22cfb495f0dfc52557956433c48fc0f4c13d3bda24df99d9fd2174c"
+  },
+  {
+    "schemaVersion": 1,
+    "characterId": "ace_b7_nelly",
+    "revision": 1,
+    "displayName": "Nelly Ember",
+    "family": "human",
+    "species": "human",
+    "baseRig": "default",
+    "seed": 7009,
+    "provenance": {
+      "author": "Aether Character Foundry",
+      "license": "MIT",
+      "source": "Original curated fictional design using existing MIT rig templates"
+    },
+    "morphology": {
+      "bodyPreset": "stocky",
+      "hairPreset": "curly",
+      "faceDetail": "none",
+      "proportions": {
+        "headSize": 1.17,
+        "legScale": 0.75,
+        "torsoWidth": 1.36,
+        "upperArmLength": 0.95,
+        "armThickness": 1.24,
+        "handSize": 1.06,
+        "stoop": 0.08,
+        "legGap": 21
+      },
+      "faceShape": {
+        "halfWidth": 58,
+        "chinLength": 48,
+        "jawSquareness": 0.1,
+        "foreheadWidth": 1.08,
+        "chinWidth": 1.16
+      },
+      "brows": {
+        "halfLength": 13,
+        "thickness": 3.5,
+        "arch": 4
+      },
+      "features": {
+        "eyeSize": 1.05,
+        "eyeSpacing": 25,
+        "noseSize": 1.12,
+        "mouthWidth": 1.25
+      },
+      "colors": {
+        "skin": "#8f5c46",
+        "skinShadow": "#623b30",
+        "hair": "#34221e",
+        "hairHighlight": "#78513a",
+        "iris": "#463326"
+      }
+    },
+    "wardrobe": {
+      "outfitId": "dress",
+      "shoes": "closed",
+      "accessories": [],
+      "colors": {
+        "top": "#b65b4c",
+        "topShadow": "#864238",
+        "trousers": "#5d4c40",
+        "shoes": "#42322b"
+      }
+    },
+    "voice": {
+      "voiceId": "unassigned",
+      "language": "en",
+      "rate": 1.02,
+      "style": "Neutral"
+    },
+    "acting": {
+      "defaultPose": {
+        "smile": 0.12
+      },
+      "expression": "laughing",
+      "motionRanges": {
+        "smile": [
+          -1,
+          1
+        ]
+      },
+      "handedness": "right",
+      "tags": [
+        "adult",
+        "baker",
+        "professional"
+      ]
+    },
+    "capabilities": {
+      "skeleton": "biped",
+      "actions": [
+        "express",
+        "idle",
+        "nod",
+        "sitDown",
+        "standUp",
+        "walk",
+        "wave"
+      ],
+      "slots": [
+        "face_wear",
+        "hands",
+        "head_wear",
+        "held_left",
+        "held_right"
+      ]
+    },
+    "assets": [
+      {
+        "id": "base:default",
+        "digest": "95820685158052ea5d21d06327616250745ee42b2abb26c20086a0847b789334",
+        "slot": "base"
+      },
+      {
+        "id": "body:stocky",
+        "digest": "7411569085643a170c61b816e95d7b0742635f27c790ad439fff31ed752248e7",
+        "slot": "body"
+      },
+      {
+        "id": "hair:curly",
+        "digest": "81165ba6e71c75485bf6720b36d9b89e80a033f287216633fd05dc8ed5b445fe",
+        "slot": "hair"
+      },
+      {
+        "id": "outfit:dress",
+        "digest": "aab492124e863982f7ecc9e481ed6b5d3c2bf0a8b757a3fd117df6c8173bdcdf",
+        "slot": "outfit"
+      },
+      {
+        "id": "shoes:closed",
+        "digest": "aab492124e863982f7ecc9e481ed6b5d3c2bf0a8b757a3fd117df6c8173bdcdf",
+        "slot": "shoes"
+      }
+    ],
+    "visualFingerprint": "2a05de46837cd9ce0c6951bd29a87898e03b007405dbc8e7c91c3510869819d0"
+  },
+  {
+    "schemaVersion": 1,
+    "characterId": "ace_b7_oren",
+    "revision": 1,
+    "displayName": "Oren Finch",
+    "family": "human",
+    "species": "human",
+    "baseRig": "default",
+    "seed": 7006,
+    "provenance": {
+      "author": "Aether Character Foundry",
+      "license": "MIT",
+      "source": "Original curated fictional design using existing MIT rig templates"
+    },
+    "morphology": {
+      "bodyPreset": "stocky",
+      "hairPreset": "crop",
+      "faceDetail": "shortBeard",
+      "proportions": {
+        "headSize": 1.09,
+        "legScale": 0.86,
+        "torsoWidth": 1.28,
+        "upperArmLength": 1.05,
+        "armThickness": 1.27,
+        "handSize": 1.2,
+        "stoop": 0,
+        "legGap": 20
+      },
+      "faceShape": {
+        "halfWidth": 54,
+        "chinLength": 58,
+        "jawSquareness": 0.72,
+        "foreheadWidth": 1.12,
+        "chinWidth": 1.28
+      },
+      "brows": {
+        "halfLength": 13,
+        "thickness": 3.5,
+        "arch": 4
+      },
+      "features": {
+        "eyeSize": 0.92,
+        "eyeSpacing": 23,
+        "noseSize": 1.2,
+        "mouthWidth": 1.1
+      },
+      "colors": {
+        "skin": "#d4a47f",
+        "skinShadow": "#a77755",
+        "hair": "#503827",
+        "hairHighlight": "#855a3a",
+        "iris": "#506058"
+      }
+    },
+    "wardrobe": {
+      "outfitId": "shirt",
+      "shoes": "closed",
+      "accessories": [],
+      "colors": {
+        "top": "#a36642",
+        "topShadow": "#77452d",
+        "trousers": "#495042",
+        "shoes": "#332e28"
+      }
+    },
+    "voice": {
+      "voiceId": "unassigned",
+      "language": "en",
+      "rate": 0.91,
+      "style": "Neutral"
+    },
+    "acting": {
+      "defaultPose": {
+        "smile": 0.12
+      },
+      "expression": "happy",
+      "motionRanges": {
+        "smile": [
+          -1,
+          1
+        ]
+      },
+      "handedness": "right",
+      "tags": [
+        "adult",
+        "craftsperson",
+        "professional"
+      ]
+    },
+    "capabilities": {
+      "skeleton": "biped",
+      "actions": [
+        "express",
+        "idle",
+        "nod",
+        "sitDown",
+        "standUp",
+        "walk",
+        "wave"
+      ],
+      "slots": [
+        "face_wear",
+        "hands",
+        "head_wear",
+        "held_left",
+        "held_right"
+      ]
+    },
+    "assets": [
+      {
+        "id": "base:default",
+        "digest": "95820685158052ea5d21d06327616250745ee42b2abb26c20086a0847b789334",
+        "slot": "base"
+      },
+      {
+        "id": "body:stocky",
+        "digest": "7411569085643a170c61b816e95d7b0742635f27c790ad439fff31ed752248e7",
+        "slot": "body"
+      },
+      {
+        "id": "face:shortBeard",
+        "digest": "6510730376b96a7e24008b7eb0ba74fc0bddedabc851221cabb645a067023e1e",
+        "slot": "face"
+      },
+      {
+        "id": "hair:crop",
+        "digest": "81165ba6e71c75485bf6720b36d9b89e80a033f287216633fd05dc8ed5b445fe",
+        "slot": "hair"
+      },
+      {
+        "id": "outfit:shirt",
+        "digest": "aab492124e863982f7ecc9e481ed6b5d3c2bf0a8b757a3fd117df6c8173bdcdf",
+        "slot": "outfit"
+      },
+      {
+        "id": "shoes:closed",
+        "digest": "aab492124e863982f7ecc9e481ed6b5d3c2bf0a8b757a3fd117df6c8173bdcdf",
+        "slot": "shoes"
+      }
+    ],
+    "visualFingerprint": "2313b09d67fc6b7576d091253c1608a6f08f30c262e2376a271be9de669538f7"
+  },
+  {
+    "schemaVersion": 1,
+    "characterId": "ace_b7_rhea",
+    "revision": 1,
+    "displayName": "Rhea Bell",
+    "family": "human",
+    "species": "human",
+    "baseRig": "default",
+    "seed": 7003,
+    "provenance": {
+      "author": "Aether Character Foundry",
+      "license": "MIT",
+      "source": "Original curated fictional design using existing MIT rig templates"
+    },
+    "morphology": {
+      "bodyPreset": "teen",
+      "hairPreset": "bob",
+      "faceDetail": "roundGlasses",
+      "proportions": {
+        "headSize": 1.32,
+        "legScale": 0.81,
+        "torsoWidth": 0.78,
+        "upperArmLength": 0.97,
+        "armThickness": 0.78,
+        "handSize": 0.85,
+        "stoop": 0,
+        "legGap": 13
+      },
+      "faceShape": {
+        "halfWidth": 42,
+        "chinLength": 56,
+        "jawSquareness": -0.1,
+        "foreheadWidth": 1.05,
+        "chinWidth": 0.78
+      },
+      "brows": {
+        "halfLength": 13,
+        "thickness": 3.5,
+        "arch": 4
+      },
+      "features": {
+        "eyeSize": 1.12,
+        "eyeSpacing": 20,
+        "noseSize": 0.8,
+        "mouthWidth": 0.88
+      },
+      "colors": {
+        "skin": "#f0cdb3",
+        "skinShadow": "#c89579",
+        "hair": "#3a2a27",
+        "hairHighlight": "#78504a",
+        "iris": "#526771"
+      }
+    },
+    "wardrobe": {
+      "outfitId": "tee",
+      "shoes": "closed",
+      "accessories": [],
+      "colors": {
+        "top": "#94688e",
+        "topShadow": "#6c4668",
+        "trousers": "#38454d",
+        "shoes": "#3b2b35"
+      }
+    },
+    "voice": {
+      "voiceId": "unassigned",
+      "language": "en",
+      "rate": 0.98,
+      "style": "Neutral"
+    },
+    "acting": {
+      "defaultPose": {
+        "smile": 0.12
+      },
+      "expression": "thinking",
+      "motionRanges": {
+        "smile": [
+          -1,
+          1
+        ]
+      },
+      "handedness": "right",
+      "tags": [
+        "artist",
+        "everyday",
+        "teen"
+      ]
+    },
+    "capabilities": {
+      "skeleton": "biped",
+      "actions": [
+        "express",
+        "idle",
+        "nod",
+        "sitDown",
+        "standUp",
+        "walk",
+        "wave"
+      ],
+      "slots": [
+        "face_wear",
+        "hands",
+        "head_wear",
+        "held_left",
+        "held_right"
+      ]
+    },
+    "assets": [
+      {
+        "id": "base:default",
+        "digest": "95820685158052ea5d21d06327616250745ee42b2abb26c20086a0847b789334",
+        "slot": "base"
+      },
+      {
+        "id": "body:teen",
+        "digest": "7411569085643a170c61b816e95d7b0742635f27c790ad439fff31ed752248e7",
+        "slot": "body"
+      },
+      {
+        "id": "face:roundGlasses",
+        "digest": "6510730376b96a7e24008b7eb0ba74fc0bddedabc851221cabb645a067023e1e",
+        "slot": "face"
+      },
+      {
+        "id": "hair:bob",
+        "digest": "81165ba6e71c75485bf6720b36d9b89e80a033f287216633fd05dc8ed5b445fe",
+        "slot": "hair"
+      },
+      {
+        "id": "outfit:tee",
+        "digest": "aab492124e863982f7ecc9e481ed6b5d3c2bf0a8b757a3fd117df6c8173bdcdf",
+        "slot": "outfit"
+      },
+      {
+        "id": "shoes:closed",
+        "digest": "aab492124e863982f7ecc9e481ed6b5d3c2bf0a8b757a3fd117df6c8173bdcdf",
+        "slot": "shoes"
+      }
+    ],
+    "visualFingerprint": "6d39bf460e4786976c4681527b2276fd4543e21768abf93016b701aae3ca69b5"
+  },
+  {
+    "schemaVersion": 1,
+    "characterId": "ace_b7_sora",
+    "revision": 1,
+    "displayName": "Sora Vale",
+    "family": "human",
+    "species": "human",
+    "baseRig": "default",
+    "seed": 7007,
+    "provenance": {
+      "author": "Aether Character Foundry",
+      "license": "MIT",
+      "source": "Original curated fictional design using existing MIT rig templates"
+    },
+    "morphology": {
+      "bodyPreset": "tall",
+      "hairPreset": "bun",
+      "faceDetail": "roundGlasses",
+      "proportions": {
+        "headSize": 1.03,
+        "legScale": 1.1,
+        "torsoWidth": 0.78,
+        "upperArmLength": 1.13,
+        "armThickness": 0.77,
+        "handSize": 0.91,
+        "stoop": 0,
+        "legGap": 14
+      },
+      "faceShape": {
+        "halfWidth": 39,
+        "chinLength": 64,
+        "jawSquareness": -0.25,
+        "foreheadWidth": 1.08,
+        "chinWidth": 0.72
+      },
+      "brows": {
+        "halfLength": 13,
+        "thickness": 3.5,
+        "arch": 4
+      },
+      "features": {
+        "eyeSize": 1.03,
+        "eyeSpacing": 19,
+        "noseSize": 0.86,
+        "mouthWidth": 0.85
+      },
+      "colors": {
+        "skin": "#dfb38f",
+        "skinShadow": "#b48667",
+        "hair": "#241d22",
+        "hairHighlight": "#51454e",
+        "iris": "#3b3630"
+      }
+    },
+    "wardrobe": {
+      "outfitId": "dress",
+      "shoes": "closed",
+      "accessories": [],
+      "colors": {
+        "top": "#6d658d",
+        "topShadow": "#504767",
+        "trousers": "#4f445e",
+        "shoes": "#3f3544"
+      }
+    },
+    "voice": {
+      "voiceId": "unassigned",
+      "language": "en",
+      "rate": 0.93,
+      "style": "Neutral"
+    },
+    "acting": {
+      "defaultPose": {
+        "smile": 0.12
+      },
+      "expression": "thinking",
+      "motionRanges": {
+        "smile": [
+          -1,
+          1
+        ]
+      },
+      "handedness": "right",
+      "tags": [
+        "adult",
+        "librarian",
+        "professional"
+      ]
+    },
+    "capabilities": {
+      "skeleton": "biped",
+      "actions": [
+        "express",
+        "idle",
+        "nod",
+        "sitDown",
+        "standUp",
+        "walk",
+        "wave"
+      ],
+      "slots": [
+        "face_wear",
+        "hands",
+        "head_wear",
+        "held_left",
+        "held_right"
+      ]
+    },
+    "assets": [
+      {
+        "id": "base:default",
+        "digest": "95820685158052ea5d21d06327616250745ee42b2abb26c20086a0847b789334",
+        "slot": "base"
+      },
+      {
+        "id": "body:tall",
+        "digest": "7411569085643a170c61b816e95d7b0742635f27c790ad439fff31ed752248e7",
+        "slot": "body"
+      },
+      {
+        "id": "face:roundGlasses",
+        "digest": "6510730376b96a7e24008b7eb0ba74fc0bddedabc851221cabb645a067023e1e",
+        "slot": "face"
+      },
+      {
+        "id": "hair:bun",
+        "digest": "81165ba6e71c75485bf6720b36d9b89e80a033f287216633fd05dc8ed5b445fe",
+        "slot": "hair"
+      },
+      {
+        "id": "outfit:dress",
+        "digest": "aab492124e863982f7ecc9e481ed6b5d3c2bf0a8b757a3fd117df6c8173bdcdf",
+        "slot": "outfit"
+      },
+      {
+        "id": "shoes:closed",
+        "digest": "aab492124e863982f7ecc9e481ed6b5d3c2bf0a8b757a3fd117df6c8173bdcdf",
+        "slot": "shoes"
+      }
+    ],
+    "visualFingerprint": "6f29f7851314f6e5faf988d634326de837449c8adbcec002bef5161c65721d92"
+  },
+  {
+    "schemaVersion": 1,
+    "characterId": "ace_b7_tavi",
+    "revision": 1,
+    "displayName": "Tavi Brook",
+    "family": "human",
+    "species": "human",
+    "baseRig": "default",
+    "seed": 7002,
+    "provenance": {
+      "author": "Aether Character Foundry",
+      "license": "MIT",
+      "source": "Original curated fictional design using existing MIT rig templates"
+    },
+    "morphology": {
+      "bodyPreset": "child",
+      "hairPreset": "spiky",
+      "faceDetail": "none",
+      "proportions": {
+        "headSize": 1.43,
+        "legScale": 0.59,
+        "torsoWidth": 1.12,
+        "upperArmLength": 0.86,
+        "armThickness": 1.1,
+        "handSize": 0.94,
+        "stoop": 0,
+        "legGap": 14
+      },
+      "faceShape": {
+        "halfWidth": 55,
+        "chinLength": 46,
+        "jawSquareness": 0.35,
+        "foreheadWidth": 1.05,
+        "chinWidth": 1.2
+      },
+      "brows": {
+        "halfLength": 10,
+        "thickness": 3.5,
+        "arch": 4
+      },
+      "features": {
+        "eyeSize": 1.05,
+        "eyeSpacing": 21,
+        "noseSize": 0.92,
+        "mouthWidth": 1
+      },
+      "colors": {
+        "skin": "#a8734c",
+        "skinShadow": "#815136",
+        "hair": "#29221d",
+        "hairHighlight": "#524034",
+        "iris": "#382d25"
+      }
+    },
+    "wardrobe": {
+      "outfitId": "hoodie",
+      "shoes": "closed",
+      "accessories": [],
+      "colors": {
+        "top": "#d19c39",
+        "topShadow": "#9b702a",
+        "trousers": "#334e6b",
+        "shoes": "#252e3c"
+      }
+    },
+    "voice": {
+      "voiceId": "unassigned",
+      "language": "en",
+      "rate": 1.04,
+      "style": "Neutral"
+    },
+    "acting": {
+      "defaultPose": {
+        "smile": 0.25
+      },
+      "expression": "happy",
+      "motionRanges": {
+        "smile": [
+          -1,
+          1
+        ]
+      },
+      "handedness": "right",
+      "tags": [
+        "builder",
+        "child",
+        "everyday"
+      ]
+    },
+    "capabilities": {
+      "skeleton": "biped",
+      "actions": [
+        "express",
+        "idle",
+        "nod",
+        "sitDown",
+        "standUp",
+        "walk",
+        "wave"
+      ],
+      "slots": [
+        "face_wear",
+        "hands",
+        "head_wear",
+        "held_left",
+        "held_right"
+      ]
+    },
+    "assets": [
+      {
+        "id": "base:default",
+        "digest": "95820685158052ea5d21d06327616250745ee42b2abb26c20086a0847b789334",
+        "slot": "base"
+      },
+      {
+        "id": "body:child",
+        "digest": "7411569085643a170c61b816e95d7b0742635f27c790ad439fff31ed752248e7",
+        "slot": "body"
+      },
+      {
+        "id": "hair:spiky",
+        "digest": "81165ba6e71c75485bf6720b36d9b89e80a033f287216633fd05dc8ed5b445fe",
+        "slot": "hair"
+      },
+      {
+        "id": "outfit:hoodie",
+        "digest": "aab492124e863982f7ecc9e481ed6b5d3c2bf0a8b757a3fd117df6c8173bdcdf",
+        "slot": "outfit"
+      },
+      {
+        "id": "shoes:closed",
+        "digest": "aab492124e863982f7ecc9e481ed6b5d3c2bf0a8b757a3fd117df6c8173bdcdf",
+        "slot": "shoes"
+      }
+    ],
+    "visualFingerprint": "2662401acccfd43935c8109968b3740ed35b1577a1122c687089658b3a00350f"
+  },
+  {
+    "schemaVersion": 1,
+    "characterId": "ace_b7_yasmin",
+    "revision": 1,
+    "displayName": "Yasmin Reed",
+    "family": "human",
+    "species": "human",
+    "baseRig": "default",
+    "seed": 7010,
+    "provenance": {
+      "author": "Aether Character Foundry",
+      "license": "MIT",
+      "source": "Original curated fictional design using existing MIT rig templates"
+    },
+    "morphology": {
+      "bodyPreset": "adult",
+      "hairPreset": "long",
+      "faceDetail": "none",
+      "proportions": {
+        "headSize": 1.07,
+        "legScale": 1.05,
+        "torsoWidth": 0.89,
+        "upperArmLength": 1.13,
+        "armThickness": 0.83,
+        "handSize": 0.9,
+        "stoop": 0,
+        "legGap": 15
+      },
+      "faceShape": {
+        "halfWidth": 46,
+        "chinLength": 61,
+        "jawSquareness": -0.2,
+        "foreheadWidth": 1.04,
+        "chinWidth": 0.8
+      },
+      "brows": {
+        "halfLength": 13,
+        "thickness": 3.5,
+        "arch": 4
+      },
+      "features": {
+        "eyeSize": 0.94,
+        "eyeSpacing": 25,
+        "noseSize": 1.02,
+        "mouthWidth": 0.94
+      },
+      "colors": {
+        "skin": "#c99572",
+        "skinShadow": "#9d6a50",
+        "hair": "#6c422c",
+        "hairHighlight": "#a96843",
+        "iris": "#6a5940"
+      }
+    },
+    "wardrobe": {
+      "outfitId": "plainCoat",
+      "shoes": "closed",
+      "accessories": [],
+      "colors": {
+        "top": "#8e8754",
+        "topShadow": "#69633b",
+        "trousers": "#394b52",
+        "shoes": "#343c32"
+      }
+    },
+    "voice": {
+      "voiceId": "unassigned",
+      "language": "en",
+      "rate": 1,
+      "style": "Neutral"
+    },
+    "acting": {
+      "defaultPose": {
+        "smile": 0.12
+      },
+      "expression": "surprised",
+      "motionRanges": {
+        "smile": [
+          -1,
+          1
+        ]
+      },
+      "handedness": "right",
+      "tags": [
+        "adult",
+        "professional",
+        "scientist"
+      ]
+    },
+    "capabilities": {
+      "skeleton": "biped",
+      "actions": [
+        "express",
+        "idle",
+        "nod",
+        "sitDown",
+        "standUp",
+        "walk",
+        "wave"
+      ],
+      "slots": [
+        "face_wear",
+        "hands",
+        "head_wear",
+        "held_left",
+        "held_right"
+      ]
+    },
+    "assets": [
+      {
+        "id": "base:default",
+        "digest": "95820685158052ea5d21d06327616250745ee42b2abb26c20086a0847b789334",
+        "slot": "base"
+      },
+      {
+        "id": "body:adult",
+        "digest": "7411569085643a170c61b816e95d7b0742635f27c790ad439fff31ed752248e7",
+        "slot": "body"
+      },
+      {
+        "id": "hair:long",
+        "digest": "81165ba6e71c75485bf6720b36d9b89e80a033f287216633fd05dc8ed5b445fe",
+        "slot": "hair"
+      },
+      {
+        "id": "outfit:plainCoat",
+        "digest": "aab492124e863982f7ecc9e481ed6b5d3c2bf0a8b757a3fd117df6c8173bdcdf",
+        "slot": "outfit"
+      },
+      {
+        "id": "shoes:closed",
+        "digest": "aab492124e863982f7ecc9e481ed6b5d3c2bf0a8b757a3fd117df6c8173bdcdf",
+        "slot": "shoes"
+      }
+    ],
+    "visualFingerprint": "9788ef94014020324265b67941bff3af29d672ef2e7748585f2a8e995e687fd9"
+  }
+]

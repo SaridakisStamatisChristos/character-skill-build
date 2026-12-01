@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0          # tools/scope.py cần merge-base với nhánh gốc
-      - name: Determine whether this is an explicitly scoped B6 repair
+      - name: Determine whether this is an explicitly scoped campaign repair
         id: repair
         shell: bash
         env:
@@ -39,7 +39,21 @@ jobs:
               esac
             done < <(git diff --name-only "$prior" "$HEAD_SHA")
           fi
+          pilot=false
+          if [[ "$HEAD_REF" == "campaign-b/B07-original-people" && "$BASE_SHA" == "c0ad5c4b996be7e73a206cb0a0b51134ee63d469" ]] &&
+             git merge-base --is-ancestor "$BASE_SHA" "$HEAD_SHA"; then
+            pilot=true
+            while IFS= read -r path; do
+              case "$path" in
+                foundry/core.mjs|foundry/b7-library.mjs|foundry/collections/b7-people.json|foundry/collections/b7-people-metadata.json|tests/test_b7_people.mjs|tools/check_b7_people.py|.github/workflows/check.yml|docs/campaign-b/STATE.md|docs/campaign-b/B07-PEOPLE.md|foundry/README.md) ;;
+                *) pilot=false ;;
+              esac
+            done < <(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
+            if [[ "$pilot" == true ]]; then scoped=true; fi
+          fi
+          echo "pilot=$pilot" >> "$GITHUB_OUTPUT"
           echo "scoped=$scoped" >> "$GITHUB_OUTPUT"
+          echo "B7 pilot scope: $pilot (exact B6 base; explicit changed-file whitelist)"
           echo "Scoped B6 repair: $scoped (prior run 46681549711; only Foundry CLI/probe/workflow changes allowed)"
       - uses: actions/setup-python@v5
         with:
@@ -81,6 +95,28 @@ jobs:
       - name: ACE scoped Foundry regression tests
         if: steps.repair.outputs.scoped == 'true'
         run: node --test tests/test_foundry.mjs
+      - name: B7 original people catalog and runtime registration
+        if: startsWith(github.head_ref, 'campaign-b/B07-')
+        run: |
+          python tools/build.py --check
+          node --test tests/test_b7_people.mjs
+      - name: B7 real-browser pilot actor sheets and costume-motion checks
+        if: startsWith(github.head_ref, 'campaign-b/B07-')
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          test -n "$CHROME_BIN"
+          mkdir -p "$RUNNER_TEMP/ace-b7-evidence"
+          python tools/check_foundry.py --chrome "$CHROME_BIN" --out "$RUNNER_TEMP/ace-b7-evidence/b6-regression"
+          python tools/check_b7_people.py --chrome "$CHROME_BIN" --out "$RUNNER_TEMP/ace-b7-evidence/pilot"
+      - name: Retain B7 pilot evidence
+        if: always() && startsWith(github.head_ref, 'campaign-b/B07-')
+        uses: actions/upload-artifact@v4
+        with:
+          name: ace-b7-pilot-evidence
+          path: ${{ runner.temp }}/ace-b7-evidence
+          if-no-files-found: warn
       - name: ACE local browser smoke
         if: startsWith(github.head_ref, 'campaign-b/B06-')
         env:
