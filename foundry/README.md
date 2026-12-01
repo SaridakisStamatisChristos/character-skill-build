@@ -46,3 +46,7 @@ See [B7 pilot contract](../docs/campaign-b/B07-PEOPLE.md). Browse twelve origina
 ## B7.2 Visual Atelier
 
 See [asset batch and qualification](../docs/campaign-b/B072-VISUAL-ASSETS.md). Run `node foundry/b72-cli.mjs preview foundry/collections/b72-pilots.json atelier.html` for the offline actor preview.
+
+## B8 species pilot
+
+See [B8 species contracts and local preview](../docs/campaign-b/B08-SPECIES.md). Run `node foundry/b8-cli.mjs preview foundry/collections/b8-pilots.json species.html` for the native quadruped actor gallery.
