@@ -1,0 +1,6786 @@
+{
+  "schemaVersion": 1,
+  "sourceDigest": "ca218fa1004d4dbf53abf0446fc4428e83122826cf24f07984fcf6fd68e53b8e",
+  "composites": [
+    {
+      "id": "ace_b10_attentive_answer",
+      "label": "attentive answer",
+      "family": "human",
+      "category": "dialogue",
+      "purpose": "Listen, acknowledge and answer calmly",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "text",
+          "maxLength": 200,
+          "default": "I understand your question."
+        },
+        {
+          "name": "seconds",
+          "type": "seconds",
+          "min": 1,
+          "max": 6,
+          "default": 2
+        }
+      ],
+      "nativeParams": [
+        "text",
+        "seconds"
+      ],
+      "steps": [
+        [
+          "lookAt",
+          {
+            "x": 330,
+            "y": 145
+          }
+        ],
+        [
+          "idle",
+          0.8
+        ],
+        "nod",
+        [
+          "speak",
+          "$text",
+          "$seconds"
+        ],
+        [
+          "lookAt",
+          null
+        ]
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "557fc213769225cbcdbb66c81fbe3366c51286e4926a7a1fbc5f35c4c63285b4"
+    },
+    {
+      "id": "ace_b10_clarify_uncertain",
+      "label": "clarify uncertain",
+      "family": "human",
+      "category": "dialogue",
+      "purpose": "Ask for clarification after a puzzled pause",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "text",
+          "maxLength": 200,
+          "default": "Could you explain that again?"
+        },
+        {
+          "name": "seconds",
+          "type": "seconds",
+          "min": 1,
+          "max": 6,
+          "default": 2
+        }
+      ],
+      "nativeParams": [
+        "text",
+        "seconds"
+      ],
+      "steps": [
+        [
+          "express",
+          "confused",
+          1.2
+        ],
+        "scratchHead",
+        [
+          "speak",
+          "$text",
+          "$seconds"
+        ],
+        "shrug"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "f0a5fcf1c4e4c36a06dc73a3bdbd68f8311ba29229f936d4c19d38260a33c253"
+    },
+    {
+      "id": "ace_b10_polite_disagreement",
+      "label": "polite disagreement",
+      "family": "human",
+      "category": "dialogue",
+      "purpose": "Offer a respectful counterpoint",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "text",
+          "maxLength": 200,
+          "default": "I see it differently."
+        },
+        {
+          "name": "seconds",
+          "type": "seconds",
+          "min": 1,
+          "max": 6,
+          "default": 2
+        }
+      ],
+      "nativeParams": [
+        "text",
+        "seconds"
+      ],
+      "steps": [
+        "shake",
+        [
+          "speak",
+          "$text",
+          "$seconds"
+        ],
+        "present"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "b6131875d314179decd8edc6fc2bc8139a2a1c9e23764d5fc5eb9ba838ca5ea9"
+    },
+    {
+      "id": "ace_b10_reassure_speaker",
+      "label": "reassure speaker",
+      "family": "human",
+      "category": "dialogue",
+      "purpose": "Offer reassurance after concern",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "text",
+          "maxLength": 200,
+          "default": "We can work this out."
+        },
+        {
+          "name": "seconds",
+          "type": "seconds",
+          "min": 1,
+          "max": 6,
+          "default": 2
+        }
+      ],
+      "nativeParams": [
+        "text",
+        "seconds"
+      ],
+      "steps": [
+        "worry",
+        "relief",
+        [
+          "speak",
+          "$text",
+          "$seconds"
+        ],
+        "nod"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "7064d2e5d44f98460de6599b0822efad5608803f1342c8249016c6f162e8c13f"
+    },
+    {
+      "id": "ace_b10_deliberate_reply",
+      "label": "deliberate reply",
+      "family": "human",
+      "category": "dialogue",
+      "purpose": "Think before giving a considered reply",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "text",
+          "maxLength": 200,
+          "default": "Here is what I would do."
+        },
+        {
+          "name": "seconds",
+          "type": "seconds",
+          "min": 1,
+          "max": 6,
+          "default": 2
+        }
+      ],
+      "nativeParams": [
+        "text",
+        "seconds"
+      ],
+      "steps": [
+        [
+          "ponder",
+          1.3
+        ],
+        [
+          "idle",
+          0.5
+        ],
+        [
+          "explain",
+          "$text",
+          "$seconds"
+        ],
+        "nod"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "5d649f993e755b83c39d4a02fa496be44b7084c5c485221d51ee4ec948b9a5ab"
+    },
+    {
+      "id": "ace_b10_quiet_confidence",
+      "label": "quiet confidence",
+      "family": "human",
+      "category": "dialogue",
+      "purpose": "Introduce an idea with restrained assurance",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "text",
+          "maxLength": 200,
+          "default": "I have a proposal."
+        },
+        {
+          "name": "seconds",
+          "type": "seconds",
+          "min": 1,
+          "max": 6,
+          "default": 2
+        }
+      ],
+      "nativeParams": [
+        "text",
+        "seconds"
+      ],
+      "steps": [
+        "introduce",
+        [
+          "speak",
+          "$text",
+          "$seconds"
+        ],
+        "okSign"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "1a8bb71a4caa0d101aade3cbe1f388e5ae31094b9b7a7a2275e43468898444ec"
+    },
+    {
+      "id": "ace_b10_listen_then_decline",
+      "label": "listen then decline",
+      "family": "human",
+      "category": "dialogue",
+      "purpose": "Listen, then decline courteously",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        [
+          "lookAt",
+          {
+            "x": 320,
+            "y": 155
+          }
+        ],
+        [
+          "idle",
+          1
+        ],
+        "shake",
+        "bow",
+        [
+          "lookAt",
+          null
+        ]
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "fe4140c71c700e85455e151d2e077abf95f912e35c9df5f7bdfb6c349c553bde"
+    },
+    {
+      "id": "ace_b10_enthusiastic_reply",
+      "label": "enthusiastic reply",
+      "family": "human",
+      "category": "dialogue",
+      "purpose": "Respond with an animated affirmation",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "text",
+          "maxLength": 200,
+          "default": "That is an excellent idea!"
+        },
+        {
+          "name": "seconds",
+          "type": "seconds",
+          "min": 1,
+          "max": 6,
+          "default": 2
+        }
+      ],
+      "nativeParams": [
+        "text",
+        "seconds"
+      ],
+      "steps": [
+        [
+          "express",
+          "happy",
+          1.2
+        ],
+        [
+          "speak",
+          "$text",
+          "$seconds"
+        ],
+        "clap",
+        "thumbsUp"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "f0f49e0050d2314362aff745041676c0da278dfc4c195c5b93d34baf214791b3"
+    },
+    {
+      "id": "ace_b10_formal_welcome",
+      "label": "formal welcome",
+      "family": "human",
+      "category": "social",
+      "purpose": "Formal greeting with self-introduction",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        "salute",
+        "introduce",
+        "bow"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "d119010ff673f35c1dd9b00d05c0cbc29d982f31eba6b20c0135c8274e555031"
+    },
+    {
+      "id": "ace_b10_friendly_arrival",
+      "label": "friendly arrival",
+      "family": "human",
+      "category": "social",
+      "purpose": "Greet someone warmly without moving",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        "wave",
+        [
+          "express",
+          "happy",
+          1.2
+        ],
+        "fingerHeart"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "49183881cff0b9a2d1f011a1657c09d9e11898f339eaf498947842bf50c2b96d"
+    },
+    {
+      "id": "ace_b10_respectful_departure",
+      "label": "respectful departure",
+      "family": "human",
+      "category": "social",
+      "purpose": "Close a meeting with respect",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        "wai",
+        "nod",
+        "wave"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "bc40b47ac69c25eba0fdf2f2d20df854dafd9601741bcf5d2816f392c132a788"
+    },
+    {
+      "id": "ace_b10_quiet_request",
+      "label": "quiet request",
+      "family": "human",
+      "category": "social",
+      "purpose": "Ask for silence and point to a relevant place",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        "shush",
+        [
+          "point",
+          {
+            "x": 330,
+            "y": 150
+          }
+        ],
+        "nod"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "09fde2c1ca50ec3d181f238cfd698f6d1f1d4a773b73f61d58f4a14ea9cde252"
+    },
+    {
+      "id": "ace_b10_invite_closer",
+      "label": "invite closer",
+      "family": "human",
+      "category": "social",
+      "purpose": "Invite a nearby person to approach",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        "beckon",
+        "present",
+        "wave"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "001e5e90d88e30d98dadacd296727044649b6fe87db21417b8c8037f9311b86b"
+    },
+    {
+      "id": "ace_b10_celebratory_photo_pose",
+      "label": "celebratory photo pose",
+      "family": "human",
+      "category": "social",
+      "purpose": "Pose for a celebratory photograph",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        "vSign",
+        "laugh",
+        "fingerHeart"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "b377995596f59f0135751d7ef860f14f390e68b7be7a2dc37829f60edd114792"
+    },
+    {
+      "id": "ace_b10_caution_signal",
+      "label": "caution signal",
+      "family": "human",
+      "category": "social",
+      "purpose": "Warn others to stop and look",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        "stopSign",
+        "fingerWag",
+        [
+          "lookAt",
+          {
+            "x": 345,
+            "y": 180
+          }
+        ],
+        [
+          "lookAt",
+          null
+        ]
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "8bdef99a69df0ba9123e6439bda8ffbfde3c9b196835581e857e8cd99b805c20"
+    },
+    {
+      "id": "ace_b10_acknowledge_service",
+      "label": "acknowledge service",
+      "family": "human",
+      "category": "social",
+      "purpose": "Express appreciation with thanks",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "text",
+          "maxLength": 200,
+          "default": "Thank you for your help."
+        },
+        {
+          "name": "seconds",
+          "type": "seconds",
+          "min": 1,
+          "max": 6,
+          "default": 2
+        }
+      ],
+      "nativeParams": [
+        "text",
+        "seconds"
+      ],
+      "steps": [
+        [
+          "speak",
+          "$text",
+          "$seconds"
+        ],
+        "bow",
+        "thumbsUp"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "7e6b9c3a15ceb158cc574336d8df2f5137fef8635f094918493e9875614d9d5a"
+    },
+    {
+      "id": "ace_b10_shock_to_composure",
+      "label": "shock to composure",
+      "family": "human",
+      "category": "emotion",
+      "purpose": "Recover from an unexpected surprise",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        "startle",
+        [
+          "express",
+          "surprised",
+          1.2
+        ],
+        "relief"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "560ef0d20a23b8bbf4dd39f1ea047b6892149b34c20e01df781c3297af6f0343"
+    },
+    {
+      "id": "ace_b10_regret_to_repair",
+      "label": "regret to repair",
+      "family": "human",
+      "category": "emotion",
+      "purpose": "Express regret and regain resolve",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        "facepalm",
+        [
+          "express",
+          "sad",
+          1.2
+        ],
+        "nod"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "4b5a78f2e653f3e611ef56d2ac464c8dfa4636119305bfa640a7b903d9569572"
+    },
+    {
+      "id": "ace_b10_frustrated_exhale",
+      "label": "frustrated exhale",
+      "family": "human",
+      "category": "emotion",
+      "purpose": "Show frustration then a controlled pause",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        [
+          "express",
+          "angry",
+          1.2
+        ],
+        "crossArms",
+        "relief"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "0eb5adb2e087e101f426c71d0e63118e298dd11495bb3e049bd7b2fd99944e28"
+    },
+    {
+      "id": "ace_b10_tender_sadness",
+      "label": "tender sadness",
+      "family": "human",
+      "category": "emotion",
+      "purpose": "Wipe away tears and acknowledge support",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        [
+          "express",
+          "crying",
+          1.2
+        ],
+        "wipeTears",
+        "nod"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "94350576934f3e393ca29417a1dddd1be6202421642bb1371a60593c3112a3cb"
+    },
+    {
+      "id": "ace_b10_embarrassed_recovery",
+      "label": "embarrassed recovery",
+      "family": "human",
+      "category": "emotion",
+      "purpose": "Move from embarrassment to a tentative smile",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        [
+          "express",
+          "embarrassed",
+          1.2
+        ],
+        "scratchHead",
+        "laugh"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "a55cbc343455fefbfc309ce17801a2d10e6a4a9bfc45628ae3fed69d9f25dd42"
+    },
+    {
+      "id": "ace_b10_doubt_then_accept",
+      "label": "doubt then accept",
+      "family": "human",
+      "category": "emotion",
+      "purpose": "Consider a claim, then accept it",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        "shrug",
+        "ponder",
+        "thumbsUp"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "a8e8d37ce323b328fbbbe5ac8c0f637bd0a180ace9ab3d319a3c2fad7317c476"
+    },
+    {
+      "id": "ace_b10_fear_to_attention",
+      "label": "fear to attention",
+      "family": "human",
+      "category": "emotion",
+      "purpose": "Startle and inspect the source before settling",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        "startle",
+        "lookAround",
+        [
+          "express",
+          "worried",
+          1.2
+        ],
+        [
+          "idle",
+          0.6
+        ]
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "9aa8ff52ac94e8b5e8047d4f64761e13c1ba1c92c9cc6670628c147bf5569872"
+    },
+    {
+      "id": "ace_b10_exhaustion_to_rest",
+      "label": "exhaustion to rest",
+      "family": "human",
+      "category": "emotion",
+      "purpose": "Signal fatigue and take a short seated rest",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        [
+          "express",
+          "tired",
+          1.2
+        ],
+        "yawnStretch",
+        "sitDown",
+        [
+          "idle",
+          1
+        ],
+        "standUp"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "4266ffa2f9d2bb8318e9ffc47f7c36613396ac8207e535ff5d997a4aee37a202"
+    },
+    {
+      "id": "ace_b10_approach_and_greet",
+      "label": "approach and greet",
+      "family": "human",
+      "category": "locomotion",
+      "purpose": "Walk to a nearby person and greet",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        [
+          "walk",
+          4,
+          48
+        ],
+        "wave",
+        [
+          "face",
+          "front"
+        ]
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 220
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 48,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "026654d0bc7ec84ba8a7bad91725ff4d4bb3a1742bd03cd381f5b65a86e6f48f"
+    },
+    {
+      "id": "ace_b10_check_left_return",
+      "label": "check left return",
+      "family": "human",
+      "category": "locomotion",
+      "purpose": "Investigate a position left of the mark and return",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        [
+          "walk",
+          4,
+          -50
+        ],
+        [
+          "lookAt",
+          {
+            "x": 110,
+            "y": 180
+          }
+        ],
+        "lookAround",
+        [
+          "lookAt",
+          null
+        ],
+        [
+          "walk",
+          4,
+          50
+        ],
+        [
+          "face",
+          "front"
+        ]
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 220
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "de448ccc9aeca04c79111b46af743312c6281a0fb7db978bd4ff6e0ec581428c"
+    },
+    {
+      "id": "ace_b10_rightward_escort",
+      "label": "rightward escort",
+      "family": "human",
+      "category": "locomotion",
+      "purpose": "Indicate a direction and lead the way",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        [
+          "face",
+          "right"
+        ],
+        [
+          "point",
+          {
+            "x": 360,
+            "y": 190
+          }
+        ],
+        [
+          "walk",
+          4,
+          64
+        ],
+        "beckon"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 220
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 64,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "8a9283a046ec0b830206d2bbc150ba6b4f706ad40ccc64ffb6b07bf80a97a10a"
+    },
+    {
+      "id": "ace_b10_march_then_report",
+      "label": "march then report",
+      "family": "human",
+      "category": "locomotion",
+      "purpose": "March in place, salute and report",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "text",
+          "maxLength": 200,
+          "default": "Reporting for duty."
+        },
+        {
+          "name": "seconds",
+          "type": "seconds",
+          "min": 1,
+          "max": 6,
+          "default": 2
+        }
+      ],
+      "nativeParams": [
+        "text",
+        "seconds"
+      ],
+      "steps": [
+        [
+          "march",
+          4
+        ],
+        "salute",
+        [
+          "speak",
+          "$text",
+          "$seconds"
+        ]
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 220
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "3c387355436b8532c222b08755df009d480786cda71b12fcc7b5cd1098162242"
+    },
+    {
+      "id": "ace_b10_arrival_to_address",
+      "label": "arrival to address",
+      "family": "human",
+      "category": "locomotion",
+      "purpose": "Enter and address the group",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "text",
+          "maxLength": 200,
+          "default": "Welcome to our meeting."
+        },
+        {
+          "name": "seconds",
+          "type": "seconds",
+          "min": 1,
+          "max": 6,
+          "default": 2
+        }
+      ],
+      "nativeParams": [
+        "text",
+        "seconds"
+      ],
+      "steps": [
+        [
+          "enter",
+          "left",
+          160
+        ],
+        "present",
+        [
+          "explain",
+          "$text",
+          "$seconds"
+        ]
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 220
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "bddcaca03aef183db7de08455643a0ddd8604eb817bf769df3080a81ea770785"
+    },
+    {
+      "id": "ace_b10_exit_after_farewell",
+      "label": "exit after farewell",
+      "family": "human",
+      "category": "locomotion",
+      "purpose": "Say farewell and leave the frame",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        "bow",
+        "wave",
+        [
+          "exit",
+          "right",
+          180
+        ]
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 220
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": false,
+        "localX": 180,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "8216443f683f48b274fdde69cba0daefca924433ccc600c512425217229cbe7f"
+    },
+    {
+      "id": "ace_b10_depart_and_return",
+      "label": "depart and return",
+      "family": "human",
+      "category": "locomotion",
+      "purpose": "Leave, then return to the original mark",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        [
+          "exit",
+          "left",
+          180
+        ],
+        [
+          "idle",
+          0.4
+        ],
+        [
+          "enter",
+          "right",
+          180
+        ],
+        "nod"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 220
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "2548d721dab663330ad2e2aabcdf11047dc33a263ebd2d72c28e94c0fd23be83"
+    },
+    {
+      "id": "ace_b10_walk_pause_turn",
+      "label": "walk pause turn",
+      "family": "human",
+      "category": "locomotion",
+      "purpose": "Walk, stop to orient, then return",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        [
+          "walk",
+          4,
+          40
+        ],
+        "stopSign",
+        [
+          "face",
+          "left"
+        ],
+        [
+          "walk",
+          4,
+          -40
+        ],
+        [
+          "face",
+          "front"
+        ]
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 220
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "6290b7fbff180a3e852360209352c562520ddd15141c968dc3783cb50831a072"
+    },
+    {
+      "id": "ace_b10_seated_listening",
+      "label": "seated listening",
+      "family": "human",
+      "category": "posture",
+      "purpose": "Sit to listen and stand at conclusion",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        "sitDown",
+        [
+          "lookAt",
+          {
+            "x": 330,
+            "y": 155
+          }
+        ],
+        [
+          "idle",
+          1
+        ],
+        "nod",
+        [
+          "lookAt",
+          null
+        ],
+        "standUp"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "dea3dd699493c711ea60b926174d7bc28d361c47bf4a4831e63b295afa7e61ea"
+    },
+    {
+      "id": "ace_b10_seated_explanation",
+      "label": "seated explanation",
+      "family": "human",
+      "category": "posture",
+      "purpose": "Sit to explain a subject and rise",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "text",
+          "maxLength": 200,
+          "default": "Here is the essential point."
+        },
+        {
+          "name": "seconds",
+          "type": "seconds",
+          "min": 1,
+          "max": 6,
+          "default": 2
+        }
+      ],
+      "nativeParams": [
+        "text",
+        "seconds"
+      ],
+      "steps": [
+        "sitDown",
+        [
+          "explain",
+          "$text",
+          "$seconds"
+        ],
+        "standUp"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "f1881d66709507cc57d093d7fc8cbb4c6d13cdcb4b45c79a910f58668ea9aa97"
+    },
+    {
+      "id": "ace_b10_seated_laughter",
+      "label": "seated laughter",
+      "family": "human",
+      "category": "posture",
+      "purpose": "Sit, react with amusement, then stand",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        "sitDown",
+        "laugh",
+        "clap",
+        "standUp"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "b8aaa58680fcadd0670dcc8132f68db2fcea32e3fdb79e4793ff4b193bfdde16"
+    },
+    {
+      "id": "ace_b10_rest_and_stretch",
+      "label": "rest and stretch",
+      "family": "human",
+      "category": "posture",
+      "purpose": "Take a seated rest before stretching",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        "sitDown",
+        [
+          "idle",
+          1
+        ],
+        "standUp",
+        "yawnStretch"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "d94601b0d37da9b45a36a1c63e59089ce6696119ef6f0a2255b22c8a20a62cc0"
+    },
+    {
+      "id": "ace_b10_seated_concern",
+      "label": "seated concern",
+      "family": "human",
+      "category": "posture",
+      "purpose": "Show concern while seated then regain composure",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        "sitDown",
+        "worry",
+        "headInHands",
+        "standUp",
+        "relief"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "e824f4b36a36c847e5dbee21ddafb1b06d6d153fec19f158d4f39f7bf4bce344"
+    },
+    {
+      "id": "ace_b10_sit_to_inspect",
+      "label": "sit to inspect",
+      "family": "human",
+      "category": "posture",
+      "purpose": "Sit to examine a nearby point and rise",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        "sitDown",
+        [
+          "lookAt",
+          {
+            "x": 300,
+            "y": 300
+          }
+        ],
+        [
+          "idle",
+          0.8
+        ],
+        [
+          "lookAt",
+          null
+        ],
+        "standUp"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "691c543696f86e0fc407ee11d5dcf34a9e534bc9da1ea6384d656fe06d35b9e9"
+    },
+    {
+      "id": "ace_b10_stand_to_announce",
+      "label": "stand to announce",
+      "family": "human",
+      "category": "posture",
+      "purpose": "Rise from a brief seated pause and announce",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "text",
+          "maxLength": 200,
+          "default": "May I have your attention?"
+        },
+        {
+          "name": "seconds",
+          "type": "seconds",
+          "min": 1,
+          "max": 6,
+          "default": 2
+        }
+      ],
+      "nativeParams": [
+        "text",
+        "seconds"
+      ],
+      "steps": [
+        "sitDown",
+        [
+          "idle",
+          0.5
+        ],
+        "standUp",
+        "callOut",
+        [
+          "speak",
+          "$text",
+          "$seconds"
+        ]
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "7263722844a5cae37547660f4819405262aaecff08c814408034d088cc5f557e"
+    },
+    {
+      "id": "ace_b10_seated_reflection",
+      "label": "seated reflection",
+      "family": "human",
+      "category": "posture",
+      "purpose": "Reflect quietly and conclude",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        "sitDown",
+        "ponder",
+        [
+          "express",
+          "thinking",
+          1.2
+        ],
+        "standUp",
+        "bow"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "c58ebf15828ccc96272c2f4967818fc4f74b4bf0ae1998fb72db31dca072726f"
+    },
+    {
+      "id": "ace_b10_introduce_topic",
+      "label": "introduce topic",
+      "family": "human",
+      "category": "education",
+      "purpose": "Introduce a topic with a key illustration",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "text",
+          "maxLength": 200,
+          "default": "Today we study a new idea."
+        },
+        {
+          "name": "seconds",
+          "type": "seconds",
+          "min": 1,
+          "max": 6,
+          "default": 2
+        }
+      ],
+      "nativeParams": [
+        "text",
+        "seconds"
+      ],
+      "steps": [
+        "introduce",
+        [
+          "point",
+          {
+            "x": 340,
+            "y": 140
+          }
+        ],
+        [
+          "explain",
+          "$text",
+          "$seconds"
+        ],
+        "present"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "classroom",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "288257b4c4d39c7cd83e8723471a6b63ce8ed01e596fc2bb465d32ddd92e5cae"
+    },
+    {
+      "id": "ace_b10_three_step_lesson",
+      "label": "three step lesson",
+      "family": "human",
+      "category": "education",
+      "purpose": "Explain three conceptual stages",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "text",
+          "maxLength": 200,
+          "default": "First observe, then compare, then conclude."
+        },
+        {
+          "name": "seconds",
+          "type": "seconds",
+          "min": 1,
+          "max": 6,
+          "default": 2
+        }
+      ],
+      "nativeParams": [
+        "text",
+        "seconds"
+      ],
+      "steps": [
+        [
+          "countFingers",
+          3
+        ],
+        [
+          "explain",
+          "$text",
+          "$seconds"
+        ],
+        "nod"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "classroom",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "df734cceb94213c152bee567957c1d50ea068713895b7d5fd7f1322df6b28d1b"
+    },
+    {
+      "id": "ace_b10_compare_sizes",
+      "label": "compare sizes",
+      "family": "human",
+      "category": "education",
+      "purpose": "Compare small and large examples",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "text",
+          "maxLength": 200,
+          "default": "Notice how these sizes differ."
+        },
+        {
+          "name": "seconds",
+          "type": "seconds",
+          "min": 1,
+          "max": 6,
+          "default": 2
+        }
+      ],
+      "nativeParams": [
+        "text",
+        "seconds"
+      ],
+      "steps": [
+        [
+          "showSize",
+          "small"
+        ],
+        [
+          "showSize",
+          "big"
+        ],
+        [
+          "explain",
+          "$text",
+          "$seconds"
+        ]
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "classroom",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "6adcde33db243b8e1d94be01a2b38f5b511cd5e9cd594b264e3576ac7fc5995c"
+    },
+    {
+      "id": "ace_b10_question_to_class",
+      "label": "question to class",
+      "family": "human",
+      "category": "education",
+      "purpose": "Ask a question and wait for an answer",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "text",
+          "maxLength": 200,
+          "default": "What do you think happens next?"
+        },
+        {
+          "name": "seconds",
+          "type": "seconds",
+          "min": 1,
+          "max": 6,
+          "default": 2
+        }
+      ],
+      "nativeParams": [
+        "text",
+        "seconds"
+      ],
+      "steps": [
+        "present",
+        [
+          "speak",
+          "$text",
+          "$seconds"
+        ],
+        [
+          "idle",
+          1.3
+        ],
+        [
+          "lookAt",
+          {
+            "x": 330,
+            "y": 180
+          }
+        ],
+        [
+          "lookAt",
+          null
+        ]
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "classroom",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "94071694d73cc574b25d69bb2e70c7a74c1e918b947deb2275ecdf23b426e718"
+    },
+    {
+      "id": "ace_b10_correct_misconception",
+      "label": "correct misconception",
+      "family": "human",
+      "category": "education",
+      "purpose": "Correct an error with a visual explanation",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "text",
+          "maxLength": 200,
+          "default": "The important distinction is here."
+        },
+        {
+          "name": "seconds",
+          "type": "seconds",
+          "min": 1,
+          "max": 6,
+          "default": 2
+        }
+      ],
+      "nativeParams": [
+        "text",
+        "seconds"
+      ],
+      "steps": [
+        "shake",
+        [
+          "point",
+          {
+            "x": 320,
+            "y": 170
+          }
+        ],
+        [
+          "explain",
+          "$text",
+          "$seconds"
+        ],
+        "okSign"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "classroom",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "73594d0521dce319ff7843be24def65c269df0195d26feefabf249fa7e41320d"
+    },
+    {
+      "id": "ace_b10_summarize_lesson",
+      "label": "summarize lesson",
+      "family": "human",
+      "category": "education",
+      "purpose": "Conclude a lesson with two takeaways",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "text",
+          "maxLength": 200,
+          "default": "Remember these two principles."
+        },
+        {
+          "name": "seconds",
+          "type": "seconds",
+          "min": 1,
+          "max": 6,
+          "default": 2
+        }
+      ],
+      "nativeParams": [
+        "text",
+        "seconds"
+      ],
+      "steps": [
+        [
+          "countFingers",
+          2
+        ],
+        [
+          "speak",
+          "$text",
+          "$seconds"
+        ],
+        "bow"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "classroom",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "cba5519b71808f35ae2eff048b4c74f772140f1b5fbdc63fcbbd16365866e3f3"
+    },
+    {
+      "id": "ace_b10_demonstrate_scale",
+      "label": "demonstrate scale",
+      "family": "human",
+      "category": "education",
+      "purpose": "Present a medium-size example and explain its use",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "text",
+          "maxLength": 200,
+          "default": "This is our reference example."
+        },
+        {
+          "name": "seconds",
+          "type": "seconds",
+          "min": 1,
+          "max": 6,
+          "default": 2
+        }
+      ],
+      "nativeParams": [
+        "text",
+        "seconds"
+      ],
+      "steps": [
+        [
+          "showSize",
+          "medium"
+        ],
+        [
+          "point",
+          {
+            "x": 330,
+            "y": 220
+          }
+        ],
+        [
+          "explain",
+          "$text",
+          "$seconds"
+        ],
+        "thumbsUp"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "classroom",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "137b000e56e202eaa1a207b8c474a44f84a7d2f49415110615c44e2800455d3c"
+    },
+    {
+      "id": "ace_b10_encourage_student",
+      "label": "encourage student",
+      "family": "human",
+      "category": "education",
+      "purpose": "Encourage a hesitant student",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "text",
+          "maxLength": 200,
+          "default": "Try it once more. You can do it."
+        },
+        {
+          "name": "seconds",
+          "type": "seconds",
+          "min": 1,
+          "max": 6,
+          "default": 2
+        }
+      ],
+      "nativeParams": [
+        "text",
+        "seconds"
+      ],
+      "steps": [
+        "beckon",
+        [
+          "speak",
+          "$text",
+          "$seconds"
+        ],
+        "clap"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "classroom",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "1fde33540b1bc20eb0b24460633eddb4f1c154bf3d3df75f53fea98c2cc0823e"
+    },
+    {
+      "id": "ace_b10_survey_horizon",
+      "label": "survey horizon",
+      "family": "human",
+      "category": "exploration",
+      "purpose": "Scan the horizon and identify a direction",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        "lookAround",
+        [
+          "lookAt",
+          {
+            "x": 345,
+            "y": 100
+          }
+        ],
+        [
+          "point",
+          {
+            "x": 350,
+            "y": 150
+          }
+        ],
+        [
+          "lookAt",
+          null
+        ]
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 220
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "park",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "099f2df2880c3e3df1f278e5f5447e9ce7d8f95be450761f7d77dbe33acdbde7"
+    },
+    {
+      "id": "ace_b10_inspect_ground",
+      "label": "inspect ground",
+      "family": "human",
+      "category": "exploration",
+      "purpose": "Notice something low and investigate",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        [
+          "lookAt",
+          {
+            "x": 240,
+            "y": 350
+          }
+        ],
+        "ponder",
+        [
+          "point",
+          {
+            "x": 260,
+            "y": 340
+          }
+        ],
+        [
+          "lookAt",
+          null
+        ]
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 220
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "park",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "c30395b1d168289ebd867878202d9229fb7cc88bd7c52e04e4df46b7b23beb8d"
+    },
+    {
+      "id": "ace_b10_search_then_signal",
+      "label": "search then signal",
+      "family": "human",
+      "category": "exploration",
+      "purpose": "Search for an object and signal its location",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        [
+          "walk",
+          4,
+          40
+        ],
+        "lookAround",
+        [
+          "point",
+          {
+            "x": 330,
+            "y": 220
+          }
+        ],
+        "callOut",
+        [
+          "walk",
+          4,
+          -40
+        ],
+        [
+          "face",
+          "front"
+        ]
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 220
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "park",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "a3cba881b336da7b5fd7a5dbfbe4b286f5628499f6159c0d8dda50ec81bb36b8"
+    },
+    {
+      "id": "ace_b10_discover_artifact",
+      "label": "discover artifact",
+      "family": "human",
+      "category": "exploration",
+      "purpose": "Discover an unexpected artifact",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        [
+          "lookAt",
+          {
+            "x": 300,
+            "y": 260
+          }
+        ],
+        "startle",
+        [
+          "express",
+          "happy",
+          1.2
+        ],
+        "present",
+        [
+          "lookAt",
+          null
+        ]
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 220
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "park",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "7ec4667a501eee55aba9fa3462bb1b635c3f838a5f29dc4b4973f285ac475f99"
+    },
+    {
+      "id": "ace_b10_map_orientation",
+      "label": "map orientation",
+      "family": "human",
+      "category": "exploration",
+      "purpose": "Orient using left/right landmarks",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        [
+          "face",
+          "left"
+        ],
+        [
+          "point",
+          {
+            "x": 70,
+            "y": 170
+          }
+        ],
+        [
+          "face",
+          "right"
+        ],
+        [
+          "point",
+          {
+            "x": 330,
+            "y": 170
+          }
+        ],
+        [
+          "face",
+          "front"
+        ]
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 220
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "park",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "2c6ee53aed9784d2bb8dbd9f8adc84c7564995dbb9d9515089efa3c067d10ab4"
+    },
+    {
+      "id": "ace_b10_inspect_distant_sound",
+      "label": "inspect distant sound",
+      "family": "human",
+      "category": "exploration",
+      "purpose": "React to a distant sound and orient",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        "startle",
+        [
+          "lookAt",
+          {
+            "x": 335,
+            "y": 120
+          }
+        ],
+        "lookAround",
+        [
+          "lookAt",
+          null
+        ],
+        "shush"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 220
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "park",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "0cb8f8589b9973d1e51474bc67f89a414ac1eb15b8e5d0792abbb4cc2a0b647a"
+    },
+    {
+      "id": "ace_b10_uncertain_route",
+      "label": "uncertain route",
+      "family": "human",
+      "category": "exploration",
+      "purpose": "Compare two paths and reconsider",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        [
+          "point",
+          {
+            "x": 80,
+            "y": 190
+          }
+        ],
+        [
+          "point",
+          {
+            "x": 340,
+            "y": 190
+          }
+        ],
+        "ponder",
+        "shrug"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 220
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "park",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "5b268cbf96201cd20e1db6f9a35328e9452761b90749f79ffea2e965595c29cb"
+    },
+    {
+      "id": "ace_b10_return_with_report",
+      "label": "return with report",
+      "family": "human",
+      "category": "exploration",
+      "purpose": "Investigate a short route and report back",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "text",
+          "maxLength": 200,
+          "default": "The route is clear."
+        },
+        {
+          "name": "seconds",
+          "type": "seconds",
+          "min": 1,
+          "max": 6,
+          "default": 2
+        }
+      ],
+      "nativeParams": [
+        "text",
+        "seconds"
+      ],
+      "steps": [
+        [
+          "walk",
+          4,
+          -40
+        ],
+        "lookAround",
+        [
+          "walk",
+          4,
+          40
+        ],
+        [
+          "face",
+          "front"
+        ],
+        [
+          "speak",
+          "$text",
+          "$seconds"
+        ]
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 220
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "park",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "111f21987c77c27b30a8979b4bb92f4122c0e9e75929bdc73a32976ecbc7748b"
+    },
+    {
+      "id": "ace_b10_sip_then_converse",
+      "label": "sip then converse",
+      "family": "human",
+      "category": "objects",
+      "purpose": "Take a sip from a held cup then speak",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "text",
+          "maxLength": 200,
+          "default": "That is refreshing."
+        },
+        {
+          "name": "seconds",
+          "type": "seconds",
+          "min": 1,
+          "max": 6,
+          "default": 2
+        }
+      ],
+      "nativeParams": [
+        "text",
+        "seconds"
+      ],
+      "steps": [
+        "drink",
+        [
+          "speak",
+          "$text",
+          "$seconds"
+        ],
+        "nod"
+      ],
+      "requirements": {
+        "items": {
+          "R": "cup"
+        },
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "cafe",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "41692ff125f5b34eb48f577bc852fbca3e74ff21d8140efac5c5b64fd688bb32"
+    },
+    {
+      "id": "ace_b10_show_cup_then_hide",
+      "label": "show cup then hide",
+      "family": "human",
+      "category": "objects",
+      "purpose": "Show a carried cup and stow it",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        "present",
+        [
+          "hideItem",
+          "R"
+        ],
+        "wave"
+      ],
+      "requirements": {
+        "items": {
+          "R": "cup"
+        },
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": "hidden",
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "cafe",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "694c8766c3abaa8ba5b061512831ae5b3f09057854c776b25bd516fd5120c599"
+    },
+    {
+      "id": "ace_b10_retrieve_cup_and_sip",
+      "label": "retrieve cup and sip",
+      "family": "human",
+      "category": "objects",
+      "purpose": "Retrieve a stowed cup and take a sip",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        [
+          "showItem",
+          "R"
+        ],
+        "drink",
+        "relief"
+      ],
+      "requirements": {
+        "items": {
+          "R": "cup"
+        },
+        "itemsHidden": true,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": "shown",
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "cafe",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "e1d03bc4be84ef6b0a6747c66ce9e0903b9580c70d4a279e1a96634512178e9f"
+    },
+    {
+      "id": "ace_b10_write_and_report",
+      "label": "write and report",
+      "family": "human",
+      "category": "objects",
+      "purpose": "Write notes on a clipboard then report",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "text",
+          "maxLength": 200,
+          "default": "The observations are recorded."
+        },
+        {
+          "name": "seconds",
+          "type": "seconds",
+          "min": 1,
+          "max": 6,
+          "default": 2
+        }
+      ],
+      "nativeParams": [
+        "text",
+        "seconds"
+      ],
+      "steps": [
+        [
+          "write",
+          1.4
+        ],
+        [
+          "readChart",
+          1.2
+        ],
+        [
+          "speak",
+          "$text",
+          "$seconds"
+        ]
+      ],
+      "requirements": {
+        "items": {
+          "R": "clipboard"
+        },
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "cafe",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "0c182ae1288b06b7bfb4a9bba8ae0282d90ec4e072fb706ab0b6e48968f519be"
+    },
+    {
+      "id": "ace_b10_phone_check_and_show",
+      "label": "phone check and show",
+      "family": "human",
+      "category": "objects",
+      "purpose": "Check a phone and show the result",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        [
+          "tapPhone",
+          1.2
+        ],
+        [
+          "showPhone",
+          1.5
+        ],
+        "nod"
+      ],
+      "requirements": {
+        "items": {
+          "R": "phone"
+        },
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "cafe",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "be6178574df74528327ffe11f3533ad814c52f80b3c84c2a196777fdbc6ea8cb"
+    },
+    {
+      "id": "ace_b10_phone_call_then_stow",
+      "label": "phone call then stow",
+      "family": "human",
+      "category": "objects",
+      "purpose": "Raise a phone for a call then put it away",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        "phoneUp",
+        [
+          "call",
+          "I will be there soon.",
+          1.8
+        ],
+        "phoneDown",
+        [
+          "hideItem",
+          "R"
+        ]
+      ],
+      "requirements": {
+        "items": {
+          "R": "phone"
+        },
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": "hidden",
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "cafe",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "866baa6bd7c5d9dd33c870f1d7d505d5502482a29c768009584a84d16d62d6d2"
+    },
+    {
+      "id": "ace_b10_display_instruction_sign",
+      "label": "display instruction sign",
+      "family": "human",
+      "category": "objects",
+      "purpose": "Display a short instruction and reinforce it",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        [
+          "holdSign",
+          "WAIT HERE",
+          1.6
+        ],
+        "stopSign",
+        "nod"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "cafe",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "5266f08db4be4d03d2f9c63e0e39b837ee81d25f3367fccc722a0c58ffb5d5b5"
+    },
+    {
+      "id": "ace_b10_clipboard_review",
+      "label": "clipboard review",
+      "family": "human",
+      "category": "objects",
+      "purpose": "Read a chart, write a correction, and acknowledge",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        [
+          "readChart",
+          1.2
+        ],
+        "shake",
+        [
+          "write",
+          1.4
+        ],
+        "thumbsUp"
+      ],
+      "requirements": {
+        "items": {
+          "R": "clipboard"
+        },
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "cafe",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "054681e5b8c18135d5a8b83f5ec6c2273f2503f658e0c9164fd0b72cd132fb41"
+    },
+    {
+      "id": "ace_b10_reciprocal_greeting",
+      "label": "reciprocal greeting",
+      "family": "human",
+      "category": "teamwork",
+      "purpose": "A greeting acknowledged by the partner",
+      "parameters": [],
+      "nativeParams": [
+        "partner"
+      ],
+      "steps": [
+        {
+          "step": "wave",
+          "with": {
+            "$partner": [
+              "wave"
+            ]
+          }
+        },
+        "introduce"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": "human",
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands",
+        "partner"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "b34278cd34f6e3d2c6d0248dc8f9571f3dd7189da1014fdc7820d9d497fc4400"
+    },
+    {
+      "id": "ace_b10_shared_agreement",
+      "label": "shared agreement",
+      "family": "human",
+      "category": "teamwork",
+      "purpose": "Partners acknowledge a common decision",
+      "parameters": [],
+      "nativeParams": [
+        "partner"
+      ],
+      "steps": [
+        {
+          "step": "nod",
+          "with": {
+            "$partner": [
+              "thumbsUp"
+            ]
+          }
+        },
+        "okSign"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": "human",
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands",
+        "partner"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "5b0760d1641aba5ee1d956bf188fbcbac2a6d5c8a07014d8b5394cd424b3caa9"
+    },
+    {
+      "id": "ace_b10_partner_briefing",
+      "label": "partner briefing",
+      "family": "human",
+      "category": "teamwork",
+      "purpose": "Explain to an attentive colleague",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "text",
+          "maxLength": 200,
+          "default": "Here is our plan."
+        },
+        {
+          "name": "seconds",
+          "type": "seconds",
+          "min": 1,
+          "max": 6,
+          "default": 2
+        }
+      ],
+      "nativeParams": [
+        "text",
+        "seconds",
+        "partner"
+      ],
+      "steps": [
+        {
+          "step": [
+            "explain",
+            "$text",
+            "$seconds"
+          ],
+          "with": {
+            "$partner": [
+              [
+                "idle",
+                1
+              ],
+              "nod"
+            ]
+          }
+        },
+        "present"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": "human",
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands",
+        "partner"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "5bbc91e4baee903248cc21704f5d37173e45373b62af71fec22f64f807078adb"
+    },
+    {
+      "id": "ace_b10_joint_celebration",
+      "label": "joint celebration",
+      "family": "human",
+      "category": "teamwork",
+      "purpose": "Celebrate together with a synchronized cheer",
+      "parameters": [],
+      "nativeParams": [
+        "partner"
+      ],
+      "steps": [
+        {
+          "step": "cheer",
+          "with": {
+            "$partner": [
+              "cheer"
+            ]
+          }
+        },
+        "clap"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": "human",
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands",
+        "partner"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "b5e9dcdd559754fc4e2c45f5279d60f243a97901e3e2892bba6765235cfaa029"
+    },
+    {
+      "id": "ace_b10_two_way_handshake",
+      "label": "two way handshake",
+      "family": "human",
+      "category": "teamwork",
+      "purpose": "Formal agreement with reciprocal handshake",
+      "parameters": [],
+      "nativeParams": [
+        "partner"
+      ],
+      "steps": [
+        {
+          "step": [
+            "handshake",
+            "$partner"
+          ],
+          "with": {
+            "$partner": [
+              [
+                "handshake",
+                "$self"
+              ]
+            ]
+          }
+        },
+        "bow"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": "human",
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands",
+        "partner"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "699fbd99f6ec539a1e1570b48bc63db81cbb5d38d3c2ecb014d0c5a6b4301bff"
+    },
+    {
+      "id": "ace_b10_shared_high_five",
+      "label": "shared high five",
+      "family": "human",
+      "category": "teamwork",
+      "purpose": "Coordinate a high five and celebrate",
+      "parameters": [],
+      "nativeParams": [
+        "partner"
+      ],
+      "steps": [
+        {
+          "step": [
+            "highFive",
+            "$partner"
+          ],
+          "with": {
+            "$partner": [
+              [
+                "highFive",
+                "$self"
+              ]
+            ]
+          }
+        },
+        "vSign"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": "human",
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands",
+        "partner"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "ee0bc57c6c66469e344abffd42c8b7ddebb5bbeb567c1f5f190b5e3215dda469"
+    },
+    {
+      "id": "ace_b10_cup_handoff",
+      "label": "cup handoff",
+      "family": "human",
+      "category": "teamwork",
+      "purpose": "Pass a held cup to a waiting partner",
+      "parameters": [],
+      "nativeParams": [
+        "partner"
+      ],
+      "steps": [
+        {
+          "step": [
+            "handOver",
+            "$partner"
+          ],
+          "with": {
+            "$partner": [
+              [
+                "take",
+                "$self"
+              ]
+            ]
+          }
+        },
+        "nod"
+      ],
+      "requirements": {
+        "items": {
+          "R": "cup"
+        },
+        "itemsHidden": false,
+        "partner": "human",
+        "partnerItems": {
+          "R": "cup"
+        },
+        "partnerHidden": true,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": "hidden",
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands",
+        "partner"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "35aad3985da433f0104f0df79d15dbf466b149584a7c8034b4f0b18fde8fd9eb"
+    },
+    {
+      "id": "ace_b10_pet_reassurance",
+      "label": "pet reassurance",
+      "family": "human",
+      "category": "teamwork",
+      "purpose": "Reassure an animal through synchronized gentle attention",
+      "parameters": [],
+      "nativeParams": [
+        "partner"
+      ],
+      "steps": [
+        {
+          "step": [
+            "stroke",
+            "$partner"
+          ],
+          "with": {
+            "$partner": [
+              [
+                "express",
+                "curious",
+                1.2
+              ]
+            ]
+          }
+        },
+        "relief"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": "dog",
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands",
+        "partner"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "e6a51a996f159ac27f4cac915ce0e1c6e7957190abbddf5dca5eacb34362da9b"
+    },
+    {
+      "id": "ace_b10_historical_deference",
+      "label": "historical deference",
+      "family": "human",
+      "category": "genre",
+      "purpose": "A ceremonial bow and restrained address",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "text",
+          "maxLength": 200,
+          "default": "I request permission to speak."
+        },
+        {
+          "name": "seconds",
+          "type": "seconds",
+          "min": 1,
+          "max": 6,
+          "default": 2
+        }
+      ],
+      "nativeParams": [
+        "text",
+        "seconds"
+      ],
+      "steps": [
+        "wai",
+        "bow",
+        [
+          "speak",
+          "$text",
+          "$seconds"
+        ]
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "ancient_plaza",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "4fa9c16e95e76d243d36ef6832224d5d51b12316c82717a8935b13da575e7e36"
+    },
+    {
+      "id": "ace_b10_council_orator",
+      "label": "council orator",
+      "family": "human",
+      "category": "genre",
+      "purpose": "Deliver a formal council argument",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "text",
+          "maxLength": 200,
+          "default": "Let us consider the common good."
+        },
+        {
+          "name": "seconds",
+          "type": "seconds",
+          "min": 1,
+          "max": 6,
+          "default": 2
+        }
+      ],
+      "nativeParams": [
+        "text",
+        "seconds"
+      ],
+      "steps": [
+        "introduce",
+        [
+          "explain",
+          "$text",
+          "$seconds"
+        ],
+        [
+          "point",
+          {
+            "x": 345,
+            "y": 180
+          }
+        ],
+        "bow"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "ancient_plaza",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "d64a9a01478c9c611f8782f6d48ea89cb004e3b4c35de088cb3ddc07dedefaf4"
+    },
+    {
+      "id": "ace_b10_fantasy_guard",
+      "label": "fantasy guard",
+      "family": "human",
+      "category": "genre",
+      "purpose": "Stand alert, challenge an approach and signal",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        "handsOnHips",
+        "stopSign",
+        "callOut",
+        "salute"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "ancient_plaza",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "3dd8aa2202f7522d84cbfabd8d485b43483d2fab970491d820eeebcb1aa2c73b"
+    },
+    {
+      "id": "ace_b10_quest_revelation",
+      "label": "quest revelation",
+      "family": "human",
+      "category": "genre",
+      "purpose": "Reveal a discovery with wonder",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        "lookAround",
+        [
+          "express",
+          "surprised",
+          1.2
+        ],
+        "present",
+        "cheer"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "ancient_plaza",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "dadcde05fcb99608d24451ce36d60b1f3dbb28cf403a57381f41c5070f647da4"
+    },
+    {
+      "id": "ace_b10_science_officer",
+      "label": "science officer",
+      "family": "human",
+      "category": "genre",
+      "purpose": "Inspect a display and report a result",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "text",
+          "maxLength": 200,
+          "default": "The scan is complete."
+        },
+        {
+          "name": "seconds",
+          "type": "seconds",
+          "min": 1,
+          "max": 6,
+          "default": 2
+        }
+      ],
+      "nativeParams": [
+        "text",
+        "seconds"
+      ],
+      "steps": [
+        [
+          "lookAt",
+          {
+            "x": 340,
+            "y": 145
+          }
+        ],
+        [
+          "point",
+          {
+            "x": 340,
+            "y": 145
+          }
+        ],
+        [
+          "speak",
+          "$text",
+          "$seconds"
+        ],
+        "salute",
+        [
+          "lookAt",
+          null
+        ]
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "ancient_plaza",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "d81eb1cde811fa9292854b211fc6a527fc19accd46391d97268c421114245530"
+    },
+    {
+      "id": "ace_b10_alarm_response",
+      "label": "alarm response",
+      "family": "human",
+      "category": "genre",
+      "purpose": "Notice an alarm, issue a warning, and move",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        "startle",
+        "callOut",
+        "stopSign",
+        [
+          "walk",
+          4,
+          45
+        ]
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 45,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "ancient_plaza",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "e232cf497de96cda9e3d4ba3f07064e28931ed23e8148bdef377ff02f1a9d59a"
+    },
+    {
+      "id": "ace_b10_ceremonial_procession",
+      "label": "ceremonial procession",
+      "family": "human",
+      "category": "genre",
+      "purpose": "Move in formation and acknowledge spectators",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        [
+          "march",
+          6
+        ],
+        "bow",
+        "wave"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "ancient_plaza",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "4f36d9027df401ba7a9e5f376050efd53e223a62a3658450971d3b2953f0dfe5"
+    },
+    {
+      "id": "ace_b10_diplomatic_conclusion",
+      "label": "diplomatic conclusion",
+      "family": "human",
+      "category": "genre",
+      "purpose": "Make a formal closing statement",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "text",
+          "maxLength": 200,
+          "default": "We have reached an understanding."
+        },
+        {
+          "name": "seconds",
+          "type": "seconds",
+          "min": 1,
+          "max": 6,
+          "default": 2
+        }
+      ],
+      "nativeParams": [
+        "text",
+        "seconds"
+      ],
+      "steps": [
+        "crossArms",
+        [
+          "speak",
+          "$text",
+          "$seconds"
+        ],
+        "wai",
+        "nod"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "ancient_plaza",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "6ffddb3ef029e7fca04d171f8eb6a1411473797046a2b65bad178c00b5dc9aed"
+    },
+    {
+      "id": "ace_b10_scent_investigation",
+      "label": "scent investigation",
+      "family": "dog",
+      "category": "pet_interaction",
+      "purpose": "Investigate a scent and signal discovery",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        "sniff",
+        [
+          "walk",
+          4,
+          36
+        ],
+        "bark",
+        [
+          "walk",
+          4,
+          -36
+        ]
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "5677ac6e95aece1cb05a01d4b3324f981145af92eeff7c72e7b29a8ac27d7c39"
+    },
+    {
+      "id": "ace_b10_trained_attention",
+      "label": "trained attention",
+      "family": "dog",
+      "category": "pet_interaction",
+      "purpose": "Attend a handler and offer a paw",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        "sitDown",
+        "tiltHead",
+        "givePaw",
+        "standUp"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "d74a9b4acbf8a89150af2710c886d40ddaa3f355576a163ed19753a384ae7267"
+    },
+    {
+      "id": "ace_b10_friendly_approach",
+      "label": "friendly approach",
+      "family": "dog",
+      "category": "pet_interaction",
+      "purpose": "Approach a friend and greet",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        [
+          "walk",
+          4,
+          35
+        ],
+        "wagTail",
+        "greet"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 35,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "748cddeaa8eedfc5a3423a8107ebfadf27733f17a1ea40d9c315c77194a4911e"
+    },
+    {
+      "id": "ace_b10_alert_to_calm",
+      "label": "alert to calm",
+      "family": "dog",
+      "category": "pet_interaction",
+      "purpose": "React to a noise and settle",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        "bark",
+        [
+          "express",
+          "curious",
+          1.2
+        ],
+        "pant",
+        [
+          "idle",
+          0.5
+        ]
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "673920af9ef2adeaeab59da7d235f777d0736bc35200a8262594eb7ac405237b"
+    },
+    {
+      "id": "ace_b10_play_invitation",
+      "label": "play invitation",
+      "family": "dog",
+      "category": "pet_interaction",
+      "purpose": "Invite play, jump and regain attention",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        "playBow",
+        "jump",
+        "tiltHead"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "5bab7e50519d2549ed949f774746764986001b9ebfdf5c93ff29770d3e7ee387"
+    },
+    {
+      "id": "ace_b10_tired_traveler",
+      "label": "tired traveler",
+      "family": "dog",
+      "category": "pet_interaction",
+      "purpose": "Rest after a short walk",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        [
+          "walk",
+          4,
+          35
+        ],
+        "pant",
+        "lieDown",
+        [
+          "idle",
+          0.6
+        ],
+        "standUp",
+        [
+          "walk",
+          4,
+          -35
+        ]
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "cbda0f87453a0eba2714a02f8bd4acb35e209dd3712220fb60db5cfac945ed42"
+    },
+    {
+      "id": "ace_b10_meal_then_attention",
+      "label": "meal then attention",
+      "family": "dog",
+      "category": "pet_interaction",
+      "purpose": "Finish a meal and respond to attention",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        [
+          "eat",
+          1.4
+        ],
+        "tiltHead",
+        "wagTail"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "c6d9ec5a8c1781cb022be79d7cd2ed69999e143fd13110e927135fb18c88ff32"
+    },
+    {
+      "id": "ace_b10_cautious_inspection",
+      "label": "cautious inspection",
+      "family": "cat",
+      "category": "pet_interaction",
+      "purpose": "Inspect an unfamiliar object and settle",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        "tiltHead",
+        "tailSwish",
+        "slowBlink"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "a46c9c0e5d75dcf0bc38f3b5921fff649a41abe09e45c369b9b41485112283ff"
+    },
+    {
+      "id": "ace_b10_curious_approach",
+      "label": "curious approach",
+      "family": "cat",
+      "category": "pet_interaction",
+      "purpose": "Approach an object and bat at it",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        [
+          "walk",
+          4,
+          30
+        ],
+        "batToy",
+        "tailSwish"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 30,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "03d688990f58f6f45ee536b32a5e23026b1778a44f846b9e8d007e6681dc1fc9"
+    },
+    {
+      "id": "ace_b10_groom_then_greet",
+      "label": "groom then greet",
+      "family": "cat",
+      "category": "pet_interaction",
+      "purpose": "Groom a paw then greet with a meow",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        "lickPaw",
+        "groomFace",
+        "meow"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "0a5bf80847f87db074f73d9ed2846fd849c9f5e337b1dac1f9055b84f992f43f"
+    },
+    {
+      "id": "ace_b10_defensive_to_relaxed",
+      "label": "defensive to relaxed",
+      "family": "cat",
+      "category": "pet_interaction",
+      "purpose": "React defensively then settle",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        "archBack",
+        "hiss",
+        "slowBlink"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "79d2e0e883430b7e560f39837a4ab319530abf28c022a1be4a6eb5192ac7873b"
+    },
+    {
+      "id": "ace_b10_nap_then_stretch",
+      "label": "nap then stretch",
+      "family": "cat",
+      "category": "pet_interaction",
+      "purpose": "Rest, rise and stretch",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        "lieDown",
+        [
+          "idle",
+          0.7
+        ],
+        "standUp",
+        "stretch"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "44fc93c593cd8641c9c9fb8102466498836c21561d592b976ebccde65947438c"
+    },
+    {
+      "id": "ace_b10_play_then_rest",
+      "label": "play then rest",
+      "family": "cat",
+      "category": "pet_interaction",
+      "purpose": "Pounce, play and settle on the floor",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        "pounce",
+        "batToy",
+        "lieDown",
+        [
+          "idle",
+          0.6
+        ],
+        "standUp"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "e3008ed4f9607d2957414daabf71d02c8b1d5b74d8ae4d99a9bf7340dbba2b3d"
+    },
+    {
+      "id": "ace_b10_attention_to_friend",
+      "label": "attention to friend",
+      "family": "cat",
+      "category": "pet_interaction",
+      "purpose": "Turn toward a friend and respond",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        [
+          "face",
+          "left"
+        ],
+        "meow",
+        "purr",
+        [
+          "face",
+          "right"
+        ]
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "342bfcee008db441993159848825b43e5e6da34d778dbbf1dd48fa0b8c6dce63"
+    },
+    {
+      "id": "ace_b10_forage_and_alert",
+      "label": "forage and alert",
+      "family": "rabbit",
+      "category": "pet_interaction",
+      "purpose": "Forage and react to a sound",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        "eatCarrot",
+        "periscope",
+        "noseTwitch"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "83ba502fffefb415c8cfd68cc998fc3c9c7058da5c77f1a634ea5835c077d635"
+    },
+    {
+      "id": "ace_b10_cautious_hops",
+      "label": "cautious hops",
+      "family": "rabbit",
+      "category": "pet_interaction",
+      "purpose": "Investigate with short hops and an alert stance",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        [
+          "hop",
+          2
+        ],
+        "tiltHead",
+        "periscope"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "71bc5d8255e6d3ab597e11d2aef04678034b751247a19f43409b166a14053266"
+    },
+    {
+      "id": "ace_b10_warning_then_calm",
+      "label": "warning then calm",
+      "family": "rabbit",
+      "category": "pet_interaction",
+      "purpose": "Signal a warning then relax",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        "thump",
+        [
+          "express",
+          "scared",
+          1.2
+        ],
+        "noseTwitch",
+        [
+          "idle",
+          0.6
+        ]
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "a8a9d9f7dbd64921d308841b13ef2df11eb22cf5ede46661ccdae3d62ca1313b"
+    },
+    {
+      "id": "ace_b10_happy_arrival",
+      "label": "happy arrival",
+      "family": "rabbit",
+      "category": "pet_interaction",
+      "purpose": "Arrive with a joyful leap and settle",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        [
+          "walk",
+          4,
+          32
+        ],
+        "binky",
+        "sitDown",
+        "standUp"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 32,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "9b98e545a66687f0e3a87c658cbb4cec9f3a7b544751d9d61c5dbe0d649ae16f"
+    },
+    {
+      "id": "ace_b10_quiet_rest",
+      "label": "quiet rest",
+      "family": "rabbit",
+      "category": "pet_interaction",
+      "purpose": "Settle and return to alert attention",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        "lieDown",
+        [
+          "idle",
+          0.8
+        ],
+        "standUp",
+        "periscope"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "e4e4d402f54d1f8904b54364fdee9fbd671271c867183551f8502ed742bd998e"
+    },
+    {
+      "id": "ace_b10_explore_return",
+      "label": "explore return",
+      "family": "rabbit",
+      "category": "pet_interaction",
+      "purpose": "Explore a short path and return",
+      "parameters": [],
+      "nativeParams": [],
+      "steps": [
+        [
+          "walk",
+          4,
+          32
+        ],
+        "noseTwitch",
+        [
+          "walk",
+          4,
+          -32
+        ],
+        "tiltHead"
+      ],
+      "requirements": {
+        "items": {},
+        "itemsHidden": false,
+        "partner": null,
+        "partnerItems": {},
+        "partnerHidden": false,
+        "marks": [
+          "safe_standing_mark"
+        ],
+        "minimumClearance": 90
+      },
+      "pre": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0
+      },
+      "post": {
+        "posture": "standing",
+        "visible": true,
+        "localX": 0,
+        "itemR": null,
+        "closedMouth": true
+      },
+      "duration": {
+        "kind": "measured_native",
+        "maxSeconds": 40,
+        "interrupt": "pause_resume_or_explicit_seek; replacement at boundary only"
+      },
+      "channels": [
+        "body",
+        "face",
+        "hands"
+      ],
+      "conflictPolicy": "exclusive rig ownership; sequential native actions; coordinated partner steps only",
+      "failure": "reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction",
+      "determinism": "native sampled timeline; fixed seed; explicit seek",
+      "sampleScene": "home",
+      "license": "MIT",
+      "provenance": "Original semantic choreography on existing tested native primitives",
+      "status": "candidate",
+      "digest": "c66df32afa541b275988f9b259917a241252e09c9ecbe65b4f2b7ea3c0d63029"
+    }
+  ]
+}
