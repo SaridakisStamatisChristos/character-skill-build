@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "sourceDigest": "4b1258a9445eabb1c8cd62b1d157cd9d053c30caebdfc04c2b32f5f9f7112c80",
+  "profiles": [
+    {
+      "id": "service_automaton",
+      "label": "Articulated service automaton",
+      "profileDigest": "31a790f8a1f69bd40982a1a275d46fd119fcc3e36d92dd180b15034c4e4bccd3",
+      "skeleton": "mechanical_alternating_support",
+      "locomotion": "alternating_support",
+      "limbs": {
+        "legs": 2,
+        "legSegments": 2,
+        "armSegments": 2
+      },
+      "jointLimits": {
+        "legFlex": [
+          0,
+          125
+        ],
+        "armFlex": [
+          0,
+          150
+        ]
+      },
+      "frame": {
+        "w": 400,
+        "h": 330,
+        "ground": 292
+      },
+      "actions": [
+        "idle",
+        "walk",
+        "turn",
+        "mood",
+        "signal",
+        "reach"
+      ],
+      "anchors": [
+        "gripper",
+        "head",
+        "ground",
+        "dock"
+      ],
+      "speech": false,
+      "license": "MIT",
+      "status": "candidate"
+    },
+    {
+      "id": "survey_rover",
+      "label": "Tracked survey rover",
+      "profileDigest": "5c19b3e49f87e49681d9d95fa16fd64eec13217464e252344422a57942f54743",
+      "skeleton": "mechanical_continuous_track",
+      "locomotion": "continuous_track",
+      "limbs": {
+        "tracks": 2,
+        "armSegments": 2
+      },
+      "jointLimits": {
+        "legFlex": [
+          0,
+          125
+        ],
+        "armFlex": [
+          0,
+          150
+        ]
+      },
+      "frame": {
+        "w": 400,
+        "h": 330,
+        "ground": 292
+      },
+      "actions": [
+        "idle",
+        "walk",
+        "turn",
+        "mood",
+        "signal",
+        "reach"
+      ],
+      "anchors": [
+        "gripper",
+        "head",
+        "ground",
+        "dock"
+      ],
+      "speech": false,
+      "license": "MIT",
+      "status": "candidate"
+    }
+  ],
+  "presets": [
+    {
+      "id": "ace_b82_atlas",
+      "name": "Atlas",
+      "profile": "service_automaton",
+      "palette": {
+        "shell": "#8499a8",
+        "trim": "#405566",
+        "light": "#e5b55d",
+        "ink": "#263b48"
+      },
+      "seed": 8201,
+      "schemaVersion": 1,
+      "profileDigest": "31a790f8a1f69bd40982a1a275d46fd119fcc3e36d92dd180b15034c4e4bccd3",
+      "provenance": {
+        "license": "MIT",
+        "author": "Aether Character Foundry",
+        "source": "Original trusted mechanical SVG rig"
+      }
+    },
+    {
+      "id": "ace_b82_beacon",
+      "name": "Beacon",
+      "profile": "survey_rover",
+      "palette": {
+        "shell": "#b49a65",
+        "trim": "#5a625b",
+        "light": "#70c6bd",
+        "ink": "#34443f"
+      },
+      "seed": 8202,
+      "schemaVersion": 1,
+      "profileDigest": "5c19b3e49f87e49681d9d95fa16fd64eec13217464e252344422a57942f54743",
+      "provenance": {
+        "license": "MIT",
+        "author": "Aether Character Foundry",
+        "source": "Original trusted mechanical SVG rig"
+      }
+    }
+  ]
+}
