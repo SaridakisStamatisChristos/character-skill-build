@@ -42,6 +42,24 @@ SETUP=r"""(() => {
    if(Math.abs(s.x-p.localX)>.25||Math.abs(s.mo-(p.visible?1:0))>.05||posture(s)>.08||Math.abs(s.mieng-baseline.mieng)>.08)throw Error(e.id+' postcondition '+JSON.stringify({x:s.x,mo:s.mo,posture:posture(s),mouth:s.mieng,restMouth:baseline.mieng,expected:p}));
    if(p.itemR&&Math.abs(s.itemR-(p.itemR==='hidden'?0:1))>.05)throw Error(e.id+' item postcondition '+s.itemR);
  }
+ function partnerAlignment(r){
+   if(!r.partner)return null;
+   const ctl=r.controller,id=ctl.id,turns=ctl.conversation?.turns||[];
+   if(turns.length<2||!turns.some(a=>turns.some(b=>a.rig!==b.rig&&Math.min(a.end,b.end)-Math.max(a.start,b.start)>.05)))throw Error(id+' missing synchronized partner activity');
+   if(!['ace_b10_two_way_handshake','ace_b10_shared_high_five','ace_b10_cup_handoff','ace_b10_pet_reassurance'].includes(id))return {overlap:true};
+   function hands(rig){return ['L','R'].map(k=>rig.el['coTay'+k]||rig.el['ban'+k]).filter(x=>x&&visible(x)).map(x=>x.getBoundingClientRect()).filter(x=>x.width>0&&x.height>0);}
+   const gap=(a,b)=>Math.hypot(Math.max(0,a.left-b.right,b.left-a.right),Math.max(0,a.top-b.bottom,b.top-a.bottom));
+   let minimum=Infinity;
+   // Actual screen-space hand/hand or hand/head gap over the first paired beat.
+   const last=Math.min(ctl.duration,Math.max(...turns.slice(0,2).map(t=>t.end)));
+   for(let i=0;i<=100;i++){
+     r.seek(last*i/100/ctl.duration);
+     const a=hands(r.main.rig),b=id==='ace_b10_pet_reassurance'?[r.partner.rig.el.dau.getBoundingClientRect()]:hands(r.partner.rig);
+     for(const x of a)for(const y of b)minimum=Math.min(minimum,gap(x,y));
+   }
+   if(!finite(minimum)||minimum>12)throw Error(id+' rendered partner contact gap '+minimum);
+   return {overlap:true,minimumGap:minimum};
+ }
  function act(id){
    const r=aceB10.acting(id),ctl=r.controller,e=ctl.definition,rigs=ctl.rigs,baseline={...r.main.rig.NGHI};
    let initial=null,previous=null,maxDelta=0;const samples=new Map(),frames=new Set();
@@ -64,6 +82,7 @@ SETUP=r"""(() => {
    }
    const permitted=e.steps.some(s=>Array.isArray(s)&&['enter','exit'].includes(s[0]))?400:100;
    if(maxDelta>permitted)throw Error(id+' excessive discontinuity '+maxDelta);
+   const alignment=partnerAlignment(r);
    r.seek(.4);let locked=false,midRelease=false;
    try{ACEB10.createActingController(VGCharacter,id,r.main.rig,{}, {partner:r.partner?.rig,clearance:350,items:e.requirements.items,partnerItems:e.requirements.partnerItems})}catch(x){locked=/ownership conflict/.test(String(x));}
    try{ctl.release()}catch(x){midRelease=/boundary/.test(String(x));}
@@ -71,7 +90,7 @@ SETUP=r"""(() => {
    const paused=signature(rigs);r.seek(.4);if(signature(rigs)!==paused)throw Error(id+' pause/reentry drift');
    r.seek(0);
    // Next actor creation releases at start and restores the original mark.
-   return {id,family:e.family,category:e.category,duration:ctl.duration,distinctSamples:frames.size,maxDelta,partner:!!r.partner,stepCount:e.steps.length};
+   return {id,family:e.family,category:e.category,duration:ctl.duration,distinctSamples:frames.size,maxDelta,partner:!!r.partner,alignment,stepCount:e.steps.length};
  }
  function rect(r){return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height};}
  function box(svg,b){const p=point(svg,b.x,b.y),q=point(svg,b.x+b.width,b.y+b.height);return {left:Math.min(p.x,q.x),right:Math.max(p.x,q.x),top:Math.min(p.y,q.y),bottom:Math.max(p.y,q.y)};}
@@ -127,7 +146,8 @@ SETUP=r"""(() => {
  }
  function negatives(){
    const r=aceB10.acting('ace_b10_sip_then_converse'),e=r.controller.definition;
-   r.seek(0);const rig=r.main.rig,other=VGCharacter.createCharacter(document.createElement('div'),{id:'default',config:null});
+   const host=document.createElement('div');Object.assign(host.style,{width:'400px',height:'470px',position:'absolute',left:'-10000px'});document.body.append(host);
+   r.seek(0);const rig=r.main.rig,other=VGCharacter.createCharacter(host,{id:'default',config:null});
    const tests=[
     ()=>ACEB10.createActingController(VGCharacter,'unknown',rig,{}, {clearance:350}),
     ()=>ACEB10.createActingController(VGCharacter,'ace_b10_sip_then_converse',other.rig,{}, {clearance:350,items:{R:'cup'}}),
@@ -136,7 +156,7 @@ SETUP=r"""(() => {
     ()=>r.seek(NaN),()=>r.seek(-1)
    ];
    let rejected=0;for(const f of tests){try{f()}catch(e){rejected++;}}
-   if(rejected!==tests.length)throw Error('adversarial boundary survived');
+   host.remove();if(rejected!==tests.length)throw Error('adversarial boundary survived');
    return rejected;
  }
  window.b10={act,flat,world,lips,negatives};return true;

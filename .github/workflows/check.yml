@@ -99,6 +99,20 @@ jobs:
             done < <(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
             if [[ "$b9" == true ]]; then scoped=true; fi
           fi
+          b10=false
+          if [[ "$HEAD_REF" == "campaign-b/B10-acting-camera" && "$BASE_SHA" == "5a7c0c2475cf27f00a33a6417db593b1b3ede9a3" ]] &&
+             git merge-base --is-ancestor "$BASE_SHA" "$HEAD_SHA"; then
+            b10=true
+            while IFS= read -r path; do
+              case "$path" in
+                foundry/b10-acting.mjs|foundry/b10-camera.mjs|foundry/b10-cli.mjs|foundry/collections/b10-acting.json|foundry/collections/b10-cameras.json|tools/action-catalog.json|tests/test_b10_acting.mjs|tools/check_b10.py|tools/b10_evidence.py|.github/workflows/check.yml|docs/campaign-b/B10-CONTRACT.md|docs/campaign-b/B10-ACTING-CAMERA.md|docs/campaign-b/STATE.md|foundry/README.md) ;;
+                *) b10=false ;;
+              esac
+            done < <(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
+            if [[ "$b10" == true ]]; then scoped=true; fi
+          fi
+          echo "b10=$b10" >> "$GITHUB_OUTPUT"
+          echo "B10 scope: $b10 (exact green B9 base and named file whitelist)"
           echo "b9=$b9" >> "$GITHUB_OUTPUT"
           echo "B9 scope: $b9 (exact green B8.4 base and named file whitelist)"
           echo "b84=$b84" >> "$GITHUB_OUTPUT"
@@ -334,6 +348,65 @@ jobs:
         with:
           name: ace-b9-environment-evidence
           path: ${{ runner.temp }}/ace-b9-evidence
+          if-no-files-found: warn
+      - name: B10 catalog, native registry and inherited numerical regression
+        id: b10_node
+        if: github.head_ref == 'campaign-b/B10-acting-camera'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ace-b10-evidence"
+          python tools/build.py --check
+          node --test tests/test_b7_people.mjs tests/test_b72_assets.mjs tests/test_b8_species.mjs tests/test_b82_mechanics.mjs tests/test_b9_environments.mjs tests/test_b10_acting.mjs | tee "$RUNNER_TEMP/ace-b10-evidence/node.log"
+          node foundry/b10-cli.mjs list > "$RUNNER_TEMP/ace-b10-evidence/catalog.json"
+      - name: B10 all composites, cinematography, subtitle and viseme qualification
+        id: b10_browser
+        if: ${{ !cancelled() && github.head_ref == 'campaign-b/B10-acting-camera' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          test -n "$CHROME_BIN"
+          mkdir -p "$RUNNER_TEMP/ace-b10-evidence"
+          python tools/check_b10.py --chrome "$CHROME_BIN" --out "$RUNNER_TEMP/ace-b10-evidence/acting"
+      - name: B10 inherited B9 environment/interaction browser regression
+        id: b10_b9
+        if: ${{ !cancelled() && github.head_ref == 'campaign-b/B10-acting-camera' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          test -n "$CHROME_BIN"
+          mkdir -p "$RUNNER_TEMP/ace-b10-evidence"
+          python tools/check_b9.py --chrome "$CHROME_BIN" --out "$RUNNER_TEMP/ace-b10-evidence/b9"
+      - name: B10 original action sweep and targeted native acting/camera scene regressions
+        id: b10_legacy
+        if: ${{ !cancelled() && github.head_ref == 'campaign-b/B10-acting-camera' }}
+        timeout-minutes: 30
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ace-b10-evidence"
+          python -m pip install --quiet Pillow
+          if ! command -v ffprobe >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          sh tools/check.sh --page --only interact,presenter,combo37,pairs38c,acting28,directed14,vertical_enter -j 2 | tee "$RUNNER_TEMP/ace-b10-evidence/legacy.log"
+          git diff --exit-code -- dist
+      - name: B10 exact candidate and requirement evidence closure
+        if: ${{ !cancelled() && github.head_ref == 'campaign-b/B10-acting-camera' }}
+        env:
+          ACE_HEAD: ${{ github.event.pull_request.head.sha }}
+          ACE_BASE: ${{ github.event.pull_request.base.sha }}
+          NODE_RESULT: ${{ steps.b10_node.outcome }}
+          BROWSER_RESULT: ${{ steps.b10_browser.outcome }}
+          LEGACY_RESULT: ${{ steps.b10_legacy.outcome }}
+          B9_RESULT: ${{ steps.b10_b9.outcome }}
+        run: python tools/b10_evidence.py --out "$RUNNER_TEMP/ace-b10-evidence" --candidate "$ACE_HEAD" --base "$ACE_BASE" --node "$NODE_RESULT" --browser "$BROWSER_RESULT" --legacy "$LEGACY_RESULT" --b9 "$B9_RESULT"
+      - name: Retain B10 revision evidence
+        if: always() && github.head_ref == 'campaign-b/B10-acting-camera'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ace-b10-acting-camera-evidence
+          path: ${{ runner.temp }}/ace-b10-evidence
           if-no-files-found: warn
       - name: ACE local browser smoke
         if: startsWith(github.head_ref, 'campaign-b/B06-')
