@@ -32,46 +32,46 @@
 
 /* ───────────────────────────────────────────────────── mảnh đồ dùng chung */
 // Hai dải tối ôm mép áo, sinh từ chính các điểm của đường bao (thụt vào 5).
-const suonTu = (diem) => ['L', 'R'].map((b) => { const g = b === 'L' ? -1 : 1;
-  const ngoai = diem.map(([x, y]) => `${g * x} ${y}`), trong = diem.map(([x, y]) => `${g * (x - 5)} ${y}`).reverse();
-  return `M ${ngoai.join(' L ')} L ${trong.join(' L ')} Z`; }).join(' ');
-// Hai miếng vải vai che phần cổ loe ra — cổ áo nào cũng cần.
+const suonTu = (points) => ['L', 'R'].map((b) => { const g = b === 'L' ? -1 : 1;
+  const outer = points.map(([x, y]) => `${g * x} ${y}`), inner = points.map(([x, y]) => `${g * (x - 5)} ${y}`).reverse();
+  return `M ${outer.join(' L ')} L ${inner.join(' L ')} Z`; }).join(' ');
+// Two shoulder panels cover the flared neckline.
 const vaiCo = (m) => `
         <path d="M -28.5 -96 Q -22 -102.5 -12.2 -103.5 L -8.5 -96 Z" fill="${m.ao}"/>
         <path d="M 28.5 -96 Q 22 -102.5 12.2 -103.5 L 8.5 -96 Z" fill="${m.ao}"/>`;
-// Giày kín mũi (dép mổ, giày tây, giày thể thao) — khác đôi giày bệt hở mu của bác sĩ thú y.
-const giayKin = (soc) => (p, ben, m, ong) => `
-          <g id="${p}-ban${ben}">
-            <path d="M -12 ${ong - 6} h 24 v 11 q 0 7 -7 7 h -10 q -7 0 -7 -7 z" fill="${m.giay}"/>
-            ${soc ? `<path d="M -12 ${ong + 1} h 24" stroke="${soc}" stroke-width="2.2"/>` : ''}
+// Closed-toe shoes: scrubs clogs, formal shoes, and sneakers.
+const giayKin = (stripe) => (p, side, m, shinY) => `
+          <g id="${p}-ban${side}">
+            <path d="M -12 ${shinY - 6} h 24 v 11 q 0 7 -7 7 h -10 q -7 0 -7 -7 z" fill="${m.giay}"/>
+            ${stripe ? `<path d="M -12 ${shinY + 1} h 24" stroke="${stripe}" stroke-width="2.2"/>` : ''}
           </g>`;
-// Thẻ tên: thẻ trắng, dải màu trên đầu, chấm ảnh và hai dòng chữ.
-const theTen = (x, y, mauDai, vien) => `
-        <rect x="${x}" y="${y}" width="13" height="16" rx="1.6" fill="#fdfdfd" stroke="${vien}" stroke-width="1"/>
-        <rect x="${x}" y="${y}" width="13" height="4.4" rx="1.6" fill="${mauDai}"/>
+// Name badge: white card, colored header, portrait dot and two text lines.
+const theTen = (x, y, bandColor, outlineColor) => `
+        <rect x="${x}" y="${y}" width="13" height="16" rx="1.6" fill="#fdfdfd" stroke="${outlineColor}" stroke-width="1"/>
+        <rect x="${x}" y="${y}" width="13" height="4.4" rx="1.6" fill="${bandColor}"/>
         <circle cx="${x + 4}" cy="${y + 9}" r="2.1" fill="#c8ced6"/>
         <path d="M ${x + 7.4} ${y + 8} h 3.6 M ${x + 7.4} ${y + 10.6} h 2.6 M ${x + 2.4} ${y + 13.4} h 8.4" stroke="#aab2bd" stroke-width="0.9" stroke-linecap="round"/>`;
-// Dấu chân thú, tâm (x, y), cỡ k.
-const dauChan = (x, y, k, xoay = 0) => `<g transform="translate(${x} ${y}) rotate(${xoay}) scale(${k})">
+// Paw print centered at (x, y), scaled by k.
+const dauChan = (x, y, k, rotation = 0) => `<g transform="translate(${x} ${y}) rotate(${rotation}) scale(${k})">
           <ellipse cx="0" cy="1.6" rx="3.2" ry="2.6"/><circle cx="-3.6" cy="-2" r="1.3"/><circle cx="-1.2" cy="-3.7" r="1.3"/><circle cx="1.2" cy="-3.7" r="1.3"/><circle cx="3.6" cy="-2" r="1.3"/></g>`;
-// Ống nghe vắt cổ: hai ống đổ xuống hai bên ngực, loa bên trái, chạc tai nghe bên phải.
-const ongNgheVatCo = (ong, vien) => `
+// Neck stethoscope: chestpiece on the left, earpieces on the right.
+const ongNgheVatCo = (tubeColor, outlineColor) => `
         <g fill="none" stroke-linecap="round">
           ${['M -13.5 -103 Q -29 -90 -21.500 -63', 'M 13.5 -103 Q 29 -90 21.500 -66']
-            .map((d) => `<path d="${d}" stroke="${vien}" stroke-width="5"/><path d="${d}" stroke="${ong}" stroke-width="3"/>`).join('')}
+            .map((d) => `<path d="${d}" stroke="${outlineColor}" stroke-width="5"/><path d="${d}" stroke="${tubeColor}" stroke-width="3"/>`).join('')}
           <path d="M 21.500 -66 q -3.200 4 -2.600 9 M 21.500 -66 q 3.200 4 2.600 9" stroke="#b9c0c9" stroke-width="2.2"/>
-          <circle cx="18.900" cy="-56.500" r="1.7" fill="#e6eaef" stroke="${vien}" stroke-width="0.8"/>
-          <circle cx="24.100" cy="-56.500" r="1.7" fill="#e6eaef" stroke="${vien}" stroke-width="0.8"/>
-          <circle cx="-21.500" cy="-59" r="5.4" fill="#c3c9d1" stroke="${vien}" stroke-width="1.5"/>
+          <circle cx="18.900" cy="-56.500" r="1.7" fill="#e6eaef" stroke="${outlineColor}" stroke-width="0.8"/>
+          <circle cx="24.100" cy="-56.500" r="1.7" fill="#e6eaef" stroke="${outlineColor}" stroke-width="0.8"/>
+          <circle cx="-21.500" cy="-59" r="5.4" fill="#c3c9d1" stroke="${outlineColor}" stroke-width="1.5"/>
           <circle cx="-21.500" cy="-59" r="2.9" fill="#eef0f4" stroke="#8d949f" stroke-width="1.2"/>
         </g>`;
 
 /* ──────────────────────────────────────────────── A. đồ mổ của bác sĩ nam */
 // Áo hộp, thẳng từ nách xuống gấu — đồ mổ không chiết eo.
-const AO_MO = 'M -31 20 Q 0 26 31 20 L 29 -40 Q 29.5 -70 35 -88 Q 30 -97 20 -101 Q 10 -105 0 -105'
+const SCRUBS_OUTLINE = 'M -31 20 Q 0 26 31 20 L 29 -40 Q 29.5 -70 35 -88 Q 30 -97 20 -101 Q 10 -105 0 -105'
             + ' Q -10 -105 -20 -101 Q -30 -97 -35 -88 Q -29.5 -70 -29 -40 Z';
-const DO_MO = {
-  ao: () => AO_MO,
+const SCRUBS_OUTFIT = {
+  ao: () => SCRUBS_OUTLINE,
   suon: suonTu([[35, -88], [29.5, -70], [29, -40], [31, 20]]),
   damSuon: 0.3,
   // Cổ chữ V hở da, viền bằng một dải vải đậm; khẩu trang kéo xuống nằm vắt
@@ -99,10 +99,10 @@ const DO_MO = {
 
 /* ─────────────────────────────────────────── B. áo in dấu chân của điều dưỡng */
 // Áo dáng suông hơi xoè, gấu bo tròn.
-const AO_DD = 'M -32 18 Q 0 28 32 18 Q 29 -10 26 -42 Q 27 -70 35 -88 Q 30 -97 20 -101 Q 10 -105 0 -105'
+const PAW_TUNIC_OUTLINE = 'M -32 18 Q 0 28 32 18 Q 29 -10 26 -42 Q 27 -70 35 -88 Q 30 -97 20 -101 Q 10 -105 0 -105'
             + ' Q -10 -105 -20 -101 Q -30 -97 -35 -88 Q -27 -70 -26 -42 Q -29 -10 -32 18 Z';
-const DO_DD = {
-  ao: () => AO_DD,
+const PAW_TUNIC_OUTFIT = {
+  ao: () => PAW_TUNIC_OUTLINE,
   suon: suonTu([[35, -88], [27, -70], [26, -42], [29, -10], [32, 18]]),
   damSuon: 0.28,
   // Cổ tròn, viền trắng.
@@ -111,7 +111,7 @@ const DO_DD = {
         <path d="M -13.6 -102.500 Q 0 -83 13.6 -102.500" stroke="#ffffff" stroke-width="2.8" fill="none" stroke-linecap="round"/>`,
   phuKien: (p, m) => `
       <g id="${p}-phuKien">
-        <clipPath id="${p}-aoCat"><path d="${AO_DD}"/></clipPath>
+        <clipPath id="${p}-aoCat"><path d="${PAW_TUNIC_OUTLINE}"/></clipPath>
         <g clip-path="url(#${p}-aoCat)" fill="#ffffff" opacity=".5">
           ${[[-17, -72, 0.95, -12], [3, -62, 0.8, 10], [-8, -44, 0.9, 16], [19, -40, 0.85, -8], [-21, -24, 0.8, 8],
              [6, -22, 0.9, -14], [24, -12, 0.8, 12], [-28, -50, 0.75, 20], [-2, 16, 0.85, 6], [29, -66, 0.7, -18]]
@@ -135,15 +135,15 @@ const DO_DD = {
 /* ───────────────────────────────────── C. áo blouse của bác sĩ đeo kính */
 // Áo blouse dài quá hông (gấu ở y +38), hơi xoè. Thân áo vẽ SAU chân nên vạt
 // áo phủ lên đùi; bước đi thì đùi lùa dưới vạt.
-const AO_BL = 'M -34 38 Q 0 42 34 38 Q 31 0 27 -42 Q 28 -70 35 -88 Q 30 -97 20 -101 Q 10 -105 0 -105'
+const COAT_OUTLINE = 'M -34 38 Q 0 42 34 38 Q 31 0 27 -42 Q 28 -70 35 -88 Q 30 -97 20 -101 Q 10 -105 0 -105'
             + ' Q -10 -105 -20 -101 Q -30 -97 -35 -88 Q -28 -70 -27 -42 Q -31 0 -34 38 Z';
 // Bộ áo khoác dùng hai màu mà không phải nhân vật gốc nào cũng khai (`aoTrong`, `ongNghe`).
 // Thiếu thì lấy màu dự phòng, không để `undefined` lọt vào SVG — trải bộ áo này lên một
 // nhân vật mặc đồ mổ là chuyện thường, và hình hỏng vì thiếu một màu thì rất khó đoán.
 const innerShirtColor = (m) => m.aoTrong || m.aoToi;
 const stethoscopeColor = (m) => m.ongNghe || m.phuKien;
-const DO_BL = {
-  ao: () => AO_BL,
+const COAT_OUTFIT = {
+  ao: () => COAT_OUTLINE,
   suon: suonTu([[35, -88], [28, -70], [27, -42], [31, 0], [34, 38]]),
   damSuon: 0.6,
   // Áo trong màu `mau.aoTrong` lộ ra giữa hai ve; ve là hai nét bẻ có khấc.
@@ -178,15 +178,15 @@ const DO_BL = {
  */
 // Áo khoác KHÔNG ống nghe: cùng bộ áo, bỏ ống nghe khỏi cả hai lớp (thân áo và vắt vai).
 const STETHOSCOPE_MARK = '<!--stethoscope-->';
-const DO_BL_PLAIN = {
-  ...DO_BL,
-  phuKien: (p, m) => DO_BL.phuKien(p, m).split(STETHOSCOPE_MARK)[0] + '\n      </g>',
+const PLAIN_COAT_OUTFIT = {
+  ...COAT_OUTFIT,
+  phuKien: (p, m) => COAT_OUTFIT.phuKien(p, m).split(STETHOSCOPE_MARK)[0] + '\n      </g>',
   phuKienTren: () => '',
 };
 
 // ── ĐỒ THƯỜNG NGÀY (không phải đồ y tế): dùng lại dáng thân của đồ mổ, bỏ hết túi và thẻ tên.
 // Không mang theo `mauSoSau` của đồ mổ (màu mũ): đồ thường không quyết định màu sau đầu.
-const { mauSoSau: _capColor, ...PLAIN_BASE } = DO_MO;
+const { mauSoSau: _capColor, ...PLAIN_BASE } = SCRUBS_OUTFIT;
 // Áo thun: cổ tròn có bo, tay ngắn, trơn.
 const OUTFIT_TEE = {
   ...PLAIN_BASE,
@@ -219,11 +219,11 @@ const OUTFIT_SHIRT = {
 // `skirt` không khai thì theo màu áo nên ra một chiếc váy liền một màu).
 // Thân áo dừng ở EO (gấu y +3) chứ không xuống hông: chân váy vẽ dưới thân áo, nên gấu áo dài
 // sẽ in một khung chữ nhật lên chân váy như cái túi. Dừng ở eo thì mép ấy thành đường eo.
-const AO_DRESS = 'M -29 3 Q 0 8 29 3 L 29 -40 Q 29.5 -70 35 -88 Q 30 -97 20 -101 Q 10 -105 0 -105'
+const DRESS_OUTLINE = 'M -29 3 Q 0 8 29 3 L 29 -40 Q 29.5 -70 35 -88 Q 30 -97 20 -101 Q 10 -105 0 -105'
                + ' Q -10 -105 -20 -101 Q -30 -97 -35 -88 Q -29.5 -70 -29 -40 Z';
 const OUTFIT_DRESS = {
   ...OUTFIT_TEE,
-  ao: () => AO_DRESS,
+  ao: () => DRESS_OUTLINE,
   suon: suonTu([[35, -88], [29.5, -70], [29, -40], [29, 3]]),
   skirt: { kind: 'skirt', length: 1.05, flare: 9 },
   daiTayAo: 0.75, rongTayAo: 1.3,
@@ -248,14 +248,14 @@ const OUTFIT_HOODIE = {
   phuKienTren: () => '',
 };
 // Vest (áo khoác âu): dài quá hông một chút, ve áo, sơ mi và cà vạt, hai cúc, túi ngực.
-const AO_SUIT = 'M -32 27 Q 0 32 32 27 Q 30 0 27 -42 Q 28 -70 35 -88 Q 30 -97 20 -101 Q 10 -105 0 -105'
+const SUIT_OUTLINE = 'M -32 27 Q 0 32 32 27 Q 30 0 27 -42 Q 28 -70 35 -88 Q 30 -97 20 -101 Q 10 -105 0 -105'
               + ' Q -10 -105 -20 -101 Q -30 -97 -35 -88 Q -28 -70 -27 -42 Q -30 0 -32 27 Z';
 const OUTFIT_SUIT = {
-  ...DO_BL,
-  ao: () => AO_SUIT,
+  ...COAT_OUTFIT,
+  ao: () => SUIT_OUTLINE,
   suon: suonTu([[35, -88], [28, -70], [27, -42], [30, 0], [32, 27]]),
   damSuon: 0.45,
-  coAo: (p, m) => `${DO_BL.coAo(p, m)}
+  coAo: (p, m) => `${COAT_OUTFIT.coAo(p, m)}
         <path d="M -3 -99 H 3 L 4.500 -92 L 0 -72 L -4.500 -92 Z" fill="${m.caVat || m.phuKien || m.aoToi}" stroke="${m.vienNet}" stroke-width="0.800" stroke-linejoin="round"/>
         <path d="M -3.500 -103 H 3.500 L 3 -98 H -3 Z" fill="${m.caVat || m.phuKien || m.aoToi}" stroke="${m.vienNet}" stroke-width="0.800" stroke-linejoin="round"/>`,
   phuKien: (p, m) => `
@@ -269,21 +269,21 @@ const OUTFIT_SUIT = {
   phuKienTren: () => '',
 };
 export const KIT = {
-  boDo: { doMo: DO_MO, aoDauChan: DO_DD, aoBlouse: DO_BL, plainCoat: DO_BL_PLAIN, tee: OUTFIT_TEE, shirt: OUTFIT_SHIRT,
+  boDo: { doMo: SCRUBS_OUTFIT, aoDauChan: PAW_TUNIC_OUTFIT, aoBlouse: COAT_OUTFIT, plainCoat: PLAIN_COAT_OUTFIT, tee: OUTFIT_TEE, shirt: OUTFIT_SHIRT,
           dress: OUTFIT_DRESS, hoodie: OUTFIT_HOODIE, suit: OUTFIT_SUIT },
-  AO: { doMo: AO_MO, aoDauChan: AO_DD, aoBlouse: AO_BL },
+  AO: { doMo: SCRUBS_OUTLINE, aoDauChan: PAW_TUNIC_OUTLINE, aoBlouse: COAT_OUTLINE },
   suonTu, vaiCo, giayKin, theTen, dauChan, ongNgheVatCo,
 };
 
 /** Trả về bảng nhân vật mới, dựng từ một nhân vật gốc (mặc định: bác sĩ thú y). */
-export function dungDau(goc) {
-  const m0 = goc.mau;
+export function dungDau(baseDefinition) {
+  const baseColors = baseDefinition.mau;
 
   // ─────────────────────────────────────────────── A. Bác sĩ nam, tóc ngắn
   // Sọ vuông hơn, cằm rộng, mắt nhỏ lại (rx 9.5 so với 11.5 của bản gốc),
   // không mi giả. Đầu nhỏ hơn một nấc (1.38 so với 1.45) cho bớt trẻ con.
   const surgeon = {
-    ...goc, ...DO_MO,
+    ...baseDefinition, ...SCRUBS_OUTFIT,
     ten: 'Bác sĩ nam — đồ mổ',
     // Cao và vững hơn ba nhân vật nữ: đầu nhỏ nhất, chân dài, tay và chân dày hơn.
     coDau: 1.3, dauLech: 10, coThan: 0.97, coChan: 0.76,
@@ -295,7 +295,7 @@ export function dungDau(goc) {
     khuon: { rong: 50, cao: 54, cam: 52, yRong: -8, tranVuong: 0.08, hamVuong: 0.08, rongTran: 1.09, rongCam: 1.07 },
     matX: 20, matY: 3, mayY: -15, maX: 32, maY: 26, miengY: 29,
     moiRong: 1.3, taiX: 51, maRong: 8, miengRong: 1.35, tocLech: 4, netLech: 13,
-    mau: { ...m0, da: '#eabf9c', daToi: '#cf9b78', toc: '#241f1b', tocSang: '#4b4139',
+    mau: { ...baseColors, da: '#eabf9c', daToi: '#cf9b78', toc: '#241f1b', tocSang: '#4b4139',
            ma: '#e0968a', mat: '#33210f',
            ao: '#2f9e8f', aoToi: '#237a6e', quan: '#2f9e8f', giay: '#f1f3f5', phuKien: '#1f5f8f', vienNet: '#12403a',
            mu: '#237a6e', muSang: '#4fb8a9' },
@@ -336,7 +336,7 @@ export function dungDau(goc) {
   // Đuôi cố ý dừng ở x ≥ −78: xa hơn nữa là đè lên cánh tay trái, vì tay trái
   // vẽ TRƯỚC nhóm `tren` (nằm trong `sau`) nên tóc sẽ phủ lên tay.
   const nurse = {
-    ...goc, ...DO_DD,
+    ...baseDefinition, ...PAW_TUNIC_OUTFIT,
     ten: 'Điều dưỡng — áo dấu chân',
     // Trẻ và tròn trịa nhất: đầu to nhất trong bốn người, tay chân mềm, mày cong.
     coDau: 1.42, dauLech: 9, coThan: 0.92, coChan: 0.68,
@@ -348,7 +348,7 @@ export function dungDau(goc) {
     khuon: { rong: 48, cao: 56, cam: 57, yRong: -10, tranVuong: 0.06, hamVuong: -0.04, rongTran: 1.09, rongCam: 1.07 },
     matX: 20, matY: 2, mayY: -18, maX: 31, maY: 24, miengY: 30,
     moiRong: 1.2, taiX: 49, maRong: 11, miengRong: 1.4, tocLech: 5, netLech: 13,
-    mau: { ...m0, toc: '#4d3122', tocSang: '#8a5c3a', ma: '#f3a2a2', mat: '#4a2e18',
+    mau: { ...baseColors, toc: '#4d3122', tocSang: '#8a5c3a', ma: '#f3a2a2', mat: '#4a2e18',
            ao: '#ef9db0', aoToi: '#d97f95', quan: '#3d5a80', giay: '#f5f5f5', phuKien: '#d9506e', vienNet: '#7a3346' },
     toc: (p, m) => `
               <g id="${p}-tocSau" fill="${m.toc}">
@@ -376,7 +376,7 @@ export function dungDau(goc) {
   // là búi hiện ra ngay dưới cằm — trông hệt bộ râu quai nón. Mọi mảng trong
   // `tocSau` phải nằm về phía GÁY (x âm, xa trục), vì nó chỉ tồn tại ở góc xoay.
   const doctor = {
-    ...goc, ...DO_BL,
+    ...baseDefinition, ...COAT_OUTFIT,
     ten: 'Bác sĩ đeo kính — áo blouse',
     // Thanh và nghiêm hơn: chân dài, mày ngang hơi xếch, tay đan cao trước bụng.
     coDau: 1.38, dauLech: 9, coThan: 0.94, coChan: 0.7,
@@ -387,7 +387,7 @@ export function dungDau(goc) {
     khuon: { rong: 49, cao: 55, cam: 55, yRong: -8, tranVuong: 0.08, hamVuong: 0.02, rongTran: 1.08, rongCam: 1.07 },
     matX: 20, matY: 2, mayY: -19, maX: 32, maY: 25, miengY: 30,
     moiRong: 1.2, taiX: 50, maRong: 9, miengRong: 1.4, tocLech: 5, netLech: 13,
-    mau: { ...m0, da: '#f2cdb0', daToi: '#d8a888', toc: '#33261e', tocSang: '#6b5140',
+    mau: { ...baseColors, da: '#f2cdb0', daToi: '#d8a888', toc: '#33261e', tocSang: '#6b5140',
            ma: '#eda6a0', mat: '#2e1f14',
            ao: '#f6f7f9', aoToi: '#c9d0d9', quan: '#2b3f63', giay: '#22262e', phuKien: '#2b3f63', vienNet: '#5b6470',
            aoTrong: '#3f6ea8', ongNghe: '#8d3f4a' },
@@ -416,10 +416,10 @@ export function dungDau(goc) {
 }
 
 /** Đăng ký cả ba vào RigSVG.NHAN_VAT; trả về danh sách khoá. */
-export function dangKyDau(RigSVG, gocTen = 'vet') {
-  const goc = RigSVG.NHAN_VAT[gocTen];
-  if (!goc) throw new Error(`[characters] không có nhân vật gốc "${gocTen}"`);
-  const ds = dungDau(goc);
-  for (const [k, v] of Object.entries(ds)) RigSVG.dangKy(k, v);
-  return Object.keys(ds);
+export function dangKyDau(RigSVG, baseId = 'vet') {
+  const baseDefinition = RigSVG.NHAN_VAT[baseId];
+  if (!baseDefinition) throw new Error(`[characters] không có nhân vật gốc "${baseId}"`);
+  const definitions = dungDau(baseDefinition);
+  for (const [k, v] of Object.entries(definitions)) RigSVG.dangKy(k, v);
+  return Object.keys(definitions);
 }
