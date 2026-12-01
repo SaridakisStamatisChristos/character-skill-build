@@ -1,0 +1,19 @@
+{
+  "base": "4a9b5307bf137b3e58449989306e7a160c73b441",
+  "scope": "B4 initial build-tool slice",
+  "localPython": {
+    "tests": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "fixture": "synthetic temporary repository",
+    "runtimeSeconds": 6.332
+  },
+  "expectedGitBlobs": {
+    "tools/build.py": "b5fec0bd1ce26f3c021d34ef39171397b021d5c0",
+    "tests/test_campaign_b_build.py": "89f5fc9f61e15713eeea6f9b05fb55006b8b114e"
+  },
+  "actualRepositoryBuild": "pending",
+  "windows": "pending",
+  "hostedCI": "not requested"
+}
