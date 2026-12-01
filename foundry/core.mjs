@@ -250,7 +250,7 @@ export function createRuntimeAdapter(foundry,runtime){
       const body=kit.bodies[m.bodyPreset],outfit=kit.outfits[w.outfitId],hair=kit.hair[m.hairPreset];
       if(!body||!outfit||typeof hair!=="function")throw new Error("trusted template unavailable");
       const def={...base,...outfit,...body,...m.proportions,...m.features,name:d.displayName,hair:hair(),faceShape:{...base.faceShape,...m.faceShape},brows:{...base.brows,...m.brows},colors:{...base.colors,...outfit.colors,...m.colors,...w.colors},restPose:{...base.restPose,...d.acting.defaultPose}};
-      if(w.shoes==="closed")def.shoes=kit.closedShoes;
+      if(w.shoes==="closed")def.shoes=kit.closedShoes();
       if(m.hairPreset==="bald")def.backHair="none";
       if(m.faceDetail==="roundGlasses"||m.faceDetail==="wrinkles")def.faceExtras=(p,c)=>kit.parts[m.faceDetail](c);
       else if(m.faceDetail==="shortBeard"||m.faceDetail==="moustache")def.beard=(p,c)=>kit.parts[m.faceDetail](c);
