@@ -51,6 +51,20 @@ jobs:
             done < <(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
             if [[ "$pilot" == true ]]; then scoped=true; fi
           fi
+          visual=false
+          if [[ "$HEAD_REF" == "campaign-b/B07-02-visual-assets" && "$BASE_SHA" == "25eb0ac294b0934c787962ad96251032700f9ca9" ]] &&
+             git merge-base --is-ancestor "$BASE_SHA" "$HEAD_SHA"; then
+            visual=true
+            while IFS= read -r path; do
+              case "$path" in
+                foundry/b72-assets.mjs|foundry/b72-cli.mjs|foundry/collections/b72-catalog.json|foundry/collections/b72-pilots.json|tests/test_b72_assets.mjs|tools/check_b72_assets.py|.github/workflows/check.yml|docs/campaign-b/B072-VISUAL-ASSETS.md|docs/campaign-b/STATE.md|foundry/README.md) ;;
+                *) visual=false ;;
+              esac
+            done < <(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
+            if [[ "$visual" == true ]]; then scoped=true; fi
+          fi
+          echo "visual=$visual" >> "$GITHUB_OUTPUT"
+          echo "B7.2 visual scope: $visual (exact green B7.1 base and named file whitelist)"
           echo "pilot=$pilot" >> "$GITHUB_OUTPUT"
           echo "scoped=$scoped" >> "$GITHUB_OUTPUT"
           echo "B7 pilot scope: $pilot (exact B6 base; explicit changed-file whitelist)"
@@ -96,12 +110,12 @@ jobs:
         if: steps.repair.outputs.scoped == 'true'
         run: node --test tests/test_foundry.mjs
       - name: B7 original people catalog and runtime registration
-        if: startsWith(github.head_ref, 'campaign-b/B07-')
+        if: github.head_ref == 'campaign-b/B07-original-people'
         run: |
           python tools/build.py --check
           node --test tests/test_b7_people.mjs
       - name: B7 real-browser pilot actor sheets and costume-motion checks
-        if: startsWith(github.head_ref, 'campaign-b/B07-')
+        if: github.head_ref == 'campaign-b/B07-original-people'
         shell: bash
         run: |
           set -euo pipefail
@@ -111,11 +125,32 @@ jobs:
           python tools/check_foundry.py --chrome "$CHROME_BIN" --out "$RUNNER_TEMP/ace-b7-evidence/b6-regression"
           python tools/check_b7_people.py --chrome "$CHROME_BIN" --out "$RUNNER_TEMP/ace-b7-evidence/pilot"
       - name: Retain B7 pilot evidence
-        if: always() && startsWith(github.head_ref, 'campaign-b/B07-')
+        if: always() && github.head_ref == 'campaign-b/B07-original-people'
         uses: actions/upload-artifact@v4
         with:
           name: ace-b7-pilot-evidence
           path: ${{ runner.temp }}/ace-b7-evidence
+          if-no-files-found: warn
+      - name: B7.2 catalog, renderer contracts and inherited B7.1 tests
+        if: github.head_ref == 'campaign-b/B07-02-visual-assets'
+        run: |
+          python tools/build.py --check
+          node --test tests/test_b7_people.mjs tests/test_b72_assets.mjs
+      - name: B7.2 offline SVG renderer and compiled cast evidence
+        if: github.head_ref == 'campaign-b/B07-02-visual-assets'
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          test -n "$CHROME_BIN"
+          mkdir -p "$RUNNER_TEMP/ace-b72-evidence"
+          python tools/check_b72_assets.py --chrome "$CHROME_BIN" --out "$RUNNER_TEMP/ace-b72-evidence/atelier"
+      - name: Retain B7.2 visual evidence
+        if: always() && github.head_ref == 'campaign-b/B07-02-visual-assets'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ace-b72-visual-evidence
+          path: ${{ runner.temp }}/ace-b72-evidence
           if-no-files-found: warn
       - name: ACE local browser smoke
         if: startsWith(github.head_ref, 'campaign-b/B06-')

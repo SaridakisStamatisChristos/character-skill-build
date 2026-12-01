@@ -1,0 +1,226 @@
+[
+  {
+    "characterId": "ace_b7_amira",
+    "selection": {
+      "schemaVersion": 1,
+      "hair": {
+        "id": "swept_quiff",
+        "digest": "70d174e692185b84e6a00db2a02b1b97533c8dd77568fd3bc063c0a47cdce35d"
+      },
+      "clothing": {
+        "id": "field_jacket",
+        "digest": "3f2362e04a7c7a2d3556a472819d345740219a5c36485bfed409403e6e3413db"
+      },
+      "face": {
+        "id": "freckles",
+        "digest": "740278946119ca1ca86a799f5fcafabda3b7f0fc271ee077a6810c36b87377fd"
+      },
+      "accessories": [
+        {
+          "id": "navigator_frames",
+          "digest": "4c58dc9d99e3226a052b25c7e1f9a8a306e599698ef72d68fe65aa2db0bf00cf"
+        }
+      ],
+      "expression": {
+        "id": "skeptical",
+        "digest": "d77e8197ca7f4d0802478c064d368e9d83cd9ec1a2a4728e4e907470280f0a8f"
+      }
+    }
+  },
+  {
+    "characterId": "ace_b7_lina",
+    "selection": {
+      "schemaVersion": 1,
+      "hair": {
+        "id": "scalloped_crop",
+        "digest": "68de8570bc9ef4f662f9f14c79fbf721b662f8aba073d41438221d6cf666ee34"
+      },
+      "clothing": {
+        "id": "sailor_blouse",
+        "digest": "f0afeef162ebace09de1c3b781211aebf83042ae479e10ddc2944f7ed8e7b13d"
+      },
+      "face": {
+        "id": "cheek_scar",
+        "digest": "7d11911dca9e724332dc134204e8a70b8d4fe0c4ecc29c60b841d0cad83b3491"
+      },
+      "accessories": [
+        {
+          "id": "half_rim_frames",
+          "digest": "fb9d6a1dcbe4fd2fafa7c6c017663d56fecc34d1f7e6ebbc8adcf781ec9c21fe"
+        }
+      ],
+      "expression": {
+        "id": "delighted",
+        "digest": "a7747036448ae5070a8c0699fc05ac6071aa2df9b09ed602a0892b110d17092d"
+      }
+    }
+  },
+  {
+    "characterId": "ace_b7_milo",
+    "selection": {
+      "schemaVersion": 1,
+      "hair": {
+        "id": "angular_fringe",
+        "digest": "834022d3f5ed6fa722a562048fa46c781ecb06a6e39908d79db1aeebe693e6ff"
+      },
+      "clothing": {
+        "id": "wrap_tunic",
+        "digest": "c1fd41e908f83e01e84b4ad02617e393cbde7f14d85a4ba4f1dd2dc782a67139"
+      },
+      "face": {
+        "id": "dimples",
+        "digest": "ca007d60484ce58b9746a5008427682e2990c4dcb7f0ba1a84e4d1b0c9f7399c"
+      },
+      "accessories": [
+        {
+          "id": "pearl_studs",
+          "digest": "3de1bf2aa56881d4e37cc2dfc9ddaf676565317ca3287a83952a7b0d4134ea4b"
+        }
+      ],
+      "expression": {
+        "id": "focused",
+        "digest": "5574db6187679208720b54e4d30b9ac562e42a77d634861addac9a31d6039ef1"
+      }
+    }
+  },
+  {
+    "characterId": "ace_b7_nelly",
+    "selection": {
+      "schemaVersion": 1,
+      "hair": {
+        "id": "ribbon_bob",
+        "digest": "92d95299862f76366bf6a5698bfab884d0cda8ec5ba81ff63133b3cdc6f5fa2e"
+      },
+      "clothing": {
+        "id": "quilted_vest",
+        "digest": "b0824421bbe5be08083714e188cc4bf1346364cab64f6615587ab19e62e1c229"
+      },
+      "face": {
+        "id": "smile_lines",
+        "digest": "25aa03de8be6a0ff5c7f7fad779e90cf7a61d4c6fc746131e69af007826e3f95"
+      },
+      "accessories": [
+        {
+          "id": "crescent_hoops",
+          "digest": "0996c348dfa3b2d9c982d5821ec22de96bc1b0dc48357850fd655541ff02aed3"
+        }
+      ],
+      "expression": {
+        "id": "uneasy",
+        "digest": "1d33a82d524b02b8cecbb1be361d7d4470afc0c4f323ad4d5702231e9db0747d"
+      }
+    }
+  },
+  {
+    "characterId": "ace_b7_tavi",
+    "selection": {
+      "schemaVersion": 1,
+      "hair": {
+        "id": "braided_crown",
+        "digest": "c22b7effdd1ba96ab950c3c1397191b0c64bc1880402dbd199bab050f46482c0"
+      },
+      "clothing": {
+        "id": "workshop_overalls",
+        "digest": "efe38202ef48dc3853bd8680230debc852dbbc36441c5068b678495471fd41f0"
+      },
+      "face": {
+        "id": "freckles",
+        "digest": "740278946119ca1ca86a799f5fcafabda3b7f0fc271ee077a6810c36b87377fd"
+      },
+      "accessories": [
+        {
+          "id": "enamel_leaf",
+          "digest": "b353a9ef7dabb3df880440ed041b47bc44c5ba75468d90d6dd5f2fa38c1db2aa"
+        }
+      ],
+      "expression": {
+        "id": "resolute",
+        "digest": "8afd3bd070e085542450a4f5e57cad1ba2cec28e521f80796495c8707b225edd"
+      }
+    }
+  },
+  {
+    "characterId": "ace_b7_yasmin",
+    "selection": {
+      "schemaVersion": 1,
+      "hair": {
+        "id": "side_braid",
+        "digest": "0af126c463e8a344a9f1fef5e031186bd873c2da41b13b1c02970b35d4492cc2"
+      },
+      "clothing": {
+        "id": "festival_dress",
+        "digest": "c51b6e8211f21c5c78e32f094d81913a3160f9d1284e5d630fa2904dbccdd8a5"
+      },
+      "face": {
+        "id": "cheek_scar",
+        "digest": "7d11911dca9e724332dc134204e8a70b8d4fe0c4ecc29c60b841d0cad83b3491"
+      },
+      "accessories": [
+        {
+          "id": "compass_pin",
+          "digest": "6d9db6f5b9bda59b810eb51ea1131c0972ffa641496eb6f2992e4275837207ef"
+        }
+      ],
+      "expression": {
+        "id": "wistful",
+        "digest": "63c406c76f79e62551faff951b20debd9e073fa8f7cf4033236d5d3b8a6b5e6c"
+      }
+    }
+  },
+  {
+    "characterId": "ace_b7_amira",
+    "selection": {
+      "schemaVersion": 1,
+      "hair": {
+        "id": "wave_lob",
+        "digest": "1a7a8badcd4cd15afb7cce05eac917dee51ba8678067dc7288b1b47a59e606d5"
+      },
+      "clothing": {
+        "id": "knit_cardigan",
+        "digest": "caba4bd8fbce94b9e4318c428566ab732e7c3b65680e65b738aba715ef5a5388"
+      },
+      "face": {
+        "id": "dimples",
+        "digest": "ca007d60484ce58b9746a5008427682e2990c4dcb7f0ba1a84e4d1b0c9f7399c"
+      },
+      "accessories": [
+        {
+          "id": "woven_neckerchief",
+          "digest": "b610ad39a8fabf3804fa1f9dc9c4f70885ec9f7040bd89b286e849a1f7cf45d7"
+        }
+      ],
+      "expression": {
+        "id": "skeptical",
+        "digest": "d77e8197ca7f4d0802478c064d368e9d83cd9ec1a2a4728e4e907470280f0a8f"
+      }
+    }
+  },
+  {
+    "characterId": "ace_b7_lina",
+    "selection": {
+      "schemaVersion": 1,
+      "hair": {
+        "id": "double_coils",
+        "digest": "afc93e36957eaa25b1ff35c0fa8b3b7704c53480777e81da48e2a965958cca7b"
+      },
+      "clothing": {
+        "id": "courier_coat",
+        "digest": "43f8d8af36c6217dbd55a3c744c8722b1d3987cfb1b4c136344f238628723f3d"
+      },
+      "face": {
+        "id": "smile_lines",
+        "digest": "25aa03de8be6a0ff5c7f7fad779e90cf7a61d4c6fc746131e69af007826e3f95"
+      },
+      "accessories": [
+        {
+          "id": "utility_belt",
+          "digest": "0400fb952823974a9157e62680de7e7e5f41fc06e8f664c2eada1a56f3148618"
+        }
+      ],
+      "expression": {
+        "id": "delighted",
+        "digest": "a7747036448ae5070a8c0699fc05ac6071aa2df9b09ed602a0892b110d17092d"
+      }
+    }
+  }
+]
