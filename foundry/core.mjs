@@ -105,7 +105,7 @@ export function createFoundry(manifest) {
   const actionContracts={idle:{family:"rest",parameters:["seconds"],dependencies:[]},wave:{family:"gesture",parameters:["hand"],dependencies:[]},walk:{family:"locomotion",parameters:["steps","distance"],dependencies:[]},nod:{family:"gesture",parameters:[],dependencies:[]},express:{family:"expression",parameters:["expression","hold"],dependencies:[]},wagTail:{family:"gesture",parameters:[],dependencies:[]},tiltHead:{family:"gesture",parameters:[],dependencies:[]},hop:{family:"locomotion",parameters:[],dependencies:[]},meow:{family:"expression",parameters:[],dependencies:[]},purr:{family:"expression",parameters:[],dependencies:[]},sitDown:{family:"stance",parameters:[],dependencies:[]},standUp:{family:"stance",parameters:[],dependencies:[]}};
   const top=["schemaVersion","characterId","revision","displayName","family","species","baseRig","extends","provenance","seed","morphology","wardrobe","voice","acting","capabilities","assets","visualFingerprint"];
   const mandatory=top.filter(k=>!["extends","assets","visualFingerprint"].includes(k));
-  function migrate(input){const d=cleanData(input);object(d,"definition");if(d.schemaVersion===0){if(own(d,"characterId")||own(d,"revision"))fail("schemaVersion","ambiguous legacy identity");d.characterId=d.id;d.revision=d.version;delete d.id;delete d.version;d.schemaVersion=1}if(d.schemaVersion!==1)fail("schemaVersion","unsupported version");keys(d,top,"definition");required(d,["characterId","revision","displayName","provenance","seed"],"definition");id(d.characterId,"characterId");if(!d.characterId.startsWith("ace_"))fail("characterId","must use ace_ namespace");num(d.revision,1,2147483647,"revision",true);return d}
+  function migrate(input){const d=cleanData(input);object(d,"definition");if(d.schemaVersion===0){if(own(d,"characterId")||own(d,"revision"))fail("schemaVersion","ambiguous legacy identity");d.characterId=d.id;d.revision=d.version;delete d.id;delete d.version;d.schemaVersion=1}if(d.schemaVersion!==1)fail("schemaVersion","unsupported version");keys(d,top,"definition");required(d,["characterId","revision","displayName","provenance","seed"],"definition");id(d.characterId,"characterId");if(!d.characterId.startsWith("ace_")||d.characterId.length<5)fail("characterId","must use ace_ namespace");num(d.revision,1,2147483647,"revision",true);return d}
   function validateFull(raw){
     const d=cleanData(raw);keys(d,top,"definition");required(d,mandatory,"definition");
     label(d.displayName,"displayName",80);choose(d.family,["human","pet"],"family");
@@ -148,12 +148,13 @@ export function createFoundry(manifest) {
     const ranges=human?poseRanges:petPoseRanges;
     numberMap(acting.defaultPose,ranges,"acting.defaultPose");
     choose(acting.handedness,human?["left","right","ambidextrous"]:["none"],"acting.handedness");
-    id(acting.expression,"acting.expression");for(const tag of unique(acting.tags,"acting.tags",12))id(tag,"acting.tags");
+    id(acting.expression,"acting.expression");if(!human&&acting.expression!=="neutral")fail("acting.expression","pet Foundry v1 supports neutral expression metadata only");for(const tag of unique(acting.tags,"acting.tags",12))id(tag,"acting.tags");
     keys(acting.motionRanges,Object.keys(ranges),"acting.motionRanges");
     for(const [joint,range] of Object.entries(acting.motionRanges)){if(!Array.isArray(range)||range.length!==2)fail(joint,"range pair required");num(range[0],...ranges[joint],joint);num(range[1],...ranges[joint],joint);if(range[0]>range[1]||(own(acting.defaultPose,joint)&&(acting.defaultPose[joint]<range[0]||acting.defaultPose[joint]>range[1])))fail(joint,"invalid motion range or default pose")}
     const cap=d.capabilities;keys(cap,["skeleton","actions","slots"],"capabilities");required(cap,["skeleton","actions","slots"],"capabilities");
     choose(cap.skeleton,human?["biped"]:["quadruped"],"capabilities.skeleton");
-    for(const a of unique(cap.actions,"capabilities.actions",100)){if(typeof a!=="string"||!own(actionContracts,a))fail("capabilities.actions","unsupported Foundry v1 action contract: "+a)}
+    const allowedActions=human?["idle","wave","walk","nod","express","sitDown","standUp"]:["idle","walk","tiltHead","sitDown","standUp",...(petFamily(d.species)==="dog"?["wagTail"]:petFamily(d.species)==="cat"?["meow","purr"]:["hop"])];
+    for(const a of unique(cap.actions,"capabilities.actions",100)){if(typeof a!=="string"||!own(actionContracts,a)||!allowedActions.includes(a))fail("capabilities.actions","unsupported action for Foundry v1 rig: "+a)}
     if(!cap.actions.length)fail("capabilities.actions","at least one declared action required");
     const allowedSlots=human?["head_wear","face_wear","hands","held_left","held_right"]:["head_wear","foreleg"];
     for(const slot of unique(cap.slots,"capabilities.slots"))choose(slot,allowedSlots,"capabilities.slots");
