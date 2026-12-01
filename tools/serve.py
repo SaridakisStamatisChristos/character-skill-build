@@ -15,7 +15,7 @@ import functools, http.server, json, os, re, sys, urllib.parse
 GOC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
 CONG = int(ARGS[0]) if ARGS else 8300
-# Thư mục NGOÀI repo gắn vào /__project/ — để tools/peek.sh xem được composition nằm ở project khác.
+# Mount a directory outside the repository at /__project/ so tools/peek.sh can inspect another project.
 MOUNT = next((os.path.abspath(a.split('=', 1)[1]) for a in sys.argv[1:] if a.startswith('--mount=')), None)
 MOUNT_PREFIX = '/__project/'
 
@@ -30,7 +30,7 @@ class H(http.server.SimpleHTTPRequestHandler):
         clean = path.split('?', 1)[0].split('#', 1)[0]
         if MOUNT and clean.startswith(MOUNT_PREFIX):
             target = os.path.normpath(os.path.join(MOUNT, urllib.parse.unquote(clean[len(MOUNT_PREFIX):])))
-            # Không cho thoát khỏi thư mục đã gắn bằng "..".
+            # Disallow traversal outside the mounted directory using "..".
             return target if target == MOUNT or target.startswith(MOUNT + os.sep) else os.path.join(MOUNT, '__outside__')
         return super().translate_path(path)
 
