@@ -102,6 +102,7 @@ export function createFoundry(manifest) {
   const catalog=cleanData(manifest);keys(catalog,["schemaVersion","assets"],"manifest");required(catalog,["schemaVersion","assets"],"manifest");if(catalog.schemaVersion!==1)fail("manifest","unsupported schema");
   object(catalog.assets,"manifest.assets");
   function assetRef(logical,slot){const a=catalog.assets[logical];if(!own(catalog.assets,logical)||a.slot!==slot||!/^[0-9a-f]{64}$/.test(a.digest))fail("assets", "missing or invalid trusted asset "+logical);return {id:logical,digest:a.digest,slot}}
+  const actionContracts={idle:{family:"rest",parameters:["seconds"],dependencies:[]},wave:{family:"gesture",parameters:["hand"],dependencies:[]},walk:{family:"locomotion",parameters:["steps","distance"],dependencies:[]},nod:{family:"gesture",parameters:[],dependencies:[]},express:{family:"expression",parameters:["expression","hold"],dependencies:[]},wagTail:{family:"gesture",parameters:[],dependencies:[]},tiltHead:{family:"gesture",parameters:[],dependencies:[]},hop:{family:"locomotion",parameters:[],dependencies:[]},meow:{family:"expression",parameters:[],dependencies:[]},purr:{family:"expression",parameters:[],dependencies:[]},sitDown:{family:"stance",parameters:[],dependencies:[]},standUp:{family:"stance",parameters:[],dependencies:[]}};
   const top=["schemaVersion","characterId","revision","displayName","family","species","baseRig","extends","provenance","seed","morphology","wardrobe","voice","acting","capabilities","assets","visualFingerprint"];
   const mandatory=top.filter(k=>!["extends","assets","visualFingerprint"].includes(k));
   function migrate(input){const d=cleanData(input);object(d,"definition");if(d.schemaVersion===0){if(own(d,"characterId")||own(d,"revision"))fail("schemaVersion","ambiguous legacy identity");d.characterId=d.id;d.revision=d.version;delete d.id;delete d.version;d.schemaVersion=1}if(d.schemaVersion!==1)fail("schemaVersion","unsupported version");keys(d,top,"definition");required(d,["characterId","revision","displayName","provenance","seed"],"definition");id(d.characterId,"characterId");if(!d.characterId.startsWith("ace_"))fail("characterId","must use ace_ namespace");num(d.revision,1,2147483647,"revision",true);return d}
@@ -139,7 +140,7 @@ export function createFoundry(manifest) {
       occupied.add(a.slot);assets.push(assetRef("wear:"+a.id,a.slot));
     }
     w.accessories.sort((a,b)=>a.zOrder-b.zOrder);
-    colorMap(w.colors,paletteWear,"wardrobe.colors");
+    colorMap(w.colors,human?paletteWear:["collar","tag"],"wardrobe.colors");
     if(human)required(w.colors,["top","topShadow","trousers","shoes"],"wardrobe.colors");
     const voice=d.voice;keys(voice,["voiceId","language","rate","style"],"voice");required(voice,["voiceId","language","rate","style"],"voice");id(voice.voiceId,"voice.voiceId");
     if(typeof voice.language!=="string"||!/^[a-z]{2,3}(?:-[A-Z]{2})?$/.test(voice.language))fail("voice.language","invalid language tag");num(voice.rate,.5,2,"voice.rate");label(voice.style,"voice.style",40);
@@ -152,7 +153,7 @@ export function createFoundry(manifest) {
     for(const [joint,range] of Object.entries(acting.motionRanges)){if(!Array.isArray(range)||range.length!==2)fail(joint,"range pair required");num(range[0],...ranges[joint],joint);num(range[1],...ranges[joint],joint);if(range[0]>range[1]||(own(acting.defaultPose,joint)&&(acting.defaultPose[joint]<range[0]||acting.defaultPose[joint]>range[1])))fail(joint,"invalid motion range or default pose")}
     const cap=d.capabilities;keys(cap,["skeleton","actions","slots"],"capabilities");required(cap,["skeleton","actions","slots"],"capabilities");
     choose(cap.skeleton,human?["biped"]:["quadruped"],"capabilities.skeleton");
-    for(const a of unique(cap.actions,"capabilities.actions",100)){if(typeof a!=="string"||!/^[a-z][a-zA-Z0-9]{0,63}$/.test(a))fail("capabilities.actions","invalid action")}
+    for(const a of unique(cap.actions,"capabilities.actions",100)){if(typeof a!=="string"||!own(actionContracts,a))fail("capabilities.actions","unsupported Foundry v1 action contract: "+a)}
     if(!cap.actions.length)fail("capabilities.actions","at least one declared action required");
     const allowedSlots=human?["head_wear","face_wear","hands","held_left","held_right"]:["head_wear","foreleg"];
     for(const slot of unique(cap.slots,"capabilities.slots"))choose(slot,allowedSlots,"capabilities.slots");
@@ -214,48 +215,54 @@ export function createFoundry(manifest) {
     const unsupported=d.capabilities.actions.filter(a=>!actions.includes(a));if(unsupported.length)fail("capabilities.actions","unsupported action "+unsupported.join(", "));
     if(human&&d.acting.expression!=="neutral"&&!list.expressions.includes(d.acting.expression))fail("acting.expression","unknown expression");
     if(!human&&d.acting.expression!=="neutral")fail("acting.expression","pet expression metadata currently supports neutral only");
-    return {characterId:d.characterId,revision:d.revision,skeleton:d.capabilities.skeleton,actions:[...d.capabilities.actions],slots:[...d.capabilities.slots],runtimeActions:[...new Set(actions)].sort(),voice:cleanData(d.voice),visualFingerprint:d.visualFingerprint};
+    return {characterId:d.characterId,revision:d.revision,skeleton:d.capabilities.skeleton,actions:[...d.capabilities.actions],slots:[...d.capabilities.slots],runtimeActions:[...new Set(actions)].sort(),actionContracts:Object.fromEntries(d.capabilities.actions.map(a=>[a,cleanData(actionContracts[a])])),voice:cleanData(d.voice),visualFingerprint:d.visualFingerprint};
   }
-  return Object.freeze({validate,resolveAll,exportDefinition,importDefinition,search,generate,sceneState,capabilities});
+  function withWardrobe(definition,wardrobe){const d=validate(definition);delete d.assets;d.wardrobe=cleanData(wardrobe);return validate(d)}
+  return Object.freeze({validate,resolveAll,exportDefinition,importDefinition,search,generate,sceneState,capabilities,withWardrobe});
 }
 
 export function createRuntimeAdapter(foundry,runtime){
   if(!runtime||typeof runtime.list!=="function"||typeof runtime.registerCharacter!=="function"||typeof runtime.createCharacter!=="function"||typeof runtime.createPet!=="function")throw new TypeError("VGCharacter runtime required");
-  const registered=new Map();
+  const registered=new Map(),identities=new Map();
   function prepare(definition){
     const d=foundry.validate(definition);const meta=foundry.capabilities(d,runtime),m=d.morphology,w=d.wardrobe;
     const wear=w.accessories.map(a=>a.id);
+    const identity={...d};delete identity.wardrobe;delete identity.assets;
+    const identitySignature=canonical(identity);
+    if(identities.has(d.characterId)&&identities.get(d.characterId)!==identitySignature)throw new Error("immutable identity/revision conflict");
+    const registryId=d.family==="human"?d.characterId+"_w"+sha256(canonical(w)):d.species;
     if(d.family==="pet"){
       if(!Object.prototype.hasOwnProperty.call(runtime.list().pets,d.species))throw new Error("unknown runtime pet species");
       const config={shape:m.shape,colors:{...m.colors,...w.colors}};
       const issues=runtime.validateConfig(config,"pet");if(issues.length)throw new Error(issues.join("; "));
-      return {d,meta,wear,config};
+      identities.set(d.characterId,identitySignature);return {d,meta,wear,config,registryId};
     }
     // A runtime registration is immutable. Different costumes/revisions require a new
     // isolated adapter/runtime; never replace the identity behind an existing id.
     const signature=canonical(d);
-    if(registered.has(d.characterId)){
-      if(registered.get(d.characterId)!==signature)throw new Error("registered identity revision/content conflict");
-      return {d,meta,wear,config:null};
+    if(registered.has(registryId)){
+      if(registered.get(registryId)!==signature)throw new Error("registered identity revision/content conflict");
+      return {d,meta,wear,config:null,registryId};
     }
-    if(Object.prototype.hasOwnProperty.call(runtime.list().people,d.characterId))throw new Error("runtime ID already occupied");
-    runtime.registerCharacter({id:d.characterId,base:d.baseRig,define:(base,kit)=>{
+    if(Object.prototype.hasOwnProperty.call(runtime.list().people,registryId))throw new Error("runtime ID already occupied");
+    runtime.registerCharacter({id:registryId,base:d.baseRig,define:(base,kit)=>{
       const body=kit.bodies[m.bodyPreset],outfit=kit.outfits[w.outfitId],hair=kit.hair[m.hairPreset];
       if(!body||!outfit||typeof hair!=="function")throw new Error("trusted template unavailable");
       const def={...base,...outfit,...body,...m.proportions,...m.features,name:d.displayName,hair:hair(),faceShape:{...base.faceShape,...m.faceShape},brows:{...base.brows,...m.brows},colors:{...base.colors,...outfit.colors,...m.colors,...w.colors},restPose:{...base.restPose,...d.acting.defaultPose}};
       if(w.shoes==="closed")def.shoes=kit.closedShoes;
+      if(m.hairPreset==="bald")def.backHair="none";
       if(m.faceDetail==="roundGlasses"||m.faceDetail==="wrinkles")def.faceExtras=(p,c)=>kit.parts[m.faceDetail](c);
       else if(m.faceDetail==="shortBeard"||m.faceDetail==="moustache")def.beard=(p,c)=>kit.parts[m.faceDetail](c);
       return def;
     }});
-    registered.set(d.characterId,signature);return {d,meta,wear,config:null};
+    registered.set(registryId,signature);identities.set(d.characterId,identitySignature);return {d,meta,wear,config:null,registryId};
   }
   function create(host,definition){
     const p=prepare(definition),d=p.d;
-    const actor=d.family==="human"?runtime.createCharacter(host,{id:d.characterId,config:null,wear:p.wear}):runtime.createPet(host,{species:d.species,config:p.config,wear:p.wear});
+    const actor=d.family==="human"?runtime.createCharacter(host,{id:p.registryId,config:null,wear:p.wear}):runtime.createPet(host,{species:d.species,config:p.config,wear:p.wear});
     if(d.family==="pet"&&Object.keys(d.acting.defaultPose).length){for(const [k,v] of Object.entries(d.acting.defaultPose))actor.rig.state[k]=v;actor.rig.render()}
     const assertAction=name=>{if(!p.meta.actions.includes(name)||!actor.rig.actions.includes(name))throw new Error("unsupported action: "+name);return name};
-    return Object.freeze({...actor,characterId:d.characterId,definition:d,metadata:p.meta,assertAction});
+    return Object.freeze({...actor,characterId:d.characterId,registryId:p.registryId,definition:d,metadata:p.meta,assertAction});
   }
   return Object.freeze({prepare,create,preview: create});
 }
