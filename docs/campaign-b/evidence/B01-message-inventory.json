@@ -1,0 +1,2506 @@
+{
+  "schema": 1,
+  "sourceRevision": "77448c935a344c82e5dc88bea319b3e11c22502f",
+  "locale": "en",
+  "legacyCatalogRuntime": false,
+  "entries": [
+    {
+      "id": "studio.title",
+      "english": "Character Studio",
+      "legacy": "Studio nhân vật",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.character",
+      "english": "Character",
+      "legacy": "Nhân vật",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.undo",
+      "english": "Undo",
+      "legacy": "Hoàn tác",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.undoHint",
+      "english": "Undo (Ctrl+Z)",
+      "legacy": "Hoàn tác (Ctrl+Z)",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.redo",
+      "english": "Redo",
+      "legacy": "Làm lại",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.redoHint",
+      "english": "Redo (Ctrl+Shift+Z)",
+      "legacy": "Làm lại (Ctrl+Shift+Z)",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.resetHint",
+      "english": "Reset to the original settings (undoable)",
+      "legacy": "Đưa nhân vật này về bộ số gốc đẹp nhất (hoàn tác được)",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.reset",
+      "english": "Reset",
+      "legacy": "Đặt lại",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.saved",
+      "english": "Saved",
+      "legacy": "Đã lưu",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.save",
+      "english": "Save",
+      "legacy": "Lưu",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.more",
+      "english": "More",
+      "legacy": "Thêm",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.restoreSaved",
+      "english": "Restore saved settings",
+      "legacy": "Về bản đã lưu",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.restoreOriginal",
+      "english": "Restore original defaults",
+      "legacy": "Về mặc định gốc",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.download",
+      "english": "Download config (.json)",
+      "legacy": "Tải file config (.json)",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.copyDefinition",
+      "english": "Copy definition (JS)",
+      "legacy": "Chép định nghĩa (JS)",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.copyEmbed",
+      "english": "Copy HyperFrames embed code",
+      "legacy": "Chép mã nhúng HyperFrames",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.groups",
+      "english": "Editing groups",
+      "legacy": "Nhóm chỉnh",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.fullBody",
+      "english": "Full body",
+      "legacy": "Toàn thân",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.closeUp",
+      "english": "Close-up",
+      "legacy": "Cận mặt",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.dark",
+      "english": "Dark background",
+      "legacy": "Nền tối",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.light",
+      "english": "Light background",
+      "legacy": "Nền sáng",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.checker",
+      "english": "Checkerboard background",
+      "legacy": "Nền caro",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.playPauseHint",
+      "english": "Play / pause (Space)",
+      "legacy": "Phát / tạm dừng (phím cách)",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.playPause",
+      "english": "Play / pause",
+      "legacy": "Phát / tạm dừng",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.stopHint",
+      "english": "Stop action and return to rest (Esc)",
+      "legacy": "Dừng động tác, về đứng yên (Esc)",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.stop",
+      "english": "Stop action",
+      "legacy": "Dừng động tác",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.stanceHint",
+      "english": "Stance — retained across actions",
+      "legacy": "Thế đứng — giữ nguyên qua mọi động tác",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.sitStand",
+      "english": "Sit / stand (sitDown · standUp)",
+      "legacy": "Ngồi / đứng (sitDown · standUp)",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.sit",
+      "english": "Sit",
+      "legacy": "Ngồi",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.turnLeftHint",
+      "english": "Turn left (face('left'))",
+      "legacy": "Quay sang trái (face('left'))",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.turnLeft",
+      "english": "Turn left",
+      "legacy": "Quay sang trái",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.turnRightHint",
+      "english": "Turn right (face('right'))",
+      "legacy": "Quay sang phải (face('right'))",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.turnRight",
+      "english": "Turn right",
+      "legacy": "Quay sang phải",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.itemHint",
+      "english": "Hide / show held item (hideItem · showItem)",
+      "legacy": "Cất / lấy đồ vật đang cầm (hideItem · showItem)",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.item",
+      "english": "Item",
+      "legacy": "Đồ vật",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.speed",
+      "english": "Speed",
+      "legacy": "Tốc độ",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.sampleSpeech",
+      "english": "Hello, I'm a veterinarian!",
+      "legacy": "Xin chào, mình là bác sĩ thú y!",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.speechPlaceholder",
+      "english": "Text for Speak / Explain…",
+      "legacy": "Lời cho Nói / Giải thích…",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.speech",
+      "english": "Speech",
+      "legacy": "Lời nói",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "group.face",
+      "english": "Face shape",
+      "legacy": "Khuôn mặt",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "group.faceHint",
+      "english": "Shape of the skull and jaw.",
+      "legacy": "Hình dáng hộp sọ và hàm.",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "group.brows",
+      "english": "Eyebrows",
+      "legacy": "Chân mày",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "group.browsHint",
+      "english": "Brow shape and placement.",
+      "legacy": "Kiểu mày và chỗ đặt mày.",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "group.features",
+      "english": "Facial features",
+      "legacy": "Mắt mũi miệng",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "group.featuresHint",
+      "english": "Placement and size of each feature.",
+      "legacy": "Chỗ đặt và cỡ của từng nét.",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "group.expression",
+      "english": "Expression",
+      "legacy": "Biểu cảm",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "group.expressionHint",
+      "english": "Resting mouth expression.",
+      "legacy": "Nét miệng lúc đứng yên.",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "group.proportions",
+      "english": "Proportions",
+      "legacy": "Tỉ lệ",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "group.proportionsHint",
+      "english": "Head size, neck length and leg proportions.",
+      "legacy": "Đầu to hay nhỏ, cổ dài hay rụt, chân dài hay ngắn.",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "group.arms",
+      "english": "Arms",
+      "legacy": "Tay",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "group.armsHint",
+      "english": "Arm length, thickness and rest pose.",
+      "legacy": "Độ dài, độ mập và tư thế nghỉ của tay.",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "group.sleeves",
+      "english": "Sleeves",
+      "legacy": "Tay áo",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "group.sleevesHint",
+      "english": "Sleeve length, width and hem shape.",
+      "legacy": "Dài, rộng và đường gấu của tay áo.",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "group.legs",
+      "english": "Legs",
+      "legacy": "Chân",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "group.legsHint",
+      "english": "Leg segments and feet.",
+      "legacy": "Từng đốt chân và bàn chân.",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "group.posture",
+      "english": "Posture & skirt",
+      "legacy": "Dáng & váy",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "group.postureHint",
+      "english": "Back posture, skirt or apron length and flare.",
+      "legacy": "Lưng thẳng hay còng; độ dài và độ xoè của váy / tạp dề.",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "group.petShape",
+      "english": "Body shape",
+      "legacy": "Hình dáng",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "group.petShapeHint",
+      "english": "Pet head, body, legs, tail and ear proportions.",
+      "legacy": "Cỡ đầu, thân, chân, đuôi và tai của thú cưng.",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "group.colors",
+      "english": "Colors",
+      "legacy": "Màu sắc",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "group.colorsHint",
+      "english": "Related shadow colors follow the primary color: sleeves and torso shadows follow the top, brows follow hair, and far legs and ears follow fur.",
+      "legacy": "Màu tối đi kèm tự suy theo màu chính: tay áo và bóng sườn theo áo, chân mày theo tóc, chân xa và tai theo lông.",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.width",
+      "english": "Width",
+      "legacy": "Bề rộng",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.crown",
+      "english": "Crown height",
+      "legacy": "Vòm đầu",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.chinLength",
+      "english": "Chin length",
+      "legacy": "Cằm dài",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.cheekbones",
+      "english": "Cheekbones",
+      "legacy": "Gò má",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.squareForehead",
+      "english": "Forehead squareness",
+      "legacy": "Trán vuông",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.squareJaw",
+      "english": "Jaw squareness",
+      "legacy": "Hàm vuông",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.foreheadWidth",
+      "english": "Forehead width",
+      "legacy": "Trán rộng",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.chinWidth",
+      "english": "Chin width",
+      "legacy": "Cằm rộng",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.length",
+      "english": "Length",
+      "legacy": "Dài",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.thickness",
+      "english": "Thickness",
+      "legacy": "Dày",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.curve",
+      "english": "Curvature",
+      "legacy": "Độ cong",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.taper",
+      "english": "Tail taper",
+      "legacy": "Thon đuôi",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.slant",
+      "english": "Slant",
+      "legacy": "Xếch",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.height",
+      "english": "Height",
+      "legacy": "Cao thấp",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.spacing",
+      "english": "Spacing",
+      "legacy": "Khoảng cách",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.eyeSpacing",
+      "english": "Eye spacing",
+      "legacy": "Mắt xa gần",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.eyeHeight",
+      "english": "Eye height",
+      "legacy": "Mắt cao thấp",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.eyeSize",
+      "english": "Eye size",
+      "legacy": "Cỡ mắt",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.noseHeight",
+      "english": "Nose height",
+      "legacy": "Mũi cao thấp",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.noseSize",
+      "english": "Nose size",
+      "legacy": "Cỡ mũi",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.mouthHeight",
+      "english": "Mouth height",
+      "legacy": "Miệng cao thấp",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.mouthWidth",
+      "english": "Mouth width",
+      "legacy": "Miệng rộng",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.mouthOpen",
+      "english": "Mouth opening",
+      "legacy": "Mở miệng",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.smile",
+      "english": "Smile",
+      "legacy": "Cười",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.pucker",
+      "english": "Lip pucker",
+      "legacy": "Chúm môi",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.shortNeck",
+      "english": "Neck shortening",
+      "legacy": "Cổ ngắn",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.headSize",
+      "english": "Head size",
+      "legacy": "Cỡ đầu",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.bodySize",
+      "english": "Body size",
+      "legacy": "Cỡ thân",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.legSize",
+      "english": "Leg size",
+      "legacy": "Cỡ chân",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.upperArm",
+      "english": "Upper arm",
+      "legacy": "Cánh tay",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.forearm",
+      "english": "Forearm",
+      "legacy": "Cẳng tay",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.bulk",
+      "english": "Thickness",
+      "legacy": "Độ mập",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.handSize",
+      "english": "Hand size",
+      "legacy": "Bàn tay",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.restUpperArm",
+      "english": "Rest: upper arm",
+      "legacy": "Nghỉ: bắp tay",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.restForearm",
+      "english": "Rest: forearm",
+      "legacy": "Nghỉ: cẳng tay",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.hemSlant",
+      "english": "Hem slant",
+      "legacy": "Gấu xéo",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.widthShort",
+      "english": "Width",
+      "legacy": "Rộng",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.hemTrim",
+      "english": "Hem trim",
+      "legacy": "Viền gấu",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.cornerRadius",
+      "english": "Corner radius",
+      "legacy": "Bo góc",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.bodyLength",
+      "english": "Body length",
+      "legacy": "Thân dài",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.bodyThickness",
+      "english": "Body thickness",
+      "legacy": "Thân mập",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.legLength",
+      "english": "Leg length",
+      "legacy": "Chân dài",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.tailLength",
+      "english": "Tail length",
+      "legacy": "Đuôi dài",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.tailCurl",
+      "english": "Tail curl",
+      "legacy": "Đuôi cuộn",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.earSize",
+      "english": "Ear size",
+      "legacy": "Cỡ tai",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.stoop",
+      "english": "Stoop",
+      "legacy": "Độ còng",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.skirtLength",
+      "english": "Skirt length",
+      "legacy": "Váy dài",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.skirtFlare",
+      "english": "Skirt flare",
+      "legacy": "Váy xoè",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.thigh",
+      "english": "Thigh",
+      "legacy": "Đùi",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.shin",
+      "english": "Shin",
+      "legacy": "Ống chân",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "field.foot",
+      "english": "Foot size",
+      "legacy": "Bàn chân",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "color.skin",
+      "english": "Skin",
+      "legacy": "Da",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "color.hair",
+      "english": "Hair",
+      "legacy": "Tóc",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "color.top",
+      "english": "Top",
+      "legacy": "Áo",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "color.trousers",
+      "english": "Trousers",
+      "legacy": "Quần",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "color.shoes",
+      "english": "Shoes",
+      "legacy": "Giày",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "color.accessory",
+      "english": "Accessories",
+      "legacy": "Phụ kiện",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "color.hat",
+      "english": "Hat",
+      "legacy": "Mũ",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "color.undershirt",
+      "english": "Undershirt",
+      "legacy": "Áo trong",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "color.stethoscope",
+      "english": "Stethoscope",
+      "legacy": "Ống nghe",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "color.eyes",
+      "english": "Eyes",
+      "legacy": "Mắt",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "color.lips",
+      "english": "Lips",
+      "legacy": "Môi",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "color.fur",
+      "english": "Fur",
+      "legacy": "Lông",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "color.lightFur",
+      "english": "Light fur",
+      "legacy": "Lông sáng",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "color.stripes",
+      "english": "Markings",
+      "legacy": "Vằn",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "color.collar",
+      "english": "Collar",
+      "legacy": "Vòng cổ",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "color.nose",
+      "english": "Nose",
+      "legacy": "Mũi",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.idle",
+      "english": "Idle",
+      "legacy": "Đứng yên",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.wave",
+      "english": "Wave",
+      "legacy": "Vẫy tay",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.explain",
+      "english": "Explain",
+      "legacy": "Giải thích",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.speak",
+      "english": "Speak",
+      "legacy": "Nói",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.point",
+      "english": "Point",
+      "legacy": "Chỉ",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.present",
+      "english": "Present",
+      "legacy": "Giới thiệu",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.thumbsUp",
+      "english": "Thumbs up",
+      "legacy": "Tán thành",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.nod",
+      "english": "Nod",
+      "legacy": "Gật đầu",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.shake",
+      "english": "Shake head",
+      "legacy": "Lắc đầu",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.shrug",
+      "english": "Shrug",
+      "legacy": "Nhún vai",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.cheer",
+      "english": "Cheer",
+      "legacy": "Reo mừng",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.worry",
+      "english": "Worry",
+      "legacy": "Lo lắng",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.turn",
+      "english": "Turn",
+      "legacy": "Quay người",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.march",
+      "english": "March",
+      "legacy": "Dậm chân",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.stroll",
+      "english": "Stroll",
+      "legacy": "Bước nhẹ",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.stepInPlace",
+      "english": "Step in place",
+      "legacy": "Bước tại chỗ",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.walk",
+      "english": "Walk across",
+      "legacy": "Đi ngang",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.enter",
+      "english": "Enter",
+      "legacy": "Bước vào",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.exit",
+      "english": "Exit",
+      "legacy": "Bước ra",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.walkForward",
+      "english": "Walk toward camera",
+      "legacy": "Tiến lại gần",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.walkAway",
+      "english": "Walk away",
+      "legacy": "Đi ra xa",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "petPreset.original",
+      "english": "Original",
+      "legacy": "gốc",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "petPreset.shortLegs",
+      "english": "Short legs",
+      "legacy": "chân ngắn",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "petPreset.largeHead",
+      "english": "Large head",
+      "legacy": "đầu to",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "petPreset.longBody",
+      "english": "Long body",
+      "legacy": "thân dài",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "petPreset.plump",
+      "english": "Plump",
+      "legacy": "mũm mĩm",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "petPreset.tallSlim",
+      "english": "Tall and slim",
+      "legacy": "cao gầy",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.people",
+      "english": "People",
+      "legacy": "Người",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.pets",
+      "english": "Pets",
+      "legacy": "Thú cưng",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.unsaved",
+      "english": "Unsaved",
+      "legacy": "Chưa lưu",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.saving",
+      "english": "Saving…",
+      "legacy": "Đang lưu…",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.serverStatus",
+      "english": "Server returned ",
+      "legacy": "máy chủ trả ",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.undoReminder",
+      "english": " Press Ctrl+Z to undo.",
+      "legacy": " Ctrl+Z để quay lại.",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.restoredSaved",
+      "english": "Restored saved settings.",
+      "legacy": "Đã về bản đã lưu.",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.restoredOriginal",
+      "english": "Restored original defaults.",
+      "legacy": "Đã về mặc định gốc.",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.copySuccess",
+      "english": "Copied definition to the clipboard.",
+      "legacy": "Đã chép định nghĩa vào clipboard.",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.copyFailed",
+      "english": "Clipboard access was blocked. The definition was printed to the console.",
+      "legacy": "Trình duyệt chặn clipboard — định nghĩa đã in ra console.",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.embedSuccess",
+      "english": "Copied HyperFrames embed code to the clipboard.",
+      "legacy": "Đã chép mã nhúng HyperFrames vào clipboard.",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.embedFailed",
+      "english": "Clipboard access was blocked. The embed code was printed to the console.",
+      "legacy": "Trình duyệt chặn clipboard — mã nhúng đã in ra console.",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.saveSuccess",
+      "english": "Saved configuration for {name}.",
+      "legacy": "Đã lưu config của “${tenNV()}”.",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.saveError",
+      "english": "Could not save to the server ({error}). Your local draft is retained; download the .json file from the More menu.",
+      "legacy": "Không lưu được lên máy chủ (${e.message}). Bản nháp vẫn giữ trên máy này — có thể tải file .json từ menu ⋯.",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.resetSuccess",
+      "english": "Reset {name} to its original settings.",
+      "legacy": "Đã đặt lại “${tenNV()}” về bộ số gốc.",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.resetGroupHint",
+      "english": "Reset only this group",
+      "legacy": "Chỉ đưa nhóm này về gốc",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.resetGroup",
+      "english": "Reset group",
+      "legacy": "Đặt lại nhóm",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.doubleClickHint",
+      "english": "Double-click to restore the original value",
+      "legacy": "Bấm đúp để về giá trị gốc",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.numberSuffix",
+      "english": "(number)",
+      "legacy": "(số)",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.presets",
+      "english": "Presets",
+      "legacy": "Mẫu có sẵn",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.adjustments",
+      "english": "Fine adjustments",
+      "legacy": "Tinh chỉnh",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.doubleClickHelp",
+      "english": "Double-click a slider to restore its original value.",
+      "legacy": "Bấm đúp vào một thanh để đưa nó về giá trị gốc.",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.customColor",
+      "english": "Custom color",
+      "legacy": "Màu tuỳ chọn",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.customColorLower",
+      "english": "custom color",
+      "legacy": "màu tuỳ chọn",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "studio.advanced",
+      "english": "Advanced ({count})",
+      "legacy": "Nâng cao (${them.length})",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.mouth.restSmile",
+      "english": "Rest — closed smile",
+      "legacy": "nghỉ — mím cười",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.mouth.vetRest",
+      "english": "Veterinarian rest",
+      "legacy": "nghỉ của bác sĩ",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.mouth.closedSmile",
+      "english": "Bright closed smile",
+      "legacy": "cười tươi, khép",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.mouth.teethSmile",
+      "english": "Toothy smile",
+      "legacy": "cười hở răng",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.mouth.laugh",
+      "english": "Laugh",
+      "legacy": "cười to",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.mouth.aa",
+      "english": "A · AA wide open",
+      "legacy": "A · AA mở to",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.mouth.eh",
+      "english": "B · EH AE wide",
+      "legacy": "B · EH AE hé rộng",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.mouth.uw",
+      "english": "C · UW OW rounded",
+      "legacy": "C · UW OW chúm",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.mouth.consonant",
+      "english": "D · near-closed consonant",
+      "legacy": "D · phụ âm gần mím",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.mouth.surprise",
+      "english": "Surprise — O",
+      "legacy": "ngạc nhiên — O",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.mouth.sad",
+      "english": "Sad",
+      "legacy": "buồn",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.mouth.pout",
+      "english": "Pout, slightly open",
+      "legacy": "mếu, hé",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.brow.default",
+      "english": "Default — fine",
+      "legacy": "mặc định — thanh",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.brow.highArch",
+      "english": "Thin, high arch",
+      "legacy": "mảnh, vòm cao",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.brow.thickStraight",
+      "english": "Thick, nearly straight",
+      "legacy": "dày, gần thẳng",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.brow.bushy",
+      "english": "Bushy — masculine",
+      "legacy": "rậm — nam tính",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.brow.raised",
+      "english": "Raised — assertive",
+      "legacy": "xếch — cương nghị",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.brow.droop",
+      "english": "Drooping — gentle, sad",
+      "legacy": "cụp — hiền, buồn",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.brow.shortRound",
+      "english": "Short and round — chibi",
+      "legacy": "ngắn tròn — chibi",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.brow.pointed",
+      "english": "Long, pointed ends",
+      "legacy": "dài, đuôi nhọn",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.brow.korean",
+      "english": "Straight — Korean style",
+      "legacy": "mày ngang — kiểu Hàn",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.brow.round",
+      "english": "Rounded — innocent",
+      "legacy": "cong tròn — ngây thơ",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.face.round",
+      "english": "Round — original chibi",
+      "legacy": "tròn — chibi (gốc)",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.face.oval",
+      "english": "Oval",
+      "legacy": "trái xoan",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.face.square",
+      "english": "Square jaw",
+      "legacy": "chữ điền — hàm vuông",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.face.heart",
+      "english": "Heart-shaped",
+      "legacy": "trái tim",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.face.vline",
+      "english": "V-line — pointed chin",
+      "legacy": "V-line — cằm nhọn",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.face.plump",
+      "english": "Full cheeks",
+      "legacy": "bầu bĩnh",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.face.long",
+      "english": "Long and slender",
+      "legacy": "dài, thanh",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.face.shortSquare",
+      "english": "Short and square",
+      "legacy": "vuông ngắn",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.feature.vet",
+      "english": "Original — veterinarian",
+      "legacy": "gốc — bác sĩ thú y",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.feature.young",
+      "english": "Large eyes, youthful face",
+      "legacy": "mắt to, mặt trẻ",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.feature.mature",
+      "english": "Small eyes, mature face",
+      "legacy": "mắt nhỏ, trưởng thành",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.feature.low",
+      "english": "Lower features",
+      "legacy": "nét dồn xuống thấp",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.feature.high",
+      "english": "Higher features",
+      "legacy": "nét dồn lên cao",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.feature.wide",
+      "english": "Wide-set eyes",
+      "legacy": "hai mắt xa nhau",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.feature.close",
+      "english": "Close-set eyes",
+      "legacy": "hai mắt gần nhau",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.feature.slim",
+      "english": "Slim face — medium eyes",
+      "legacy": "mặt thon — mắt vừa",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.body.chibi",
+      "english": "Chibi — large head",
+      "legacy": "chibi — đầu to",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.body.moreChibi",
+      "english": "More chibi",
+      "legacy": "chibi hơn",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.body.lessChibi",
+      "english": "Less chibi",
+      "legacy": "bớt chibi",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.body.adult",
+      "english": "Adult proportions",
+      "legacy": "tỉ lệ người lớn",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.body.longNeck",
+      "english": "Long neck",
+      "legacy": "cổ dài",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.body.shortNeck",
+      "english": "Short neck",
+      "legacy": "cổ rụt",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.arm.original",
+      "english": "Original — slender, clasped hands",
+      "legacy": "gốc — mảnh, đan tay",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.arm.hip",
+      "english": "Hip-length",
+      "legacy": "dài tới háng",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.arm.chibi",
+      "english": "Chibi — short and thick",
+      "legacy": "chibi — ngắn, mập",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.arm.medium",
+      "english": "Moderately short",
+      "legacy": "ngắn vừa",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.arm.shortSlim",
+      "english": "Short and slender",
+      "legacy": "ngắn, thanh",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.arm.longSlim",
+      "english": "Long and slim",
+      "legacy": "dài, mảnh",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.arm.hanging",
+      "english": "Arms down — chibi",
+      "legacy": "tay thõng — chibi",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.sleeve.original",
+      "english": "Original — fitted",
+      "legacy": "gốc — bó sát",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.sleeve.coat",
+      "english": "Lab coat — wide, trimmed",
+      "legacy": "blouse — rộng, viền",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.sleeve.wide",
+      "english": "Wide, untrimmed",
+      "legacy": "rộng, không viền",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.sleeve.cap",
+      "english": "Short — cap sleeves",
+      "legacy": "ngắn — cánh tiên",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.sleeve.long",
+      "english": "Long and fitted",
+      "legacy": "dài, bó",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.sleeve.straight",
+      "english": "Straight hem, thick trim",
+      "legacy": "gấu ngang, viền dày",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.leg.original",
+      "english": "Original — long legs",
+      "legacy": "gốc — chân dài",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.leg.short",
+      "english": "Short — chibi",
+      "legacy": "ngắn — chibi",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.leg.chibi",
+      "english": "Chibi — thick, close stance",
+      "legacy": "chibi — mập, khép",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.leg.thick",
+      "english": "Short and thick",
+      "legacy": "ngắn, mập",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.leg.wide",
+      "english": "Wide stance",
+      "legacy": "đứng dạng chân",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.leg.close",
+      "english": "Close stance",
+      "legacy": "chân khép sát",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.leg.bigFeet",
+      "english": "Large feet — chibi",
+      "legacy": "bàn chân to — chibi",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.posture.straight",
+      "english": "Upright",
+      "legacy": "thẳng lưng",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.posture.slight",
+      "english": "Slight stoop",
+      "legacy": "hơi còng",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.posture.full",
+      "english": "Stoop",
+      "legacy": "còng",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.skirt.short",
+      "english": "Short skirt",
+      "legacy": "váy ngắn",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.skirt.knee",
+      "english": "Knee-length skirt",
+      "legacy": "váy ngang gối",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "preset.skirt.long",
+      "english": "Long skirt",
+      "legacy": "váy dài",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.mouth",
+      "english": "Mouth shapes",
+      "legacy": "Khẩu hình",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.open",
+      "english": "Open",
+      "legacy": "mở",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.smile",
+      "english": "Smile",
+      "legacy": "cười",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.pucker",
+      "english": "Pucker",
+      "legacy": "chúm",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.length",
+      "english": "Length",
+      "legacy": "dài",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.thickness",
+      "english": "Thickness",
+      "legacy": "dày",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.arch",
+      "english": "Arch",
+      "legacy": "vòm",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.taper",
+      "english": "Taper",
+      "legacy": "thon",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.slant",
+      "english": "Slant",
+      "legacy": "xếch",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.heightArrow",
+      "english": "Height ↕",
+      "legacy": "cao ↕",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.spacingArrow",
+      "english": "Spacing ↔",
+      "legacy": "cách ↔",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.width",
+      "english": "Width",
+      "legacy": "rộng",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.height",
+      "english": "Height",
+      "legacy": "cao",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.chin",
+      "english": "Chin",
+      "legacy": "cằm",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.cheekbone",
+      "english": "Cheekbone height",
+      "legacy": "gò má ↕",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.foreheadSquare",
+      "english": "Forehead squareness",
+      "legacy": "trán ▢",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.jawSquare",
+      "english": "Jaw squareness",
+      "legacy": "hàm ▢",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.foreheadWidth",
+      "english": "Forehead width",
+      "legacy": "trán ↔",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.chinWidth",
+      "english": "Chin width",
+      "legacy": "cằm ↔",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.headBody",
+      "english": "Head & body",
+      "legacy": "Đầu ↔ thân",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.headHeight",
+      "english": "Head height",
+      "legacy": "đầu ↕",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.headSize",
+      "english": "Head size",
+      "legacy": "đầu ⌀",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.bodySize",
+      "english": "Body size",
+      "legacy": "thân ⌀",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.legSize",
+      "english": "Leg size",
+      "legacy": "chân ⌀",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.upperArm",
+      "english": "Upper arm length",
+      "legacy": "cánh tay ↕",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.forearm",
+      "english": "Forearm length",
+      "legacy": "cẳng tay ↕",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.widthArrow",
+      "english": "Thickness",
+      "legacy": "dày ↔",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.handSize",
+      "english": "Hand size",
+      "legacy": "bàn tay ⌀",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.restUpperArm",
+      "english": "Rest: upper arm °",
+      "legacy": "nghỉ: bắp °",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.restForearm",
+      "english": "Rest: forearm °",
+      "legacy": "nghỉ: cẳng °",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.lengthArrow",
+      "english": "Length",
+      "legacy": "dài ↕",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.hemSlant",
+      "english": "Hem slant",
+      "legacy": "gấu xéo",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.hemWidth",
+      "english": "Width",
+      "legacy": "rộng ↔",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.hemTrim",
+      "english": "Hem trim",
+      "legacy": "viền gấu",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.innerRadius",
+      "english": "Inner corner radius",
+      "legacy": "bo góc trong",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.thigh",
+      "english": "Thigh length",
+      "legacy": "đùi ↕",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.shin",
+      "english": "Shin length",
+      "legacy": "ống ↕",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.footSize",
+      "english": "Foot size",
+      "legacy": "bàn chân ⌀",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.stoop",
+      "english": "Stoop",
+      "legacy": "độ còng",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.skirtLength",
+      "english": "Skirt length",
+      "legacy": "váy ↕",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.skirtFlare",
+      "english": "Skirt flare",
+      "legacy": "váy xoè",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.features",
+      "english": "Eyes · nose · mouth",
+      "legacy": "Mắt · mũi · miệng",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.eyeSpacing",
+      "english": "Eye spacing",
+      "legacy": "mắt ↔",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.eyeHeight",
+      "english": "Eye height",
+      "legacy": "mắt ↕",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.eyeSize",
+      "english": "Eye size",
+      "legacy": "mắt ⌀",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.noseHeight",
+      "english": "Nose height",
+      "legacy": "mũi ↕",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.noseSize",
+      "english": "Nose size",
+      "legacy": "mũi ⌀",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.mouthHeight",
+      "english": "Mouth height",
+      "legacy": "miệng ↕",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "param.mouthWidth",
+      "english": "Mouth width",
+      "legacy": "miệng ↔",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "hint.head",
+      "english": "Each character has its own head height — open ?nv=<id> to edit that character.",
+      "legacy": "mỗi nhân vật một “đầu ↕” riêng — chỉnh riêng thì mở ?nv=<khoá>",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "hint.arms",
+      "english": "Rest angles refer to the right arm. The left arm follows with its character-specific offset, if any. Shorter arms need more forearm bend (a more negative angle) to keep hands touching.",
+      "legacy": "góc nghỉ là của tay phải; tay trái đi theo và giữ độ lệch riêng của nhân vật (nếu có) — tay ngắn lại thì gập cẳng sâu hơn (số âm hơn) để hai bàn tay còn chạm nhau",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "hint.sleevesStart",
+      "english": "Sleeve length follows upper-arm length, then applies this multiplier. Shoulder padding and seams scale with the hem. ",
+      "legacy": "tay áo dài theo cánh tay (hàng Tay) rồi mới nhân số ở đây; đệm vai và đường may tự co theo gấu. ",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "hint.sleevesMiddle",
+      "english": "Inner corner radius rounds the hem corner facing the chest; a wider sleeve extends that corner toward the stethoscope. ",
+      "legacy": "\"bo góc trong\" bo cái góc gấu chĩa vào ngực — tay áo càng loe thì góc đó càng thọc vào ống nghe; ",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "hint.sleevesEnd",
+      "english": "Rounding is limited by the clearance between hem and arm so it cannot expose skin.",
+      "legacy": "bo bị chặn theo khoảng thừa giữa gấu và cánh tay nên kéo quá tay cũng không lòi da",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "hint.legs",
+      "english": "Leg size in Head & body scales the whole leg including shoes. These controls adjust individual parts without changing shoe size.",
+      "legacy": "“chân ⌀” ở hàng Đầu ↔ thân co cả chân kể cả giày; hàng này chỉnh từng phần, giày giữ cỡ",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "hint.posture",
+      "english": "Stoop is most visible in side view (← and → below). Skirt controls affect only characters with a skirt or apron.",
+      "legacy": "độ còng thấy rõ nhất khi quay nghiêng (nút ← → ở thanh dưới). Hai số của váy chỉ có tác dụng với nhân vật có váy hoặc tạp dề",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "person.default",
+      "english": "Default person",
+      "legacy": "default",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "person.vet",
+      "english": "Veterinarian",
+      "legacy": "vet",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "person.surgeon",
+      "english": "Surgeon",
+      "legacy": "surgeon",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "person.nurse",
+      "english": "Nurse",
+      "legacy": "nurse",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "person.doctor",
+      "english": "Doctor",
+      "legacy": "doctor",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "person.receptionist",
+      "english": "Receptionist",
+      "legacy": "receptionist",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "person.barista",
+      "english": "Barista",
+      "legacy": "barista",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "person.granny",
+      "english": "Grandmother",
+      "legacy": "granny",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "person.grandpa",
+      "english": "Grandfather",
+      "legacy": "grandpa",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "person.clerk",
+      "english": "Clerk",
+      "legacy": "clerk",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "person.girl",
+      "english": "Girl",
+      "legacy": "girl",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "person.boy",
+      "english": "Boy",
+      "legacy": "boy",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "person.manager",
+      "english": "Manager",
+      "legacy": "manager",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "person.owner_woman",
+      "english": "Woman pet owner",
+      "legacy": "owner_woman",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "person.owner_man",
+      "english": "Man pet owner",
+      "legacy": "owner_man",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "person.mother",
+      "english": "Mother",
+      "legacy": "mother",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "person.pharmacist",
+      "english": "Pharmacist",
+      "legacy": "pharmacist",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "pet.dog",
+      "english": "Dog",
+      "legacy": "dog",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "pet.cat",
+      "english": "Cat",
+      "legacy": "cat",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "pet.shiba",
+      "english": "Shiba",
+      "legacy": "shiba",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "pet.orange_cat",
+      "english": "Orange tabby",
+      "legacy": "orange_cat",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "pet.rabbit",
+      "english": "Rabbit",
+      "legacy": "rabbit",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "pet.corgi",
+      "english": "Corgi",
+      "legacy": "corgi",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "pet.poodle",
+      "english": "Poodle",
+      "legacy": "poodle",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "pet.husky",
+      "english": "Husky",
+      "legacy": "husky",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "pet.black_dog",
+      "english": "Black dog",
+      "legacy": "black_dog",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "pet.white_cat",
+      "english": "White cat",
+      "legacy": "white_cat",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "pet.calico",
+      "english": "Calico cat",
+      "legacy": "calico",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "pet.black_cat",
+      "english": "Black cat",
+      "legacy": "black_cat",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.tiltHead",
+      "english": "Tilt head",
+      "legacy": "tiltHead",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.wagTail",
+      "english": "Wag tail",
+      "legacy": "wagTail",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.bark",
+      "english": "Bark",
+      "legacy": "bark",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.sit",
+      "english": "Sit",
+      "legacy": "sit",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.jump",
+      "english": "Jump",
+      "legacy": "jump",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.beg",
+      "english": "Beg",
+      "legacy": "beg",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.givePaw",
+      "english": "Give paw",
+      "legacy": "givePaw",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.sniff",
+      "english": "Sniff",
+      "legacy": "sniff",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.meow",
+      "english": "Meow",
+      "legacy": "meow",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.purr",
+      "english": "Purr",
+      "legacy": "purr",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.lickPaw",
+      "english": "Lick paw",
+      "legacy": "lickPaw",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.stretch",
+      "english": "Stretch",
+      "legacy": "stretch",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.hiss",
+      "english": "Hiss",
+      "legacy": "hiss",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.tailSwish",
+      "english": "Swish tail",
+      "legacy": "tailSwish",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.pounce",
+      "english": "Pounce",
+      "legacy": "pounce",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.sleep",
+      "english": "Sleep",
+      "legacy": "sleep",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.unwell",
+      "english": "Unwell",
+      "legacy": "unwell",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.hop",
+      "english": "Hop",
+      "legacy": "hop",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.thump",
+      "english": "Thump",
+      "legacy": "thump",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.rub",
+      "english": "Rub against leg",
+      "legacy": "rub",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.fetch",
+      "english": "Fetch",
+      "legacy": "fetch",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.greet",
+      "english": "Greet",
+      "legacy": "greet",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.play",
+      "english": "Play",
+      "legacy": "play",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.goIn",
+      "english": "Enter carrier",
+      "legacy": "goIn",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.comeOut",
+      "english": "Leave carrier",
+      "legacy": "comeOut",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.shakeOff",
+      "english": "Shake off",
+      "legacy": "shakeOff",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.sneeze",
+      "english": "Sneeze",
+      "legacy": "sneeze",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.pant",
+      "english": "Pant",
+      "legacy": "pant",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.yawn",
+      "english": "Yawn",
+      "legacy": "yawn",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.express",
+      "english": "Expression",
+      "legacy": "express",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.mood",
+      "english": "Hold expression",
+      "legacy": "mood",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.chew",
+      "english": "Chew",
+      "legacy": "chew",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.scratchItch",
+      "english": "Scratch itch",
+      "legacy": "scratchItch",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.limp",
+      "english": "Limp",
+      "legacy": "limp",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.tremble",
+      "english": "Tremble",
+      "legacy": "tremble",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.eat",
+      "english": "Eat",
+      "legacy": "eat",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.drink",
+      "english": "Drink",
+      "legacy": "drink",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.cough",
+      "english": "Cough",
+      "legacy": "cough",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.openMouth",
+      "english": "Open mouth",
+      "legacy": "openMouth",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.playBow",
+      "english": "Play bow",
+      "legacy": "playBow",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.howl",
+      "english": "Howl",
+      "legacy": "howl",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.dig",
+      "english": "Dig",
+      "legacy": "dig",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.carryToy",
+      "english": "Carry toy",
+      "legacy": "carryToy",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.leanOnLeg",
+      "english": "Lean on leg",
+      "legacy": "leanOnLeg",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.tugOfWar",
+      "english": "Tug of war",
+      "legacy": "tugOfWar",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.rollOver",
+      "english": "Roll over",
+      "legacy": "rollOver",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.chaseTail",
+      "english": "Chase tail",
+      "legacy": "chaseTail",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.knead",
+      "english": "Knead",
+      "legacy": "knead",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.lick",
+      "english": "Lick",
+      "legacy": "lick",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.hide",
+      "english": "Hide",
+      "legacy": "hide",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.eatCarrot",
+      "english": "Eat carrot",
+      "legacy": "eatCarrot",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.groomFace",
+      "english": "Groom face",
+      "legacy": "groomFace",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.loaf",
+      "english": "Loaf",
+      "legacy": "loaf",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.slowBlink",
+      "english": "Slow blink",
+      "legacy": "slowBlink",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.batToy",
+      "english": "Bat toy",
+      "legacy": "batToy",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.archBack",
+      "english": "Arch back",
+      "legacy": "archBack",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.sitInBox",
+      "english": "Sit in box",
+      "legacy": "sitInBox",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.binky",
+      "english": "Binky",
+      "legacy": "binky",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.flop",
+      "english": "Flop",
+      "legacy": "flop",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.periscope",
+      "english": "Stand on hind legs",
+      "legacy": "periscope",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.noseTwitch",
+      "english": "Nose twitch",
+      "legacy": "noseTwitch",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.walkOnLeash",
+      "english": "Walk on leash",
+      "legacy": "walkOnLeash",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.shiverAtVet",
+      "english": "Shiver at the vet",
+      "legacy": "shiverAtVet",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.struggle",
+      "english": "Struggle",
+      "legacy": "struggle",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.groggy",
+      "english": "Groggy",
+      "legacy": "groggy",
+      "classification": "authored UI label or display alias"
+    },
+    {
+      "id": "action.pawAtCone",
+      "english": "Paw at cone",
+      "legacy": "pawAtCone",
+      "classification": "authored UI label or display alias"
+    }
+  ],
+  "residual": {
+    "studio": [
+      [
+        260,
+        "<option value=\"0.5\">0.5×</option><option value=\"1\" selected>1×</option><option value=\"1.5\">1.5×</option><option value=\"2\">2×</option>"
+      ],
+      [
+        363,
+        "const EXPRESSIONS = Object.keys(RigSVG.EXPRESSIONS);      // nút \"Biểu cảm\" đi lần lượt qua cả chín nét mặt"
+      ],
+      [
+        364,
+        "let expressionIndex = 0;                 // nút \"Biểu cảm\" đi lần lượt qua các nét mặt   // xem được khi đang cận mặt"
+      ],
+      [
+        399,
+        "let hinhNho = [];                       // [{ rig, kieu }] của bảng mẫu đang mở"
+      ],
+      [
+        400,
+        "let mucNguoi = null;                    // nhóm đang mở ở nhân vật người, nhớ lại khi ghé qua thú"
+      ],
+      [
+        502,
+        "catch (e) { /* chế độ riêng tư: bỏ qua bản nháp */ }"
+      ],
+      [
+        563,
+        "$('dung').disabled = dangChay === 'idle';      // đứng yên thì không có gì để dừng"
+      ],
+      [
+        685,
+        "if (document.activeElement !== so) so.value = lamTron(v, c.buoc);   // không ghi đè ô đang gõ dở"
+      ],
+      [
+        763,
+        "if (!Number.isFinite(v)) return;                       // đang gõ dở dấu trừ / dấu chấm"
+      ],
+      [
+        813,
+        "$('loi').style.display = laThu() ? 'none' : '';            // thú không nói"
+      ],
+      [
+        847,
+        "const { restUpperArm, restForearm, ...arms } = c.arms;      // hai góc nghỉ đã nằm trong restPose"
+      ],
+      [
+        865,
+        "${GLOBAL_NAME}.seed(1);                               // cố định chớp mắt / khẩu hình"
+      ],
+      [
+        893,
+        "window.rig = rig;                                    // các công cụ đo bên ngoài tìm rig ở đúng tên này"
+      ],
+      [
+        907,
+        "} catch (e) { /* chưa lưu lần nào: dùng số gốc */ }"
+      ]
+    ],
+    "params": [
+      [
+        198,
+        "chuanBi: (r) => { r.s.mayL = r.s.mayR = 0.6; r.apDung(); },   // nhướn sẵn cho thấy kiểu"
+      ],
+      [
+        272,
+        "tinhLaiKhung: true,       // chân ngắn đi thì cả người hạ xuống, khung mặt dời theo"
+      ],
+      [
+        321,
+        "const doiChan = rig.hangChan();     // gồm cả coChan lẫn tỉ lệ từng đốt chân"
+      ]
+    ]
+  },
+  "assertions": [
+    "parameter reverse equivalence",
+    "table reverse equivalence",
+    "missing and prototype keys",
+    "nonrecursive interpolation",
+    "HTML escape",
+    "authored proper name preserved",
+    "built-in aliases",
+    "future action fallback",
+    "no remote Studio assets",
+    "draft storage identity",
+    "save API identity",
+    "option ID preserved",
+    "translated sample speech",
+    "static markers exist",
+    "catalog references exist"
+  ],
+  "qualification": "PARTIAL; no browser parity observed"
+}

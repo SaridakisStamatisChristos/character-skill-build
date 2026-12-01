@@ -1,12 +1,10 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Studio nhân vật</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<title data-msg-text="studio.title">Character Studio</title>
+<script src="../vendor/gsap-3.15.1.min.js"></script>
 <style>
   :root {
     --nen:#0c1116; --be-mat:#141b22; --be-mat-2:#1a232c; --noi:#212c37;
@@ -20,7 +18,7 @@
   * { box-sizing:border-box; margin:0; padding:0; }
   [hidden] { display:none !important; }
   html, body { height:100%; }
-  body { font-family:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif; font-size:13px;
+  body { font-family:system-ui,-apple-system,'Segoe UI',sans-serif; font-size:13px;
          background:var(--nen); color:var(--chu); line-height:1.45; overflow:hidden; }
   button, input, select { font:inherit; color:inherit; }
   button { cursor:pointer; border:0; background:none; }
@@ -205,43 +203,43 @@
 <div class="app">
 
   <header class="tren">
-    <div class="ten-app"><i><svg class="net" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.5"/><path d="M6 21v-5a6 6 0 0 1 12 0v5"/></svg></i><span>Studio nhân vật</span></div>
-    <select class="chon" id="chonNV" aria-label="Nhân vật"></select>
+    <div class="ten-app"><i><svg class="net" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.5"/><path d="M6 21v-5a6 6 0 0 1 12 0v5"/></svg></i><span data-msg-text="studio.title">Character Studio</span></div>
+    <select class="chon" id="chonNV" aria-label="Character" data-msg-aria-label="studio.character"></select>
     <div class="gian"></div>
-    <button class="nut-bt" id="hoanTac" title="Hoàn tác (Ctrl+Z)" aria-label="Hoàn tác"><svg class="net" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
-    <button class="nut-bt" id="lamLai" title="Làm lại (Ctrl+Shift+Z)" aria-label="Làm lại"><svg class="net" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
-    <button class="nut dat-lai" id="datLai" title="Đưa nhân vật này về bộ số gốc đẹp nhất (hoàn tác được)" disabled>
-      <svg class="net" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.600-5.900"/><path d="M4 4v5h5"/></svg><span>Đặt lại</span></button>
+    <button class="nut-bt" id="hoanTac" title="Undo (Ctrl+Z)" aria-label="Undo" data-msg-title="studio.undoHint" data-msg-aria-label="studio.undo"><svg class="net" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+    <button class="nut-bt" id="lamLai" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" data-msg-title="studio.redoHint" data-msg-aria-label="studio.redo"><svg class="net" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+    <button class="nut dat-lai" id="datLai" title="Reset to the original settings (undoable)" disabled data-msg-title="studio.resetHint">
+      <svg class="net" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.600-5.900"/><path d="M4 4v5h5"/></svg><span data-msg-text="studio.reset">Reset</span></button>
     <div class="vach"></div>
-    <span class="trang-thai" id="trangThai">Đã lưu</span>
-    <button class="nut chinh" id="luu">Lưu</button>
+    <span class="trang-thai" id="trangThai" data-msg-text="studio.saved">Saved</span>
+    <button class="nut chinh" id="luu" data-msg-text="studio.save">Save</button>
     <div class="menu" id="menu">
-      <button class="nut-bt" id="menuNut" title="Thêm" aria-label="Thêm"><svg class="net" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg></button>
+      <button class="nut-bt" id="menuNut" title="More" aria-label="More" data-msg-title="studio.more" data-msg-aria-label="studio.more"><svg class="net" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg></button>
       <div class="menu-o">
-        <button id="veDaLuu">Về bản đã lưu</button>
-        <button id="veGoc">Về mặc định gốc</button>
+        <button id="veDaLuu" data-msg-text="studio.restoreSaved">Restore saved settings</button>
+        <button id="veGoc" data-msg-text="studio.restoreOriginal">Restore original defaults</button>
         <hr>
-        <button id="taiJson">Tải file config (.json)</button>
-        <button id="chepMa">Chép định nghĩa (JS)</button>
+        <button id="taiJson" data-msg-text="studio.download">Download config (.json)</button>
+        <button id="chepMa" data-msg-text="studio.copyDefinition">Copy definition (JS)</button>
         <hr>
-        <button id="chepNhung">Chép mã nhúng HyperFrames</button>
+        <button id="chepNhung" data-msg-text="studio.copyEmbed">Copy HyperFrames embed code</button>
       </div>
     </div>
   </header>
 
-  <nav class="ray" id="ray" aria-label="Nhóm chỉnh"></nav>
+  <nav class="ray" id="ray" aria-label="Editing groups" data-msg-aria-label="studio.groups"></nav>
 
   <main class="san" id="san">
     <div class="nv" id="nv"></div>
     <div class="san-cc">
       <div class="khuc" id="khucNhin">
-        <button data-n="than">Toàn thân</button>
-        <button data-n="mat">Cận mặt</button>
+        <button data-n="than" data-msg-text="studio.fullBody">Full body</button>
+        <button data-n="mat" data-msg-text="studio.closeUp">Close-up</button>
       </div>
       <div class="khuc" id="khucNen">
-        <button class="o-mau bat" data-nen="" title="Nền tối"><span style="background:#0d2230"></span></button>
-        <button class="o-mau" data-nen="sang" title="Nền sáng"><span style="background:#e9eef1"></span></button>
-        <button class="o-mau" data-nen="caro" title="Nền caro"><span style="background:conic-gradient(#3a4651 25%,#1b242d 0 50%,#3a4651 0 75%,#1b242d 0)"></span></button>
+        <button class="o-mau bat" data-nen="" title="Dark background" data-msg-title="studio.dark"><span style="background:#0d2230"></span></button>
+        <button class="o-mau" data-nen="sang" title="Light background" data-msg-title="studio.light"><span style="background:#e9eef1"></span></button>
+        <button class="o-mau" data-nen="caro" title="Checkerboard background" data-msg-title="studio.checker"><span style="background:conic-gradient(#3a4651 25%,#1b242d 0 50%,#3a4651 0 75%,#1b242d 0)"></span></button>
       </div>
     </div>
   </main>
@@ -249,19 +247,19 @@
   <aside class="bang" id="bang"></aside>
 
   <footer class="duoi">
-    <button class="phat" id="phat" title="Phát / tạm dừng (phím cách)" aria-label="Phát / tạm dừng"></button>
-    <button class="dung" id="dung" title="Dừng động tác, về đứng yên (Esc)" aria-label="Dừng động tác" disabled><svg viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" rx="1.5"/></svg></button>
-    <div class="the-dung" id="theDung" title="Thế đứng — giữ nguyên qua mọi động tác">
-      <button data-stance="seat" title="Ngồi / đứng (sitDown · standUp)">Ngồi</button>
-      <button data-stance="left" title="Quay sang trái (face('left'))" aria-label="Quay sang trái">←</button>
-      <button data-stance="right" title="Quay sang phải (face('right'))" aria-label="Quay sang phải">→</button>
-      <button data-stance="item" title="Cất / lấy đồ vật đang cầm (hideItem · showItem)">Đồ vật</button>
+    <button class="phat" id="phat" title="Play / pause (Space)" aria-label="Play / pause" data-msg-title="studio.playPauseHint" data-msg-aria-label="studio.playPause"></button>
+    <button class="dung" id="dung" title="Stop action and return to rest (Esc)" aria-label="Stop action" disabled data-msg-title="studio.stopHint" data-msg-aria-label="studio.stop"><svg viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" rx="1.5"/></svg></button>
+    <div class="the-dung" id="theDung" title="Stance — retained across actions" data-msg-title="studio.stanceHint">
+      <button data-stance="seat" title="Sit / stand (sitDown · standUp)" data-msg-title="studio.sitStand" data-msg-text="studio.sit">Sit</button>
+      <button data-stance="left" title="Turn left (face(&#39;left&#39;))" aria-label="Turn left" data-msg-title="studio.turnLeftHint" data-msg-aria-label="studio.turnLeft">←</button>
+      <button data-stance="right" title="Turn right (face(&#39;right&#39;))" aria-label="Turn right" data-msg-title="studio.turnRightHint" data-msg-aria-label="studio.turnRight">→</button>
+      <button data-stance="item" title="Hide / show held item (hideItem · showItem)" data-msg-title="studio.itemHint" data-msg-text="studio.item">Item</button>
     </div>
     <div class="dong-tac" id="dongTac"></div>
-    <select class="chon" id="tocDo" aria-label="Tốc độ">
+    <select class="chon" id="tocDo" aria-label="Speed" data-msg-aria-label="studio.speed">
       <option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option>
     </select>
-    <input class="loi-noi" id="loi" type="text" value="Xin chào, mình là bác sĩ thú y!" placeholder="Lời cho Nói / Giải thích…" aria-label="Lời nói">
+    <input class="loi-noi" id="loi" type="text" value="Hello, I&#39;m a veterinarian!" placeholder="Text for Speak / Explain…" aria-label="Speech" data-msg-placeholder="studio.speechPlaceholder" data-msg-aria-label="studio.speech">
   </footer>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -279,6 +277,8 @@
 import { RigSVG, RigThu, GLOBAL_NAME, VERSION } from '../runtime/index.js';
 import { configToPublic, configToInternal } from '../runtime/schema.js';
 import { NHOM, khungMat } from './params.js';
+import { message, htmlMessage, escapeHtml, displayLabel, applyStaticMessages } from './messages.js';
+applyStaticMessages(document);
 
 const $ = (id) => document.getElementById(id);
 const sao = (o) => JSON.parse(JSON.stringify(o));
@@ -288,76 +288,76 @@ const I = (d) => `<svg class="net" viewBox="0 0 24 24">${d}</svg>`;
 // `nhin`: bấm vào nhóm thì sân khấu tự phóng tới chỗ nhóm ấy tác động.
 // `chinh`: các thanh hay dùng; phần còn lại của `NHOM[k].muc` gập vào "Nâng cao".
 const MUC = [
-  { k: 'mat', ten: 'Khuôn mặt', nhin: 'mat', moTa: 'Hình dáng hộp sọ và hàm.',
+  { k: 'mat', ten: message("group.face"), nhin: 'mat', moTa: message("group.faceHint"),
     icon: I('<path d="M12 3c4.4 0 7 3 7 7.5S16 21 12 21s-7-6-7-10.5S7.6 3 12 3z"/><path d="M9 10.5h.01M15 10.5h.01M9.5 15c1.5 1.2 3.5 1.2 5 0"/>'),
     chinh: ['rong', 'cao', 'cam'] },
-  { k: 'may', ten: 'Chân mày', nhin: 'mat', moTa: 'Kiểu mày và chỗ đặt mày.',
+  { k: 'may', ten: message("group.brows"), nhin: 'mat', moTa: message("group.browsHint"),
     icon: I('<path d="M3.5 10c2-2.6 5-2.8 7-1.2M13.500 8.800c2-1.600 5-1.400 7 1.200M7.500 14.500h.01M16.500 14.500h.01"/>'),
     chinh: ['dai', 'day', 'cong', 'xech'] },
-  { k: 'net', ten: 'Mắt mũi miệng', nhin: 'mat', moTa: 'Chỗ đặt và cỡ của từng nét.',
+  { k: 'net', ten: message("group.features"), nhin: 'mat', moTa: message("group.featuresHint"),
     icon: I('<path d="M2.500 12s3.500-6 9.500-6 9.500 6 9.500 6-3.500 6-9.500 6-9.500-6-9.500-6z"/><circle cx="12" cy="12" r="2.6"/>'),
     chinh: ['matX', 'matY', 'matCo', 'miengY'] },
-  { k: 'mieng', ten: 'Biểu cảm', nhin: 'mat', moTa: 'Nét miệng lúc đứng yên.',
+  { k: 'mieng', ten: message("group.expression"), nhin: 'mat', moTa: message("group.expressionHint"),
     icon: I('<path d="M4 10.500c3-1.800 5-1.800 8-.4 3-1.400 5-1.400 8 .4-2 5.500-5 7.500-8 7.500s-6-2-8-7.500z"/><path d="M4 10.500c3.500 1.600 12.500 1.600 16 0"/>'),
     chinh: ['mieng', 'cuoi', 'chum'] },
-  { k: 'than', ten: 'Tỉ lệ', nhin: 'than', moTa: 'Đầu to hay nhỏ, cổ dài hay rụt, chân dài hay ngắn.',
+  { k: 'than', ten: message("group.proportions"), nhin: 'than', moTa: message("group.proportionsHint"),
     icon: I('<circle cx="12" cy="6.500" r="3.500"/><path d="M7 21v-6a5 5 0 0 1 10 0v6"/>'),
     chinh: ['coDau', 'dauLech', 'coThan', 'coChan'] },
-  { k: 'tay', ten: 'Tay', nhin: 'than', moTa: 'Độ dài, độ mập và tư thế nghỉ của tay.',
+  { k: 'tay', ten: message("group.arms"), nhin: 'than', moTa: message("group.armsHint"),
     icon: I('<path d="M8 13V6.500a1.500 1.500 0 0 1 3 0V11V4.500a1.500 1.500 0 0 1 3 0V11V6.500a1.500 1.500 0 0 1 3 0V15c0 3.500-2.500 6-6 6-2.800 0-4.300-1.400-5.600-3.600L3.800 14a1.400 1.400 0 0 1 2.300-1.500L8 14.500"/>'),
     chinh: ['daiCanhTay', 'daiCangTay', 'dayTay', 'coBanTay'] },
-  { k: 'tayAo', ten: 'Tay áo', nhin: 'than', moTa: 'Dài, rộng và đường gấu của tay áo.',
+  { k: 'tayAo', ten: message("group.sleeves"), nhin: 'than', moTa: message("group.sleevesHint"),
     icon: I('<path d="M8.500 3 3 6l2 4 2-1v11h10V9l2 1 2-4-5.500-3a3.500 3.500 0 0 1-7 0z"/>'),
     chinh: ['daiTayAo', 'rongTayAo', 'xeoTayAo'] },
-  { k: 'chan', ten: 'Chân', nhin: 'than', moTa: 'Từng đốt chân và bàn chân.',
+  { k: 'chan', ten: message("group.legs"), nhin: 'than', moTa: message("group.legsHint"),
     icon: I('<path d="M9 3v9l-1 9M15 3v9l1 9M5.500 21H10M14 21h4.500"/>'),
     chinh: ['daiDui', 'daiOng', 'dayChan', 'cachChan', 'coBanChan'] },
-  { k: 'dang', ten: 'Dáng & váy', nhin: 'than', moTa: 'Lưng thẳng hay còng; độ dài và độ xoè của váy / tạp dề.',
+  { k: 'dang', ten: message("group.posture"), nhin: 'than', moTa: message("group.postureHint"),
     icon: I('<circle cx="10" cy="5" r="2.500"/><path d="M10 8c2.500 1 3.500 3 3.500 5.500M9 8.500 6.500 14M13.500 13.500 17 21H7l3.500-7.500"/>'),
     chinh: ['stoop', 'skirtLength', 'skirtFlare'] },
-  { k: 'petShape', ten: 'Hình dáng', nhin: 'than', moTa: 'Cỡ đầu, thân, chân, đuôi và tai của thú cưng.',
+  { k: 'petShape', ten: message("group.petShape"), nhin: 'than', moTa: message("group.petShapeHint"),
     icon: I('<path d="M4 15c0-4 3-6.500 7-6.500h4l3.500-3 .5 4.500c1 1 1.500 2.200 1.500 3.500 0 3-2.500 5-6 5H9c-3 0-5-1.500-5-3.500z"/><path d="M4.500 14c-1.500-.5-2.500-2-2-4"/>'),
     chinh: ['headSize', 'bodyLength', 'bodyThickness', 'legLength', 'tailLength', 'tailCurl', 'earSize'] },
-  { k: 'mau', ten: 'Màu sắc', nhin: 'than', moTa: 'Màu tối đi kèm tự suy theo màu chính: tay áo và bóng sườn theo áo, chân mày theo tóc, chân xa và tai theo lông.',
+  { k: 'mau', ten: message("group.colors"), nhin: 'than', moTa: message("group.colorsHint"),
     icon: I('<path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/>') },
 ];
 // Nhãn đọc được thay cho ký hiệu của trang cũ ("trán ▢", "đầu ⌀").
 const TEN = {
-  rong: 'Bề rộng', cao: 'Vòm đầu', cam: 'Cằm dài', yRong: 'Gò má', tranVuong: 'Trán vuông', hamVuong: 'Hàm vuông', rongTran: 'Trán rộng', rongCam: 'Cằm rộng',
-  dai: 'Dài', day: 'Dày', cong: 'Độ cong', thon: 'Thon đuôi', xech: 'Xếch', mayY: 'Cao thấp', mayX: 'Khoảng cách',
-  matX: 'Mắt xa gần', matY: 'Mắt cao thấp', matCo: 'Cỡ mắt', muiY: 'Mũi cao thấp', muiCo: 'Cỡ mũi', miengY: 'Miệng cao thấp', miengRong: 'Miệng rộng',
-  mieng: 'Mở miệng', cuoi: 'Cười', chum: 'Chúm môi',
-  dauLech: 'Cổ ngắn', coDau: 'Cỡ đầu', coThan: 'Cỡ thân', coChan: 'Cỡ chân',
-  daiCanhTay: 'Cánh tay', daiCangTay: 'Cẳng tay', dayTay: 'Độ mập', coBanTay: 'Bàn tay', batNghi: 'Nghỉ: bắp tay', cangNghi: 'Nghỉ: cẳng tay',
-  daiTayAo: 'Dài', xeoTayAo: 'Gấu xéo', rongTayAo: 'Rộng', vienGau: 'Viền gấu', boGocTayAo: 'Bo góc',
-  headSize: 'Cỡ đầu', bodyLength: 'Thân dài', bodyThickness: 'Thân mập', legLength: 'Chân dài', tailLength: 'Đuôi dài', tailCurl: 'Đuôi cuộn', earSize: 'Cỡ tai',
-  stoop: 'Độ còng', skirtLength: 'Váy dài', skirtFlare: 'Váy xoè',
-  daiDui: 'Đùi', daiOng: 'Ống chân', dayChan: 'Độ mập', cachChan: 'Khoảng cách', coBanChan: 'Bàn chân',
+  rong: message("field.width"), cao: message("field.crown"), cam: message("field.chinLength"), yRong: message("field.cheekbones"), tranVuong: message("field.squareForehead"), hamVuong: message("field.squareJaw"), rongTran: message("field.foreheadWidth"), rongCam: message("field.chinWidth"),
+  dai: message("field.length"), day: message("field.thickness"), cong: message("field.curve"), thon: message("field.taper"), xech: message("field.slant"), mayY: message("field.height"), mayX: message("field.spacing"),
+  matX: message("field.eyeSpacing"), matY: message("field.eyeHeight"), matCo: message("field.eyeSize"), muiY: message("field.noseHeight"), muiCo: message("field.noseSize"), miengY: message("field.mouthHeight"), miengRong: message("field.mouthWidth"),
+  mieng: message("field.mouthOpen"), cuoi: message("field.smile"), chum: message("field.pucker"),
+  dauLech: message("field.shortNeck"), coDau: message("field.headSize"), coThan: message("field.bodySize"), coChan: message("field.legSize"),
+  daiCanhTay: message("field.upperArm"), daiCangTay: message("field.forearm"), dayTay: message("field.bulk"), coBanTay: message("field.handSize"), batNghi: message("field.restUpperArm"), cangNghi: message("field.restForearm"),
+  daiTayAo: message("field.length"), xeoTayAo: message("field.hemSlant"), rongTayAo: message("field.widthShort"), vienGau: message("field.hemTrim"), boGocTayAo: message("field.cornerRadius"),
+  headSize: message("field.headSize"), bodyLength: message("field.bodyLength"), bodyThickness: message("field.bodyThickness"), legLength: message("field.legLength"), tailLength: message("field.tailLength"), tailCurl: message("field.tailCurl"), earSize: message("field.earSize"),
+  stoop: message("field.stoop"), skirtLength: message("field.skirtLength"), skirtFlare: message("field.skirtFlare"),
+  daiDui: message("field.thigh"), daiOng: message("field.shin"), dayChan: message("field.bulk"), cachChan: message("field.spacing"), coBanChan: message("field.foot"),
 };
 const BANG_MAU = [
-  ['da', 'Da', ['#fde0cf', '#f7d9c4', '#f1c3a0', '#e3ad86', '#c98f66', '#a66f4c', '#7c4f36']],
-  ['toc', 'Tóc', ['#151319', '#2c2a33', '#4d3122', '#6b4b2f', '#8d3f4a', '#b5652f', '#d9a54a', '#9aa3ad']],
-  ['ao', 'Áo', ['#3f4650', '#4a8ed6', '#2f9e8f', '#3aa87a', '#8a5ad6', '#d65a4a', '#e0a83a', '#f1f3f5']],
-  ['quan', 'Quần', ['#2f3a4d', '#4a515c', '#1f2933', '#5a6b7c', '#6b5544', '#274a6e']],
-  ['giay', 'Giày', ['#1b2029', '#d7b48f', '#f1f3f5', '#7a4b32', '#b84a4a']],
-  ['phuKien', 'Phụ kiện', ['#7d4fa0', '#5cc2cc', '#d65a4a', '#e0a83a', '#3aa87a']],
-  ['mu', 'Mũ', ['#237a6e', '#1f5f8f', '#5a4a8a', '#b84a5a', '#3f4650']],
-  ['aoTrong', 'Áo trong', ['#3f6ea8', '#2f9e8f', '#8d3f4a', '#4a515c', '#e0a83a']],
-  ['ongNghe', 'Ống nghe', ['#8d3f4a', '#8c4680', '#1f5f8f', '#22262e', '#2f9e8f']],
-  ['mat', 'Mắt', ['#3a2416', '#1c1a22', '#4a2e18', '#2f5d50', '#2f4f7a']],
-  ['mieng', 'Môi', ['#7d2f3d', '#5a2530', '#8d4a4e', '#b84a5a', '#a05a48']],
+  ['da', message("color.skin"), ['#fde0cf', '#f7d9c4', '#f1c3a0', '#e3ad86', '#c98f66', '#a66f4c', '#7c4f36']],
+  ['toc', message("color.hair"), ['#151319', '#2c2a33', '#4d3122', '#6b4b2f', '#8d3f4a', '#b5652f', '#d9a54a', '#9aa3ad']],
+  ['ao', message("color.top"), ['#3f4650', '#4a8ed6', '#2f9e8f', '#3aa87a', '#8a5ad6', '#d65a4a', '#e0a83a', '#f1f3f5']],
+  ['quan', message("color.trousers"), ['#2f3a4d', '#4a515c', '#1f2933', '#5a6b7c', '#6b5544', '#274a6e']],
+  ['giay', message("color.shoes"), ['#1b2029', '#d7b48f', '#f1f3f5', '#7a4b32', '#b84a4a']],
+  ['phuKien', message("color.accessory"), ['#7d4fa0', '#5cc2cc', '#d65a4a', '#e0a83a', '#3aa87a']],
+  ['mu', message("color.hat"), ['#237a6e', '#1f5f8f', '#5a4a8a', '#b84a5a', '#3f4650']],
+  ['aoTrong', message("color.undershirt"), ['#3f6ea8', '#2f9e8f', '#8d3f4a', '#4a515c', '#e0a83a']],
+  ['ongNghe', message("color.stethoscope"), ['#8d3f4a', '#8c4680', '#1f5f8f', '#22262e', '#2f9e8f']],
+  ['mat', message("color.eyes"), ['#3a2416', '#1c1a22', '#4a2e18', '#2f5d50', '#2f4f7a']],
+  ['mieng', message("color.lips"), ['#7d2f3d', '#5a2530', '#8d4a4e', '#b84a5a', '#a05a48']],
   // — thú cưng —
-  ['long', 'Lông', ['#dc9a4c', '#9ba4af', '#f1ede6', '#3a3336', '#8a5a3a', '#e8c07a', '#c9744a', '#6f7d8c']],
-  ['longSang', 'Lông sáng', ['#fbead0', '#f5f2ed', '#ffffff', '#e9d3b4', '#d9dde2']],
-  ['dom', 'Vằn', ['#6b7480', '#3a3336', '#8a5a3a', '#b87a34', '#4d5661']],
-  ['vongCo', 'Vòng cổ', ['#d6453d', '#2f9e8f', '#2f6fd0', '#8a5ad6', '#e0a83a', '#22262e']],
-  ['mui', 'Mũi', ['#2a2024', '#e58b96', '#7a4b3a', '#b9606c']],
+  ['long', message("color.fur"), ['#dc9a4c', '#9ba4af', '#f1ede6', '#3a3336', '#8a5a3a', '#e8c07a', '#c9744a', '#6f7d8c']],
+  ['longSang', message("color.lightFur"), ['#fbead0', '#f5f2ed', '#ffffff', '#e9d3b4', '#d9dde2']],
+  ['dom', message("color.stripes"), ['#6b7480', '#3a3336', '#8a5a3a', '#b87a34', '#4d5661']],
+  ['vongCo', message("color.collar"), ['#d6453d', '#2f9e8f', '#2f6fd0', '#8a5ad6', '#e0a83a', '#22262e']],
+  ['mui', message("color.nose"), ['#2a2024', '#e58b96', '#7a4b3a', '#b9606c']],
 ];
 const DONG_TAC = [
-  ['idle', 'Đứng yên'], ['wave', 'Vẫy tay'], ['explain', 'Giải thích'], ['speak', 'Nói'], ['point', 'Chỉ'],
-  ['present', 'Giới thiệu'], ['thumbsUp', 'Tán thành'], ['nod', 'Gật đầu'], ['shake', 'Lắc đầu'], ['shrug', 'Nhún vai'], ['cheer', 'Reo mừng'],
-  ['worry', 'Lo lắng'], ['express', 'Biểu cảm'], ['turn', 'Quay người'], ['sit', 'Ngồi'], ['march', 'Dậm chân'], ['stroll', 'Bước nhẹ'], ['stepInPlace', 'Bước tại chỗ'],
-  ['walk', 'Đi ngang'], ['enter', 'Bước vào'], ['exit', 'Bước ra'], ['walkForward', 'Tiến lại gần'], ['walkAway', 'Đi ra xa'],
+  ['idle', message("action.idle")], ['wave', message("action.wave")], ['explain', message("action.explain")], ['speak', message("action.speak")], ['point', message("action.point")],
+  ['present', message("action.present")], ['thumbsUp', message("action.thumbsUp")], ['nod', message("action.nod")], ['shake', message("action.shake")], ['shrug', message("action.shrug")], ['cheer', message("action.cheer")],
+  ['worry', message("action.worry")], ['express', message("group.expression")], ['turn', message("action.turn")], ['sit', message("studio.sit")], ['march', message("action.march")], ['stroll', message("action.stroll")], ['stepInPlace', message("action.stepInPlace")],
+  ['walk', message("action.walk")], ['enter', message("action.enter")], ['exit', message("action.exit")], ['walkForward', message("action.walkForward")], ['walkAway', message("action.walkAway")],
 ].filter(([m]) => typeof RigSVG.prototype[m] === 'function');
 const DT_CAN_MAT = new Set(['idle', 'speak', 'explain', 'nod', 'shake', 'worry', 'express']);
 const EXPRESSIONS = Object.keys(RigSVG.EXPRESSIONS);      // nút "Biểu cảm" đi lần lượt qua cả chín nét mặt
@@ -374,14 +374,14 @@ const THU_TU = ['than', 'tay', 'tayAo', 'chan', 'dang', 'mat', 'may', 'net', 'mi
 const PET_GROUPS = ['petShape'];
 const PET_SHAPE_DEFAULT = { headSize: 1, bodyLength: 1, bodyThickness: 1, legLength: 1, tailLength: 1, tailCurl: 0, earSize: 1 };
 NHOM.petShape = {
-  ten: 'Hình dáng',
+  ten: message("group.petShape"),
   kieu: [
-    ['gốc',        { ...PET_SHAPE_DEFAULT }],
-    ['chân ngắn',  { ...PET_SHAPE_DEFAULT, legLength: 0.68, bodyLength: 1.15 }],
-    ['đầu to',     { ...PET_SHAPE_DEFAULT, headSize: 1.25, earSize: 1.1 }],
-    ['thân dài',   { ...PET_SHAPE_DEFAULT, bodyLength: 1.35 }],
-    ['mũm mĩm',    { ...PET_SHAPE_DEFAULT, bodyThickness: 1.28, legLength: 0.85, headSize: 1.08 }],
-    ['cao gầy',    { ...PET_SHAPE_DEFAULT, legLength: 1.3, bodyThickness: 0.85, tailLength: 1.2 }],
+    [message("petPreset.original"),        { ...PET_SHAPE_DEFAULT }],
+    [message("petPreset.shortLegs"),  { ...PET_SHAPE_DEFAULT, legLength: 0.68, bodyLength: 1.15 }],
+    [message("petPreset.largeHead"),     { ...PET_SHAPE_DEFAULT, headSize: 1.25, earSize: 1.1 }],
+    [message("petPreset.longBody"),   { ...PET_SHAPE_DEFAULT, bodyLength: 1.35 }],
+    [message("petPreset.plump"),    { ...PET_SHAPE_DEFAULT, bodyThickness: 1.28, legLength: 0.85, headSize: 1.08 }],
+    [message("petPreset.tallSlim"),    { ...PET_SHAPE_DEFAULT, legLength: 1.3, bodyThickness: 0.85, tailLength: 1.2 }],
   ],
   muc: Object.fromEntries(Object.entries(RigThu.SHAPE_RANGE).map(([key, [min, max]]) => [key, { min, max, buoc: 0.01, ten: key }])),
   dat: (r, k) => r.setShape(k),
@@ -390,7 +390,7 @@ let khoa, rig, tt, goc, daLuu;
 // THÚ CƯNG dùng bộ rig riêng (`rig-thu.js`): chỉ có bảng màu và bộ động tác của
 // chính loài ấy — các nhóm chỉnh khuôn mặt/tay/chân bên trái là của khung xương người.
 const laThu = () => khoa in RigThu.LOAI;
-const tenNV = () => (laThu() ? RigThu.LOAI[khoa] : RigSVG.NHAN_VAT[khoa]).ten || khoa;
+const tenNV = () => displayLabel(laThu() ? 'pet' : 'person', khoa, (laThu() ? RigThu.LOAI[khoa] : RigSVG.NHAN_VAT[khoa]).ten);
 const DT_CAN_MAT_THU = new Set(['idle', 'bark', 'meow', 'purr', 'tiltHead']);
 const canMat = (m) => (laThu() ? DT_CAN_MAT_THU : DT_CAN_MAT).has(m);
 let lichSu = [], viTri = 0;
@@ -500,7 +500,7 @@ function sauKhiDoi() {
   // thì xoá đi, để lần sau mở trang nhân vật nhận đúng bộ số mới nhất trong mã.
   try { if (ban) localStorage.setItem(KHOA_NHAP(), JSON.stringify(tt)); else localStorage.removeItem(KHOA_NHAP()); }
   catch (e) { /* chế độ riêng tư: bỏ qua bản nháp */ }
-  $('trangThai').textContent = ban ? 'Chưa lưu' : 'Đã lưu';
+  $('trangThai').textContent = ban ? message("studio.unsaved") : message("studio.saved");
   $('trangThai').classList.toggle('ban', ban);
   for (const b of $('ray').children) b.classList.toggle('da-doi', khac(tt[b.dataset.k], goc[b.dataset.k]));
   $('datLai').disabled = !khac(tt, goc);
@@ -532,16 +532,16 @@ function toast(chu, loi = false) {
 
 async function luu() {
   const nut = $('luu'), c = configToPublic(raConfig(tt), laThu());
-  nut.disabled = true; nut.textContent = 'Đang lưu…';
+  nut.disabled = true; nut.textContent = message("studio.saving");
   try {
     const res = await fetch('/api/character/config/' + khoa, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(c) });
-    if (!res.ok) throw new Error('máy chủ trả ' + res.status);
+    if (!res.ok) throw new Error(message("studio.serverStatus") + res.status);
     daLuu = sao(tt);
     sauKhiDoi();
-    toast(`Đã lưu config của “${tenNV()}”.`);
+    toast(message("studio.saveSuccess", {name: tenNV()}));
   } catch (e) {
-    toast(`Không lưu được lên máy chủ (${e.message}). Bản nháp vẫn giữ trên máy này — có thể tải file .json từ menu ⋯.`, true);
-  } finally { nut.disabled = false; nut.textContent = 'Lưu'; }
+    toast(message("studio.saveError", {error: e.message}), true);
+  } finally { nut.disabled = false; nut.textContent = message("studio.save"); }
 }
 
 /* ───────────────────────────────────────────────────────────── sân khấu */
@@ -658,7 +658,7 @@ function apNhom(k, kieu) {
 }
 
 // Nút "Đặt lại nhóm" ở tiêu đề bảng — chỉ hiện khi nhóm đang mở khác bộ số gốc.
-const NUT_DAT_NHOM = () => `<button class="dat-nhom" title="Chỉ đưa nhóm này về gốc"${khac(tt[mucChon], goc[mucChon]) ? '' : ' hidden'}>Đặt lại nhóm</button>`;
+const NUT_DAT_NHOM = () => `<button class="dat-nhom" title="${htmlMessage("studio.resetGroupHint")}"${khac(tt[mucChon], goc[mucChon]) ? '' : ' hidden'}>${htmlMessage("studio.resetGroup")}</button>`;
 function datLaiNhom() {
   if (mucChon === 'mau') {
     tt.mau = {};
@@ -670,10 +670,10 @@ function datLaiNhom() {
 }
 function htmlTruot(k, khoaSo) {
   const c = NHOM[k].muc[khoaSo];
-  return `<div class="truot" data-key="${khoaSo}" title="Bấm đúp để về giá trị gốc">
-      <label><i></i>${TEN[khoaSo] || c.ten}</label>
-      <input type="range" min="${c.min}" max="${c.max}" step="${c.buoc}"${c.nghich ? ' style="direction:rtl"' : ''} aria-label="${TEN[khoaSo] || c.ten}">
-      <input type="text" class="so" inputmode="decimal" spellcheck="false" aria-label="${TEN[khoaSo] || c.ten} (số)">
+  return `<div class="truot" data-key="${khoaSo}" title="${htmlMessage("studio.doubleClickHint")}">
+      <label><i></i>${escapeHtml(TEN[khoaSo] || c.ten)}</label>
+      <input type="range" min="${c.min}" max="${c.max}" step="${c.buoc}"${c.nghich ? ' style="direction:rtl"' : ''} aria-label="${escapeHtml(TEN[khoaSo] || c.ten)}">
+      <input type="text" class="so" inputmode="decimal" spellcheck="false" aria-label="${escapeHtml(TEN[khoaSo] || c.ten)} ${htmlMessage("studio.numberSuffix")}">
     </div>`;
 }
 function capNhatTruot() {
@@ -697,15 +697,15 @@ function veBang() {
   if (mucChon === 'mau') return veBangMau(muc, o);
   const n = NHOM[mucChon], cacKhoa = Object.keys(n.muc);
   const chinh = cacKhoa.filter((q) => muc.chinh.includes(q)), them = cacKhoa.filter((q) => !muc.chinh.includes(q));
-  o.innerHTML = `<h2>${muc.ten}${n.ghiChu ? `<span class="goi-y" tabindex="0" data-g="${n.ghiChu.replace(/"/g, '&quot;')}">i</span>` : ''}${NUT_DAT_NHOM()}</h2>
-    <p class="mo-ta">${muc.moTa}</p>
-    <div class="nhan-muc">Mẫu có sẵn</div>
+  o.innerHTML = `<h2>${escapeHtml(muc.ten)}${n.ghiChu ? `<span class="goi-y" tabindex="0" data-g="${escapeHtml(n.ghiChu)}">i</span>` : ''}${NUT_DAT_NHOM()}</h2>
+    <p class="mo-ta">${escapeHtml(muc.moTa)}</p>
+    <div class="nhan-muc">${htmlMessage("studio.presets")}</div>
     <div class="mau-san">${n.kieu.map(([ten], i) =>
-      `<button data-i="${i}" title="${ten}"><div class="hinh${muc.nhin === 'than' ? ' than' : ''}"><div></div></div><span>${ten.split(' — ')[0]}</span></button>`).join('')}</div>
-    <div class="nhan-muc">Tinh chỉnh</div>
+      `<button data-i="${i}" title="${escapeHtml(ten)}"><div class="hinh${muc.nhin === 'than' ? ' than' : ''}"><div></div></div><span>${escapeHtml(ten.split(' — ')[0])}</span></button>`).join('')}</div>
+    <div class="nhan-muc">${htmlMessage("studio.adjustments")}</div>
     ${chinh.map((q) => htmlTruot(mucChon, q)).join('')}
-    ${them.length ? `<details class="nang-cao"><summary>Nâng cao (${them.length})</summary>${them.map((q) => htmlTruot(mucChon, q)).join('')}</details>` : ''}
-    <p class="meo">Bấm đúp vào một thanh để đưa nó về giá trị gốc.</p>`;
+    ${them.length ? `<details class="nang-cao"><summary>${htmlMessage("studio.advanced", {count: them.length})}</summary>${them.map((q) => htmlTruot(mucChon, q)).join('')}</details>` : ''}
+    <p class="meo">${htmlMessage("studio.doubleClickHelp")}</p>`;
   capNhatTruot();
   dungHinhNho(muc);
 }
@@ -739,11 +739,11 @@ function capNhatHinhNho() {
 
 function veBangMau(muc, o) {
   const co = BANG_MAU.filter(([k]) => /^#[0-9a-f]{6}$/i.test(rig.mau[k] || ''));
-  o.innerHTML = `<h2>${muc.ten}${NUT_DAT_NHOM()}</h2><p class="mo-ta">${muc.moTa}</p>` + co.map(([k, ten, ds]) => {
+  o.innerHTML = `<h2>${escapeHtml(muc.ten)}${NUT_DAT_NHOM()}</h2><p class="mo-ta">${escapeHtml(muc.moTa)}</p>` + co.map(([k, ten, ds]) => {
     const ht = rig.mau[k].toLowerCase(), day = ds.includes(ht) ? ds : [ht, ...ds];
-    return `<div class="nhan-muc">${ten}</div><div class="bang-mau" data-k="${k}">`
-      + day.map((m) => `<button data-m="${m}" style="background:${m}" title="${m}" aria-label="${ten} ${m}" class="${m === ht ? 'dang' : ''}"></button>`).join('')
-      + `<label class="tuy" title="Màu tuỳ chọn"><input type="color" value="${ht}" aria-label="${ten}: màu tuỳ chọn"></label></div>`;
+    return `<div class="nhan-muc">${escapeHtml(ten)}</div><div class="bang-mau" data-k="${k}">`
+      + day.map((m) => `<button data-m="${m}" style="background:${m}" title="${m}" aria-label="${escapeHtml(ten)} ${m}" class="${m === ht ? 'dang' : ''}"></button>`).join('')
+      + `<label class="tuy" title="${htmlMessage("studio.customColor")}"><input type="color" value="${ht}" aria-label="${escapeHtml(ten)}: ${htmlMessage("studio.customColorLower")}"></label></div>`;
   }).join('');
 }
 function datMau(k, m, ghi = true) {
@@ -794,7 +794,7 @@ function chonMuc(k, doiNhin = true) {
   veBang();
   $('bang').scrollTop = 0;
 }
-$('ray').innerHTML = MUC.map((m) => `<button data-k="${m.k}">${m.icon}<span>${m.ten}</span><b class="cham"></b></button>`).join('');
+$('ray').innerHTML = MUC.map((m) => `<button data-k="${m.k}">${m.icon}<span>${escapeHtml(m.ten)}</span><b class="cham"></b></button>`).join('');
 $('ray').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) chonMuc(b.dataset.k); });
 
 $('khucNhin').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) datNhin(b.dataset.n); });
@@ -807,8 +807,8 @@ $('khucNen').addEventListener('click', (e) => {
 
 // Thanh động tác dựng lại theo từng nhân vật: người một bộ, chó một bộ, mèo một bộ.
 function veDongTac() {
-  const ds = laThu() ? rig.DONG_TAC.map((m) => [m, RigThu.TEN_DONG_TAC[m] || m]) : DONG_TAC;
-  $('dongTac').innerHTML = ds.map(([m, ten]) => `<button data-m="${m}">${ten}</button>`).join('');
+  const ds = laThu() ? rig.DONG_TAC.map((m) => [m, displayLabel('action', m)]) : DONG_TAC;
+  $('dongTac').innerHTML = ds.map(([m, ten]) => `<button data-m="${m}">${escapeHtml(ten)}</button>`).join('');
   $('dongTac').scrollLeft = 0;
   $('loi').style.display = laThu() ? 'none' : '';            // thú không nói
   for (const b of $('ray').children) b.hidden = laThu() ? !['mau', 'petShape'].includes(b.dataset.k) : b.dataset.k === 'petShape';
@@ -825,10 +825,10 @@ $('lamLai').addEventListener('click', () => veLichSu(viTri + 1));
 $('luu').addEventListener('click', luu);
 $('menuNut').addEventListener('click', (e) => { e.stopPropagation(); $('menu').classList.toggle('mo'); });
 document.addEventListener('click', () => $('menu').classList.remove('mo'));
-const datLai = (st, chu) => { tt = sao(st); datTatCa(tt); lichSu = lichSu.slice(0, viTri + 1); lichSu.push(sao(tt)); viTri = lichSu.length - 1; sauKhiDoi(); toast(chu + ' Ctrl+Z để quay lại.'); };
-$('veDaLuu').addEventListener('click', () => datLai(daLuu, 'Đã về bản đã lưu.'));
-$('veGoc').addEventListener('click', () => datLai(goc, 'Đã về mặc định gốc.'));
-$('datLai').addEventListener('click', () => datLai(goc, `Đã đặt lại “${tenNV()}” về bộ số gốc.`));
+const datLai = (st, chu) => { tt = sao(st); datTatCa(tt); lichSu = lichSu.slice(0, viTri + 1); lichSu.push(sao(tt)); viTri = lichSu.length - 1; sauKhiDoi(); toast(chu + message("studio.undoReminder")); };
+$('veDaLuu').addEventListener('click', () => datLai(daLuu, message("studio.restoredSaved")));
+$('veGoc').addEventListener('click', () => datLai(goc, message("studio.restoredOriginal")));
+$('datLai').addEventListener('click', () => datLai(goc, message("studio.resetSuccess", {name: tenNV()})));
 $('taiJson').addEventListener('click', () => {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(configToPublic(raConfig(tt), laThu()), null, 2)], { type: 'application/json' }));
@@ -849,8 +849,8 @@ $('chepMa').addEventListener('click', async () => {
             `faceShape: ${inline(c.faceShape)},`, `brows: ${inline(c.brows)},`, flat(c.browPosition), flat(c.features),
             ...(c.colors ? [`colors: { ...base.colors, ${inline(c.colors).slice(2)},`] : [])].join('\n');
   }
-  try { await navigator.clipboard.writeText(code); toast('Đã chép định nghĩa vào clipboard.'); }
-  catch (e) { console.log(code); toast('Trình duyệt chặn clipboard — định nghĩa đã in ra console.', true); }
+  try { await navigator.clipboard.writeText(code); toast(message("studio.copySuccess")); }
+  catch (e) { console.log(code); toast(message("studio.copyFailed"), true); }
 });
 
 // Mã nhúng cho HyperFrames: bản dựng `dist/character.iife.js` nạp bằng thẻ script thường
@@ -868,8 +868,8 @@ $('chepNhung').addEventListener('click', async () => {
   // tl là timeline paused của composition:
   // tl.add(rig.idle(6), 0); tl.add(rig.${dt}(), 1);
 <\/script>`;
-  try { await navigator.clipboard.writeText(ma); toast('Đã chép mã nhúng HyperFrames vào clipboard.'); }
-  catch (e) { console.log(ma); toast('Trình duyệt chặn clipboard — mã nhúng đã in ra console.', true); }
+  try { await navigator.clipboard.writeText(ma); toast(message("studio.embedSuccess")); }
+  catch (e) { console.log(ma); toast(message("studio.embedFailed"), true); }
 });
 
 document.addEventListener('keydown', (e) => {
@@ -917,13 +917,13 @@ async function khoiDong(k) {
   chonMuc(mucChon, false);
   sauKhiDoi();
   history.replaceState(null, '', '?nv=' + khoa);
-  document.title = `${tenNV()} — Studio nhân vật`;
+  document.title = `${tenNV()} — ${message("studio.title")}`;
 }
 
 const DS_NV = [...Object.keys(RigSVG.NHAN_VAT), ...Object.keys(RigThu.LOAI)];
-for (const [nhan, ds, bang] of [['Người', Object.keys(RigSVG.NHAN_VAT), RigSVG.NHAN_VAT], ['Thú cưng', Object.keys(RigThu.LOAI), RigThu.LOAI]]) {
+for (const [nhan, ds, bang] of [[message('studio.people'), Object.keys(RigSVG.NHAN_VAT), RigSVG.NHAN_VAT], [message('studio.pets'), Object.keys(RigThu.LOAI), RigThu.LOAI]]) {
   const g = document.createElement('optgroup'); g.label = nhan;
-  for (const k of ds) g.appendChild(new Option(bang[k].ten || k, k));
+  for (const k of ds) g.appendChild(new Option(displayLabel(bang === RigThu.LOAI ? 'pet' : 'person', k, bang[k].ten), k));
   $('chonNV').appendChild(g);
 }
 let dau = new URLSearchParams(location.search).get('nv');
