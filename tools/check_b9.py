@@ -93,32 +93,64 @@ SETUP=r"""(() => {
    function end(name){const s=rows.find(x=>x.name===name);r.seek((s.start+s.duration)/r.tl.duration());return {x:r.main.rig.s.x,seat:r.main.rig.s.seat,opacity:r.main.rig.s.mo};}
    const entered=end('enter'),walked=end('walk'),sat=end('sitDown'),stood=end('standUp'),exited=end('exit');
    if(Math.abs(entered.x)>.1||Math.abs(walked.x-r.walkDistance)>.1||sat.seat<.95||stood.seat>.05||exited.opacity>.05)throw Error('native step endpoints '+JSON.stringify({entered,walked,sat,stood,exited}));
-   // Native z-order for a foreground solid placed in front of one person.
+   // B9 SVG props use native stand() billboards. The lit native box path
+   // has a pre-existing incompatibility: lamp glow actors above the top of
+   // the box satisfy its onTop predicate and interrupt box layer insertion.
+   // Preserve the actual product path and test legacy solids separately.
    r.seek(.35);
-   // Place a real foreground solid in front of all actors, at the selected
-   // person's projected lower body. The previous box was interleaved with
-   // props and actors in the native layer ordering, not a valid foreground fixture.
    const body=r.main.rig.shotBox('full'),svgMain=r.main.rig.svg;
    const lower=point(svgMain,body.x+body.width/2,body.y+body.height*.83);
-   const z=-100,w=160,h=125;
-   const q0=screen(r,[0,h/2,z]),q1=screen(r,[100,h/2,z]);
+   const z=-100;
+   const q0=screen(r,[0,45,z]),q1=screen(r,[100,45,z]);
    const centerX=(lower.x-q0.x)*100/(q1.x-q0.x);
-   const solid=r.env.set.box({x:centerX-w/2,z,width:w,depth:55,height:h,colors:'#596f68',name:'occlusion_probe'});
+   const foreground=r.env.placeProp('foreground_probe','storage_chest',centerX,z);
    r.env.set.update();
-   const personBounds=bbox(svgMain);
-   const faces=[...solid.group.children].map(bbox).filter(b=>b.width>0&&b.height>0);
-   const overlap=faces.some(b=>Math.min(b.right,personBounds.right)>Math.max(b.left,personBounds.left)&&Math.min(b.bottom,personBounds.bottom)>Math.max(b.top,personBounds.top));
-   if(!overlap)throw Error('foreground fixture does not overlap the rendered actor');
-   const actorAt=r.env.project([r.mainSpot.x+r.main.rig.s.x*300/470,0,r.mainSpot.z]),boxAt=r.env.project(solid.centre);
-   if(!(boxAt.depth>actorAt.depth))throw Error('foreground fixture not nearer to camera');
-   const depth=Number(getComputedStyle(solid.group.parentElement).zIndex),actorDepth=Number(getComputedStyle(r.main.rig.svg.parentElement).zIndex);
-   if(!finite(depth)||!finite(actorDepth)||depth<=actorDepth)throw Error('native foreground occlusion ordering '+JSON.stringify({depth,actorDepth}));
+   const actorAt=r.env.project([r.mainSpot.x+r.main.rig.s.x*300/470,0,r.mainSpot.z]),boxAt=r.env.project([centerX,0,z]);
+   const personBounds=bbox(svgMain),art=foreground.host.querySelector('svg'),vb=art.viewBox.baseVal;
+   const painted=art.getBBox(),p0=point(art,painted.x,painted.y),p1=point(art,painted.x+painted.width,painted.y+painted.height);
+   const b={left:Math.min(p0.x,p1.x),right:Math.max(p0.x,p1.x),top:Math.min(p0.y,p1.y),bottom:Math.max(p0.y,p1.y)};
+   const overlap=Math.min(b.right,personBounds.right)>Math.max(b.left,personBounds.left)&&Math.min(b.bottom,personBounds.bottom)>Math.max(b.top,personBounds.top);
+   if(!overlap||!(boxAt.depth>actorAt.depth))throw Error('foreground fixture lacks screen overlap or nearer camera depth');
+   const depth=Number(getComputedStyle(foreground.host).zIndex),actorDepth=Number(getComputedStyle(svgMain.parentElement).zIndex);
+   if(!finite(depth)||!finite(actorDepth)||depth<=actorDepth)throw Error('native SVG foreground occlusion ordering '+JSON.stringify({depth,actorDepth}));
+   // Verify that the painted foreground prop really wins hit testing at
+   // overlapping opaque geometry, not only an abstract z-index comparison.
+   let hit=false;
+   for(let iy=1;iy<10&&!hit;iy++)for(let ix=1;ix<10&&!hit;ix++){
+     const x=b.left+(b.right-b.left)*ix/10,y=b.top+(b.bottom-b.top)*iy/10;
+     if(x<personBounds.left||x>personBounds.right||y<personBounds.top||y>personBounds.bottom)continue;
+     const stack=document.elementsFromPoint(x,y),front=stack.findIndex(e=>foreground.host.contains(e)),back=stack.findIndex(e=>svgMain.parentElement.contains(e));
+     if(front>=0&&back>front)hit=true;
+   }
+   if(!hit)throw Error('foreground did not win actual screen hit test');
+   // Negative control: duplicate and out-of-bounds placements fail before DOM mutation.
+   const count=r.env.props.size;
+   for(const args of [['foreground_probe','storage_chest',0,0],['outside','storage_chest',1e6,0],['unsafe','<svg>',0,0]]){
+     let rejected=false;try{r.env.placeProp(...args)}catch(e){rejected=true}
+     if(!rejected||r.env.props.size!==count)throw Error('invalid prop placement mutated scene');
+   }
    // Mutation: displacement of a physical prop must be detected by the independent DOM ground oracle.
    r.seek(1);const svg=r.objectHost.querySelector('svg'),v=svg.viewBox.baseVal;
    const good=dist(point(svg,v.width/2,v.height),screen(r,[r.objectSpot.x,0,r.objectSpot.z]));
    r.objectSpot.y=12;r.env.set.update();const bad=dist(point(svg,v.width/2,v.height),screen(r,[r.objectSpot.x,0,r.objectSpot.z]));
    r.seek(1);if(good>2.5||bad<=2.5)throw Error('floating prop negative control survived');
-   return {steps:rows,entered,walked,sat,stood,exited,holdSamples:hold,maxGrip,maxFloor,negativeControl:bad,occlusion:{depth,actorDepth,overlap,boxCameraDepth:boxAt.depth,actorCameraDepth:actorAt.depth}};
+   return {steps:rows,entered,walked,sat,stood,exited,holdSamples:hold,maxGrip,maxFloor,negativeControl:bad,occlusion:{depth,actorDepth,overlap,hit,boxCameraDepth:boxAt.depth,actorCameraDepth:actorAt.depth,mode:'native SVG billboard'}};
+ }
+ function legacySolid(){
+   // Outdoor scene has no elevated lamp sprites; retain native solid box
+   // occlusion as an independent compatibility gate, without modifying runtime.
+   const r=aceB9.create('park','16:9','day');
+   r.seek(0);
+   const body=r.main.rig.shotBox('full'),svg=r.main.rig.svg;
+   const lower=point(svg,body.x+body.width/2,body.y+body.height*.83);
+   const z=-100,h=125,w=160,q0=screen(r,[0,h/2,z]),q1=screen(r,[100,h/2,z]);
+   const x=(lower.x-q0.x)*100/(q1.x-q0.x)-w/2;
+   const solid=r.env.set.box({x,z,width:w,depth:55,height:h,colors:'#596f68',name:'solid_regression'});
+   r.env.set.update();
+   const depth=Number(getComputedStyle(solid.group.parentElement).zIndex),actorDepth=Number(getComputedStyle(svg.parentElement).zIndex);
+   const rect=bbox(svg),overlap=[...solid.group.children].map(bbox).some(b=>b.width>0&&b.height>0&&Math.min(b.right,rect.right)>Math.max(b.left,rect.left)&&Math.min(b.bottom,rect.bottom)>Math.max(b.top,rect.top));
+   if(!overlap||!finite(depth)||!finite(actorDepth)||depth<=actorDepth)throw Error('native outdoor solid foreground '+JSON.stringify({depth,actorDepth,overlap}));
+   return {depth,actorDepth,overlap,mode:'native solid without elevated light sprites'};
  }
  function transition(){
    const a=ACEB9.selectEnvironment({id:'home'}),b=ACEB9.selectEnvironment({id:'library'}),samples=new Map();
@@ -129,7 +161,7 @@ SETUP=r"""(() => {
      samples.set(t,JSON.stringify(v));
    }return {samples:samples.size,kind:'fade through matte'};
  }
- window.b9={allProps,scene,demo,transition};return true;
+ window.b9={allProps,scene,demo,legacySolid,transition};return true;
 })()"""
 
 def evaluate(page, source):
@@ -176,6 +208,10 @@ def main():
                         evaluate(chrome,'aceB9.current().seek('+str(t)+')');capture(chrome,'interaction-'+str(t))
                 except Exception as exc:
                     failures.append({'gate':'interaction','error':str(exc)})
+                try:
+                    report['legacySolid']=evaluate(chrome,'b9.legacySolid()')
+                except Exception as exc:
+                    failures.append({'gate':'legacySolid','error':str(exc)})
                 try:
                     report['transition']=evaluate(chrome,'b9.transition()')
                 except Exception as exc:

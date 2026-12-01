@@ -107,18 +107,23 @@ function create(view,runtime,selection){
    set.wall({from:[-1100,250],to:[-1100,-1050],height:620,style:s.wall});
  }
  for(const p of s.panels)set.panel({at:[p.x,p.y,-1048],size:[p.w,p.h],style:panelPaint(p)});
- for(const o of s.objects){
-   const p=getEnvironmentProp(o.prop),host=doc.createElement('div');host.dataset.b9Prop=o.id;
+ function placeProp(id,profileId,x,z){
+   if(typeof id!=='string'||!/^[a-z][a-z0-9_]{0,60}$/.test(id)||props.has(id)||!Number.isFinite(x)||!Number.isFinite(z))throw Error('invalid or duplicate prop placement');
+   const p=getEnvironmentProp(profileId);
+   if(x-p.w/2<s.bounds.x[0]||x+p.w/2>s.bounds.x[1]||z-p.depth/2<s.bounds.z[0]||z+p.depth/2>s.bounds.z[1])throw Error('prop placement outside environment bounds');
+   const o={id,prop:profileId,x,z},host=doc.createElement('div');host.dataset.b9Prop=o.id;
    Object.assign(host.style,{width:p.w+'px',height:p.h+'px',aspectRatio:p.w+'/'+p.h});host.innerHTML=propSvg(p.id);
    view.append(host);const spot=set.stand(host,{x:o.x,z:o.z,y:0,height:p.h,ground:1,shadow:true});
-   props.set(o.id,{host,spot,profile:p,anchor:[o.x+p.anchor[0],p.anchor[1],o.z+p.anchor[2]]});
+   const placed={host,spot,profile:p,anchor:[o.x+p.anchor[0],p.anchor[1],o.z+p.anchor[2]]};
+   props.set(o.id,placed);return placed;
  }
+ for(const o of s.objects)placeProp(o.id,o.prop,o.x,o.z);
  // Native lighting and native 3D foreground occluder. Lighting variants never
  // alter the logical identity or geometry of the environment.
  set.light({mood:selected.lighting,lamps:s.indoors?[{name:'key',x:0,y:510,z:-590,color:'#ffe0b0',range:1100,power:.65}]:[],grain:false,clouds:false,lens:true});
  set.update();
  const getMark=id=>{const m=s.marks.find(m=>m.id===id);if(!m)throw Error('unknown actor mark');return {...m,y:0};};
- return Object.freeze({set,selection:selected,definition:s,props,mark:getMark,camera:cam,look(p){set.look(cam(p));return set.camera;},project(p){if(!Array.isArray(p)||p.length!==3||!p.every(Number.isFinite))throw Error('invalid world point');return set.project(...p);}});
+ return Object.freeze({set,selection:selected,definition:s,props,placeProp,mark:getMark,camera:cam,look(p){set.look(cam(p));return set.camera;},project(p){if(!Array.isArray(p)||p.length!==3||!p.every(Number.isFinite))throw Error('invalid world point');return set.project(...p);}});
 }
 return Object.freeze({propSvg,create});
 })();
