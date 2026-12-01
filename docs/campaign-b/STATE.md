@@ -1,18 +1,18 @@
 # ACE Campaign B checkpoint
 
-Campaign: ACE-B-1.0; lifecycle ACTIVE; current milestone B4 (implementation partial; B0–B3 acceptance remains pending).
+Campaign: ACE-B-1.0; lifecycle ACTIVE; current milestone B6 candidate implementation; B0–B5 acceptance and B6 browser qualification remain pending.
 
 Owner decision, 2026-12-01: independent fork development authorized before A10, with Studio integration deferred until A10 acceptance. Keep original specification's other invariants, milestone order, and release gates. No Studio/HyperFrames/upstream edits. No merge or release authorization inferred. No heavy hosted CI on intermediate pushes.
 
 - Target: SaridakisStamatisChristos/character-skill-build
-- Branch: campaign-b/B04-english-toolchain (stacked on B03; original fork main unchanged)
+- Branch: campaign-b/B06-character-foundry (stacked on B05-qualification-gate and B04; original fork main unchanged)
 - Studio compatibility baseline: 59e01db29626fd90a265a8d4b5b30b45a7c4f133
 - Fork main at activation: 8e4cfee8e416d79d740202bf0e1d7aa8225b4be3
 - Studio A7 merged: 2cc6dc2e1b823e3282900ead873e2b669dc0c2d8; A8 branch in progress; A10 unaccepted.
 - Exact baseline is provisional for independent development; revalidate final accepted A10 pin before adoption.
 - Verified ancestry: fork main is 37 commits ahead of pin, no divergence.
 - B00-static-inventory.json records immutable source and blob inventory. Demo rows are not counts of unique actions or character assets.
-- No hosted workflows requested; existing upstream workflow preserved.
+- No intermediate hosted workflows requested; original upstream checks retained, B6 consolidated qualification added.
 - OmO native fallback used; external runtime unavailable.
 
 ## Gate ledger
@@ -26,8 +26,10 @@ Owner decision, 2026-12-01: independent fork development authorized before A10, 
 | B1 English UI | PARTIAL | Central 401-entry message catalog, localized Studio/params, local assets, focused V8 source checks; real browser workflow and B0 parity pending |
 | B2 English tools/docs | PARTIAL | CLI diagnostics, English data examples and quickstart implemented; remaining audit and execution pending |
 | B3 runtime modernization | PARTIAL | Drawing module refactor; 2,108 V8 assertions, including 1,575 exact SVG comparisons; browser and full rebuild pending |
-| B4 Python toolchain | PARTIAL | Pure build function and read-only reproducibility gate; 4 local synthetic-fixture tests pass; actual checkout rebuild pending |
-| B5–B12 | PLANNED | No gate promoted without evidence |
+| B4 Python toolchain | PARTIAL | Prior pure builder; English audio/cue/compiler commentary; strict duration API and negative tests; full compiler and Windows parity pending |
+| B5 qualification | ACTIVE / UNVERIFIED | Exact-revision qualification runner and consolidated CI gate; full parity, Windows, A10 and independent visual evidence remain required |
+| B6 Character Foundry | IMPLEMENTED CANDIDATE / PARTIAL | Versioned core, schema, asset integrity, deterministic seed/composition, actual IIFE/slim registry tests, CLI, preload, pilots and browser test; hosted CI and visual acceptance pending |
+| B7–B12 | PLANNED | No library expansion before B5/B6 acceptance |
 
 ## Next executable action
 
@@ -66,3 +68,12 @@ B3 repeatable regression: `node --test tests/test_campaign_b_runtime.mjs`. First
 ## B4 — first implementation slice
 
 Refactored the Python builder into a side-effect-free generation function and explicit CLI. Added `python tools/build.py --check` (byte-for-byte comparison, no filesystem writes). The default command and historical generated banner are preserved, with explicit LF output across platforms. Four local Python unittest cases passed on synthetic temporary fixtures, including negative controls for malformed configs, unsupported imports and changed bundles. Full repository regeneration, Windows execution and remaining compiler modernization are pending. No hosted CI requested. Run `python -m unittest discover -s tests -p test_campaign_b_build.py -v` and `python tools/build.py --check` on the actual checkout.
+
+## B4–B6 continuation checkpoint
+
+- B4 head `ce02b00478141c26d125a69ae12c96c02b1e2462`: English comments and opt-in strict local audio duration API with regression tests; legacy duration API preserved. New Python tests are committed but not executed locally.
+- B5 successor `campaign-b/B05-qualification-gate`, head `833593ba5a33b0636c8af16f3045ece724322248`: exact-clean-revision qualification runner. An earlier branch ref update was rejected by the connector; the successor was created from the verified B4 head rather than assuming it succeeded.
+- B6: core, 48 logical asset references pinned by SHA-256, 65 existing runtime/character/config/distribution/vendor blob identities, four curated existing-rig pilots (adult, child, elder, dog), local CLI, offline preview, deterministic cast preload, JSON schema, adversarial regression suite and browser checks. Stable identity is independent of wardrobe; wardrobe-specific registry IDs are deterministic. No existing runtime/vendor assets altered by B6. The preload bridge is not automatic integration into the legacy Python screenplay compiler. Acting ranges are declarative metadata. Pilots are composed from existing assets, not original artwork.
+- Connector V8 executed 215 initial assertions, then 554 assertions over 256 seed roundtrips/replays and the actual full and slim bundles, including legacy registry preservation (17 people, 12 pets), pilot registrations, distinct numerical geometry, wardrobe identity, malformed input, and digest checks. Final action/ID validation patch passed four pilot validations and three rejection controls. These are source/runtime checks, not Node CLI or rendered pixel evidence. SHA-256 standard vectors passed; independent Node crypto checks are committed for CI.
+- Workflow source `2009933f50f768608e40db9fbb9f2d8a4534ff6e`: original checks retained; qualification and browser evidence consolidated at B6. No earlier hosted CI intentionally triggered. Local clone unavailable due to DNS; prior browser loopback blocked by sandbox administrator policy. Full English audit, exact baseline capture, frozen visual tolerances, Windows, HyperFrames/Studio A10 integration and actual rendered previews remain unverified. Do not equate hosted green with all specification gates accepted.
+- OmO native fallback used; no exposed external OmO execution runtime. No merge, release, B7 expansion, or change to Studio dependency lock authorized. Next: one consolidated B6 qualification PR, inspect evidence, repair failures without weakening gates. Preserve all prior evidence.
