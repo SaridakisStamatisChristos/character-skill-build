@@ -15,7 +15,7 @@
         "evening",
         "night"
       ],
-      "assetDigest": "fc87edde97623047e5b77d4e0f9d05c232ab70e83f6041f2aa76856d0a54468c",
+      "assetDigest": "1b3682066c83c5d5a281300d08fc066d444007cfdfa910167107f2eedfc06924",
       "license": "MIT",
       "provenance": "Original authored composition using native createSet and local trusted prop geometry",
       "marks": [
@@ -47,7 +47,7 @@
         "evening",
         "night"
       ],
-      "assetDigest": "7aead40a645c77e2f630fb9adc5cbe4e6dca2cd311ea0ca663f5b6bd983bad96",
+      "assetDigest": "d09702234f49683b546834e18c9e0cc81b14facc5d04639642300bcc0ea642dd",
       "license": "MIT",
       "provenance": "Original authored composition using native createSet and local trusted prop geometry",
       "marks": [
@@ -79,7 +79,7 @@
         "evening",
         "night"
       ],
-      "assetDigest": "1860d324d362fbb74681fe8a424bc78c6e15846954b53feab4c2a1461e25ff38",
+      "assetDigest": "3d6ee17ee3b182bde5b9cd9276db34b8eb1226bb869f4b5a36efbdbfbc4bab23",
       "license": "MIT",
       "provenance": "Original authored composition using native createSet and local trusted prop geometry",
       "marks": [
@@ -111,7 +111,7 @@
         "evening",
         "night"
       ],
-      "assetDigest": "82528bfb3cced19e24be8ffe16ba4543cac2ab2018e6fd56b1214de266a3277e",
+      "assetDigest": "e8397570a0cce0a48953a44268dac53da95023cbf3571c48a0c0ee4dfd4a5e69",
       "license": "MIT",
       "provenance": "Original authored composition using native createSet and local trusted prop geometry",
       "marks": [
@@ -143,7 +143,7 @@
         "evening",
         "night"
       ],
-      "assetDigest": "449267b793bc77c1e2069c49e6d781d4c0473913b790af4309ffa6fc54c74518",
+      "assetDigest": "863b4434d8ee3bd5c5a7d5224cc98abde601c85d813f34191d8cc01f07478235",
       "license": "MIT",
       "provenance": "Original authored composition using native createSet and local trusted prop geometry",
       "marks": [
@@ -175,7 +175,7 @@
         "evening",
         "night"
       ],
-      "assetDigest": "96ab6e5d3187d0b6378d3438d98b42b7d9a5f265022c322d09aaf060403ec694",
+      "assetDigest": "100fa1029ffe55733d728ff1d2c2b6f35f5dbc53cd1e0a98e4df57ce6a027623",
       "license": "MIT",
       "provenance": "Original authored composition using native createSet and local trusted prop geometry",
       "marks": [
@@ -206,7 +206,7 @@
         "evening",
         "night"
       ],
-      "assetDigest": "e0f3dc9400987c6910aa2a0a556af6c91b68d1d06ee17e2f01354d7d225ba601",
+      "assetDigest": "0331c15ffd9024e13bb2b5329d33dd35425f75b03c4b14b083da9450a18e0e2b",
       "license": "MIT",
       "provenance": "Original authored composition using native createSet and local trusted prop geometry",
       "marks": [
@@ -238,7 +238,7 @@
         "evening",
         "night"
       ],
-      "assetDigest": "038a1044bc4d37b5a3515f798f2303abcf9c6c2d5bb4ccd783e7de0c8f8fb0e9",
+      "assetDigest": "07ad2531bab34fcfd60269e0ee2eee79b1dea5ccd538119b776b3ebe4ae3dc8d",
       "license": "MIT",
       "provenance": "Original authored composition using native createSet and local trusted prop geometry",
       "marks": [
@@ -270,7 +270,7 @@
         "evening",
         "night"
       ],
-      "assetDigest": "ab680fa9ccde281819221b3e4644b5e146c6c892b18a3d52954d8db01655d103",
+      "assetDigest": "1885b98dcb28838d3fa0cef2b29a1f1f8c13efc24fef2aadf0791a5ec6777074",
       "license": "MIT",
       "provenance": "Original authored composition using native createSet and local trusted prop geometry",
       "marks": [
@@ -301,7 +301,7 @@
         "evening",
         "night"
       ],
-      "assetDigest": "bc02ca52d4ffa208342f688f057645bd853d641412b2bf60081ded05eeed755d",
+      "assetDigest": "e763714b733108fd1918ccc658f3c080005804979c9321313419b0564bc708eb",
       "license": "MIT",
       "provenance": "Original authored composition using native createSet and local trusted prop geometry",
       "marks": [
@@ -501,5 +501,5 @@
       "status": "candidate"
     }
   ],
-  "sourceDigest": "ebea6a1cd6be243570f14c625ca975652877141b2034296a2fe9a71c44cbac22"
+  "sourceDigest": "1b90fe974caf174fc995a6816c447629dffddafaf745af405e88bf16cb9de443"
 }

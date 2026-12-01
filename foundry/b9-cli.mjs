@@ -32,9 +32,9 @@ function create(id,aspect,mood,demo=false){
    // upstream reused prop and is NOT counted in the 12 original prop profiles.
    const chairHost=makeHost(view,400,470,'chair'),chair=VGCharacter.createProp(chairHost,'chair',{for:main.rig,color:'#927655'});
    const seat=env.mark('seat');const walkDistance=(seat.x-center.x)/U;
-   // Native walk acts in local frame x. Keep the seat in the same depth plane
-   // as the walk; seat mark's safe depth is separately validated by the catalog.
-   const chairSpot=set.stand(chairHost,{x:seat.x,z:center.z-8,height:H,ground:458/470,shadow:true});
+   // Native walk and the seat mark share the same world depth. The chair
+   // is placed eight units behind the actor for correct depth ordering.
+   const chairSpot=set.stand(chairHost,{x:seat.x,z:seat.z-8,height:H,ground:458/470,shadow:true});
    const steps=[['enter','left',360],['walk',4,walkDistance],'sitDown',['idle',1.2],'standUp',['exit','right',620]];
    VGCharacter.seed(9001);const tl=VGCharacter.sequence(main.rig,steps,{breathe:false});tl.pause();timelines.push(tl);
    VGCharacter.seed(9002);const pt=VGCharacter.sequence(partner.rig,['wave',['idle',1]],{breathe:false});pt.pause();timelines.push(pt);

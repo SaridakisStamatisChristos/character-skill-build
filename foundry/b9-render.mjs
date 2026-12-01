@@ -96,9 +96,9 @@ function create(view,runtime,selection){
  view.style.background=s.sky;view.style.overflow='hidden';
  // The native projection is scaled to the actual frame width, preserving the
  // same world framing in portrait. No custom perspective implementation.
- const scale=view.clientWidth/960;if(!Number.isFinite(scale)||scale<=0)throw Error('visible sized viewport required');
- const baseZoom=selected.aspect==='9:16'?.60:.90;
- const cam=patch=>{const c=environmentCamera(s,patch);return {...c,zoom:c.zoom*baseZoom*scale};};
+ const scale=view.clientWidth/(selected.aspect==='9:16'?540:960);if(!Number.isFinite(scale)||scale<=0)throw Error('visible sized viewport required');
+ const baseZoom=selected.aspect==='9:16'?.72:.84;
+ const cam=patch=>{const c=environmentCamera(s,patch);return {...c,y:selected.aspect==='9:16'?190:c.y,zoom:c.zoom*baseZoom*scale};};
  const set=runtime.createSet(view,{camera:cam({})});
  set.floor({x:s.bounds.x,z:s.bounds.z,y:0,style:floorPaint(s)});
  if(s.indoors){
