@@ -43,6 +43,32 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      # Campaign B qualification is deliberately consolidated at B6.
+      - name: ACE B0-B6 migration and Foundry regression tests
+        if: startsWith(github.head_ref, 'campaign-b/B06-')
+        run: |
+          python tools/build.py --check
+          python -m unittest discover -s tests -p 'test_campaign_b_*.py' -v
+          node --test tests/test_campaign_b_localization.mjs tests/test_campaign_b_runtime.mjs tests/test_foundry.mjs
+      - name: ACE local browser and exact-revision parity smoke
+        if: startsWith(github.head_ref, 'campaign-b/B06-')
+        env:
+          ACE_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          test -n "$CHROME_BIN"
+          mkdir -p "$RUNNER_TEMP/ace-evidence"
+          python tools/check_locale.py --chrome "$CHROME_BIN" | tee "$RUNNER_TEMP/ace-evidence/locale.json"
+          python tools/check_foundry.py --chrome "$CHROME_BIN" --out "$RUNNER_TEMP/ace-evidence/foundry"
+          python tools/campaign_b_baseline.py --baseline 8e4cfee8e416d79d740202bf0e1d7aa8225b4be3 --candidate "$ACE_HEAD" --mode smoke --out "$RUNNER_TEMP/ace-evidence/parity"
+          python -c "import json,sys; p=json.load(open(sys.argv[1])); c=p.get('cross_revision'); sys.exit(not (c and all(v is True for v in c.values()) and not p.get('cross_revision_exports',{}).get('removed')))" "$RUNNER_TEMP/ace-evidence/parity/report.json"
+      - name: Retain ACE qualification evidence
+        if: always() && startsWith(github.head_ref, 'campaign-b/B06-')
+        uses: actions/upload-artifact@v4
+        with:
+          name: ace-b6-evidence
+          path: ${{ runner.temp }}/ace-evidence
+          if-no-files-found: warn
       - name: Examples to lint
         id: examples
         run: |
