@@ -81,6 +81,11 @@ SETUP = r"""(() => {
             if(Math.abs(r.state.x-80)>.1||gait.joint>.04||gait.contact>Math.max(3,base.contact+2)||gait.slide>base.slide+2)throw Error(d.id+' locomotion bounds '+JSON.stringify({gait,base,endX:r.state.x}));
             if((m.motionFamily==='synchronous_hop')!==(gait.flight>0))throw Error(d.id+' wrong gait');
           }
+          if(name==='sitDown'||name==='standUp'){
+            const expectedStart=name==='sitDown'?0:1,expectedEnd=1-expectedStart;
+            if(Math.abs(frames[0].state.ngoi-expectedStart)>.05||Math.abs(frames[3].state.ngoi-expectedEnd)>.05)throw Error(d.id+' incorrect seated/standing endpoints '+name+' '+JSON.stringify([frames[0].state.ngoi,frames[3].state.ngoi]));
+            if(JSON.stringify(frames[0].geometry)===JSON.stringify(frames[3].geometry))throw Error(d.id+' no visible posture transition '+name);
+          }
           if(name==='face'){p.seek(1);if(r.state.facing!==-1)throw Error(d.id+' wrong turn direction');}
           checks.push(name);
         }
@@ -134,7 +139,7 @@ def main():
                 for row in result['rows']:row['geometryDigest']=digest(row.pop('geometry'))
                 if len(result['rows'])!=3 or len({r['geometryDigest'] for r in result['rows']})!=3:raise RuntimeError('missing/distinct animal geometry')
                 report.update(result);report['mixed']=evaluate(chrome,'b8.mixed()')
-                for name,arg in [('rest',0),('walk',.37),('face',1),('express',.5),('interaction',.5),('natural',.5)]:
+                for name,arg in [('rest',0),('walk',.37),('face',1),('sitDown',1),('standUp',.5),('express',.5),('interaction',.5),('natural',.5)]:
                     evaluate(chrome,'b8.sheet('+','.join(json.dumps(x) for x in (name,arg,'B8 Species Foundry / '+name))+')')
                     image=chrome.capture()
                     if not image.startswith(b'\x89PNG\r\n\x1a\n') or len(image)<4096:raise RuntimeError('invalid PNG '+name)
@@ -145,6 +150,6 @@ def main():
         report['status']='FAIL';report['error']=str(exc);raise
     finally:
         (args.out/'report.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
-    print(json.dumps({'status':report['status'],'actors':3,'actionChecks':sum(len(r['actions']) for r in report['rows']),'screenshots':6,'visualReview':'PENDING'}))
+    print(json.dumps({'status':report['status'],'actors':3,'actionChecks':sum(len(r['actions']) for r in report['rows']),'screenshots':len(report['screenshots']),'visualReview':'PENDING'}))
 
 if __name__=='__main__':main()
