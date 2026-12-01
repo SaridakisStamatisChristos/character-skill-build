@@ -51,3 +51,7 @@ Before CI: executed validation of ten sets, all 60 selections and twelve prop de
 | R96 | B8 green predecessor, isolated additive files; scoped regression pending | PARTIAL |
 
 R7 technical closure requires observed passing gates and actual screenshot hashes. Visual quality requires independent review and is not inferred from automated success. Full frozen B0/B5, A10/B12 and cumulative target acceptance remain open. Roll back by discarding B9 branch, preserving all earlier revisions. No automatic merge.
+
+### F9-01 — Shelf frame overflow
+
+Scoped run 46755105496: Node/build and B8 browser gates passed, B9 browser correctly rejected shelf geometry (height 308.05 vs declared 305). Root cause: final normalized shelf rail extended to y=101. Repaired rail placement to stay within y=100; no bound or tolerance change. Reverify all B9 browser frames and dependent closure.
