@@ -30,3 +30,9 @@ Owner decision, 2026-12-01: independent fork development authorized before A10, 
 Run the B0 harness on the exact pinned and fork-main revisions. Review cross-revision mismatches, measure visual tolerances and freeze fixtures. Full check and HyperFrames check remain mandatory before declaring parity. Actual A10 integration must be revalidated when available. Do not waive failed checks; do not modify the main branch or other repositories. Continue B1 only after B0's independent parity gate is supported.
 
 Rollback: discard this isolated branch if desired. Neither main nor the pinned SHA was moved.
+
+## Adversarial repair checkpoint
+
+Initial tooling commit: 9abcf432156a067fc8c42cd66a0992a532f3f677. The subsequent repair adds timeout process-tree cleanup and loopback HTTP confinement. Eight Linux/Python unit tests passed (zero skips); positive HTTP read and negative Git metadata/outside-root symlink requests were observed, and a timed-out child could not create its delayed marker. Actual Chromium 144 launched but the sandbox rejected loopback navigation with net::ERR_BLOCKED_BY_ADMINISTRATOR even against a synthetic fixture. Git clone also failed because github.com could not be resolved. These are execution-environment limitations, not evidence of upstream failure. The browser probe, Windows process-tree behavior and actual animation parity remain UNVERIFIED. Existing upstream workflow unchanged. No hosted CI started.
+
+Static registration inspection of both pinned revisions identifies 17 people (2 base + 3 built-ins + 12 custom modules) and 12 pet species. Browser runtime enumeration remains required. Demo catalog rows increased from 201 to 234 people and 91 to 93 pets; those are demo rows, not unique action counts.

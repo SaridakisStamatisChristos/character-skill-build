@@ -1,9 +1,13 @@
 """Unit/negative controls for the baseline collector; no renderer required."""
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import time
+import urllib.error
+import urllib.request
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
@@ -87,6 +91,29 @@ class BaselineTests(unittest.TestCase):
         result = b.run(self.repo, [sys.executable, '-c', 'import time; time.sleep(2)'], self.root / 'timeout.log', 0.1)
         self.assertEqual(result['status'], 'UNVERIFIED')
         self.assertIsNone(result['exit'])
+
+    def test_server_confines_reads(self):
+        outside = self.root / 'secret'
+        outside.write_text('private', encoding='utf-8')
+        if os.name == 'posix':
+            (self.repo / 'link').symlink_to(outside)
+        with b.serve(self.repo) as url:
+            with urllib.request.urlopen(url + '/a', timeout=2) as response:
+                self.assertEqual(response.read(), b'modified')
+            for path in ('/.git', '/link') if os.name == 'posix' else ('/.git',):
+                with self.assertRaises(urllib.error.HTTPError) as error:
+                    urllib.request.urlopen(url + path, timeout=2)
+                self.assertEqual(error.exception.code, 403)
+
+    @unittest.skipUnless(os.name == 'posix', 'POSIX process-group test')
+    def test_timeout_terminates_descendants(self):
+        marker = self.root / 'orphan'
+        child = 'import sys,time;from pathlib import Path;time.sleep(0.7);Path(sys.argv[1]).touch()'
+        parent = 'import subprocess,sys,time;subprocess.Popen([sys.executable,"-c",sys.argv[1],sys.argv[2]]);time.sleep(10)'
+        result = b.run(self.repo, [sys.executable, '-c', parent, child, str(marker)], self.root / 'tree.log', 0.2)
+        self.assertEqual(result['status'], 'UNVERIFIED')
+        time.sleep(0.9)
+        self.assertFalse(marker.exists(), 'timed-out command left a running descendant')
 
 
 if __name__ == '__main__':

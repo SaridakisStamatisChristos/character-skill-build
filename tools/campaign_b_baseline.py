@@ -3,9 +3,11 @@
 import argparse
 import hashlib
 import json
+import os
 import platform
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -69,7 +71,17 @@ def worktree(root, ref):
 
 @contextmanager
 def serve(root):
-    handler = partial(SimpleHTTPRequestHandler, directory=str(root))
+    root = root.resolve()
+
+    class ReadOnlyHandler(SimpleHTTPRequestHandler):
+        def send_head(self):
+            target = Path(self.translate_path(self.path)).resolve()
+            if not target.is_relative_to(root) or '.git' in target.relative_to(root).parts:
+                self.send_error(403, 'Outside the public probe workspace')
+                return None
+            return super().send_head()
+
+    handler = partial(ReadOnlyHandler, directory=str(root))
     with ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
@@ -85,9 +97,28 @@ def run(cwd, args, log, timeout):
     result = {'argv': args, 'exit': None, 'status': 'UNVERIFIED'}
     with log.open('wb') as stream:
         try:
-            proc = subprocess.run(args, cwd=cwd, stdout=stream, stderr=subprocess.STDOUT,
-                                  timeout=timeout, check=False)
-            result.update(exit=proc.returncode, status='PASS' if proc.returncode == 0 else 'FAIL')
+            with subprocess.Popen(args, cwd=cwd, stdout=stream, stderr=subprocess.STDOUT,
+                                  start_new_session=(os.name == 'posix')) as proc:
+                try:
+                    code = proc.wait(timeout=timeout)
+                except subprocess.TimeoutExpired:
+                    # Stop only the process tree created by this command.
+                    if os.name == 'posix':
+                        try:
+                            os.killpg(proc.pid, signal.SIGKILL)
+                        except ProcessLookupError:
+                            pass
+                    elif os.name == 'nt':
+                        try:
+                            subprocess.run(['taskkill', '/PID', str(proc.pid), '/T', '/F'],
+                                           stdout=stream, stderr=subprocess.STDOUT, timeout=15, check=False)
+                        except (OSError, subprocess.TimeoutExpired):
+                            pass
+                    if proc.poll() is None:
+                        proc.kill()
+                    proc.wait()
+                    raise
+            result.update(exit=code, status='PASS' if code == 0 else 'FAIL')
         except (OSError, subprocess.TimeoutExpired) as exc:
             stream.write((str(exc) + '\n').encode('utf-8', errors='replace'))
     result.update(seconds=round(time.monotonic() - started, 3), log=log.name, sha256=digest(log))
