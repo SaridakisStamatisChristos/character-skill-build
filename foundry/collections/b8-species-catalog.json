@@ -1,0 +1,382 @@
+{
+  "schemaVersion": 1,
+  "sourceDigest": "7a0eb294cfa991fa25c7535b2ccc3ca698c7ed48a19bfdd718ece03210750700",
+  "species": [
+    {
+      "speciesId": "red_fox",
+      "digest": "947100dbe2fb3f36ba7254158c275941ee5acaa41f047d2576b55121394806cb",
+      "base": "shiba",
+      "skeleton": "quadruped",
+      "motionFamily": "diagonal_trot",
+      "capabilities": [
+        "idle",
+        "walk",
+        "face",
+        "express",
+        "tiltHead",
+        "sitDown",
+        "standUp",
+        "sniff",
+        "givePaw",
+        "howl"
+      ],
+      "naturalSpeech": false,
+      "attachmentPoints": [
+        "paw",
+        "eye",
+        "ear",
+        "chin",
+        "crown",
+        "scruff",
+        "back"
+      ],
+      "jointTopology": {
+        "legs": [
+          "tn",
+          "tx",
+          "sn",
+          "sx"
+        ],
+        "legSegments": 2,
+        "head": 1,
+        "ears": 2,
+        "tailSegments": 3
+      },
+      "groundPlane": 292,
+      "frame": [
+        400,
+        330
+      ],
+      "views": [
+        "stylized side with frontal face",
+        "mirrored opposite facing"
+      ],
+      "license": "MIT",
+      "status": "candidate"
+    },
+    {
+      "speciesId": "tufted_lynx",
+      "digest": "731af6130fd071e3ffbc958b5df98c8361cf62d58fa4e251591731d79a978fc7",
+      "base": "cat",
+      "skeleton": "quadruped",
+      "motionFamily": "diagonal_trot",
+      "capabilities": [
+        "idle",
+        "walk",
+        "face",
+        "express",
+        "tiltHead",
+        "sitDown",
+        "standUp",
+        "slowBlink",
+        "batToy",
+        "meow"
+      ],
+      "naturalSpeech": false,
+      "attachmentPoints": [
+        "paw",
+        "eye",
+        "ear",
+        "chin",
+        "crown",
+        "scruff",
+        "back"
+      ],
+      "jointTopology": {
+        "legs": [
+          "tn",
+          "tx",
+          "sn",
+          "sx"
+        ],
+        "legSegments": 2,
+        "head": 1,
+        "ears": 2,
+        "tailSegments": 3
+      },
+      "groundPlane": 292,
+      "frame": [
+        400,
+        330
+      ],
+      "views": [
+        "stylized side with frontal face",
+        "mirrored opposite facing"
+      ],
+      "license": "MIT",
+      "status": "candidate"
+    },
+    {
+      "speciesId": "meadow_hare",
+      "digest": "9f4808363c97cde301bac10f5a7ce6ad0cc22a977dda3b5b7414d98ba2d04cb1",
+      "base": "rabbit",
+      "skeleton": "quadruped",
+      "motionFamily": "synchronous_hop",
+      "capabilities": [
+        "idle",
+        "walk",
+        "face",
+        "express",
+        "tiltHead",
+        "sitDown",
+        "standUp",
+        "hop",
+        "eatCarrot",
+        "noseTwitch"
+      ],
+      "naturalSpeech": false,
+      "attachmentPoints": [
+        "paw",
+        "eye",
+        "ear",
+        "chin",
+        "crown",
+        "scruff",
+        "back"
+      ],
+      "jointTopology": {
+        "legs": [
+          "tn",
+          "tx",
+          "sn",
+          "sx"
+        ],
+        "legSegments": 2,
+        "head": 1,
+        "ears": 2,
+        "tailSegments": 3
+      },
+      "groundPlane": 292,
+      "frame": [
+        400,
+        330
+      ],
+      "views": [
+        "stylized side with frontal face",
+        "mirrored opposite facing"
+      ],
+      "license": "MIT",
+      "status": "candidate"
+    }
+  ],
+  "baseline": {
+    "version": "0.87.0",
+    "species": [
+      {
+        "id": "black_cat",
+        "family": "cat",
+        "gait": "diagonal_trot"
+      },
+      {
+        "id": "black_dog",
+        "family": "dog",
+        "gait": "diagonal_trot"
+      },
+      {
+        "id": "calico",
+        "family": "cat",
+        "gait": "diagonal_trot"
+      },
+      {
+        "id": "cat",
+        "family": "cat",
+        "gait": "diagonal_trot"
+      },
+      {
+        "id": "corgi",
+        "family": "dog",
+        "gait": "diagonal_trot"
+      },
+      {
+        "id": "dog",
+        "family": "dog",
+        "gait": "diagonal_trot"
+      },
+      {
+        "id": "husky",
+        "family": "dog",
+        "gait": "diagonal_trot"
+      },
+      {
+        "id": "orange_cat",
+        "family": "cat",
+        "gait": "diagonal_trot"
+      },
+      {
+        "id": "poodle",
+        "family": "dog",
+        "gait": "diagonal_trot"
+      },
+      {
+        "id": "rabbit",
+        "family": "rabbit",
+        "gait": "synchronous_hop"
+      },
+      {
+        "id": "shiba",
+        "family": "dog",
+        "gait": "diagonal_trot"
+      },
+      {
+        "id": "white_cat",
+        "family": "cat",
+        "gait": "diagonal_trot"
+      }
+    ],
+    "actionFamilies": {
+      "dog": [
+        "bark",
+        "beg",
+        "carryToy",
+        "chaseTail",
+        "chew",
+        "comeOut",
+        "cough",
+        "dig",
+        "drink",
+        "eat",
+        "enter",
+        "exit",
+        "express",
+        "face",
+        "fetch",
+        "givePaw",
+        "goIn",
+        "greet",
+        "groggy",
+        "hide",
+        "howl",
+        "idle",
+        "jump",
+        "leanOnLeg",
+        "lick",
+        "lieDown",
+        "lieOnSide",
+        "limp",
+        "openMouth",
+        "pant",
+        "pawAtCone",
+        "play",
+        "playBow",
+        "rollOver",
+        "rub",
+        "scratchItch",
+        "shakeOff",
+        "shiverAtVet",
+        "sit",
+        "sitDown",
+        "sleep",
+        "sneeze",
+        "sniff",
+        "standUp",
+        "struggle",
+        "tiltHead",
+        "tremble",
+        "tugOfWar",
+        "unwell",
+        "wagTail",
+        "walk",
+        "walkOnLeash",
+        "yawn"
+      ],
+      "cat": [
+        "archBack",
+        "batToy",
+        "chew",
+        "comeOut",
+        "cough",
+        "drink",
+        "eat",
+        "enter",
+        "exit",
+        "express",
+        "face",
+        "fetch",
+        "goIn",
+        "greet",
+        "groggy",
+        "groomFace",
+        "hide",
+        "hiss",
+        "idle",
+        "knead",
+        "lick",
+        "lickPaw",
+        "lieDown",
+        "lieOnSide",
+        "limp",
+        "loaf",
+        "meow",
+        "openMouth",
+        "pant",
+        "pawAtCone",
+        "play",
+        "pounce",
+        "purr",
+        "rollOver",
+        "rub",
+        "scratchItch",
+        "shakeOff",
+        "shiverAtVet",
+        "sitDown",
+        "sitInBox",
+        "sleep",
+        "slowBlink",
+        "sneeze",
+        "standUp",
+        "stretch",
+        "struggle",
+        "tailSwish",
+        "tiltHead",
+        "tremble",
+        "unwell",
+        "walk",
+        "walkOnLeash",
+        "yawn"
+      ],
+      "rabbit": [
+        "binky",
+        "chew",
+        "comeOut",
+        "cough",
+        "drink",
+        "eat",
+        "eatCarrot",
+        "enter",
+        "exit",
+        "express",
+        "face",
+        "flop",
+        "goIn",
+        "groggy",
+        "hide",
+        "hop",
+        "idle",
+        "lieDown",
+        "lieOnSide",
+        "limp",
+        "noseTwitch",
+        "openMouth",
+        "pant",
+        "pawAtCone",
+        "periscope",
+        "play",
+        "rub",
+        "scratchItch",
+        "shakeOff",
+        "shiverAtVet",
+        "sitDown",
+        "sleep",
+        "sneeze",
+        "standUp",
+        "struggle",
+        "thump",
+        "tiltHead",
+        "tremble",
+        "unwell",
+        "walk",
+        "yawn"
+      ]
+    }
+  }
+}

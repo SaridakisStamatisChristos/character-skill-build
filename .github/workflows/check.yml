@@ -63,6 +63,20 @@ jobs:
             done < <(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
             if [[ "$visual" == true ]]; then scoped=true; fi
           fi
+          species=false
+          if [[ "$HEAD_REF" == "campaign-b/B08-nonhuman-rigs" && "$BASE_SHA" == "ba1dd7610aef3f2597a4f451e49b019812c53319" ]] &&
+             git merge-base --is-ancestor "$BASE_SHA" "$HEAD_SHA"; then
+            species=true
+            while IFS= read -r path; do
+              case "$path" in
+                foundry/b8-species.mjs|foundry/b8-cli.mjs|foundry/collections/b8-species-catalog.json|foundry/collections/b8-pilots.json|tests/test_b8_species.mjs|tools/check_b8_species.py|.github/workflows/check.yml|docs/campaign-b/B08-SPECIES.md|docs/campaign-b/STATE.md|foundry/README.md) ;;
+                *) species=false ;;
+              esac
+            done < <(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
+            if [[ "$species" == true ]]; then scoped=true; fi
+          fi
+          echo "species=$species" >> "$GITHUB_OUTPUT"
+          echo "B8 species scope: $species (exact green B7.2 base and named file whitelist)"
           echo "visual=$visual" >> "$GITHUB_OUTPUT"
           echo "B7.2 visual scope: $visual (exact green B7.1 base and named file whitelist)"
           echo "pilot=$pilot" >> "$GITHUB_OUTPUT"
@@ -151,6 +165,27 @@ jobs:
         with:
           name: ace-b72-visual-evidence
           path: ${{ runner.temp }}/ace-b72-evidence
+          if-no-files-found: warn
+      - name: B8 species and inherited visual-library regression
+        if: github.head_ref == 'campaign-b/B08-nonhuman-rigs'
+        run: |
+          python tools/build.py --check
+          node --test tests/test_b7_people.mjs tests/test_b72_assets.mjs tests/test_b8_species.mjs
+      - name: B8 native joint, gait, interaction and mixed-cast evidence
+        if: github.head_ref == 'campaign-b/B08-nonhuman-rigs'
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          test -n "$CHROME_BIN"
+          mkdir -p "$RUNNER_TEMP/ace-b8-evidence"
+          python tools/check_b8_species.py --chrome "$CHROME_BIN" --out "$RUNNER_TEMP/ace-b8-evidence/species"
+      - name: Retain B8 species evidence
+        if: always() && github.head_ref == 'campaign-b/B08-nonhuman-rigs'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ace-b8-species-evidence
+          path: ${{ runner.temp }}/ace-b8-evidence
           if-no-files-found: warn
       - name: ACE local browser smoke
         if: startsWith(github.head_ref, 'campaign-b/B06-')

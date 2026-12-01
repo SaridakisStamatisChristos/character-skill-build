@@ -91,3 +91,8 @@ Refactored the Python builder into a side-effect-free generation function and ex
 
 - B7.1 hosted scoped run 46719264104 green at `25eb0ac294b0934c787962ad96251032700f9ca9`; 12 identities, 24 outfits, 120 action checks, 22 screenshot hashes. Visual review found refinement opportunities; owner authorized next asset stage. PR #2 remains unmerged.
 - B7.2 isolated successor branch: 8 hair, 8 clothing, 8 removable accessories, 4 facial detail, 6 expression profile candidates (34 total). Trusted templates, digest-pinned selections, stable layered identity, offline preview/compile, two-bundle and adversarial tests and real browser evidence. Eight integrated slim registry registrations executed before commit; hosted evidence pending. No new runtime or vendor bytes; no full target-count claim. See B072-VISUAL-ASSETS.md. Broader B5/A10 gates remain open.
+
+## B8 non-human pilot (2026-12-01)
+
+- B7.2 scoped run 46729834134 verified green at `ba1dd7610aef3f2597a4f451e49b019812c53319`; catalog, inherited B7.1 tests, offline SVG and compiled-cast evidence passed. B7.2 PR #3 remains unmerged; visual acceptance and cumulative target expansion remain open.
+- Original specification §11: B8 non-human rigs. Owner requested next campaign. Additive B8.1 pilot from exact B7.2 SHA: three new original species morphologies on native quadruped IK, two existing motion families, strict action contracts, actual IIFE/slim structural rendering and unchanged 12-species baseline registry. Offline preview, focused tests and real browser joint/contact/mixed-scene checks added. Hosted qualification and visual review pending. See B08-SPECIES.md. No legacy runtime/vendor/dist/Studio changes, no merge. Full B5/B12 and A10 qualification remain mandatory.

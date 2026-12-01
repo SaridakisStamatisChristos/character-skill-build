@@ -1,0 +1,78 @@
+[
+  {
+    "id": "ace_b8_fern",
+    "displayName": "Fern the red fox",
+    "speciesId": "red_fox",
+    "seed": 8101,
+    "scale": 0.76,
+    "palette": {
+      "fur": "#bd6337",
+      "furLight": "#f7e4c5",
+      "furDark": "#6c3e30",
+      "nose": "#302722",
+      "iris": "#6e4a31",
+      "earInner": "#e1b09c",
+      "outline": "#422b29",
+      "lineStroke": "#49332c"
+    },
+    "schemaVersion": 1,
+    "revision": 1,
+    "profileDigest": "947100dbe2fb3f36ba7254158c275941ee5acaa41f047d2576b55121394806cb",
+    "provenance": {
+      "author": "Aether Character Foundry",
+      "license": "MIT",
+      "source": "Original species morphology and head drawing on existing MIT quadruped IK rig"
+    }
+  },
+  {
+    "id": "ace_b8_sable",
+    "displayName": "Sable the tufted lynx",
+    "speciesId": "tufted_lynx",
+    "seed": 8102,
+    "scale": 0.82,
+    "palette": {
+      "fur": "#b89469",
+      "furLight": "#f0dfc0",
+      "furDark": "#78604b",
+      "stripes": "#846747",
+      "nose": "#49322f",
+      "iris": "#839854",
+      "earInner": "#cda593",
+      "outline": "#44372c",
+      "lineStroke": "#4a3c30"
+    },
+    "schemaVersion": 1,
+    "revision": 1,
+    "profileDigest": "731af6130fd071e3ffbc958b5df98c8361cf62d58fa4e251591731d79a978fc7",
+    "provenance": {
+      "author": "Aether Character Foundry",
+      "license": "MIT",
+      "source": "Original species morphology and head drawing on existing MIT quadruped IK rig"
+    }
+  },
+  {
+    "id": "ace_b8_willow",
+    "displayName": "Willow the meadow hare",
+    "speciesId": "meadow_hare",
+    "seed": 8103,
+    "scale": 0.67,
+    "palette": {
+      "fur": "#a68a72",
+      "furLight": "#f2e7d5",
+      "furDark": "#69594f",
+      "nose": "#9c6767",
+      "iris": "#44362e",
+      "earInner": "#d4aa9d",
+      "outline": "#493c35",
+      "lineStroke": "#4d4137"
+    },
+    "schemaVersion": 1,
+    "revision": 1,
+    "profileDigest": "9f4808363c97cde301bac10f5a7ce6ad0cc22a977dda3b5b7414d98ba2d04cb1",
+    "provenance": {
+      "author": "Aether Character Foundry",
+      "license": "MIT",
+      "source": "Original species morphology and head drawing on existing MIT quadruped IK rig"
+    }
+  }
+]
