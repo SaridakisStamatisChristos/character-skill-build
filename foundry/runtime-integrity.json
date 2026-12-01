@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    {
+      "path": "characters/_template.js",
+      "gitBlob": "4d212d27a0dc6f834642404f35686d0f9fea31ce",
+      "size": 3727
+    },
+    {
+      "path": "characters/barista.js",
+      "gitBlob": "78d0e0593663b1600d08944bdf1902e806f4f4a6",
+      "size": 1201
+    },
+    {
+      "path": "characters/boy.js",
+      "gitBlob": "670dc4c813a57497d739995aed32ca84ac587224",
+      "size": 715
+    },
+    {
+      "path": "characters/clerk.js",
+      "gitBlob": "88912ce817d146a05714598a3ae1b3481050f6b1",
+      "size": 879
+    },
+    {
+      "path": "characters/girl.js",
+      "gitBlob": "04a82beab5b9ea26003c39ee8a42977e8f37cabc",
+      "size": 925
+    },
+    {
+      "path": "characters/grandpa.js",
+      "gitBlob": "5bb57e50abfdd3af72ad8b73b5f632c8c941dd3c",
+      "size": 2225
+    },
+    {
+      "path": "characters/granny.js",
+      "gitBlob": "bd41741e2a3d8392be74794106a85f359acdeb48",
+      "size": 970
+    },
+    {
+      "path": "characters/index.js",
+      "gitBlob": "8377a2760721a5f2f9688cb189880a1f5ec8db12",
+      "size": 1370
+    },
+    {
+      "path": "characters/manager.js",
+      "gitBlob": "0a57385641795d06f1234b16fb174bdd1cc985d0",
+      "size": 881
+    },
+    {
+      "path": "characters/mother.js",
+      "gitBlob": "0c99b37d81d8fd000213dbf2b50645676db95523",
+      "size": 978
+    },
+    {
+      "path": "characters/owner_man.js",
+      "gitBlob": "fb3a8b4381e7780cdd862438e2ed0c0520e9d388",
+      "size": 853
+    },
+    {
+      "path": "characters/owner_woman.js",
+      "gitBlob": "1b741b9f6a1e92baabf9256274382c17d2df1753",
+      "size": 899
+    },
+    {
+      "path": "characters/pharmacist.js",
+      "gitBlob": "7844774029b2e6662aae19511d347f44990b05b5",
+      "size": 1061
+    },
+    {
+      "path": "characters/receptionist.js",
+      "gitBlob": "41ddaef87aef5d8608fe687c3e20a30a78d849e4",
+      "size": 3144
+    },
+    {
+      "path": "configs/.gitkeep",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "dist/character.iife.js",
+      "gitBlob": "4541fda8927aefa9c9ec96ebc0022dde4aec5a86",
+      "size": 1905088
+    },
+    {
+      "path": "dist/character.slim.js",
+      "gitBlob": "0661400a1250c6945177bdb701922a4a370c7e98",
+      "size": 1268041
+    },
+    {
+      "path": "runtime/bodies.js",
+      "gitBlob": "05ccb0d297fd9f80b27c42321cd127573ee3a11d",
+      "size": 2350
+    },
+    {
+      "path": "runtime/characters.js",
+      "gitBlob": "eab4fe7557ba6427eadf3ba60535cad88bd50046",
+      "size": 30327
+    },
+    {
+      "path": "runtime/combos.js",
+      "gitBlob": "b76abb4cdc279297307ee733bed2455e3f8cde56",
+      "size": 18866
+    },
+    {
+      "path": "runtime/hair.js",
+      "gitBlob": "303cfc48a60f8fec50be715c37dd05ec16e2caf3",
+      "size": 7647
+    },
+    {
+      "path": "runtime/index.js",
+      "gitBlob": "d1a96b03c9b589c58af2582fb2dcbf1acf916bab",
+      "size": 86293
+    },
+    {
+      "path": "runtime/lighting.js",
+      "gitBlob": "64de34133f59df41de14a3407c9d8ae5e6d2c14e",
+      "size": 48947
+    },
+    {
+      "path": "runtime/marks.js",
+      "gitBlob": "b55ed9972a67f3cc8c5698a12fe9293c048c4bf6",
+      "size": 6572
+    },
+    {
+      "path": "runtime/mix.js",
+      "gitBlob": "bb957ab4343164df64c060eb63ffc55ae76fe00d",
+      "size": 2465
+    },
+    {
+      "path": "runtime/parts.js",
+      "gitBlob": "2c50ec6ec26c04b06e3e57c902dc5906e4f348f2",
+      "size": 25290
+    },
+    {
+      "path": "runtime/person/basic.js",
+      "gitBlob": "04ac10dc1c7345a1e32b3e20f7b93d12f04316e7",
+      "size": 45732
+    },
+    {
+      "path": "runtime/person/cage.js",
+      "gitBlob": "57df84d16cc79b4310ed0ad4c488c88a75bd9371",
+      "size": 20578
+    },
+    {
+      "path": "runtime/person/care.js",
+      "gitBlob": "cccae50e88d51cd66cd052c1792508d45c9f5381",
+      "size": 51992
+    },
+    {
+      "path": "runtime/person/counter.js",
+      "gitBlob": "0b79fa932782415d8867ac24be2659bfd937ea25",
+      "size": 46589
+    },
+    {
+      "path": "runtime/person/exam.js",
+      "gitBlob": "ec17a437649bde2f07f838926a95ed851399f588",
+      "size": 38154
+    },
+    {
+      "path": "runtime/person/feeding.js",
+      "gitBlob": "9940611a417095ff9caf8dc0b8cf2dd2f2dcd5d2",
+      "size": 62801
+    },
+    {
+      "path": "runtime/person/floor.js",
+      "gitBlob": "04980c65fc44f5b336722464f83c73bd90455e0c",
+      "size": 36389
+    },
+    {
+      "path": "runtime/person/gestures.js",
+      "gitBlob": "cf3110e96b74e84a343e631a4cffee37c815cdbb",
+      "size": 37621
+    },
+    {
+      "path": "runtime/person/grooming.js",
+      "gitBlob": "19ad6d241ce88851ac05edb4acb345d7c11edf5c",
+      "size": 27020
+    },
+    {
+      "path": "runtime/person/leash.js",
+      "gitBlob": "57c2a818462190e157e9b2d9e0a0db3f2386ae8d",
+      "size": 10197
+    },
+    {
+      "path": "runtime/person/look-carry.js",
+      "gitBlob": "1b095e11d0bf5ca7e03d7f68bf0fed72e2301c58",
+      "size": 31095
+    },
+    {
+      "path": "runtime/person/motion.js",
+      "gitBlob": "c5aea5a48561a10c6acb8c631e47531692684dd6",
+      "size": 25844
+    },
+    {
+      "path": "runtime/person/pairs.js",
+      "gitBlob": "a44289deb6a1b6d88d08a1f0687e34c2c7789ce3",
+      "size": 58243
+    },
+    {
+      "path": "runtime/person/phone.js",
+      "gitBlob": "f4423f65f9d7e3b4d5380977ca5eb4d9669d45a2",
+      "size": 3470
+    },
+    {
+      "path": "runtime/person/presenter.js",
+      "gitBlob": "e7ff4d25c0f4f12e01a124699e20cc15d5e5c590",
+      "size": 68975
+    },
+    {
+      "path": "runtime/person/shared.js",
+      "gitBlob": "c4ae4d8b453ac1e28a2256e5a1e90c037c408e8c",
+      "size": 73354
+    },
+    {
+      "path": "runtime/person/shop.js",
+      "gitBlob": "a9de1454c4a4f10d1f725f5abeb78ad26243de90",
+      "size": 36774
+    },
+    {
+      "path": "runtime/person/speech.js",
+      "gitBlob": "43e94d21c7e5e382ab63e95f14018e4d0fe21e92",
+      "size": 36622
+    },
+    {
+      "path": "runtime/person/stance.js",
+      "gitBlob": "4c0417601da08726f6641270f1b98aa5552f027e",
+      "size": 15603
+    },
+    {
+      "path": "runtime/person/treatment.js",
+      "gitBlob": "a3e8d02e0d1881038115cacc4b3985352b671a98",
+      "size": 89142
+    },
+    {
+      "path": "runtime/pet/basic.js",
+      "gitBlob": "f3d948f4c3e4e90485f89c3f6cbad0f7e6bf6839",
+      "size": 16182
+    },
+    {
+      "path": "runtime/pet/exam.js",
+      "gitBlob": "31358ac4dbeeeb4d38ea6ab340ca4d575a4b9e76",
+      "size": 9628
+    },
+    {
+      "path": "runtime/pet/grooming.js",
+      "gitBlob": "c8304e0e03ec8d1a7c908e862b27c85b4057908e",
+      "size": 12050
+    },
+    {
+      "path": "runtime/pet/leash.js",
+      "gitBlob": "d4d9041a43edbe9883b8b2a3dc2238ab24fb2c7c",
+      "size": 9051
+    },
+    {
+      "path": "runtime/pet/mood.js",
+      "gitBlob": "cad07cb3604b7fc66e0d5475d1dca200dda94216",
+      "size": 11492
+    },
+    {
+      "path": "runtime/pet/play.js",
+      "gitBlob": "9bff224f9fa1ef48a2e37cc2e25708bfe20cc45a",
+      "size": 27533
+    },
+    {
+      "path": "runtime/pet/poses.js",
+      "gitBlob": "6414fc7c44284d06c6f7f16c87bfb9f9b68e29de",
+      "size": 20281
+    },
+    {
+      "path": "runtime/pet/shared.js",
+      "gitBlob": "839eb818b7c20eeddb908f6ba47744fa8b3e7924",
+      "size": 28533
+    },
+    {
+      "path": "runtime/pet/species.js",
+      "gitBlob": "3317cde051862d667e00576aa24ada8ce84f79e2",
+      "size": 21363
+    },
+    {
+      "path": "runtime/pet/tricks.js",
+      "gitBlob": "d086fec5895687add1e04a15775843233dc0e0b3",
+      "size": 22972
+    },
+    {
+      "path": "runtime/phone-view.js",
+      "gitBlob": "6fa366e52b525cfd904a9c48b3e8f42392d1be32",
+      "size": 49619
+    },
+    {
+      "path": "runtime/props.js",
+      "gitBlob": "08872a8f30ebc40f261ed230f9ce363d4664ff33",
+      "size": 52098
+    },
+    {
+      "path": "runtime/rig-svg.js",
+      "gitBlob": "359644f6954e78893af100328b16216014a734a4",
+      "size": 189822
+    },
+    {
+      "path": "runtime/rig-thu.js",
+      "gitBlob": "d42e05464b23a68a69dab9696bd5c091f8e23548",
+      "size": 90998
+    },
+    {
+      "path": "runtime/schema.js",
+      "gitBlob": "23f30ec3424c804fe2b2c2631a9c5cffa68e7850",
+      "size": 12245
+    },
+    {
+      "path": "runtime/set3d.js",
+      "gitBlob": "fc8874a3652f4934fb9b84c97814ae29fa8c11fb",
+      "size": 240061
+    },
+    {
+      "path": "runtime/shading.js",
+      "gitBlob": "f70584a105ec47e73b27d64014986ba362bf5921",
+      "size": 11864
+    },
+    {
+      "path": "runtime/shop-items.js",
+      "gitBlob": "9098a9b405ff8bef573668e04987d9ed4fd6f530",
+      "size": 7798
+    },
+    {
+      "path": "vendor/gsap-3.15.1.min.js",
+      "gitBlob": "c6d5f8578c41d46a6624e94aaa44b8b9ef779461",
+      "size": 73357
+    }
+  ]
+}
