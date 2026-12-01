@@ -48,3 +48,7 @@ Open atelier.html locally. Select action or expression profile, scrub and play. 
 | Artistic review, all fit/contact cases, true profile/back, broader B7–B11 targets | visual inspection and later campaigns | OPEN |
 
 B7.1 scoped run 46719264104 is green and its 22 screenshot integrity hashes were reviewed. This does not certify full B7. B7.2 starts from exact B7.1 commit 25eb0ac294b0934c787962ad96251032700f9ca9; no merge to main or upstream changes. Scoped CI permits only the named new asset layer and docs. Rollback by dropping this branch. Full B5, Windows, HyperFrames and Studio A10 qualification remain outstanding.
+
+## Repair evidence
+
+Run 46729622579 failed the isolated drawing probe because its synthetic palette lacked internal aliases (`aoToi`, `vienNet`, `phuKien`) required by inherited legacy wardrobe functions. Actual RigSVG._suyMau supplies both internal/public aliases. The test fixture now supplies the documented dual-key palette; no production checks or invalid-SVG assertions were weakened. Browser checks additionally reject non-finite/undefined attribute values in the real SVG. Scoped rerun required.

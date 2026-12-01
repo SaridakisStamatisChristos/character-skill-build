@@ -17,6 +17,7 @@ SETUP = r"""(() => {
     sample(p){
       const svg=p.host.querySelector('svg'),rig=p.actor.rig;
       if(!svg||!svg.isConnected)throw Error('no SVG');
+      for(const e of svg.querySelectorAll('*'))for(const a of e.attributes)if(/(?:^|[^a-z])(?:undefined|NaN|Infinity)(?:$|[^a-z])/.test(a.value))throw Error('invalid real SVG attribute '+e.tagName+' '+a.name+'='+a.value);
       const nodes=[...svg.querySelectorAll('path,ellipse,circle,rect,line,polygon,polyline')].filter(e=>this.visible(e));
       if(nodes.length<25)throw Error('empty character geometry');
       const geometry=nodes.map(e=>{const a=['d','cx','cy','rx','ry','r','x','y','x1','y1','x2','y2','width','height','points'].map(k=>e.getAttribute(k));const t=e.getCTM();const matrix=[t.a,t.b,t.c,t.d,t.e,t.f];if(a.some(v=>v&&/NaN|Infinity|undefined/.test(v))||!matrix.every(Number.isFinite))throw Error('non-finite SVG');return [e.tagName,...a,...matrix];});

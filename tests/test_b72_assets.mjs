@@ -11,7 +11,11 @@ const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8'),load=p=>JSON
 const foundry=createFoundry(load('foundry/asset-manifest.json')),defs=load('foundry/collections/b7-people.json'),pilots=load('foundry/collections/b72-pilots.json');
 const get=id=>defs.find(x=>x.characterId===id);
 const runtime=kind=>new Function(read('dist/character.'+kind+'.js')+'\nreturn VGCharacter;')();
-const colors={hair:'#332622',hairHighlight:'#967050',skin:'#e3b697',skinShadow:'#b38265',top:'#406080',topShadow:'#273c50',accent:'#c19e58',lineStroke:'#303139'};
+// RigSVG._suyMau supplies the internal keys AND their public aliases.
+// kit.partsOf returns inherited drawing functions that use those internal keys.
+const publicColors={hair:'#332622',hairHighlight:'#967050',skin:'#e3b697',skinShadow:'#b38265',top:'#406080',topShadow:'#273c50',accent:'#c19e58',lineStroke:'#303139',trousers:'#404651',shoes:'#303139',innerShirt:'#eee9db',buttons:'#c19e58',tie:'#9a5050',drawstrings:'#d5c9b8',iris:'#4f5047',lips:'#b96e66',cheeks:'#d09a8e',hat:'#406080',hatHighlight:'#7090a0',stethoscope:'#405060',skirt:'#404651'};
+const aliases={hair:'toc',hairHighlight:'tocSang',skin:'da',skinShadow:'daToi',top:'ao',topShadow:'aoToi',accent:'phuKien',lineStroke:'vienNet',trousers:'quan',shoes:'giay',innerShirt:'aoTrong',buttons:'cuc',tie:'caVat',drawstrings:'day',iris:'mat',lips:'mieng',cheeks:'ma',hat:'mu',hatHighlight:'muSang',stethoscope:'ongNghe'};
+const colors={...publicColors,...Object.fromEntries(Object.entries(aliases).map(([k,v])=>[v,publicColors[k]]))};
 const entries=catalog(),by=k=>entries.filter(x=>x.kind===k).map(x=>x.id);
 test('catalog source digest, 34 distinct asset contracts and immutable selections',()=>{
   const stored=load('foundry/collections/b72-catalog.json');
