@@ -1,16 +1,14 @@
 #!/usr/bin/env python3
-"""Server dev cho studio và các trang kiểm tra.
+"""Local development server for Studio and verification pages.
 
-    python3 tools/serve.py            # http://127.0.0.1:8300/studio/
+    python3 tools/serve.py
     python3 tools/serve.py 8400
-    python3 tools/serve.py 8400 --mount=/duong/dan/project     # phục vụ thư mục ấy ở /__project/
+    python3 tools/serve.py 8400 --mount=/path/to/project
 
-Khác `python3 -m http.server` ở hai điểm, cả hai đều từng gây lỗi khó lần:
-  • Luôn gửi `Cache-Control: no-store`. Trình duyệt tự giữ module ES theo suy đoán;
-    sửa xong một nhân vật mà trang vẫn chạy bản cũ thì không có lỗi nào để lần.
-  • Nhận `POST /api/character/config/<id>` — nút Lưu của studio — và ghi
-    `configs/<id>.json`.
-Chỉ nghe trên 127.0.0.1.
+The server disables HTTP caching for edited ES modules. Studio's Save button
+posts JSON to /api/character/config/<id>, writing configs/<id>.json.
+A separately mounted project is served under /__project/.
+Listen on 127.0.0.1 only; do not expose this development server remotely.
 """
 import functools, http.server, json, os, re, sys, urllib.parse
 

@@ -60,7 +60,7 @@ def presenter39c(work, problems):
         if steps != want: problems.append(f'script.py presenter actions: steps {steps}, want {want}')
         vet = next((c for c in made['characters'] if c.get('id') == 'vet'), {})
         if vet.get('holds') != 'phone' or not vet.get('holdsHidden'): problems.append('script.py presenter actions: "selfie" did not give the vet a put-away phone')
-    for label, line, needle in [('a sign without text', 'bác sĩ: [giơ bảng]', 'cần chữ'), ('a pet with a sign', 'chó: [giơ bảng: Hi]', 'chỉ dành cho người')]:
+    for label, line, needle in [('a sign without text', 'bác sĩ: [giơ bảng]', 'requires sign text'), ('a pet with a sign', 'chó: [giơ bảng: Hi]', 'is for people only')]:
         open(text, 'w', encoding='utf-8').write('bối cảnh: đường phố\nbác sĩ (vet) · chó (corgi)\n\n' + line + '\n')
         done = subprocess.run([sys.executable, os.path.join(HERE, 'script.py'), text, '--no-build'], capture_output=True, text=True)
         if done.returncode == 0 or needle not in done.stderr: problems.append(f'script.py presenter actions ({label}): expected a refusal naming {needle!r} — got: {(done.stderr or done.stdout).strip()[-200:]}')

@@ -273,5 +273,44 @@
     "preserve action/camera structure scene-ride",
     "no external TTS/audio dependency scene-ride"
   ],
-  "residual": "Original shorthand keywords, example fixtures, proper names and upstream historical changelog are retained. Exhaustive remaining diagnostic/comment/reference audit and actual command/render execution pending."
+  "residual": "Original shorthand keywords, example fixtures, proper names and upstream historical changelog are retained. Exhaustive remaining diagnostic/comment/reference audit and actual command/render execution pending.",
+  "repair": {
+    "failure": "Existing negative tests assert localized diagnostic substrings. Five assertions in four test modules would otherwise fail on intentional English text.",
+    "updatedNeedles": {
+      "tools/ci/w15.py": [
+        [
+          "'dòng 2'",
+          "'line 2'"
+        ],
+        [
+          "\\nchó: Gâu!\\n', 'thú'",
+          "\\nchó: Gâu!\\n', 'is a pet and cannot speak'"
+        ]
+      ],
+      "tools/ci/w39.py": [
+        [
+          "'cần chữ'",
+          "'requires sign text'"
+        ],
+        [
+          "'chỉ dành cho người'",
+          "'is for people only'"
+        ]
+      ],
+      "tools/ci/w49c.py": [
+        [
+          "'người cầm dây' not in",
+          "'requires a person holding the leash' not in"
+        ]
+      ],
+      "tools/ci/w51.py": [
+        [
+          "'cần người gửi và ít nhất một tin' not in",
+          "'requires a sender and at least one message' not in"
+        ]
+      ]
+    },
+    "controlFlow": "Only expected diagnostic substring literals changed; test inputs and exit/traceback assertions unchanged.",
+    "additional": "Translated line-number context and remaining conjunction. Actual Python runtime tests are pending."
+  }
 }

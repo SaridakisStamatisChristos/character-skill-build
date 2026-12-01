@@ -84,7 +84,7 @@ def pov51(work, problems, part):
         bad = os.path.join(work, 'pov51bad.txt')
         open(bad, 'w', encoding='utf-8').write('bối cảnh: phòng khách\nchị chủ (girl)\n\nchị chủ: [mở tin nhắn: PHÒNG KHÁM THÚ Y MẪU]\n')
         done = subprocess.run([sys.executable, os.path.join(HERE, 'script.py'), bad, '--no-build'], capture_output=True, text=True)
-        if done.returncode == 0 or 'cần người gửi và ít nhất một tin' not in (done.stderr + done.stdout): problems.append('script.py pov51: "[mở tin nhắn: …]" without a message should be refused — got: ' + (done.stderr or done.stdout)[-200:])
+        if done.returncode == 0 or 'requires a sender and at least one message' not in (done.stderr + done.stdout): problems.append('script.py pov51: "[mở tin nhắn: …]" without a message should be refused — got: ' + (done.stderr or done.stdout)[-200:])
     if part == 'bad51':
         base = POV51['portrait51']
         phone = base['script'][1]['view']['phone']

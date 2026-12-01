@@ -218,7 +218,7 @@ def parse(text, first_line=1):
     for number, raw in enumerate(text.splitlines(), first_line):
         line = raw.strip()
         if not line or line.startswith('#'): continue
-        where = f'dòng {number}'
+        where = f'line {number}'
         # Dòng nhân vật: "tên (mã, …) · tên (mã)" — có ngoặc trước dấu hai chấm đầu tiên, không có "→".
         if '(' in line and (':' not in line or line.index('(') < line.index(':')) and not lines and '→' not in line and re.search(r'\)\s*(·|$)', line):
             for item in re.split(r'\s*·\s*', line):
@@ -356,7 +356,7 @@ def build_parsed(head, cast, lines, base, soft_boxes=False):
         for word in [part.strip() for part in (option or '').split(',') if part.strip()]:
             if word.lower() in SHOT_SIZES: size = SHOT_SIZES[word.lower()]
             elif word.lower().startswith('quay '): subjects += [who_of(label, where) for label in re.split(r'\s+và\s+|\s*\+\s*', word[5:].strip()) if label]
-            else: raise ScriptError(f'{where}: unknown option "{word}" in simultaneous turns ("cùng lúc (…)"); write "quay mèo" hay "quay mèo và mẹ", then cận / trung / toàn (close / medium / wide): "cùng lúc (quay mèo, cận): …"')
+            else: raise ScriptError(f'{where}: unknown option "{word}" in simultaneous turns ("cùng lúc (…)"); write "quay mèo" or "quay mèo và mẹ", then cận / trung / toàn (close / medium / wide): "cùng lúc (quay mèo, cận): …"')
         if option is not None and not subjects and size is None: raise ScriptError(f'{where}: "cùng lúc (…)" requires "quay <subject>" — example "cùng lúc (quay mèo): mẹ: Mèo nhà mình… | mèo: [chui hộp]"')
         actors = [turn['who'] for turn in turns if turn['who'] not in narrator_labels]
         subjects = list(dict.fromkeys(subjects or [who for who in actors if not any(t['who'] == who and 'say' in t for t in turns)] or actors))
