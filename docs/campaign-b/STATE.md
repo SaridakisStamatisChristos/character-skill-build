@@ -101,3 +101,8 @@ Refactored the Python builder into a side-effect-free generation function and ex
 
 - B8.1 green on `c02475ac99d62eb05768f3456d0f00092dab25cc` (run 46746781790), including native joint/gait and seated/standing repair. PR #4 remains open.
 - Owner invoked UCS-Pro R7 and requested B8.2 through B8.4. Isolated successor branch implements Atlas and Beacon independent mechanical rig families, validated planar stage and a mixed-cast native paw/mechanical gripper contact sequence, and consolidated focused qualification. See B082-084-CONTRACT.md and B082-084-QUALIFICATION.md. Actual local connector-side numerical execution: 1,616 pose samples, 3,208 locomotion samples and 400 turn intervals. Technical/visual completion is evidence-gated; hosted checks and manual art review pending. No legacy runtime/vendor/dist/Studio changes or automatic merge. Broader frozen B0/B5, A10 and B12 gates remain open.
+
+## B9 Environment and Prop Foundry
+
+- B8.2–B8.4 run 46749831717 green at `1f22153811df423c6f0be6da9df399cfdd5a169c`. Owner requested B9 using UCS-Pro R7.
+- Ten initial distinct curated environments, twelve original reusable prop profiles, 60 validated aspect/lighting selections (not asset count), native set3d/lighting/projection adapter, offline preview, actor entrance/seating/exit, mechanical prop grasp/release, transition, adversarial and browser evidence tooling. All original props produced distinct color-independent SVG geometry before hosted execution. B9 stacked isolated branch; CI and visual acceptance pending. See B09-CONTRACT.md and B09-ENVIRONMENTS.md. Full B7/B8/B9 reconciliation and B5/A10/B12 remain open. No legacy runtime/vendor/dist/Studio changes or automatic merge.

@@ -1,0 +1,505 @@
+{
+  "schemaVersion": 1,
+  "environments": [
+    {
+      "id": "home",
+      "label": "Willow House",
+      "category": "home",
+      "indoors": true,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "1b3682066c83c5d5a281300d08fc066d444007cfdfa910167107f2eedfc06924",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "reading_bench",
+        "storage_chest",
+        "floor_lantern"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "classroom",
+      "label": "Maple Classroom",
+      "category": "education",
+      "indoors": true,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "d09702234f49683b546834e18c9e0cc81b14facc5d04639642300bcc0ea642dd",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "study_desk",
+        "archive_shelf",
+        "storage_chest"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "library",
+      "label": "Cedar Reading Room",
+      "category": "education",
+      "indoors": true,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "3d6ee17ee3b182bde5b9cd9276db34b8eb1226bb869f4b5a36efbdbfbc4bab23",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "archive_shelf",
+        "reading_bench",
+        "floor_lantern"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "street",
+      "label": "Juniper Market Street",
+      "category": "outdoor",
+      "indoors": false,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "e8397570a0cce0a48953a44268dac53da95023cbf3571c48a0c0ee4dfd4a5e69",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "street_kiosk",
+        "garden_planter",
+        "floor_lantern"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "cafe",
+      "label": "Saffron Cafe",
+      "category": "hospitality",
+      "indoors": true,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "863b4434d8ee3bd5c5a7d5224cc98abde601c85d813f34191d8cc01f07478235",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "cafe_service",
+        "reading_bench",
+        "floor_lantern"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "park",
+      "label": "Alder Garden Park",
+      "category": "outdoor",
+      "indoors": false,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "100fa1029ffe55733d728ff1d2c2b6f35f5dbc53cd1e0a98e4df57ce6a027623",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "reading_bench",
+        "garden_planter"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "laboratory",
+      "label": "Prism Research Lab",
+      "category": "science",
+      "indoors": true,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "0331c15ffd9024e13bb2b5329d33dd35425f75b03c4b14b083da9450a18e0e2b",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "lab_station",
+        "navigation_console",
+        "archive_shelf"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "workshop",
+      "label": "Copperline Workshop",
+      "category": "professional",
+      "indoors": true,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "07ad2531bab34fcfd60269e0ee2eee79b1dea5ccd538119b776b3ebe4ae3dc8d",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "tool_rack",
+        "study_desk",
+        "storage_chest"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "ancient_plaza",
+      "label": "Helios Courtyard",
+      "category": "historical-inspired",
+      "indoors": false,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "1885b98dcb28838d3fa0cef2b29a1f1f8c13efc24fef2aadf0791a5ec6777074",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "stone_column",
+        "garden_planter"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "future_interior",
+      "label": "Orion Observation Deck",
+      "category": "science-fiction",
+      "indoors": true,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "e763714b733108fd1918ccc658f3c080005804979c9321313419b0564bc708eb",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "navigation_console",
+        "floor_lantern"
+      ],
+      "status": "candidate"
+    }
+  ],
+  "props": [
+    {
+      "id": "reading_bench",
+      "label": "Slatted reading bench",
+      "kind": "bench",
+      "assetDigest": "035e7565a09981cba18e96975ef9e6355dab51ba084e9f0c664954e596ce3d51",
+      "countCategory": "environment_prop",
+      "anchor": [
+        0,
+        65,
+        0
+      ],
+      "license": "MIT",
+      "provenance": "Original curated SVG construction",
+      "status": "candidate"
+    },
+    {
+      "id": "study_desk",
+      "label": "Two-drawer study desk",
+      "kind": "desk",
+      "assetDigest": "9bb3bd1c6a52bdfc347641d3a14972e04561a25511bdd5445a160c0959d30757",
+      "countCategory": "environment_prop",
+      "anchor": [
+        0,
+        130,
+        0
+      ],
+      "license": "MIT",
+      "provenance": "Original curated SVG construction",
+      "status": "candidate"
+    },
+    {
+      "id": "archive_shelf",
+      "label": "Archive bookcase",
+      "kind": "shelf",
+      "assetDigest": "592060175806002bb92d614574d1de65ee8d0a2f2b971b87b19103af3cdffd66",
+      "countCategory": "environment_prop",
+      "anchor": [
+        0,
+        145,
+        30
+      ],
+      "license": "MIT",
+      "provenance": "Original curated SVG construction",
+      "status": "candidate"
+    },
+    {
+      "id": "street_kiosk",
+      "label": "Street news kiosk",
+      "kind": "kiosk",
+      "assetDigest": "1745b1119f6b74403c410c4e764dc5877cb8bcb42b232f7591454c42c39f4302",
+      "countCategory": "environment_prop",
+      "anchor": [
+        0,
+        110,
+        50
+      ],
+      "license": "MIT",
+      "provenance": "Original curated SVG construction",
+      "status": "candidate"
+    },
+    {
+      "id": "cafe_service",
+      "label": "Cafe pastry counter",
+      "kind": "counter",
+      "assetDigest": "d4c0d1b9bff19dba824b914de5f52b0c770f46717b3843f945ad13775b404e9c",
+      "countCategory": "environment_prop",
+      "anchor": [
+        0,
+        128,
+        0
+      ],
+      "license": "MIT",
+      "provenance": "Original curated SVG construction",
+      "status": "candidate"
+    },
+    {
+      "id": "garden_planter",
+      "label": "Terraced garden planter",
+      "kind": "planter",
+      "assetDigest": "e31cc3e92095530c05ee7d2ec4a842a018bd6c28a9447c993c28cf825ff351c4",
+      "countCategory": "environment_prop",
+      "anchor": [
+        0,
+        85,
+        0
+      ],
+      "license": "MIT",
+      "provenance": "Original curated SVG construction",
+      "status": "candidate"
+    },
+    {
+      "id": "lab_station",
+      "label": "Instrument laboratory bench",
+      "kind": "lab",
+      "assetDigest": "ea135451c095715081a7d4cc1d709484bdb280b5bb972d93ada66e6d5eee4a59",
+      "countCategory": "environment_prop",
+      "anchor": [
+        0,
+        130,
+        0
+      ],
+      "license": "MIT",
+      "provenance": "Original curated SVG construction",
+      "status": "candidate"
+    },
+    {
+      "id": "tool_rack",
+      "label": "Workshop tool rack",
+      "kind": "rack",
+      "assetDigest": "eb176a96f7bdb8bf9105547399ca8b8d3737122b691a2b6c1aae93c89462f729",
+      "countCategory": "environment_prop",
+      "anchor": [
+        0,
+        118,
+        35
+      ],
+      "license": "MIT",
+      "provenance": "Original curated SVG construction",
+      "status": "candidate"
+    },
+    {
+      "id": "stone_column",
+      "label": "Fluted stone column",
+      "kind": "column",
+      "assetDigest": "ce2beebf9921c7bcd6b9967e60bacdee6e249abf93d8f1649d0f5517ec6cb112",
+      "countCategory": "environment_prop",
+      "anchor": [
+        0,
+        100,
+        0
+      ],
+      "license": "MIT",
+      "provenance": "Original curated SVG construction",
+      "status": "candidate"
+    },
+    {
+      "id": "navigation_console",
+      "label": "Navigation console",
+      "kind": "console",
+      "assetDigest": "034e67b2522313eb3b323ef2991436165ac737f4b73392e9892d07858fa967b7",
+      "countCategory": "environment_prop",
+      "anchor": [
+        0,
+        145,
+        0
+      ],
+      "license": "MIT",
+      "provenance": "Original curated SVG construction",
+      "status": "candidate"
+    },
+    {
+      "id": "floor_lantern",
+      "label": "Geometric floor lantern",
+      "kind": "lantern",
+      "assetDigest": "44ecfdc969259ffaee9074353ce6ed3ee858c22615899cf620bb24f030485a6b",
+      "countCategory": "environment_prop",
+      "anchor": [
+        0,
+        100,
+        0
+      ],
+      "license": "MIT",
+      "provenance": "Original curated SVG construction",
+      "status": "candidate"
+    },
+    {
+      "id": "storage_chest",
+      "label": "Panelled storage chest",
+      "kind": "chest",
+      "assetDigest": "6adb68402ab4eb1cc76cfe7437231111a36740ffe6c677f39e6fb4d96bda49ee",
+      "countCategory": "environment_prop",
+      "anchor": [
+        0,
+        90,
+        0
+      ],
+      "license": "MIT",
+      "provenance": "Original curated SVG construction",
+      "status": "candidate"
+    }
+  ],
+  "sourceDigest": "1b90fe974caf174fc995a6816c447629dffddafaf745af405e88bf16cb9de443"
+}
