@@ -359,6 +359,9 @@ jobs:
           python tools/build.py --check
           node --test tests/test_b7_people.mjs tests/test_b72_assets.mjs tests/test_b8_species.mjs tests/test_b82_mechanics.mjs tests/test_b9_environments.mjs tests/test_b10_acting.mjs | tee "$RUNNER_TEMP/ace-b10-evidence/node.log"
           node foundry/b10-cli.mjs list > "$RUNNER_TEMP/ace-b10-evidence/catalog.json"
+          python -m py_compile tools/check_b10.py tools/b10_evidence.py
+          python -c 'import sys; sys.path.insert(0,"tools"); import check_b10; print(check_b10.SETUP)' > "$RUNNER_TEMP/ace-b10-evidence/probe.js"
+          node --check "$RUNNER_TEMP/ace-b10-evidence/probe.js"
       - name: B10 all composites, cinematography, subtitle and viseme qualification
         id: b10_browser
         if: ${{ !cancelled() && github.head_ref == 'campaign-b/B10-acting-camera' }}
