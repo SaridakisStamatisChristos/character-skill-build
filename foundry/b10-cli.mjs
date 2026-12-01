@@ -47,15 +47,17 @@ function acting(id,aspect='16:9',params={}){
  dispose();const e=api.getActingComposite(id),f=createFrame(aspect),plane=planeFor(f),r=e.requirements;
  const scale=aspect==='16:9'?.64:.52,floor=f.height*.81,cx=f.width/2;
  const mainFamily=e.family,mainH=mainFamily==='human'?470:330,mainW=400*scale;
- const gap=r.partner==='human'?125:r.partner?145:0;
+ const gap=r.partner==='human'?125:r.partner?78*scale/.64:0;
  const mainHost=host(plane,'main',cx-gap/2,floor,mainW,mainH*scale,mainFamily==='human'?428/470:292/330);
  const main=api.createActingActor(runtime,mainHost,id,'main',{personId:personIds[0]});
  let partner=null;
  if(r.partner){
-   const h=r.partner==='human'?470:330,ps=r.partner==='human'?scale:scale*.72;
-   partner=api.createActingActor(runtime,host(plane,'partner',cx+gap/2,floor,400*ps,h*ps,r.partner==='human'?428/470:292/330),id,'partner',{personId:personIds[1]});
+   const h=r.partner==='human'?470:330,ps=r.partner==='human'?scale:scale*.5;
+   let pf=floor;
+   if(r.stageProps.includes('raised_pet_platform')){const rise=44*scale/.64,w=140*scale/.64;pf-=rise;const support=document.createElement('div');support.dataset.stageProp='raised_pet_platform';Object.assign(support.style,{position:'absolute',left:(cx+gap/2-w/2)+'px',top:pf+'px',width:w+'px',height:rise+'px',boxSizing:'border-box',borderTop:'6px solid #735842',background:'linear-gradient(90deg,transparent 7%,#735842 7% 13%,transparent 13% 87%,#735842 87% 93%,transparent 93%)'});plane.append(support);}
+   partner=api.createActingActor(runtime,host(plane,'partner',cx+gap/2,pf,400*ps,h*ps,r.partner==='human'?428/470:292/330),id,'partner',{personId:personIds[1]});
  }
- const ctl=api.createActingController(runtime,id,main.rig,params,{partner:partner?.rig,seed:10010,clearance:350,items:r.items,partnerItems:r.partnerItems});
+ const ctl=api.createActingController(runtime,id,main.rig,params,{partner:partner?.rig,seed:10010,clearance:350,items:r.items,partnerItems:r.partnerItems,stageProps:r.stageProps});
  let captions=null;
  const source=ctl.conversation||ctl.timelines[0],hasSpeech=e.nativeParams.includes('text')||e.steps.some(s=>Array.isArray(s)&&s[0]==='call');
  if(hasSpeech){captions=runtime.captions(source,caption,{readable:true,speaker:false});captions.pause(0);}
@@ -101,7 +103,7 @@ function worldStage(id='follow_mark',aspect='16:9',environment='classroom'){
    const pose=cam.seek(t);set.update();position=t;scrub.value=Math.round(t*1000);return pose;
  }
  const result={kind:'world',...f,env,main,partner,pet,talk,petTL,captions:ct,cues,controller:cam,seek,duration:talk.duration,dispose(){for(const tl of talk.sequences)tl.kill();petTL.kill();ct.kill();if(talk.camera)talk.camera.kill();}};
- current=result;seek(0);status.textContent=cam.definition.purpose;return result;
+ current=result;seek(1);seek(0);status.textContent=cam.definition.purpose;return result;
 }
 const actions=document.getElementById('action'),cameras=document.getElementById('camera'),aspect=document.getElementById('aspect'),mode=document.getElementById('mode'),environment=document.getElementById('environment'),play=document.getElementById('play');
 for(const e of api.actingCatalog()){const o=document.createElement('option');o.value=e.id;o.textContent=e.category+' / '+e.label;actions.append(o);}

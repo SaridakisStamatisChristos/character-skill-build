@@ -1952,7 +1952,7 @@ function make(r){
  const speech=!!r.text,params=speech?[{name:'text',type:'text',maxLength:200,default:r.text},{name:'seconds',type:'seconds',min:1,max:6,default:2}]:[];
  const nativeParams=[...params.map(p=>p.name),...(r.partner?['partner']:[])];
  const id='ace_b10_'+r.id;
- return {id,label:r.id.replaceAll('_',' '),family:r.family,category:r.category,purpose:r.purpose,parameters:params,nativeParams,steps:r.steps,requirements:{items:r.items||{},itemsHidden:!!r.itemsHidden,partner:r.partner||null,partnerItems:r.partnerItems||{},partnerHidden:!!r.partnerHidden,marks:['safe_standing_mark'],minimumClearance: r.category==='locomotion'||r.category==='exploration'?220:90},pre:{posture:'standing',visible:true,localX:0},post:{posture:'standing',visible:r.post!=='offstage',localX:r.delta||0,itemR:r.postItem||null,mouth:'rest_aperture'},duration:{kind:'measured_native',maxSeconds:40,interrupt:'pause_resume_or_explicit_seek; replacement at boundary only'},channels:r.partner?['body','face','hands','partner']:['body','face','hands'],conflictPolicy:'exclusive rig ownership; sequential native actions; coordinated partner steps only',failure:'reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction',determinism:'native sampled timeline; fixed seed; explicit seek',sampleScene:r.category==='education'?'classroom':r.category==='exploration'?'park':r.category==='objects'?'cafe':r.category==='genre'?'ancient_plaza':'home',license:'MIT',provenance:'Original semantic choreography on existing tested native primitives',status:'candidate'};
+ return {id,label:r.id.replaceAll('_',' '),family:r.family,category:r.category,purpose:r.purpose,parameters:params,nativeParams,steps:r.steps,requirements:{items:r.items||{},itemsHidden:!!r.itemsHidden,partner:r.partner||null,partnerItems:r.partnerItems||{},partnerHidden:!!r.partnerHidden,stageProps:r.id==='pet_reassurance'?['raised_pet_platform']:[],marks:['safe_standing_mark'],minimumClearance: r.category==='locomotion'||r.category==='exploration'?220:90},pre:{posture:'standing',visible:true,localX:0},post:{posture:'standing',visible:r.post!=='offstage',localX:r.delta||0,itemR:r.postItem||null,mouth:'rest_aperture'},duration:{kind:'measured_native',maxSeconds:40,interrupt:'pause_resume_or_explicit_seek; replacement at boundary only'},channels:r.partner?['body','face','hands','partner']:['body','face','hands'],conflictPolicy:'exclusive rig ownership; sequential native actions; coordinated partner steps only',failure:'reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction',determinism:'native sampled timeline; fixed seed; explicit seek',sampleScene:r.category==='education'?'classroom':r.category==='exploration'?'park':r.category==='objects'?'cafe':r.category==='genre'?'ancient_plaza':'home',license:'MIT',provenance:'Original semantic choreography on existing tested native primitives',status:'candidate'};
 }
 const entries=RAW.map(make),by=new Map(entries.map(e=>[e.id,e]));
 const get=id=>{if(typeof id!=='string'||!by.has(id))throw Error('unknown B10 composite');return clone(by.get(id));};
@@ -2029,16 +2029,17 @@ function actor(runtime,host,id,role='main',{personId='default',species=null}={})
  const family=role==='main'?e.family:r.partner,items=role==='main'?r.items:r.partnerItems,hidden=role==='main'?r.itemsHidden:r.partnerHidden;
  let created;
  if(family==='human'){if(typeof personId!=='string'||!own(runtime.list().people,personId))throw Error('unknown person identity');created=runtime.createCharacter(host,{id:personId,config:null,items:clone(items),itemsHidden:hidden});}
- else{const name=species||family;if(typeof name!=='string'||!own(runtime.list().pets,name)||runtime.RigThu.LOAI[name].loai!==family)throw Error('incompatible pet species');created=runtime.createPet(host,{species:name,config:null});}
+ else{const name=species||family;if(typeof name!=='string'||!own(runtime.list().pets,name)||runtime.RigThu.LOAI[name].loai!==family)throw Error('incompatible pet species');const base=runtime.RigThu.LOAI[name];const rig=new runtime.RigThu(host,{...base,nghi:{...base.nghi,ngoi:0,nam:0,flop:0}});rig.publicId=name;host.style.aspectRatio='400/330';created={rig,id:name};}
  itemBindings.set(created.rig,clone(items));
  return created;
 }
 function controller(runtime,id,rig,input={},context={}){
  const e=get(id),args=bind(id,input);
- if(!context||typeof context!=='object'||Object.keys(context).some(k=>!['partner','seed','clearance','items','partnerItems'].includes(k)))throw Error('invalid acting context');
+ if(!context||typeof context!=='object'||Object.keys(context).some(k=>!['partner','seed','clearance','items','partnerItems','stageProps'].includes(k)))throw Error('invalid acting context');
  const seed=context.seed??10010,clearance=context.clearance??0;
  if(!Number.isInteger(seed)||seed<0||seed>4294967295||!finite(clearance)||clearance<e.requirements.minimumClearance||clearance>4000)throw Error('invalid seed or insufficient mark clearance');
  if(canonical(context.items||{})!==canonical(e.requirements.items)||canonical(context.partnerItems||{})!==canonical(e.requirements.partnerItems))throw Error('held item identity declaration mismatch');
+ if(canonical(context.stageProps||[])!==canonical(e.requirements.stageProps))throw Error('stage prop declaration mismatch');
  assertRig(runtime,rig,e.family,e.requirements.items,e.requirements.itemsHidden);
  const partner=context.partner;
  if(e.requirements.partner){if(!partner||partner===rig)throw Error('distinct required partner');assertRig(runtime,partner,e.requirements.partner,e.requirements.partnerItems,e.requirements.partnerHidden);args.push(partner);}

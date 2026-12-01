@@ -41,3 +41,7 @@ Manual visual/semantic acceptance, true audio A10, full frozen B0/B5, Windows an
 ### F10-01 — Browser failure diagnostics delayed by original sweep
 
 Run 46771356077: Node/build and B9 browser regression passed; B10 browser gate failed; legacy action sweep still running and GitHub job logs not yet accessible. Exact browser reproducer is not yet available; do not infer root cause. The workflow now retains the new browser evidence immediately and only starts the expensive native sweep when B10 Node/browser gates pass. Existing sweep remains mandatory in the closure report; a skipped sweep cannot pass. This is a changed diagnostic evidence path, not a production or acceptance relaxation. Preserve the prior run and obtain the exact error report before any source repair.
+
+### F10-02 — Actual browser failures (run 46772173860)
+
+86/100 acting entries, all 20 flat cameras, three portrait flat cameras and the native cue example passed. Thirteen seated-rest species violated the standing-mark precondition; use private native standing-rest blueprints without changing the registered species. Pet reassurance missed contact by 61.95 px; stage an explicitly declared raised platform with native-compatible reach and independently check its floor alignment. Twelve world-camera cases diverged only at zero after reverse seeks; prime the native timeline before publishing the initial frame and report the first divergent state/geometry field if the invariant still fails. Original 12 px contact threshold, exact replay and posture gates retained. Requalification required.
