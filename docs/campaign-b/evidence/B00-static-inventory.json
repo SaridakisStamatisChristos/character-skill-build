@@ -1,0 +1,3508 @@
+{
+  "schema": 1,
+  "source": "GitHub Git tree and source reads at immutable SHAs; static evidence only",
+  "baseline": {
+    "ref": "59e01db29626fd90a265a8d4b5b30b45a7c4f133",
+    "tree": "830aa4bbe33920d61ec96882d7078a4a158f6f53",
+    "tracked_blobs": 183,
+    "tree_entries": [
+      {
+        "path": ".github",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d2ea3030fb14741ef7be8d354a6ed19c425e9bfc"
+      },
+      {
+        "path": ".github/workflows",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "8115ad4573cb856a302f95ef777cd1a500530fa6"
+      },
+      {
+        "path": ".github/workflows/check.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d6bdd8b24716acfe82325ab66f46e3c5a6839e89",
+        "size": 1273
+      },
+      {
+        "path": ".gitignore",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "545d487ca7e9d6406f5e1d81221462f7e1fa838a",
+        "size": 106
+      },
+      {
+        "path": "CHANGELOG.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4c301303bf4abf8f4f628aa4282bcee2107dc8a1",
+        "size": 215281
+      },
+      {
+        "path": "LICENSE",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f314d525ae258fcb0ddf55f1a3f31e9022ef6d93",
+        "size": 1066
+      },
+      {
+        "path": "README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1aad5454fd53b7994ed894fcf99990ec26bb4f3b",
+        "size": 14994
+      },
+      {
+        "path": "SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "75d9dbd21d1b080eeb4c757d22d22e3ee97bc395",
+        "size": 24735
+      },
+      {
+        "path": "characters",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "f43150ab66b5a48ec21a22750db4e07e72956c17"
+      },
+      {
+        "path": "characters/_template.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4d212d27a0dc6f834642404f35686d0f9fea31ce",
+        "size": 3727
+      },
+      {
+        "path": "characters/barista.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "78d0e0593663b1600d08944bdf1902e806f4f4a6",
+        "size": 1201
+      },
+      {
+        "path": "characters/boy.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "670dc4c813a57497d739995aed32ca84ac587224",
+        "size": 715
+      },
+      {
+        "path": "characters/clerk.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "88912ce817d146a05714598a3ae1b3481050f6b1",
+        "size": 879
+      },
+      {
+        "path": "characters/girl.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "04a82beab5b9ea26003c39ee8a42977e8f37cabc",
+        "size": 925
+      },
+      {
+        "path": "characters/grandpa.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5bb57e50abfdd3af72ad8b73b5f632c8c941dd3c",
+        "size": 2225
+      },
+      {
+        "path": "characters/granny.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bd41741e2a3d8392be74794106a85f359acdeb48",
+        "size": 970
+      },
+      {
+        "path": "characters/index.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8377a2760721a5f2f9688cb189880a1f5ec8db12",
+        "size": 1370
+      },
+      {
+        "path": "characters/manager.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0a57385641795d06f1234b16fb174bdd1cc985d0",
+        "size": 881
+      },
+      {
+        "path": "characters/mother.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0c99b37d81d8fd000213dbf2b50645676db95523",
+        "size": 978
+      },
+      {
+        "path": "characters/owner_man.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fb3a8b4381e7780cdd862438e2ed0c0520e9d388",
+        "size": 853
+      },
+      {
+        "path": "characters/owner_woman.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1b741b9f6a1e92baabf9256274382c17d2df1753",
+        "size": 899
+      },
+      {
+        "path": "characters/pharmacist.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7844774029b2e6662aae19511d347f44990b05b5",
+        "size": 1061
+      },
+      {
+        "path": "characters/receptionist.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "41ddaef87aef5d8608fe687c3e20a30a78d849e4",
+        "size": 3144
+      },
+      {
+        "path": "configs",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d564d0bc3dd917926892c55e3706cc116d5b165e"
+      },
+      {
+        "path": "configs/.gitkeep",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "size": 0
+      },
+      {
+        "path": "dist",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "23341d722b6d441fc2bc26d07fb39107e0f7df2f"
+      },
+      {
+        "path": "dist/character.iife.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6937561fd5abc7fd28615c4c48c5c92f29366244",
+        "size": 1566614
+      },
+      {
+        "path": "dist/character.slim.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "12b933b9d06ee85741b1208fea327518d47a5167",
+        "size": 1021909
+      },
+      {
+        "path": "docs",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "12467f31985b2450813be6fa2474ce544f26de68"
+      },
+      {
+        "path": "docs/characters.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bd35ba7597edd0413ac8bf2db39b0c0607b5a99d",
+        "size": 218207
+      },
+      {
+        "path": "examples",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "1c26b77eab8a665fef4f5ff1777c416f3f29331f"
+      },
+      {
+        "path": "examples/conversation",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "85f9899ab4de1c75a830ac86327dfcc1c5ce7f4c"
+      },
+      {
+        "path": "examples/conversation/index.html",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d60838eacc3374e0007b97b6f362b151f14ac51d",
+        "size": 4953
+      },
+      {
+        "path": "examples/hyperframes",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "acd505765fd6595fee013e250718b5729a8030f5"
+      },
+      {
+        "path": "examples/hyperframes/index.html",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c72b0697d8c7cee4c3f6546abba839998540b9d2",
+        "size": 3697
+      },
+      {
+        "path": "examples/lighting",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "888f8228f2747918fa69af45314979d6ed84bacb"
+      },
+      {
+        "path": "examples/lighting/chieu-cong-vien.txt",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3843bbf61ba6b875f76bbb665607214bdee850ca",
+        "size": 454
+      },
+      {
+        "path": "examples/lighting/dem-mat-dien.txt",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5d70d2008a78d9c1fe0dd6fd4baf59ef54482b8b",
+        "size": 555
+      },
+      {
+        "path": "examples/lighting/toi-xem-tv.txt",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bab63443bf0cc9539efcdbc3ab5f5c8b07e3d813",
+        "size": 362
+      },
+      {
+        "path": "examples/scene-3d",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "b4a4af41ea68db5eb272f71f6faf78298c34c517"
+      },
+      {
+        "path": "examples/scene-3d/scene.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e2a0e465397cc5998f66b942fe90a9c31a013d8f",
+        "size": 2560
+      },
+      {
+        "path": "examples/scene-interact",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "337216f288496d323f0ae50a902a8eab9511ad65"
+      },
+      {
+        "path": "examples/scene-interact/scene.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a806a3814f8666d21a851ae316430c34d930c68d",
+        "size": 1206
+      },
+      {
+        "path": "examples/scene-interact/voice",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "c36804df442f3443bc41cd0c8aea6d7f69102ddd"
+      },
+      {
+        "path": "examples/scene-interact/voice/ba-5a7f533f.wav",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "99fa5536da4dc820a4cc13285c0b8ee8023bd51d",
+        "size": 149804
+      },
+      {
+        "path": "examples/scene-interact/voice/ba-b20443cf.wav",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "90020f40572c51787dcb2c22af1d65c947177969",
+        "size": 61484
+      },
+      {
+        "path": "examples/scene-interact/voice/vet-2b405e19.wav",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1d4e3e9c289aa4d0ccbf8fb3bddbfcd2b2608daa",
+        "size": 119084
+      },
+      {
+        "path": "examples/scene-interact/voice/vet-531429a0.wav",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "734d06b74265e3c10a4af8651c6a02a4440ff570",
+        "size": 172844
+      },
+      {
+        "path": "examples/scene-interact/voice/vet-9abdc257.wav",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8573836b5590ccca6d017c60ad3b086c9acd3044",
+        "size": 107564
+      },
+      {
+        "path": "examples/scene-presenter",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d7b8b5a67bdcc7da3deaec12070273e6ee257f05"
+      },
+      {
+        "path": "examples/scene-presenter/scene.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d1a5c69448b4c117bd8afb730f4b6d6aaf139aac",
+        "size": 1401
+      },
+      {
+        "path": "examples/scene-presenter/voice",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "1de107990f90a580e13d910bc69388563f74da0f"
+      },
+      {
+        "path": "examples/scene-presenter/voice/host-60a8b330.wav",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a4b86aec97719bf94fe044ff51f9ef9aeedb9338",
+        "size": 303404
+      },
+      {
+        "path": "examples/scene-presenter/voice/host-85672cb4.wav",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "53f9ae60877e32231094bd4e76ca38f9b45c97e5",
+        "size": 145964
+      },
+      {
+        "path": "examples/scene-presenter/voice/host-b2fd3961.wav",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d6074955f05399cdf7e122a69f8a199f2e03c4c0",
+        "size": 115244
+      },
+      {
+        "path": "examples/scene-ride",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "83941998cf6d237b68d97474b1279992928b449d"
+      },
+      {
+        "path": "examples/scene-ride/scene.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "80c9438d6ed8836c64f371fb3db491ae5c89f323",
+        "size": 727
+      },
+      {
+        "path": "examples/scene-vertical",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "e9bc4e1ba401a3ddf0a3e6f0050ed59ffd9bc5fc"
+      },
+      {
+        "path": "examples/scene-vertical/scene.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "48e5b4189c24843b02a714b0a840bb07bd363aa9",
+        "size": 589
+      },
+      {
+        "path": "examples/scene",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "601338371bcc59789d9d19e326b6ca3dfb065042"
+      },
+      {
+        "path": "examples/scene/scene.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bb4bf71467d5b2888e8754b7f5a1ece823c80cc9",
+        "size": 1677
+      },
+      {
+        "path": "examples/scene/voice",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "88610e1d997470d3382abc5d87dd7411f26ca63f"
+      },
+      {
+        "path": "examples/scene/voice/boy-e07493c9.wav",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "777ec85aeb52cd2d0eaaf505a7e9adf8c726f603",
+        "size": 145964
+      },
+      {
+        "path": "examples/scene/voice/vet-da1e77a6.wav",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dc8ce363c1c9c45f855cc6f32b0f30d1e079eb54",
+        "size": 61484
+      },
+      {
+        "path": "examples/voiceover",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "1802fdbd2b5d9eed5610e8009a503ded8f92c1a8"
+      },
+      {
+        "path": "examples/voiceover/index.html",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b5880f1e96f1d68af193547acb3694dbbf54db22",
+        "size": 4063
+      },
+      {
+        "path": "examples/voiceover/voice.cues.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e96f6e4ff434980b2d6b2c706ddd69f4c6999fe3",
+        "size": 1290
+      },
+      {
+        "path": "examples/voiceover/voice.wav",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8ecca28f57bd419f98cfaaa5b88e44853aaee88d",
+        "size": 245804
+      },
+      {
+        "path": "references",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "313fb76de922a585d1d86e03e3677ea836733590"
+      },
+      {
+        "path": "references/actions.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "142aa954cca735df38c21095ec50e7e90d191deb",
+        "size": 93095
+      },
+      {
+        "path": "references/hyperframes.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "652ff37d341001b15be998a1c7b555532312861d",
+        "size": 55000
+      },
+      {
+        "path": "references/img",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "0abf5947da330bee11b16b3d3d04f3b6b45459e9"
+      },
+      {
+        "path": "references/img/lighting-evening-night.jpg",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "99a4f10f5f7777bcda561d5f969e1a9dd36788aa",
+        "size": 26506
+      },
+      {
+        "path": "references/img/lighting-examine.jpg",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c8de2622f9c8a935a708cb162b4e8840ae51d884",
+        "size": 20985
+      },
+      {
+        "path": "references/img/lighting-power-cut.jpg",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "24eea811cb55d1505fbe19b51f3e5532c9eeaa99",
+        "size": 23326
+      },
+      {
+        "path": "references/img/lighting-street-lamps.jpg",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "442d7499d11f87867d845208f17bb1530e8a677e",
+        "size": 25540
+      },
+      {
+        "path": "references/img/lighting-tv.jpg",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bcc16302ade7d6b2c3957ebee49c108123088444",
+        "size": 20238
+      },
+      {
+        "path": "references/lighting.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6799f5c9ee089e0747817ef21ec5eab6dbf69ac3",
+        "size": 14121
+      },
+      {
+        "path": "references/slots.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "34cfcaafaa1e05d9e03aff170d375cb7f0cdcc1d",
+        "size": 21566
+      },
+      {
+        "path": "runtime",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "5c698178cdd8f81e0314da06331d5cb493a19006"
+      },
+      {
+        "path": "runtime/bodies.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "05ccb0d297fd9f80b27c42321cd127573ee3a11d",
+        "size": 2350
+      },
+      {
+        "path": "runtime/characters.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a918cd2152679d7900e0bc599de0071da85a57ce",
+        "size": 29978
+      },
+      {
+        "path": "runtime/combos.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c38b6cb9604d56f8dc0da4e735c1162b76d48abf",
+        "size": 17765
+      },
+      {
+        "path": "runtime/hair.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "303cfc48a60f8fec50be715c37dd05ec16e2caf3",
+        "size": 7647
+      },
+      {
+        "path": "runtime/index.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b9dd7f678b324c50bf7884b05116107064da01d3",
+        "size": 81574
+      },
+      {
+        "path": "runtime/lighting.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "64de34133f59df41de14a3407c9d8ae5e6d2c14e",
+        "size": 48947
+      },
+      {
+        "path": "runtime/marks.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b55ed9972a67f3cc8c5698a12fe9293c048c4bf6",
+        "size": 6572
+      },
+      {
+        "path": "runtime/parts.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "66dbd9c224bcae3355631353199685cc8ad0d0e2",
+        "size": 23759
+      },
+      {
+        "path": "runtime/person",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "a666f30e6b72515ff9e50a7b2025d0fe7a09fb98"
+      },
+      {
+        "path": "runtime/person/basic.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "04ac10dc1c7345a1e32b3e20f7b93d12f04316e7",
+        "size": 45732
+      },
+      {
+        "path": "runtime/person/care.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b5dd9f242ff2838fe3b13679d5596e94bca9fbd4",
+        "size": 51289
+      },
+      {
+        "path": "runtime/person/counter.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "74813faef080a69ac8ad85dbcca72eae7f294fcd",
+        "size": 46409
+      },
+      {
+        "path": "runtime/person/floor.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "07ccd1957cfa4013d6d5f8fdf7e8d8d4124dbb34",
+        "size": 35245
+      },
+      {
+        "path": "runtime/person/gestures.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cf3110e96b74e84a343e631a4cffee37c815cdbb",
+        "size": 37621
+      },
+      {
+        "path": "runtime/person/look-carry.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "96fed8d9b1cb0ce79d313955a4f15b2c04ed43ed",
+        "size": 30980
+      },
+      {
+        "path": "runtime/person/motion.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "641a2215c1e2effcef4aca47df8926e9b44b4fab",
+        "size": 25683
+      },
+      {
+        "path": "runtime/person/pairs.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "005a6f34f14238890b9eabd2d5beaf643ed6cd2c",
+        "size": 58130
+      },
+      {
+        "path": "runtime/person/presenter.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e7ff4d25c0f4f12e01a124699e20cc15d5e5c590",
+        "size": 68975
+      },
+      {
+        "path": "runtime/person/shared.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4ac6bad12974644685651ad39912b15bb53dcc24",
+        "size": 70147
+      },
+      {
+        "path": "runtime/person/speech.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "43e94d21c7e5e382ab63e95f14018e4d0fe21e92",
+        "size": 36622
+      },
+      {
+        "path": "runtime/person/stance.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c5ad686b36787f10b72cf38daab802a3dbec9ee9",
+        "size": 15389
+      },
+      {
+        "path": "runtime/person/treatment.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1fb6307af8b2066167e6d5d00a844102c1551603",
+        "size": 88958
+      },
+      {
+        "path": "runtime/pet",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "109eeb7c9e9a67d37e871e746d1adb803f2d37af"
+      },
+      {
+        "path": "runtime/pet/basic.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f3d948f4c3e4e90485f89c3f6cbad0f7e6bf6839",
+        "size": 16182
+      },
+      {
+        "path": "runtime/pet/mood.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cad07cb3604b7fc66e0d5475d1dca200dda94216",
+        "size": 11492
+      },
+      {
+        "path": "runtime/pet/play.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9bff224f9fa1ef48a2e37cc2e25708bfe20cc45a",
+        "size": 27533
+      },
+      {
+        "path": "runtime/pet/poses.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2d17c0d46f6e985195bd71ce13e5f1a843e19da0",
+        "size": 20106
+      },
+      {
+        "path": "runtime/pet/shared.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d3bd81b0cf3ca27ed1ada93488dfefb00ba1224a",
+        "size": 29116
+      },
+      {
+        "path": "runtime/pet/species.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3317cde051862d667e00576aa24ada8ce84f79e2",
+        "size": 21363
+      },
+      {
+        "path": "runtime/pet/tricks.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d086fec5895687add1e04a15775843233dc0e0b3",
+        "size": 22972
+      },
+      {
+        "path": "runtime/props.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "57f4d455c153a95745d9da684720f6b2ec028897",
+        "size": 39207
+      },
+      {
+        "path": "runtime/rig-svg.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dd15b0fd382961e2e64f6e0c2c3485db6e450360",
+        "size": 185033
+      },
+      {
+        "path": "runtime/rig-thu.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5d5ce373ac726b4d3a1c59c03b0a56f1a8a52e2a",
+        "size": 88736
+      },
+      {
+        "path": "runtime/schema.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "23f30ec3424c804fe2b2c2631a9c5cffa68e7850",
+        "size": 12245
+      },
+      {
+        "path": "runtime/set3d.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "44b7ca40c9667bfa0d77ea1cdcc78f332a613186",
+        "size": 226727
+      },
+      {
+        "path": "runtime/shading.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f70584a105ec47e73b27d64014986ba362bf5921",
+        "size": 11864
+      },
+      {
+        "path": "studio",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "812624e27bd0db5747fb5886d3dbc079bc2ece65"
+      },
+      {
+        "path": "studio/index.html",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "565f0001042c67d7d592c4aee4e8b8fb84517bc5",
+        "size": 59151
+      },
+      {
+        "path": "studio/params.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "561d9980586a466f74d79b7ea57a089e9100aeae",
+        "size": 22256
+      },
+      {
+        "path": "tools",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "c7d40b24c3839170601b16548bdfa2c16cbdda1a"
+      },
+      {
+        "path": "tools/acting_check.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b4f6c0a424bf2b7e656cb869ba7751ac182636de",
+        "size": 258399
+      },
+      {
+        "path": "tools/action-catalog.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f69e75e869e8ffee0f7a7c9e198b041c9f5e2c9e",
+        "size": 27776
+      },
+      {
+        "path": "tools/actions.html",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d0eade953510e8a5a70617808bc3ffc830e0d45a",
+        "size": 9902
+      },
+      {
+        "path": "tools/actions.sh",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8ee2e88de9ee38a8d58258b34b010dbcf844aba9",
+        "size": 3031
+      },
+      {
+        "path": "tools/build.py",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "de587f73bda8c1dbcf0b07b58181dbe6421b2c3d",
+        "size": 5694
+      },
+      {
+        "path": "tools/check.html",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cf80df7c8930c31e39251aaeda986d82a4bb8d62",
+        "size": 302885
+      },
+      {
+        "path": "tools/check.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "0e090bc466d51906262a478641ee380827145bf7",
+        "size": 6069
+      },
+      {
+        "path": "tools/check_cues.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "67a90027545fc45297201606f56330c965797ea1",
+        "size": 7990
+      },
+      {
+        "path": "tools/check_report.py",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "1b0100f20eb48cd2d92cd40949a6cb22cb822d60",
+        "size": 3902
+      },
+      {
+        "path": "tools/check_scene.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "be9e115dc1b4a7b101ea44e983375d800e0d59db",
+        "size": 13674
+      },
+      {
+        "path": "tools/chrome.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "bb4216dfd3cbfb44b6bc53787d7cd99a7a748f19",
+        "size": 548
+      },
+      {
+        "path": "tools/chrome_run.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "659961cdd74550dc2f8e7597dd493b6771a7204b",
+        "size": 20543
+      },
+      {
+        "path": "tools/ci",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "f110e2bde0324db342c28102990ea09765670136"
+      },
+      {
+        "path": "tools/ci/__init__.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "53e051be9288021cbcdbe259a2167e8a336a09ae",
+        "size": 11661
+      },
+      {
+        "path": "tools/ci/basics.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7e54eae39c7f86e4dc73db9d6718be65e9216b57",
+        "size": 31374
+      },
+      {
+        "path": "tools/ci/common.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "82c0649e0a327c294e3b0a35d68a5cafb668da16",
+        "size": 4063
+      },
+      {
+        "path": "tools/ci/w04.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b2529e63bb106fc0cbc7cd77d84a86229b016bec",
+        "size": 2647
+      },
+      {
+        "path": "tools/ci/w07.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e0cd20342806081f557324986fe5551d0ae544c3",
+        "size": 2436
+      },
+      {
+        "path": "tools/ci/w09.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "168654414048a2a97cf287949cff248b598138e2",
+        "size": 2250
+      },
+      {
+        "path": "tools/ci/w10.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "312031bf0c2eb247ddf1f8ce178b2af6e7f834bb",
+        "size": 3044
+      },
+      {
+        "path": "tools/ci/w11.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a0ac6b534c3a4ee9fc1a3ba5cc5b5e3dddcf723a",
+        "size": 1187
+      },
+      {
+        "path": "tools/ci/w13.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e10e8ce4d3678bf91cf2cb3eb5ab4d15d7e4546e",
+        "size": 1588
+      },
+      {
+        "path": "tools/ci/w14.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2d0fc226a63d1842670876bee41884a71d8a8562",
+        "size": 1408
+      },
+      {
+        "path": "tools/ci/w15.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f819c1858750c151499c5fd6c7893e83d2b669e7",
+        "size": 2919
+      },
+      {
+        "path": "tools/ci/w16.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a794252e69808ad3d888a12f269d9f8b3520d330",
+        "size": 3200
+      },
+      {
+        "path": "tools/ci/w18.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f2edb33d53d481fdfbafb6f7e51b9cf3dd707a08",
+        "size": 2429
+      },
+      {
+        "path": "tools/ci/w20.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bdee4b721a6707d5e9973814497802f2585deedd",
+        "size": 12721
+      },
+      {
+        "path": "tools/ci/w26.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3fc0e7d4ca4a6781cb7369a1af58649f26cc714a",
+        "size": 900
+      },
+      {
+        "path": "tools/ci/w27.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a1c8aaa0d04ade302f6b54c25346f99cece56a66",
+        "size": 2978
+      },
+      {
+        "path": "tools/ci/w28.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4290caeddcc0b4c064497b18e967043996291893",
+        "size": 2617
+      },
+      {
+        "path": "tools/ci/w29.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2dbd4595419fae1b81873166455d788070797264",
+        "size": 4884
+      },
+      {
+        "path": "tools/ci/w30.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "95dbf39ee7df4318589932d705d6800393f824d7",
+        "size": 3536
+      },
+      {
+        "path": "tools/ci/w32.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "08eee82aa777625cc6e7f10c62e6ef50986675e4",
+        "size": 9524
+      },
+      {
+        "path": "tools/ci/w33.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7984bbb40add0956a27a17d034f5ee42d219ba2f",
+        "size": 6661
+      },
+      {
+        "path": "tools/ci/w34.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f84de125f67431dce5d3094b1034af3682616ccf",
+        "size": 2103
+      },
+      {
+        "path": "tools/ci/w35.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4de0116e18c326b2e1dc0ddfccc32d65b5dc5357",
+        "size": 11613
+      },
+      {
+        "path": "tools/ci/w37.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "351fdff46d44d00ae95b5bbfc31d675c44a25d0b",
+        "size": 8771
+      },
+      {
+        "path": "tools/ci/w38.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "00f9fec5ea5eab30a0c8ac25d587ec4c7bd372a9",
+        "size": 19530
+      },
+      {
+        "path": "tools/ci/w39.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e8fa38ea0bf6fc5484da5b5449fcf1ffcf96a09a",
+        "size": 18805
+      },
+      {
+        "path": "tools/ci/w40.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "acd5f2b43e35a825d5278be66265e12d594fc11f",
+        "size": 13323
+      },
+      {
+        "path": "tools/ci/w41.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9d037bd45c0852e270303341130478bafc050225",
+        "size": 5456
+      },
+      {
+        "path": "tools/ci/w42.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "89e162f890a883f111a7a0869c04bd8ffab4de93",
+        "size": 32666
+      },
+      {
+        "path": "tools/ci/w43.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "50334c8b220c5adce1cdbd1fae0e0d8c77c46d72",
+        "size": 11217
+      },
+      {
+        "path": "tools/ci/w43c.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f6d79ee8527956f157a464550726a5a3e48eb416",
+        "size": 8169
+      },
+      {
+        "path": "tools/ci/w44.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4186bb405613db30e8b227df74f3e1ede39423de",
+        "size": 16869
+      },
+      {
+        "path": "tools/ci/w46.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ea5e7d28690ca5f4dd37b2eaeb6c8fecd9d09880",
+        "size": 12786
+      },
+      {
+        "path": "tools/ci/w48.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d114bda45517e6e3d4199ba84b0c586b71a095d1",
+        "size": 2223
+      },
+      {
+        "path": "tools/cues.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "36c77d04a3f5d9c05af1f922c97d897b42c489bd",
+        "size": 14231
+      },
+      {
+        "path": "tools/describe.html",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "29a964339438d4691d051fb20abd30fd941d97e9",
+        "size": 3269
+      },
+      {
+        "path": "tools/describe.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "7d313fbbfdfaa91d092af9b1bca3bea46515a5d6",
+        "size": 1953
+      },
+      {
+        "path": "tools/film.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c69a31051a782ca94fd0c2ebfbef8b70a4504e31",
+        "size": 13785
+      },
+      {
+        "path": "tools/gallery.html",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "59298f45d37c48bce0f95dbbfaa123462ec8dd65",
+        "size": 1276
+      },
+      {
+        "path": "tools/gallery.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "71d428a148e11917309ca7adebe4371300eaaac4",
+        "size": 1442
+      },
+      {
+        "path": "tools/light_audit.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3efa0a3acc8f6d0fdde3b971c95d8495e73ecd57",
+        "size": 11136
+      },
+      {
+        "path": "tools/light_side.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "550de000ba80ded45ad98d6a6f69720cd7e72468",
+        "size": 11848
+      },
+      {
+        "path": "tools/lint-examples.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "167798e1d8176a9d4c2bb42ba4e8bac7230c4045",
+        "size": 5329
+      },
+      {
+        "path": "tools/peek.html",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "99558ee7f862f19f9788021b7fe35cc997dc543f",
+        "size": 15341
+      },
+      {
+        "path": "tools/peek.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "088cb69f9abb6c67ceef2b8ee93ff30dbc7c7deb",
+        "size": 4351
+      },
+      {
+        "path": "tools/peek_report.py",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "8a357d5852b21397d7d9437977d3d7bbfe108a24",
+        "size": 2190
+      },
+      {
+        "path": "tools/reel.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "775b354414a2b7116736f3eb2169c86b523f2bac",
+        "size": 15574
+      },
+      {
+        "path": "tools/scene.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7838f4f90f305e77e2f6debb21fb96debed2b3bd",
+        "size": 27205
+      },
+      {
+        "path": "tools/scenelib",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "b0db875d62ae38b847fc82a0cc231cfa89a1deb8"
+      },
+      {
+        "path": "tools/scenelib/__init__.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "219dd74ec29d2b59a416acc222353b8a06fe868b",
+        "size": 93
+      },
+      {
+        "path": "tools/scenelib/actions.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "36ca7e8c44fa44e140200947b9d69015a44e8c66",
+        "size": 20117
+      },
+      {
+        "path": "tools/scenelib/assets.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c4573085dc068b0c23cf218c6b4165e3c7f312e5",
+        "size": 7980
+      },
+      {
+        "path": "tools/scenelib/audio.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7444a156ec7d7b6051ec1277e4c5364294de9eab",
+        "size": 4043
+      },
+      {
+        "path": "tools/scenelib/camera.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4771f243d43c7157141a7cf9b41a61af889a124b",
+        "size": 2512
+      },
+      {
+        "path": "tools/scenelib/cast.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7db23575bc5aa6aa4ee922de471323f1a8b1f7db",
+        "size": 19759
+      },
+      {
+        "path": "tools/scenelib/expand.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8e8bb9b67286c9fbbc46523903567a50507aceb7",
+        "size": 9638
+      },
+      {
+        "path": "tools/scenelib/floor.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7e97e36e8a91ba80be3f4091c1ee567a0925f6c8",
+        "size": 4435
+      },
+      {
+        "path": "tools/scenelib/layers.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "498132381afa16296f7bf809b356ee66606ba33f",
+        "size": 35263
+      },
+      {
+        "path": "tools/scenelib/lighting.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d96db63084cc2b9c6ab859b5173495d7439c1417",
+        "size": 41989
+      },
+      {
+        "path": "tools/scenelib/load.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ab859f9f2b082326887074d24f082e8711cc631f",
+        "size": 12360
+      },
+      {
+        "path": "tools/scenelib/notes.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8d714e67718786e8b9e7b3dacf01c9ccd46619ca",
+        "size": 4420
+      },
+      {
+        "path": "tools/scenelib/output.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "47b4f01e550255f994842e1744af4f673bb6ab63",
+        "size": 9643
+      },
+      {
+        "path": "tools/scenelib/page.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0f622bbe1a5aec5b2553d6abbb822530bcd9d6ca",
+        "size": 2088
+      },
+      {
+        "path": "tools/scenelib/plans.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "194b672f16e97df5c4e513e9ea23ec800f1de7e6",
+        "size": 9058
+      },
+      {
+        "path": "tools/scenelib/schema.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f603fcde7f4f5f83f43a98d3d54976adbb066dec",
+        "size": 5020
+      },
+      {
+        "path": "tools/scenelib/script_turns.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5ddb03baa72155669a1afd71e62d8bf67ad09553",
+        "size": 76759
+      },
+      {
+        "path": "tools/scenelib/sets.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "42d2815f927d05ed3264e9f673423d8fa4aeb3a4",
+        "size": 8439
+      },
+      {
+        "path": "tools/scenelib/state.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "320dab3da0244bcf4dbb036e26cd4756664bd30d",
+        "size": 660
+      },
+      {
+        "path": "tools/scenelib/steps.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5d27bba72ac9a2cafec2aa7ae4ef19a5bfedd278",
+        "size": 46640
+      },
+      {
+        "path": "tools/scenelib/timeline.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a34d31d86851fc81f2b04c76517910cfbde7d433",
+        "size": 41983
+      },
+      {
+        "path": "tools/scenelib/timing.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e043a86c646ae61c9d19bd0d079619a121081b05",
+        "size": 4238
+      },
+      {
+        "path": "tools/scenelib/turns.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "366835818d655f6a56874c6beec3e59c4f561739",
+        "size": 6877
+      },
+      {
+        "path": "tools/scenelib/util.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "14e4b896b64e5189a98ccc35bd15bd820f2035ac",
+        "size": 1303
+      },
+      {
+        "path": "tools/scenelib/views.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "469f82123caf8339c392052ec57d0e17d33b90ae",
+        "size": 15467
+      },
+      {
+        "path": "tools/script.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5304e0ec39bc87a93e91f5ecef1542473bdeac2d",
+        "size": 61897
+      },
+      {
+        "path": "tools/serve.py",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "bfa9c0464ab579204f84e0b1242079e5e7e0a1c3",
+        "size": 3359
+      },
+      {
+        "path": "tools/sheet.html",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6582446f4fd7dd61b351d2174b9a1a02ba881da4",
+        "size": 4448
+      },
+      {
+        "path": "tools/shot.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "045a6d852c0169d2e775d3ec6a7de3ac813f05e4",
+        "size": 2048
+      },
+      {
+        "path": "vendor",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "eba49a4c8ff5b15e79e9d7a3a0b935f38fa5c899"
+      },
+      {
+        "path": "vendor/gsap-3.15.1.min.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c6d5f8578c41d46a6624e94aaa44b8b9ef779461",
+        "size": 73357
+      }
+    ],
+    "surfaces": {
+      "LICENSE": {
+        "sha": "f314d525ae258fcb0ddf55f1a3f31e9022ef6d93",
+        "size": 1066
+      },
+      "characters/index.js": {
+        "sha": "8377a2760721a5f2f9688cb189880a1f5ec8db12",
+        "size": 1370
+      },
+      "dist/character.iife.js": {
+        "sha": "6937561fd5abc7fd28615c4c48c5c92f29366244",
+        "size": 1566614
+      },
+      "dist/character.slim.js": {
+        "sha": "12b933b9d06ee85741b1208fea327518d47a5167",
+        "size": 1021909
+      },
+      "runtime/index.js": {
+        "sha": "b9dd7f678b324c50bf7884b05116107064da01d3",
+        "size": 81574
+      },
+      "runtime/rig-svg.js": {
+        "sha": "dd15b0fd382961e2e64f6e0c2c3485db6e450360",
+        "size": 185033
+      },
+      "runtime/rig-thu.js": {
+        "sha": "5d5ce373ac726b4d3a1c59c03b0a56f1a8a52e2a",
+        "size": 88736
+      },
+      "runtime/schema.js": {
+        "sha": "23f30ec3424c804fe2b2c2631a9c5cffa68e7850",
+        "size": 12245
+      },
+      "studio/index.html": {
+        "sha": "565f0001042c67d7d592c4aee4e8b8fb84517bc5",
+        "size": 59151
+      },
+      "studio/params.js": {
+        "sha": "561d9980586a466f74d79b7ea57a089e9100aeae",
+        "size": 22256
+      },
+      "tools/action-catalog.json": {
+        "sha": "f69e75e869e8ffee0f7a7c9e198b041c9f5e2c9e",
+        "size": 27776
+      },
+      "tools/build.py": {
+        "sha": "de587f73bda8c1dbcf0b07b58181dbe6421b2c3d",
+        "size": 5694
+      },
+      "tools/check.sh": {
+        "sha": "0e090bc466d51906262a478641ee380827145bf7",
+        "size": 6069
+      },
+      "tools/check_scene.py": {
+        "sha": "be9e115dc1b4a7b101ea44e983375d800e0d59db",
+        "size": 13674
+      },
+      "tools/scene.py": {
+        "sha": "7838f4f90f305e77e2f6debb21fb96debed2b3bd",
+        "size": 27205
+      },
+      "vendor/gsap-3.15.1.min.js": {
+        "sha": "c6d5f8578c41d46a6624e94aaa44b8b9ef779461",
+        "size": 73357
+      }
+    },
+    "facade_export_declarations": [
+      "export const VERSION = '0.87.0';",
+      "export const GLOBAL_NAME = 'VGCharacter';",
+      "export const kit = {",
+      "export function validateConfig(config, kind = 'person') {",
+      "export function registerCharacter({ id, base = 'vet', define }) {",
+      "export function __setBakedConfigs(configs) { Object.assign(bakedConfigs, configs); }",
+      "export function applyConfig(rig, config) {",
+      "export function createCharacter(host, { id = 'vet', config, items = null, itemsHidden = false, wear = [] } = {}) {",
+      "export function createPet(host, { species = 'dog', config, wear = [] } = {}) {",
+      "export function seed(value) { RigSVG.gieo(value); RigThu.gieo(value); }",
+      "export function list() {",
+      "export function sequence(rig, stepList, { gap = 0.1, sampleRate = 60, breathe = true } = {}) {",
+      "export function shot(scene, subject, kind = 'face', { duration = 0.6, ease = 'power2.inOut', fill = 0.82, centerY = 0.5, sequence: given, time, frame, avoid = null } = {}) {",
+      "export function captions(source, element, { fade = 0.15, hold = 0.3, speaker = false, follow = false, offsetY = 12, readable = true, maxChars = 0, avoid = true, cuts = [] } = {}) {",
+      "export function conversation(turnList, { gap = 0.25, waiting = true, stepGap = 0.1, camera = null, leadIn = 0.6, overlap = true } = {}) {",
+      "export { RigSVG, RigThu, createProp, createSet, OVERVIEW, CAMERA_LIMITS, COMBOS, combo, expandCombo };"
+    ],
+    "schema_export_declarations": [
+      "export const DEFINITION_KEYS = {",
+      "export const FACE_SHAPE_KEYS = {",
+      "export const BROW_KEYS = { halfLength: 'dai', thickness: 'day', arch: 'cong', taper: 'thon', slant: 'xech' };",
+      "export const COLOR_KEYS = {",
+      "export const PERSON_STATE_KEYS = {",
+      "export const PET_STATE_KEYS = {",
+      "export const HAND_SHAPES = { relaxed: 'mo', fist: 'nam', thumb: 'cai', point: 'chi' };",
+      "export const CONFIG_GROUPS = {",
+      "export const PET_SHAPE_KEYS = ['headSize', 'bodyLength', 'bodyThickness', 'legLength', 'tailLength', 'tailCurl', 'earSize'];",
+      "export const REQUIRED_IDS = [",
+      "export const colorsToInternal = (colors) => renameKeys(colors, COLOR_KEYS);",
+      "export const colorsToPublic = (colors) => renameKeys(colors, INTERNAL.colors);",
+      "export function stateToInternal(state, pet = false) {",
+      "export function stateToPublic(state, pet = false) {",
+      "export const DRAWING_SLOTS = ['toc', 'mu', 'mat', 'mui', 'net', 'beard', 'coAo', 'phuKien', 'phuKienTren', 'giay', 'heldItemL', 'heldItemR'];",
+      "export function definitionToInternal(definition) {",
+      "export function definitionToPublic(definition) {",
+      "export function configToInternal(config, pet = false) {",
+      "export function configToPublic(config, pet = false) {"
+    ],
+    "custom_module_ids": [
+      "receptionist",
+      "barista",
+      "granny",
+      "grandpa",
+      "clerk",
+      "girl",
+      "boy",
+      "manager",
+      "owner_woman",
+      "owner_man",
+      "mother",
+      "pharmacist"
+    ],
+    "demo_catalog_counts": {
+      "people": 201,
+      "pets": 91
+    },
+    "studio_external_references": [
+      "http://www.w3.org/2000/svg",
+      "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js",
+      "https://fonts.googleapis.com",
+      "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+    ]
+  },
+  "candidate": {
+    "ref": "8e4cfee8e416d79d740202bf0e1d7aa8225b4be3",
+    "tree": "f236d8e230abb94789b0cc4a93ef0218848d621b",
+    "tracked_blobs": 214,
+    "tree_entries": [
+      {
+        "path": ".github",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "eea22a6d3e29c51045fb84676f7e7bb803950edd"
+      },
+      {
+        "path": ".github/workflows",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "cf5175575c840044976b4287cefb2a0399efe2b5"
+      },
+      {
+        "path": ".github/workflows/check.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "581a2386ffe6680ffe990bd21c9fc93afc7f0a86",
+        "size": 3139
+      },
+      {
+        "path": ".gitignore",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "545d487ca7e9d6406f5e1d81221462f7e1fa838a",
+        "size": 106
+      },
+      {
+        "path": "CHANGELOG.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8e50cd01bbcfcd6b5c669f70fb999355f5e9533f",
+        "size": 226810
+      },
+      {
+        "path": "LICENSE",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f314d525ae258fcb0ddf55f1a3f31e9022ef6d93",
+        "size": 1066
+      },
+      {
+        "path": "README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "45a32e5e6963a34d9dd592c54e159a22886b9713",
+        "size": 17361
+      },
+      {
+        "path": "SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "71061b61f49c0b3f90bc74aad47ebe399806600b",
+        "size": 31055
+      },
+      {
+        "path": "characters",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "f43150ab66b5a48ec21a22750db4e07e72956c17"
+      },
+      {
+        "path": "characters/_template.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4d212d27a0dc6f834642404f35686d0f9fea31ce",
+        "size": 3727
+      },
+      {
+        "path": "characters/barista.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "78d0e0593663b1600d08944bdf1902e806f4f4a6",
+        "size": 1201
+      },
+      {
+        "path": "characters/boy.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "670dc4c813a57497d739995aed32ca84ac587224",
+        "size": 715
+      },
+      {
+        "path": "characters/clerk.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "88912ce817d146a05714598a3ae1b3481050f6b1",
+        "size": 879
+      },
+      {
+        "path": "characters/girl.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "04a82beab5b9ea26003c39ee8a42977e8f37cabc",
+        "size": 925
+      },
+      {
+        "path": "characters/grandpa.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5bb57e50abfdd3af72ad8b73b5f632c8c941dd3c",
+        "size": 2225
+      },
+      {
+        "path": "characters/granny.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bd41741e2a3d8392be74794106a85f359acdeb48",
+        "size": 970
+      },
+      {
+        "path": "characters/index.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8377a2760721a5f2f9688cb189880a1f5ec8db12",
+        "size": 1370
+      },
+      {
+        "path": "characters/manager.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0a57385641795d06f1234b16fb174bdd1cc985d0",
+        "size": 881
+      },
+      {
+        "path": "characters/mother.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0c99b37d81d8fd000213dbf2b50645676db95523",
+        "size": 978
+      },
+      {
+        "path": "characters/owner_man.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fb3a8b4381e7780cdd862438e2ed0c0520e9d388",
+        "size": 853
+      },
+      {
+        "path": "characters/owner_woman.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1b741b9f6a1e92baabf9256274382c17d2df1753",
+        "size": 899
+      },
+      {
+        "path": "characters/pharmacist.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7844774029b2e6662aae19511d347f44990b05b5",
+        "size": 1061
+      },
+      {
+        "path": "characters/receptionist.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "41ddaef87aef5d8608fe687c3e20a30a78d849e4",
+        "size": 3144
+      },
+      {
+        "path": "configs",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d564d0bc3dd917926892c55e3706cc116d5b165e"
+      },
+      {
+        "path": "configs/.gitkeep",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "size": 0
+      },
+      {
+        "path": "dist",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9b9f34bd1af8472be4ea43b4b37a5fa84ee9dfc9"
+      },
+      {
+        "path": "dist/character.iife.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d49ad41b69c75bfda59764fd25341689e32c1d2b",
+        "size": 1904739
+      },
+      {
+        "path": "dist/character.slim.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4f9a26814d197682fe0dad02149c4186297b3ed2",
+        "size": 1267554
+      },
+      {
+        "path": "docs",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "12467f31985b2450813be6fa2474ce544f26de68"
+      },
+      {
+        "path": "docs/characters.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bd35ba7597edd0413ac8bf2db39b0c0607b5a99d",
+        "size": 218207
+      },
+      {
+        "path": "examples",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "1c26b77eab8a665fef4f5ff1777c416f3f29331f"
+      },
+      {
+        "path": "examples/conversation",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "85f9899ab4de1c75a830ac86327dfcc1c5ce7f4c"
+      },
+      {
+        "path": "examples/conversation/index.html",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d60838eacc3374e0007b97b6f362b151f14ac51d",
+        "size": 4953
+      },
+      {
+        "path": "examples/hyperframes",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "acd505765fd6595fee013e250718b5729a8030f5"
+      },
+      {
+        "path": "examples/hyperframes/index.html",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c72b0697d8c7cee4c3f6546abba839998540b9d2",
+        "size": 3697
+      },
+      {
+        "path": "examples/lighting",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "888f8228f2747918fa69af45314979d6ed84bacb"
+      },
+      {
+        "path": "examples/lighting/chieu-cong-vien.txt",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3843bbf61ba6b875f76bbb665607214bdee850ca",
+        "size": 454
+      },
+      {
+        "path": "examples/lighting/dem-mat-dien.txt",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5d70d2008a78d9c1fe0dd6fd4baf59ef54482b8b",
+        "size": 555
+      },
+      {
+        "path": "examples/lighting/toi-xem-tv.txt",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bab63443bf0cc9539efcdbc3ab5f5c8b07e3d813",
+        "size": 362
+      },
+      {
+        "path": "examples/scene-3d",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "b4a4af41ea68db5eb272f71f6faf78298c34c517"
+      },
+      {
+        "path": "examples/scene-3d/scene.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e2a0e465397cc5998f66b942fe90a9c31a013d8f",
+        "size": 2560
+      },
+      {
+        "path": "examples/scene-interact",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "337216f288496d323f0ae50a902a8eab9511ad65"
+      },
+      {
+        "path": "examples/scene-interact/scene.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a806a3814f8666d21a851ae316430c34d930c68d",
+        "size": 1206
+      },
+      {
+        "path": "examples/scene-interact/voice",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "c36804df442f3443bc41cd0c8aea6d7f69102ddd"
+      },
+      {
+        "path": "examples/scene-interact/voice/ba-5a7f533f.wav",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "99fa5536da4dc820a4cc13285c0b8ee8023bd51d",
+        "size": 149804
+      },
+      {
+        "path": "examples/scene-interact/voice/ba-b20443cf.wav",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "90020f40572c51787dcb2c22af1d65c947177969",
+        "size": 61484
+      },
+      {
+        "path": "examples/scene-interact/voice/vet-2b405e19.wav",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1d4e3e9c289aa4d0ccbf8fb3bddbfcd2b2608daa",
+        "size": 119084
+      },
+      {
+        "path": "examples/scene-interact/voice/vet-531429a0.wav",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "734d06b74265e3c10a4af8651c6a02a4440ff570",
+        "size": 172844
+      },
+      {
+        "path": "examples/scene-interact/voice/vet-9abdc257.wav",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8573836b5590ccca6d017c60ad3b086c9acd3044",
+        "size": 107564
+      },
+      {
+        "path": "examples/scene-presenter",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d7b8b5a67bdcc7da3deaec12070273e6ee257f05"
+      },
+      {
+        "path": "examples/scene-presenter/scene.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d1a5c69448b4c117bd8afb730f4b6d6aaf139aac",
+        "size": 1401
+      },
+      {
+        "path": "examples/scene-presenter/voice",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "1de107990f90a580e13d910bc69388563f74da0f"
+      },
+      {
+        "path": "examples/scene-presenter/voice/host-60a8b330.wav",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a4b86aec97719bf94fe044ff51f9ef9aeedb9338",
+        "size": 303404
+      },
+      {
+        "path": "examples/scene-presenter/voice/host-85672cb4.wav",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "53f9ae60877e32231094bd4e76ca38f9b45c97e5",
+        "size": 145964
+      },
+      {
+        "path": "examples/scene-presenter/voice/host-b2fd3961.wav",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d6074955f05399cdf7e122a69f8a199f2e03c4c0",
+        "size": 115244
+      },
+      {
+        "path": "examples/scene-ride",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "83941998cf6d237b68d97474b1279992928b449d"
+      },
+      {
+        "path": "examples/scene-ride/scene.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "80c9438d6ed8836c64f371fb3db491ae5c89f323",
+        "size": 727
+      },
+      {
+        "path": "examples/scene-vertical",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "e9bc4e1ba401a3ddf0a3e6f0050ed59ffd9bc5fc"
+      },
+      {
+        "path": "examples/scene-vertical/scene.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "48e5b4189c24843b02a714b0a840bb07bd363aa9",
+        "size": 589
+      },
+      {
+        "path": "examples/scene",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "601338371bcc59789d9d19e326b6ca3dfb065042"
+      },
+      {
+        "path": "examples/scene/scene.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bb4bf71467d5b2888e8754b7f5a1ece823c80cc9",
+        "size": 1677
+      },
+      {
+        "path": "examples/scene/voice",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "88610e1d997470d3382abc5d87dd7411f26ca63f"
+      },
+      {
+        "path": "examples/scene/voice/boy-e07493c9.wav",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "777ec85aeb52cd2d0eaaf505a7e9adf8c726f603",
+        "size": 145964
+      },
+      {
+        "path": "examples/scene/voice/vet-da1e77a6.wav",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dc8ce363c1c9c45f855cc6f32b0f30d1e079eb54",
+        "size": 61484
+      },
+      {
+        "path": "examples/voiceover",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "1802fdbd2b5d9eed5610e8009a503ded8f92c1a8"
+      },
+      {
+        "path": "examples/voiceover/index.html",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b5880f1e96f1d68af193547acb3694dbbf54db22",
+        "size": 4063
+      },
+      {
+        "path": "examples/voiceover/voice.cues.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e96f6e4ff434980b2d6b2c706ddd69f4c6999fe3",
+        "size": 1290
+      },
+      {
+        "path": "examples/voiceover/voice.wav",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8ecca28f57bd419f98cfaaa5b88e44853aaee88d",
+        "size": 245804
+      },
+      {
+        "path": "references",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "0566fdff5fcb89c92892b3b421ec2c550883f22d"
+      },
+      {
+        "path": "references/actions.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8426a1911a79c1ac4c52cc0c246d4e9e1e39c219",
+        "size": 109826
+      },
+      {
+        "path": "references/hyperframes.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "652ff37d341001b15be998a1c7b555532312861d",
+        "size": 55000
+      },
+      {
+        "path": "references/img",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "0abf5947da330bee11b16b3d3d04f3b6b45459e9"
+      },
+      {
+        "path": "references/img/lighting-evening-night.jpg",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "99a4f10f5f7777bcda561d5f969e1a9dd36788aa",
+        "size": 26506
+      },
+      {
+        "path": "references/img/lighting-examine.jpg",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c8de2622f9c8a935a708cb162b4e8840ae51d884",
+        "size": 20985
+      },
+      {
+        "path": "references/img/lighting-power-cut.jpg",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "24eea811cb55d1505fbe19b51f3e5532c9eeaa99",
+        "size": 23326
+      },
+      {
+        "path": "references/img/lighting-street-lamps.jpg",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "442d7499d11f87867d845208f17bb1530e8a677e",
+        "size": 25540
+      },
+      {
+        "path": "references/img/lighting-tv.jpg",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bcc16302ade7d6b2c3957ebee49c108123088444",
+        "size": 20238
+      },
+      {
+        "path": "references/lighting.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6799f5c9ee089e0747817ef21ec5eab6dbf69ac3",
+        "size": 14121
+      },
+      {
+        "path": "references/slots.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "34cfcaafaa1e05d9e03aff170d375cb7f0cdcc1d",
+        "size": 21566
+      },
+      {
+        "path": "runtime",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "76f41cd7d9bcac7cb84e1b02879cd7c007628049"
+      },
+      {
+        "path": "runtime/bodies.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "05ccb0d297fd9f80b27c42321cd127573ee3a11d",
+        "size": 2350
+      },
+      {
+        "path": "runtime/characters.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a918cd2152679d7900e0bc599de0071da85a57ce",
+        "size": 29978
+      },
+      {
+        "path": "runtime/combos.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b76abb4cdc279297307ee733bed2455e3f8cde56",
+        "size": 18866
+      },
+      {
+        "path": "runtime/hair.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "303cfc48a60f8fec50be715c37dd05ec16e2caf3",
+        "size": 7647
+      },
+      {
+        "path": "runtime/index.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d1a96b03c9b589c58af2582fb2dcbf1acf916bab",
+        "size": 86293
+      },
+      {
+        "path": "runtime/lighting.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "64de34133f59df41de14a3407c9d8ae5e6d2c14e",
+        "size": 48947
+      },
+      {
+        "path": "runtime/marks.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b55ed9972a67f3cc8c5698a12fe9293c048c4bf6",
+        "size": 6572
+      },
+      {
+        "path": "runtime/mix.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bb957ab4343164df64c060eb63ffc55ae76fe00d",
+        "size": 2465
+      },
+      {
+        "path": "runtime/parts.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2c50ec6ec26c04b06e3e57c902dc5906e4f348f2",
+        "size": 25290
+      },
+      {
+        "path": "runtime/person",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "c592cc1137f8d9d6093c578afcfa18abc9f7953f"
+      },
+      {
+        "path": "runtime/person/basic.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "04ac10dc1c7345a1e32b3e20f7b93d12f04316e7",
+        "size": 45732
+      },
+      {
+        "path": "runtime/person/cage.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "57df84d16cc79b4310ed0ad4c488c88a75bd9371",
+        "size": 20578
+      },
+      {
+        "path": "runtime/person/care.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cccae50e88d51cd66cd052c1792508d45c9f5381",
+        "size": 51992
+      },
+      {
+        "path": "runtime/person/counter.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0b79fa932782415d8867ac24be2659bfd937ea25",
+        "size": 46589
+      },
+      {
+        "path": "runtime/person/exam.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ec17a437649bde2f07f838926a95ed851399f588",
+        "size": 38154
+      },
+      {
+        "path": "runtime/person/feeding.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9940611a417095ff9caf8dc0b8cf2dd2f2dcd5d2",
+        "size": 62801
+      },
+      {
+        "path": "runtime/person/floor.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "04980c65fc44f5b336722464f83c73bd90455e0c",
+        "size": 36389
+      },
+      {
+        "path": "runtime/person/gestures.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cf3110e96b74e84a343e631a4cffee37c815cdbb",
+        "size": 37621
+      },
+      {
+        "path": "runtime/person/grooming.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "19ad6d241ce88851ac05edb4acb345d7c11edf5c",
+        "size": 27020
+      },
+      {
+        "path": "runtime/person/leash.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "57c2a818462190e157e9b2d9e0a0db3f2386ae8d",
+        "size": 10197
+      },
+      {
+        "path": "runtime/person/look-carry.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1b095e11d0bf5ca7e03d7f68bf0fed72e2301c58",
+        "size": 31095
+      },
+      {
+        "path": "runtime/person/motion.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c5aea5a48561a10c6acb8c631e47531692684dd6",
+        "size": 25844
+      },
+      {
+        "path": "runtime/person/pairs.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a44289deb6a1b6d88d08a1f0687e34c2c7789ce3",
+        "size": 58243
+      },
+      {
+        "path": "runtime/person/phone.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f4423f65f9d7e3b4d5380977ca5eb4d9669d45a2",
+        "size": 3470
+      },
+      {
+        "path": "runtime/person/presenter.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e7ff4d25c0f4f12e01a124699e20cc15d5e5c590",
+        "size": 68975
+      },
+      {
+        "path": "runtime/person/shared.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c4ae4d8b453ac1e28a2256e5a1e90c037c408e8c",
+        "size": 73354
+      },
+      {
+        "path": "runtime/person/shop.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a9de1454c4a4f10d1f725f5abeb78ad26243de90",
+        "size": 36774
+      },
+      {
+        "path": "runtime/person/speech.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "43e94d21c7e5e382ab63e95f14018e4d0fe21e92",
+        "size": 36622
+      },
+      {
+        "path": "runtime/person/stance.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4c0417601da08726f6641270f1b98aa5552f027e",
+        "size": 15603
+      },
+      {
+        "path": "runtime/person/treatment.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a3e8d02e0d1881038115cacc4b3985352b671a98",
+        "size": 89142
+      },
+      {
+        "path": "runtime/pet",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "5160017624f09b96a96fb6c8fd347583f4170b3b"
+      },
+      {
+        "path": "runtime/pet/basic.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f3d948f4c3e4e90485f89c3f6cbad0f7e6bf6839",
+        "size": 16182
+      },
+      {
+        "path": "runtime/pet/exam.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "31358ac4dbeeeb4d38ea6ab340ca4d575a4b9e76",
+        "size": 9628
+      },
+      {
+        "path": "runtime/pet/grooming.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c8304e0e03ec8d1a7c908e862b27c85b4057908e",
+        "size": 12050
+      },
+      {
+        "path": "runtime/pet/leash.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d4d9041a43edbe9883b8b2a3dc2238ab24fb2c7c",
+        "size": 9051
+      },
+      {
+        "path": "runtime/pet/mood.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cad07cb3604b7fc66e0d5475d1dca200dda94216",
+        "size": 11492
+      },
+      {
+        "path": "runtime/pet/play.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9bff224f9fa1ef48a2e37cc2e25708bfe20cc45a",
+        "size": 27533
+      },
+      {
+        "path": "runtime/pet/poses.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6414fc7c44284d06c6f7f16c87bfb9f9b68e29de",
+        "size": 20281
+      },
+      {
+        "path": "runtime/pet/shared.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "839eb818b7c20eeddb908f6ba47744fa8b3e7924",
+        "size": 28533
+      },
+      {
+        "path": "runtime/pet/species.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3317cde051862d667e00576aa24ada8ce84f79e2",
+        "size": 21363
+      },
+      {
+        "path": "runtime/pet/tricks.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d086fec5895687add1e04a15775843233dc0e0b3",
+        "size": 22972
+      },
+      {
+        "path": "runtime/phone-view.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6fa366e52b525cfd904a9c48b3e8f42392d1be32",
+        "size": 49619
+      },
+      {
+        "path": "runtime/props.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "08872a8f30ebc40f261ed230f9ce363d4664ff33",
+        "size": 52098
+      },
+      {
+        "path": "runtime/rig-svg.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "359644f6954e78893af100328b16216014a734a4",
+        "size": 189822
+      },
+      {
+        "path": "runtime/rig-thu.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d42e05464b23a68a69dab9696bd5c091f8e23548",
+        "size": 90998
+      },
+      {
+        "path": "runtime/schema.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "23f30ec3424c804fe2b2c2631a9c5cffa68e7850",
+        "size": 12245
+      },
+      {
+        "path": "runtime/set3d.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fc8874a3652f4934fb9b84c97814ae29fa8c11fb",
+        "size": 240061
+      },
+      {
+        "path": "runtime/shading.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f70584a105ec47e73b27d64014986ba362bf5921",
+        "size": 11864
+      },
+      {
+        "path": "runtime/shop-items.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9098a9b405ff8bef573668e04987d9ed4fd6f530",
+        "size": 7798
+      },
+      {
+        "path": "studio",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "812624e27bd0db5747fb5886d3dbc079bc2ece65"
+      },
+      {
+        "path": "studio/index.html",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "565f0001042c67d7d592c4aee4e8b8fb84517bc5",
+        "size": 59151
+      },
+      {
+        "path": "studio/params.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "561d9980586a466f74d79b7ea57a089e9100aeae",
+        "size": 22256
+      },
+      {
+        "path": "tools",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "2f51f4de501ccec2030dba6a2d5e36c9e094291c"
+      },
+      {
+        "path": "tools/acting_check.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "972278a4249bba6c900c8c5b6dcb5ba01aedf9ef",
+        "size": 316926
+      },
+      {
+        "path": "tools/action-catalog.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1a7408a1d24d9f34e9c77713ed074378a90d983c",
+        "size": 32741
+      },
+      {
+        "path": "tools/actions.html",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "416ba3eaf3b45ad5d220d0294ed9a77f2f30e296",
+        "size": 14776
+      },
+      {
+        "path": "tools/actions.sh",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8ee2e88de9ee38a8d58258b34b010dbcf844aba9",
+        "size": 3031
+      },
+      {
+        "path": "tools/build.py",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "de587f73bda8c1dbcf0b07b58181dbe6421b2c3d",
+        "size": 5694
+      },
+      {
+        "path": "tools/check.html",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7e79697c77b198ec195b411905e9c656b7214a2a",
+        "size": 322751
+      },
+      {
+        "path": "tools/check.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "479ba20ed0fe5d06c0c51fcee1409d87e150ebc6",
+        "size": 7874
+      },
+      {
+        "path": "tools/check_cues.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "67a90027545fc45297201606f56330c965797ea1",
+        "size": 7990
+      },
+      {
+        "path": "tools/check_report.py",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "1b0100f20eb48cd2d92cd40949a6cb22cb822d60",
+        "size": 3902
+      },
+      {
+        "path": "tools/check_scene.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "022fe2e4bb247228a5d660a7c23144a897e16a68",
+        "size": 14021
+      },
+      {
+        "path": "tools/chrome.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "bb4216dfd3cbfb44b6bc53787d7cd99a7a748f19",
+        "size": 548
+      },
+      {
+        "path": "tools/chrome_run.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "659961cdd74550dc2f8e7597dd493b6771a7204b",
+        "size": 20543
+      },
+      {
+        "path": "tools/ci",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "dffd6ce92b6510515527b44bb359f88e70fe9d1c"
+      },
+      {
+        "path": "tools/ci/__init__.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "53e051be9288021cbcdbe259a2167e8a336a09ae",
+        "size": 11661
+      },
+      {
+        "path": "tools/ci/basics.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d748b815b54f577a009ced8a3601ec840f90f04a",
+        "size": 31604
+      },
+      {
+        "path": "tools/ci/common.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "82c0649e0a327c294e3b0a35d68a5cafb668da16",
+        "size": 4063
+      },
+      {
+        "path": "tools/ci/w04.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b2529e63bb106fc0cbc7cd77d84a86229b016bec",
+        "size": 2647
+      },
+      {
+        "path": "tools/ci/w07.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e0cd20342806081f557324986fe5551d0ae544c3",
+        "size": 2436
+      },
+      {
+        "path": "tools/ci/w09.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "168654414048a2a97cf287949cff248b598138e2",
+        "size": 2250
+      },
+      {
+        "path": "tools/ci/w10.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "312031bf0c2eb247ddf1f8ce178b2af6e7f834bb",
+        "size": 3044
+      },
+      {
+        "path": "tools/ci/w11.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a0ac6b534c3a4ee9fc1a3ba5cc5b5e3dddcf723a",
+        "size": 1187
+      },
+      {
+        "path": "tools/ci/w13.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e10e8ce4d3678bf91cf2cb3eb5ab4d15d7e4546e",
+        "size": 1588
+      },
+      {
+        "path": "tools/ci/w14.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2d0fc226a63d1842670876bee41884a71d8a8562",
+        "size": 1408
+      },
+      {
+        "path": "tools/ci/w15.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f819c1858750c151499c5fd6c7893e83d2b669e7",
+        "size": 2919
+      },
+      {
+        "path": "tools/ci/w16.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a794252e69808ad3d888a12f269d9f8b3520d330",
+        "size": 3200
+      },
+      {
+        "path": "tools/ci/w18.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f2edb33d53d481fdfbafb6f7e51b9cf3dd707a08",
+        "size": 2429
+      },
+      {
+        "path": "tools/ci/w20.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bdee4b721a6707d5e9973814497802f2585deedd",
+        "size": 12721
+      },
+      {
+        "path": "tools/ci/w26.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3fc0e7d4ca4a6781cb7369a1af58649f26cc714a",
+        "size": 900
+      },
+      {
+        "path": "tools/ci/w27.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a1c8aaa0d04ade302f6b54c25346f99cece56a66",
+        "size": 2978
+      },
+      {
+        "path": "tools/ci/w28.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4290caeddcc0b4c064497b18e967043996291893",
+        "size": 2617
+      },
+      {
+        "path": "tools/ci/w29.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2dbd4595419fae1b81873166455d788070797264",
+        "size": 4884
+      },
+      {
+        "path": "tools/ci/w30.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "95dbf39ee7df4318589932d705d6800393f824d7",
+        "size": 3536
+      },
+      {
+        "path": "tools/ci/w32.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "08eee82aa777625cc6e7f10c62e6ef50986675e4",
+        "size": 9524
+      },
+      {
+        "path": "tools/ci/w33.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7984bbb40add0956a27a17d034f5ee42d219ba2f",
+        "size": 6661
+      },
+      {
+        "path": "tools/ci/w34.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f84de125f67431dce5d3094b1034af3682616ccf",
+        "size": 2103
+      },
+      {
+        "path": "tools/ci/w35.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4de0116e18c326b2e1dc0ddfccc32d65b5dc5357",
+        "size": 11613
+      },
+      {
+        "path": "tools/ci/w37.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "351fdff46d44d00ae95b5bbfc31d675c44a25d0b",
+        "size": 8771
+      },
+      {
+        "path": "tools/ci/w38.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "00f9fec5ea5eab30a0c8ac25d587ec4c7bd372a9",
+        "size": 19530
+      },
+      {
+        "path": "tools/ci/w39.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e8fa38ea0bf6fc5484da5b5449fcf1ffcf96a09a",
+        "size": 18805
+      },
+      {
+        "path": "tools/ci/w40.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "acd5f2b43e35a825d5278be66265e12d594fc11f",
+        "size": 13323
+      },
+      {
+        "path": "tools/ci/w41.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9d037bd45c0852e270303341130478bafc050225",
+        "size": 5456
+      },
+      {
+        "path": "tools/ci/w42.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "89e162f890a883f111a7a0869c04bd8ffab4de93",
+        "size": 32666
+      },
+      {
+        "path": "tools/ci/w43.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "50334c8b220c5adce1cdbd1fae0e0d8c77c46d72",
+        "size": 11217
+      },
+      {
+        "path": "tools/ci/w43c.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f6d79ee8527956f157a464550726a5a3e48eb416",
+        "size": 8169
+      },
+      {
+        "path": "tools/ci/w44.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4186bb405613db30e8b227df74f3e1ede39423de",
+        "size": 16869
+      },
+      {
+        "path": "tools/ci/w46.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ea5e7d28690ca5f4dd37b2eaeb6c8fecd9d09880",
+        "size": 12786
+      },
+      {
+        "path": "tools/ci/w48.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "54e55613f101a2fb05010c72c0758d6d3d1b767a",
+        "size": 4454
+      },
+      {
+        "path": "tools/ci/w49a.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0ea4eed4d175b37a9c856bc950e90449a017d266",
+        "size": 6335
+      },
+      {
+        "path": "tools/ci/w49b.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2d96dcee5fcbb0c6fbf3f6fe61c6bd375d73e0bb",
+        "size": 8024
+      },
+      {
+        "path": "tools/ci/w49c.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4d1b0a00d477d921ce5eea62fffc3ae3cd61fb0b",
+        "size": 8089
+      },
+      {
+        "path": "tools/ci/w50a.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0cd0409843481df713fabd82db71f3bc0496b97f",
+        "size": 13209
+      },
+      {
+        "path": "tools/ci/w50b.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fc68fcaf67be0faae03dc9f6761f66fcc131f822",
+        "size": 12011
+      },
+      {
+        "path": "tools/ci/w50c.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d47a793ed6c2123668851edb3e62cad2557964af",
+        "size": 13488
+      },
+      {
+        "path": "tools/ci/w51.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c0f948a7a196d106512f06dab3e6d85ed8a09953",
+        "size": 11546
+      },
+      {
+        "path": "tools/cues.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "36c77d04a3f5d9c05af1f922c97d897b42c489bd",
+        "size": 14231
+      },
+      {
+        "path": "tools/describe.html",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "29a964339438d4691d051fb20abd30fd941d97e9",
+        "size": 3269
+      },
+      {
+        "path": "tools/describe.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "7d313fbbfdfaa91d092af9b1bca3bea46515a5d6",
+        "size": 1953
+      },
+      {
+        "path": "tools/film.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c69a31051a782ca94fd0c2ebfbef8b70a4504e31",
+        "size": 13785
+      },
+      {
+        "path": "tools/gallery.html",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "59298f45d37c48bce0f95dbbfaa123462ec8dd65",
+        "size": 1276
+      },
+      {
+        "path": "tools/gallery.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "71d428a148e11917309ca7adebe4371300eaaac4",
+        "size": 1442
+      },
+      {
+        "path": "tools/light_audit.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3efa0a3acc8f6d0fdde3b971c95d8495e73ecd57",
+        "size": 11136
+      },
+      {
+        "path": "tools/light_side.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "550de000ba80ded45ad98d6a6f69720cd7e72468",
+        "size": 11848
+      },
+      {
+        "path": "tools/lint-examples.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "c796f6be4e2dba9ed4c1eaa43dd1ccb14387c199",
+        "size": 5798
+      },
+      {
+        "path": "tools/peek.html",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "99558ee7f862f19f9788021b7fe35cc997dc543f",
+        "size": 15341
+      },
+      {
+        "path": "tools/peek.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "a0898e53159ca8b8119de798b1f97e2ac6caf15d",
+        "size": 4528
+      },
+      {
+        "path": "tools/peek_report.py",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "8a357d5852b21397d7d9437977d3d7bbfe108a24",
+        "size": 2190
+      },
+      {
+        "path": "tools/reel.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "22dbbd905cf957547042737bc951b0b90cf7f4b9",
+        "size": 20121
+      },
+      {
+        "path": "tools/scene.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "73b5c41a566811dc6b4a4a6b4400e8d42fff815e",
+        "size": 34855
+      },
+      {
+        "path": "tools/scenelib",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "5e281bc6c6bb2adde79c8fc7522d7465e4379ef0"
+      },
+      {
+        "path": "tools/scenelib/__init__.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "219dd74ec29d2b59a416acc222353b8a06fe868b",
+        "size": 93
+      },
+      {
+        "path": "tools/scenelib/actions.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "94fc302a9f5d7fc0326839244220fd7de2a80055",
+        "size": 22175
+      },
+      {
+        "path": "tools/scenelib/approach.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "64db2dcb4a88f2cbc4645535179d971b7e889673",
+        "size": 29805
+      },
+      {
+        "path": "tools/scenelib/assets.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c4573085dc068b0c23cf218c6b4165e3c7f312e5",
+        "size": 7980
+      },
+      {
+        "path": "tools/scenelib/audio.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7444a156ec7d7b6051ec1277e4c5364294de9eab",
+        "size": 4043
+      },
+      {
+        "path": "tools/scenelib/cage.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "411281eca5f4280ef4b614573761d4371ea3460d",
+        "size": 17997
+      },
+      {
+        "path": "tools/scenelib/camera.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4771f243d43c7157141a7cf9b41a61af889a124b",
+        "size": 2512
+      },
+      {
+        "path": "tools/scenelib/cast.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "32990582e7208c9fe0343860639f95ae48190b20",
+        "size": 20262
+      },
+      {
+        "path": "tools/scenelib/emit.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e78cc6266dd588ba24af24dc0b9d90a231bc9beb",
+        "size": 21758
+      },
+      {
+        "path": "tools/scenelib/entry_cues.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a00732971ebf820ae4b5633d1e8c05b0434e8509",
+        "size": 7470
+      },
+      {
+        "path": "tools/scenelib/exam50a.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5590d7ef789209c211ad7b2c762d759138091961",
+        "size": 16899
+      },
+      {
+        "path": "tools/scenelib/expand.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1b69d3aadf83547be57941ba6e394806e2242e5b",
+        "size": 9843
+      },
+      {
+        "path": "tools/scenelib/feed50c.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "40580fb9e882173ec007d05c848af01b5d9c07a0",
+        "size": 35168
+      },
+      {
+        "path": "tools/scenelib/floor.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7e97e36e8a91ba80be3f4091c1ee567a0925f6c8",
+        "size": 4435
+      },
+      {
+        "path": "tools/scenelib/layers.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bea08f4204e6150230013adcff783bb6305b56c0",
+        "size": 35881
+      },
+      {
+        "path": "tools/scenelib/leash49c.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a02491a0e5ada9487a866f6ef508d3d9f011c7f5",
+        "size": 10685
+      },
+      {
+        "path": "tools/scenelib/lighting.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "101fb48b3c5c343e53dda07606a4685912cc7a9f",
+        "size": 46622
+      },
+      {
+        "path": "tools/scenelib/load.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "49c19004c2bfb496e50fde2ee7561bdc0e2b6849",
+        "size": 13054
+      },
+      {
+        "path": "tools/scenelib/moments.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e9cfdc09d798a402bd80d593dce6a65953e4ab9b",
+        "size": 13594
+      },
+      {
+        "path": "tools/scenelib/notes.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8d714e67718786e8b9e7b3dacf01c9ccd46619ca",
+        "size": 4420
+      },
+      {
+        "path": "tools/scenelib/output.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0c064978e931232dd79429d1f429eec850203a9e",
+        "size": 10653
+      },
+      {
+        "path": "tools/scenelib/page.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0f622bbe1a5aec5b2553d6abbb822530bcd9d6ca",
+        "size": 2088
+      },
+      {
+        "path": "tools/scenelib/phone51.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "52cb9e18b3565511a81a4e3bcd15c98805e99f6a",
+        "size": 15587
+      },
+      {
+        "path": "tools/scenelib/plans.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "45770b606bd0a68e411f6137abea67f224fc8db1",
+        "size": 11417
+      },
+      {
+        "path": "tools/scenelib/schema.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d23a0017469b3177519ed7a9335660d447e861db",
+        "size": 5898
+      },
+      {
+        "path": "tools/scenelib/script_turns.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8890c329640e8b5c4b13b58b662a1537f57c91dc",
+        "size": 11971
+      },
+      {
+        "path": "tools/scenelib/sets.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "42d2815f927d05ed3264e9f673423d8fa4aeb3a4",
+        "size": 8439
+      },
+      {
+        "path": "tools/scenelib/shop50b.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b1d318f4ce4a02d52eb674bd9f59010c8748f94a",
+        "size": 19753
+      },
+      {
+        "path": "tools/scenelib/state.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "320dab3da0244bcf4dbb036e26cd4756664bd30d",
+        "size": 660
+      },
+      {
+        "path": "tools/scenelib/steps.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "301fbe9901d678db51ad256edfd7f4a1cc0dff04",
+        "size": 48744
+      },
+      {
+        "path": "tools/scenelib/timeline.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "66bff0f90a3078748b1c290daf6c55104ca50723",
+        "size": 43225
+      },
+      {
+        "path": "tools/scenelib/timing.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e043a86c646ae61c9d19bd0d079619a121081b05",
+        "size": 4238
+      },
+      {
+        "path": "tools/scenelib/turns.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "366835818d655f6a56874c6beec3e59c4f561739",
+        "size": 6877
+      },
+      {
+        "path": "tools/scenelib/util.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "14e4b896b64e5189a98ccc35bd15bd820f2035ac",
+        "size": 1303
+      },
+      {
+        "path": "tools/scenelib/views.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bfd4457970628b2f3c0e9b7f1806a9e56a9e48fa",
+        "size": 15653
+      },
+      {
+        "path": "tools/scope.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "802b5d48a254cae0f91e83847db55e73343d25c6",
+        "size": 15848
+      },
+      {
+        "path": "tools/script.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8ae6ebda1c344d2a7e7144ec36a0fbe3062f3db6",
+        "size": 77217
+      },
+      {
+        "path": "tools/serve.py",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "bfa9c0464ab579204f84e0b1242079e5e7e0a1c3",
+        "size": 3359
+      },
+      {
+        "path": "tools/sheet.html",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6582446f4fd7dd61b351d2174b9a1a02ba881da4",
+        "size": 4448
+      },
+      {
+        "path": "tools/shot.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "045a6d852c0169d2e775d3ec6a7de3ac813f05e4",
+        "size": 2048
+      },
+      {
+        "path": "vendor",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "eba49a4c8ff5b15e79e9d7a3a0b935f38fa5c899"
+      },
+      {
+        "path": "vendor/gsap-3.15.1.min.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c6d5f8578c41d46a6624e94aaa44b8b9ef779461",
+        "size": 73357
+      }
+    ],
+    "surfaces": {
+      "LICENSE": {
+        "sha": "f314d525ae258fcb0ddf55f1a3f31e9022ef6d93",
+        "size": 1066
+      },
+      "characters/index.js": {
+        "sha": "8377a2760721a5f2f9688cb189880a1f5ec8db12",
+        "size": 1370
+      },
+      "dist/character.iife.js": {
+        "sha": "d49ad41b69c75bfda59764fd25341689e32c1d2b",
+        "size": 1904739
+      },
+      "dist/character.slim.js": {
+        "sha": "4f9a26814d197682fe0dad02149c4186297b3ed2",
+        "size": 1267554
+      },
+      "runtime/index.js": {
+        "sha": "d1a96b03c9b589c58af2582fb2dcbf1acf916bab",
+        "size": 86293
+      },
+      "runtime/rig-svg.js": {
+        "sha": "359644f6954e78893af100328b16216014a734a4",
+        "size": 189822
+      },
+      "runtime/rig-thu.js": {
+        "sha": "d42e05464b23a68a69dab9696bd5c091f8e23548",
+        "size": 90998
+      },
+      "runtime/schema.js": {
+        "sha": "23f30ec3424c804fe2b2c2631a9c5cffa68e7850",
+        "size": 12245
+      },
+      "studio/index.html": {
+        "sha": "565f0001042c67d7d592c4aee4e8b8fb84517bc5",
+        "size": 59151
+      },
+      "studio/params.js": {
+        "sha": "561d9980586a466f74d79b7ea57a089e9100aeae",
+        "size": 22256
+      },
+      "tools/action-catalog.json": {
+        "sha": "1a7408a1d24d9f34e9c77713ed074378a90d983c",
+        "size": 32741
+      },
+      "tools/build.py": {
+        "sha": "de587f73bda8c1dbcf0b07b58181dbe6421b2c3d",
+        "size": 5694
+      },
+      "tools/check.sh": {
+        "sha": "479ba20ed0fe5d06c0c51fcee1409d87e150ebc6",
+        "size": 7874
+      },
+      "tools/check_scene.py": {
+        "sha": "022fe2e4bb247228a5d660a7c23144a897e16a68",
+        "size": 14021
+      },
+      "tools/scene.py": {
+        "sha": "73b5c41a566811dc6b4a4a6b4400e8d42fff815e",
+        "size": 34855
+      },
+      "vendor/gsap-3.15.1.min.js": {
+        "sha": "c6d5f8578c41d46a6624e94aaa44b8b9ef779461",
+        "size": 73357
+      }
+    },
+    "facade_export_declarations": [
+      "export const VERSION = '0.87.0';",
+      "export const GLOBAL_NAME = 'VGCharacter';",
+      "export const kit = {",
+      "export function validateConfig(config, kind = 'person') {",
+      "export function registerCharacter({ id, base = 'vet', define }) {",
+      "export function __setBakedConfigs(configs) { Object.assign(bakedConfigs, configs); }",
+      "export function applyConfig(rig, config) {",
+      "export function createCharacter(host, { id = 'vet', config, items = null, itemsHidden = false, wear = [] } = {}) {",
+      "export function createPet(host, { species = 'dog', config, wear = [] } = {}) {",
+      "export function seed(value) { RigSVG.gieo(value); RigThu.gieo(value); }",
+      "export function list() {",
+      "export function partnerLines(line) {",
+      "export function sequence(rig, stepList, { gap = 0.1, sampleRate = 60, breathe = true } = {}) {",
+      "export function shot(scene, subject, kind = 'face', { duration = 0.6, ease = 'power2.inOut', fill = 0.82, centerY = 0.5, sequence: given, time, frame, avoid = null } = {}) {",
+      "export function captions(source, element, { fade = 0.15, hold = 0.3, speaker = false, follow = false, offsetY = 12, readable = true, maxChars = 0, avoid = true, cuts = [] } = {}) {",
+      "export function conversation(turnList, { gap = 0.25, waiting = true, stepGap = 0.1, camera = null, leadIn = 0.6, overlap = true } = {}) {",
+      "export { RigSVG, RigThu, createProp, createSet, OVERVIEW, CAMERA_LIMITS, COMBOS, combo, expandCombo };",
+      "export function phoneView(element, options = {}) { return createPhoneView(element, options); }",
+      "export { phoneSteps51 };"
+    ],
+    "schema_export_declarations": [
+      "export const DEFINITION_KEYS = {",
+      "export const FACE_SHAPE_KEYS = {",
+      "export const BROW_KEYS = { halfLength: 'dai', thickness: 'day', arch: 'cong', taper: 'thon', slant: 'xech' };",
+      "export const COLOR_KEYS = {",
+      "export const PERSON_STATE_KEYS = {",
+      "export const PET_STATE_KEYS = {",
+      "export const HAND_SHAPES = { relaxed: 'mo', fist: 'nam', thumb: 'cai', point: 'chi' };",
+      "export const CONFIG_GROUPS = {",
+      "export const PET_SHAPE_KEYS = ['headSize', 'bodyLength', 'bodyThickness', 'legLength', 'tailLength', 'tailCurl', 'earSize'];",
+      "export const REQUIRED_IDS = [",
+      "export const colorsToInternal = (colors) => renameKeys(colors, COLOR_KEYS);",
+      "export const colorsToPublic = (colors) => renameKeys(colors, INTERNAL.colors);",
+      "export function stateToInternal(state, pet = false) {",
+      "export function stateToPublic(state, pet = false) {",
+      "export const DRAWING_SLOTS = ['toc', 'mu', 'mat', 'mui', 'net', 'beard', 'coAo', 'phuKien', 'phuKienTren', 'giay', 'heldItemL', 'heldItemR'];",
+      "export function definitionToInternal(definition) {",
+      "export function definitionToPublic(definition) {",
+      "export function configToInternal(config, pet = false) {",
+      "export function configToPublic(config, pet = false) {"
+    ],
+    "custom_module_ids": [
+      "receptionist",
+      "barista",
+      "granny",
+      "grandpa",
+      "clerk",
+      "girl",
+      "boy",
+      "manager",
+      "owner_woman",
+      "owner_man",
+      "mother",
+      "pharmacist"
+    ],
+    "demo_catalog_counts": {
+      "people": 234,
+      "pets": 93
+    },
+    "studio_external_references": [
+      "http://www.w3.org/2000/svg",
+      "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js",
+      "https://fonts.googleapis.com",
+      "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+    ]
+  },
+  "delta": {
+    "added": [
+      "runtime/mix.js",
+      "runtime/person/cage.js",
+      "runtime/person/exam.js",
+      "runtime/person/feeding.js",
+      "runtime/person/grooming.js",
+      "runtime/person/leash.js",
+      "runtime/person/phone.js",
+      "runtime/person/shop.js",
+      "runtime/pet/exam.js",
+      "runtime/pet/grooming.js",
+      "runtime/pet/leash.js",
+      "runtime/phone-view.js",
+      "runtime/shop-items.js",
+      "tools/ci/w49a.py",
+      "tools/ci/w49b.py",
+      "tools/ci/w49c.py",
+      "tools/ci/w50a.py",
+      "tools/ci/w50b.py",
+      "tools/ci/w50c.py",
+      "tools/ci/w51.py",
+      "tools/scenelib/approach.py",
+      "tools/scenelib/cage.py",
+      "tools/scenelib/emit.py",
+      "tools/scenelib/entry_cues.py",
+      "tools/scenelib/exam50a.py",
+      "tools/scenelib/feed50c.py",
+      "tools/scenelib/leash49c.py",
+      "tools/scenelib/moments.py",
+      "tools/scenelib/phone51.py",
+      "tools/scenelib/shop50b.py",
+      "tools/scope.py"
+    ],
+    "removed": [],
+    "changed": [
+      ".github/workflows/check.yml",
+      "CHANGELOG.md",
+      "README.md",
+      "SKILL.md",
+      "dist/character.iife.js",
+      "dist/character.slim.js",
+      "references/actions.md",
+      "runtime/combos.js",
+      "runtime/index.js",
+      "runtime/parts.js",
+      "runtime/person/care.js",
+      "runtime/person/counter.js",
+      "runtime/person/floor.js",
+      "runtime/person/look-carry.js",
+      "runtime/person/motion.js",
+      "runtime/person/pairs.js",
+      "runtime/person/shared.js",
+      "runtime/person/stance.js",
+      "runtime/person/treatment.js",
+      "runtime/pet/poses.js",
+      "runtime/pet/shared.js",
+      "runtime/props.js",
+      "runtime/rig-svg.js",
+      "runtime/rig-thu.js",
+      "runtime/set3d.js",
+      "tools/acting_check.py",
+      "tools/action-catalog.json",
+      "tools/actions.html",
+      "tools/check.html",
+      "tools/check.sh",
+      "tools/check_scene.py",
+      "tools/ci/basics.py",
+      "tools/ci/w48.py",
+      "tools/lint-examples.sh",
+      "tools/peek.sh",
+      "tools/reel.py",
+      "tools/scene.py",
+      "tools/scenelib/actions.py",
+      "tools/scenelib/cast.py",
+      "tools/scenelib/expand.py",
+      "tools/scenelib/layers.py",
+      "tools/scenelib/lighting.py",
+      "tools/scenelib/load.py",
+      "tools/scenelib/output.py",
+      "tools/scenelib/plans.py",
+      "tools/scenelib/schema.py",
+      "tools/scenelib/script_turns.py",
+      "tools/scenelib/steps.py",
+      "tools/scenelib/timeline.py",
+      "tools/scenelib/views.py",
+      "tools/script.py"
+    ]
+  },
+  "qualification": "UNVERIFIED"
+}
