@@ -1946,12 +1946,13 @@ const RAW=[
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k),finite=x=>typeof x==='number'&&Number.isFinite(x);
 const exact=(o,k)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).sort().join(',')===k.slice().sort().join(',');
 const clone=cleanData;
+const freeze=o=>{if(o&&typeof o==='object'){for(const v of Object.values(o))freeze(v);Object.freeze(o);}return o;};
 const textOk=x=>typeof x==='string'&&x.trim().length>0&&x.length<=200&&!/[<>{}\u0000-\u001f]/u.test(x);
 function make(r){
  const speech=!!r.text,params=speech?[{name:'text',type:'text',maxLength:200,default:r.text},{name:'seconds',type:'seconds',min:1,max:6,default:2}]:[];
  const nativeParams=[...params.map(p=>p.name),...(r.partner?['partner']:[])];
  const id='ace_b10_'+r.id;
- return {id,label:r.id.replaceAll('_',' '),family:r.family,category:r.category,purpose:r.purpose,parameters:params,nativeParams,steps:r.steps,requirements:{items:r.items||{},itemsHidden:!!r.itemsHidden,partner:r.partner||null,partnerItems:r.partnerItems||{},partnerHidden:!!r.partnerHidden,marks:['safe_standing_mark'],minimumClearance: r.category==='locomotion'||r.category==='exploration'?220:90},pre:{posture:'standing',visible:true,localX:0},post:{posture:'standing',visible:r.post!=='offstage',localX:r.delta||0,itemR:r.postItem||null,closedMouth:true},duration:{kind:'measured_native',maxSeconds:40,interrupt:'pause_resume_or_explicit_seek; replacement at boundary only'},channels:r.partner?['body','face','hands','partner']:['body','face','hands'],conflictPolicy:'exclusive rig ownership; sequential native actions; coordinated partner steps only',failure:'reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction',determinism:'native sampled timeline; fixed seed; explicit seek',sampleScene:r.category==='education'?'classroom':r.category==='exploration'?'park':r.category==='objects'?'cafe':r.category==='genre'?'ancient_plaza':'home',license:'MIT',provenance:'Original semantic choreography on existing tested native primitives',status:'candidate'};
+ return {id,label:r.id.replaceAll('_',' '),family:r.family,category:r.category,purpose:r.purpose,parameters:params,nativeParams,steps:r.steps,requirements:{items:r.items||{},itemsHidden:!!r.itemsHidden,partner:r.partner||null,partnerItems:r.partnerItems||{},partnerHidden:!!r.partnerHidden,marks:['safe_standing_mark'],minimumClearance: r.category==='locomotion'||r.category==='exploration'?220:90},pre:{posture:'standing',visible:true,localX:0},post:{posture:'standing',visible:r.post!=='offstage',localX:r.delta||0,itemR:r.postItem||null,mouth:'rest_aperture'},duration:{kind:'measured_native',maxSeconds:40,interrupt:'pause_resume_or_explicit_seek; replacement at boundary only'},channels:r.partner?['body','face','hands','partner']:['body','face','hands'],conflictPolicy:'exclusive rig ownership; sequential native actions; coordinated partner steps only',failure:'reject unknown IDs, incompatible families, missing dependencies, invalid bounds or active ownership before action construction',determinism:'native sampled timeline; fixed seed; explicit seek',sampleScene:r.category==='education'?'classroom':r.category==='exploration'?'park':r.category==='objects'?'cafe':r.category==='genre'?'ancient_plaza':'home',license:'MIT',provenance:'Original semantic choreography on existing tested native primitives',status:'candidate'};
 }
 const entries=RAW.map(make),by=new Map(entries.map(e=>[e.id,e]));
 const get=id=>{if(typeof id!=='string'||!by.has(id))throw Error('unknown B10 composite');return clone(by.get(id));};
@@ -1986,7 +1987,7 @@ function install(runtime){
  for(const [id,v] of planned)if(own(runtime.COMBOS,id)&&canonical(runtime.COMBOS[id])!==canonical(v))throw Error('native combo collision '+id);
  if(planned.some(([id])=>!own(runtime.COMBOS,id))&&!Object.isExtensible(runtime.COMBOS))throw Error('native combo registry not extensible');
  const added=[];
- try{for(const [id,v] of planned)if(!own(runtime.COMBOS,id)){Object.defineProperty(runtime.COMBOS,id,{value:clone(v),enumerable:true,writable:false,configurable:true});added.push(id);}}
+ try{for(const [id,v] of planned)if(!own(runtime.COMBOS,id)){Object.defineProperty(runtime.COMBOS,id,{value:freeze(clone(v)),enumerable:true,writable:false,configurable:true});added.push(id);}}
  catch(e){for(const id of added)delete runtime.COMBOS[id];throw e;}
  return {installed:planned.length,added:added.length};
 }

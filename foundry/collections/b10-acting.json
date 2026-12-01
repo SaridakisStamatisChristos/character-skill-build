@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceDigest": "bd521a9cc6edf7adfc402da9514b6e0341a6cffe6d1d9cf05430ede135ce2eda",
+  "sourceDigest": "85ac2b8cf913219133454e398ca11e39b7d2e241cc5c8ab844c54e460ff73c7e",
   "composites": [
     {
       "id": "ace_b10_attentive_answer",
@@ -71,7 +71,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -90,7 +90,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "557fc213769225cbcdbb66c81fbe3366c51286e4926a7a1fbc5f35c4c63285b4"
+      "digest": "5c85db55dfeb2e97071552c66cdc2f8e70aacb02158ad45af88cc064bc45635b"
     },
     {
       "id": "ace_b10_clarify_uncertain",
@@ -152,7 +152,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -171,7 +171,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "f0a5fcf1c4e4c36a06dc73a3bdbd68f8311ba29229f936d4c19d38260a33c253"
+      "digest": "5cbf3852bb169ddf25b2965edec9412ed7cb9251466ffbb30ba03e78b290156e"
     },
     {
       "id": "ace_b10_polite_disagreement",
@@ -228,7 +228,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -247,7 +247,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "b6131875d314179decd8edc6fc2bc8139a2a1c9e23764d5fc5eb9ba838ca5ea9"
+      "digest": "3398093c495b9e1f1fdab0c8bd2fb28623224986545316c5fa50b6dbe383c9a5"
     },
     {
       "id": "ace_b10_reassure_speaker",
@@ -305,7 +305,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -324,7 +324,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "7064d2e5d44f98460de6599b0822efad5608803f1342c8249016c6f162e8c13f"
+      "digest": "b5e5cafb2aaa488291e94317f89c0e5257ef62d512891b9d5d5bc8117458b9c6"
     },
     {
       "id": "ace_b10_deliberate_reply",
@@ -388,7 +388,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -407,7 +407,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "5d649f993e755b83c39d4a02fa496be44b7084c5c485221d51ee4ec948b9a5ab"
+      "digest": "b92faa5431791ea5fd9157b9460b16d8536431797e9433b04f7ca482bc3adb89"
     },
     {
       "id": "ace_b10_quiet_confidence",
@@ -464,7 +464,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -483,7 +483,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "1a8bb71a4caa0d101aade3cbe1f388e5ae31094b9b7a7a2275e43468898444ec"
+      "digest": "200cb13d163eb78f8abf0ef52fe6de5534750c6cab3d186e82ec7e28f2bb9060"
     },
     {
       "id": "ace_b10_listen_then_decline",
@@ -533,7 +533,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -552,7 +552,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "fe4140c71c700e85455e151d2e077abf95f912e35c9df5f7bdfb6c349c553bde"
+      "digest": "9a81eb20d049ba202e8f79cc30d423d57eedc4045d7d66fdde2bcc5c22630eb8"
     },
     {
       "id": "ace_b10_enthusiastic_reply",
@@ -614,7 +614,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -633,7 +633,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "f0f49e0050d2314362aff745041676c0da278dfc4c195c5b93d34baf214791b3"
+      "digest": "628babc5c9f54238752b384716f54ebe2876f515f0feebf95569f9a0b97a2a6c"
     },
     {
       "id": "ace_b10_formal_welcome",
@@ -669,7 +669,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -688,7 +688,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "d119010ff673f35c1dd9b00d05c0cbc29d982f31eba6b20c0135c8274e555031"
+      "digest": "6fa14fe73016380d764875b19afaf8c3d8a599484ff59775e36e3e0ad05df2e0"
     },
     {
       "id": "ace_b10_friendly_arrival",
@@ -728,7 +728,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -747,7 +747,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "49183881cff0b9a2d1f011a1657c09d9e11898f339eaf498947842bf50c2b96d"
+      "digest": "d4ca54e66808a44856a4cb705c9ad96f03fd2afbbd09dabbdb9adf9bd86eb34d"
     },
     {
       "id": "ace_b10_respectful_departure",
@@ -783,7 +783,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -802,7 +802,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "bc40b47ac69c25eba0fdf2f2d20df854dafd9601741bcf5d2816f392c132a788"
+      "digest": "d91a9ab46dc813dfc900e16443ae80ece6f3c77a681b283b7a33b8d9ed605b66"
     },
     {
       "id": "ace_b10_quiet_request",
@@ -844,7 +844,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -863,7 +863,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "09fde2c1ca50ec3d181f238cfd698f6d1f1d4a773b73f61d58f4a14ea9cde252"
+      "digest": "651614bfc561b65663d1e1793edf1dc20dde29dc4f5c7823ed020603fac353dd"
     },
     {
       "id": "ace_b10_invite_closer",
@@ -899,7 +899,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -918,7 +918,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "001e5e90d88e30d98dadacd296727044649b6fe87db21417b8c8037f9311b86b"
+      "digest": "aea4c4bfef2362a718f7847da899f22dfb87dc3ec9fde881254317aa895a8248"
     },
     {
       "id": "ace_b10_celebratory_photo_pose",
@@ -954,7 +954,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -973,7 +973,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "b377995596f59f0135751d7ef860f14f390e68b7be7a2dc37829f60edd114792"
+      "digest": "fdeacf05731774c48ccd4e4a7b46d1ccfe69ec7058cfdee4d4e6f5e2764ef66e"
     },
     {
       "id": "ace_b10_caution_signal",
@@ -1019,7 +1019,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -1038,7 +1038,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "8bdef99a69df0ba9123e6439bda8ffbfde3c9b196835581e857e8cd99b805c20"
+      "digest": "8cafd5ccf93979f5b9a9000435eae82815ad9cfe54a545558fd81744c36f1771"
     },
     {
       "id": "ace_b10_acknowledge_service",
@@ -1095,7 +1095,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -1114,7 +1114,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "7e6b9c3a15ceb158cc574336d8df2f5137fef8635f094918493e9875614d9d5a"
+      "digest": "320a3a7a70c08f5a3361a88384ac9b92cf4e8d7fd0c6810b4e7f03257a3bde93"
     },
     {
       "id": "ace_b10_shock_to_composure",
@@ -1154,7 +1154,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -1173,7 +1173,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "560ef0d20a23b8bbf4dd39f1ea047b6892149b34c20e01df781c3297af6f0343"
+      "digest": "9ccaabef2a6738a98bb4b7b089621ed99163055bd9e4441e032245ec3466b725"
     },
     {
       "id": "ace_b10_regret_to_repair",
@@ -1213,7 +1213,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -1232,7 +1232,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "4b5a78f2e653f3e611ef56d2ac464c8dfa4636119305bfa640a7b903d9569572"
+      "digest": "c78ce24b136e2fab668a85ffa4604971566e781f2a99258fd77ce6a33cc82227"
     },
     {
       "id": "ace_b10_frustrated_exhale",
@@ -1272,7 +1272,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -1291,7 +1291,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "0eb5adb2e087e101f426c71d0e63118e298dd11495bb3e049bd7b2fd99944e28"
+      "digest": "2399f81c91d2fb7f454401a1a42b9b14faf31292fe51b559caf9846df4278f58"
     },
     {
       "id": "ace_b10_tender_sadness",
@@ -1331,7 +1331,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -1350,7 +1350,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "94350576934f3e393ca29417a1dddd1be6202421642bb1371a60593c3112a3cb"
+      "digest": "5c096c01fcbd800e67949e3a767768d119b9b6282260dbb8261d1db5e914a0e4"
     },
     {
       "id": "ace_b10_embarrassed_recovery",
@@ -1390,7 +1390,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -1409,7 +1409,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "a55cbc343455fefbfc309ce17801a2d10e6a4a9bfc45628ae3fed69d9f25dd42"
+      "digest": "1a65add43b25cb17f8a2189e37a5510597bec25f5ba7ab9a355ffadcb4c1d72c"
     },
     {
       "id": "ace_b10_doubt_then_accept",
@@ -1445,7 +1445,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -1464,7 +1464,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "a8e8d37ce323b328fbbbe5ac8c0f637bd0a180ace9ab3d319a3c2fad7317c476"
+      "digest": "68b8f06df8752e41f853ab35dcab8481a3775b781700948904c8fd24effb9593"
     },
     {
       "id": "ace_b10_fear_to_attention",
@@ -1508,7 +1508,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -1527,7 +1527,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "9aa8ff52ac94e8b5e8047d4f64761e13c1ba1c92c9cc6670628c147bf5569872"
+      "digest": "cec0bcd62fa511e74b3c5b91fa00288b83bfb94e4b7c5ea608c3d802d83fcd2c"
     },
     {
       "id": "ace_b10_exhaustion_to_rest",
@@ -1572,7 +1572,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -1591,7 +1591,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "4266ffa2f9d2bb8318e9ffc47f7c36613396ac8207e535ff5d997a4aee37a202"
+      "digest": "23d6719b056e05b0528d152f4c0dc7909ed13f350c9a5fb303f737be66f79314"
     },
     {
       "id": "ace_b10_approach_and_greet",
@@ -1634,7 +1634,7 @@
         "visible": true,
         "localX": 48,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -1653,7 +1653,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "026654d0bc7ec84ba8a7bad91725ff4d4bb3a1742bd03cd381f5b65a86e6f48f"
+      "digest": "e4bc61262814edef0e33fa2c846284eaff81119494a9adeba9796c0ffa8eb2a5"
     },
     {
       "id": "ace_b10_check_left_return",
@@ -1712,7 +1712,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -1731,7 +1731,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "de448ccc9aeca04c79111b46af743312c6281a0fb7db978bd4ff6e0ec581428c"
+      "digest": "b12c3cb244da34bf048e7d1cb80670b5d2e7637f7d02284d23859755c2846d2f"
     },
     {
       "id": "ace_b10_rightward_escort",
@@ -1781,7 +1781,7 @@
         "visible": true,
         "localX": 64,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -1800,7 +1800,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "8a9283a046ec0b830206d2bbc150ba6b4f706ad40ccc64ffb6b07bf80a97a10a"
+      "digest": "c8cbc175eda31b4a66528babec5a02b64a8d7a1d3aba9ddb10ae4a4526426e65"
     },
     {
       "id": "ace_b10_march_then_report",
@@ -1860,7 +1860,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -1879,7 +1879,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "3c387355436b8532c222b08755df009d480786cda71b12fcc7b5cd1098162242"
+      "digest": "65fcfe747aedcda488525f62aaa0180bf647e72b2398d8538c5c199328ea1884"
     },
     {
       "id": "ace_b10_arrival_to_address",
@@ -1940,7 +1940,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -1959,7 +1959,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "bddcaca03aef183db7de08455643a0ddd8604eb817bf769df3080a81ea770785"
+      "digest": "fa88e7767bfe320a37c0c21e9cef034aca7388fc434bb9b0e9813f6798e9c40d"
     },
     {
       "id": "ace_b10_exit_after_farewell",
@@ -1999,7 +1999,7 @@
         "visible": false,
         "localX": 180,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -2018,7 +2018,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "8216443f683f48b274fdde69cba0daefca924433ccc600c512425217229cbe7f"
+      "digest": "5a2ad4ea3d2d383f9b82c33981627015ed197d4f5b82e95b733f0fb43ccece50"
     },
     {
       "id": "ace_b10_depart_and_return",
@@ -2066,7 +2066,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -2085,7 +2085,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "2548d721dab663330ad2e2aabcdf11047dc33a263ebd2d72c28e94c0fd23be83"
+      "digest": "88eea9f13aad49977d0216a47a434df1f7e72abfc662e54f0bba630700195765"
     },
     {
       "id": "ace_b10_walk_pause_turn",
@@ -2137,7 +2137,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -2156,7 +2156,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "6290b7fbff180a3e852360209352c562520ddd15141c968dc3783cb50831a072"
+      "digest": "1017042caf1dda6c952fc433f8be03a72694724b94a1f846b80d1acd35a2600a"
     },
     {
       "id": "ace_b10_seated_listening",
@@ -2207,7 +2207,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -2226,7 +2226,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "dea3dd699493c711ea60b926174d7bc28d361c47bf4a4831e63b295afa7e61ea"
+      "digest": "adbed5c45c690292ee7eb94e11ea408c16e1a880da909b7fec8521740c310375"
     },
     {
       "id": "ace_b10_seated_explanation",
@@ -2283,7 +2283,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -2302,7 +2302,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "f1881d66709507cc57d093d7fc8cbb4c6d13cdcb4b45c79a910f58668ea9aa97"
+      "digest": "869e29c8de0dfeea80a0886bf74b3eb9947b3a1a9a04250d3f1fffdbf672ead2"
     },
     {
       "id": "ace_b10_seated_laughter",
@@ -2339,7 +2339,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -2358,7 +2358,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "b8aaa58680fcadd0670dcc8132f68db2fcea32e3fdb79e4793ff4b193bfdde16"
+      "digest": "8c932a4321362585a69beccbae30f83d2ab6622929e1da62fcd3540b3b11cee1"
     },
     {
       "id": "ace_b10_rest_and_stretch",
@@ -2398,7 +2398,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -2417,7 +2417,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "d94601b0d37da9b45a36a1c63e59089ce6696119ef6f0a2255b22c8a20a62cc0"
+      "digest": "a302cddcb10f5c930ecfeaa3ee19ecc64588e04ffa0e330dc2d2fd9679600ce6"
     },
     {
       "id": "ace_b10_seated_concern",
@@ -2455,7 +2455,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -2474,7 +2474,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "e824f4b36a36c847e5dbee21ddafb1b06d6d153fec19f158d4f39f7bf4bce344"
+      "digest": "32cedad297de235e783d119ccadecbda47b9b944a39061ed67581c6702db2839"
     },
     {
       "id": "ace_b10_sit_to_inspect",
@@ -2524,7 +2524,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -2543,7 +2543,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "691c543696f86e0fc407ee11d5dcf34a9e534bc9da1ea6384d656fe06d35b9e9"
+      "digest": "be3c488d6b9057baf6fdc80ca06f505032879245ca7e94ce6617a35f36b9acbf"
     },
     {
       "id": "ace_b10_stand_to_announce",
@@ -2605,7 +2605,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -2624,7 +2624,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "7263722844a5cae37547660f4819405262aaecff08c814408034d088cc5f557e"
+      "digest": "9bda7ae64e7749af09b6fc9075f33ad45eecde5d9226be3c588690c2ba47f297"
     },
     {
       "id": "ace_b10_seated_reflection",
@@ -2666,7 +2666,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -2685,7 +2685,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "c58ebf15828ccc96272c2f4967818fc4f74b4bf0ae1998fb72db31dca072726f"
+      "digest": "0eff83c57e089325a5c565b117fce118db51d6698ddc7d9f900f33352749eab9"
     },
     {
       "id": "ace_b10_introduce_topic",
@@ -2749,7 +2749,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -2768,7 +2768,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "288257b4c4d39c7cd83e8723471a6b63ce8ed01e596fc2bb465d32ddd92e5cae"
+      "digest": "e4f9c1a356a7150ba3add9a500d74c3572501cadaf0feae9e309378c2519288b"
     },
     {
       "id": "ace_b10_three_step_lesson",
@@ -2828,7 +2828,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -2847,7 +2847,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "df734cceb94213c152bee567957c1d50ea068713895b7d5fd7f1322df6b28d1b"
+      "digest": "61097e01b7f8b16ef3c8ba6193aa73d97d78a7b55790e645589ccf995454635a"
     },
     {
       "id": "ace_b10_compare_sizes",
@@ -2910,7 +2910,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -2929,7 +2929,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "6adcde33db243b8e1d94be01a2b38f5b511cd5e9cd594b264e3576ac7fc5995c"
+      "digest": "0d9e3a25a664139f281f36a4327b48733280416120985a591ba7de3b151099eb"
     },
     {
       "id": "ace_b10_question_to_class",
@@ -3000,7 +3000,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -3019,7 +3019,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "94071694d73cc574b25d69bb2e70c7a74c1e918b947deb2275ecdf23b426e718"
+      "digest": "24fd58f935ac238263c96e137121b7dc7b2b07257c5c564e58e4a21cbe15badf"
     },
     {
       "id": "ace_b10_correct_misconception",
@@ -3083,7 +3083,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -3102,7 +3102,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "73594d0521dce319ff7843be24def65c269df0195d26feefabf249fa7e41320d"
+      "digest": "20a01344070e1ac8f759f1922ce10043499d6b90e2f760de5aec3cfccb51f074"
     },
     {
       "id": "ace_b10_summarize_lesson",
@@ -3162,7 +3162,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -3181,7 +3181,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "cba5519b71808f35ae2eff048b4c74f772140f1b5fbdc63fcbbd16365866e3f3"
+      "digest": "062631bd29a68911297f159b956df3d0613ae1a3e2029a5b5e79796e5294db2f"
     },
     {
       "id": "ace_b10_demonstrate_scale",
@@ -3248,7 +3248,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -3267,7 +3267,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "137b000e56e202eaa1a207b8c474a44f84a7d2f49415110615c44e2800455d3c"
+      "digest": "21b93494f9697aa671d9b59fbf5de6ecc0900ea3ad19c0ff9fc52648d51064ed"
     },
     {
       "id": "ace_b10_encourage_student",
@@ -3324,7 +3324,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -3343,7 +3343,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "1fde33540b1bc20eb0b24460633eddb4f1c154bf3d3df75f53fea98c2cc0823e"
+      "digest": "a98204377e8d659498e08786282428777fa6f6aac2561447764d766d0f849471"
     },
     {
       "id": "ace_b10_survey_horizon",
@@ -3395,7 +3395,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -3414,7 +3414,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "099f2df2880c3e3df1f278e5f5447e9ce7d8f95be450761f7d77dbe33acdbde7"
+      "digest": "1c92761b4fbbf7a1bd499ec5d595c61a643703f7e7ba155d9443536d0e7b5737"
     },
     {
       "id": "ace_b10_inspect_ground",
@@ -3466,7 +3466,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -3485,7 +3485,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "c30395b1d168289ebd867878202d9229fb7cc88bd7c52e04e4df46b7b23beb8d"
+      "digest": "2428f9dc2ca39da2cf48869fd699cfd7f92b830b3253aa568604ceff51546ee6"
     },
     {
       "id": "ace_b10_search_then_signal",
@@ -3541,7 +3541,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -3560,7 +3560,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "a3cba881b336da7b5fd7a5dbfbe4b286f5628499f6159c0d8dda50ec81bb36b8"
+      "digest": "e2e723ddc3c227426789d3a30f305a980ef7e012873778f380b823e01f8f6730"
     },
     {
       "id": "ace_b10_discover_artifact",
@@ -3611,7 +3611,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -3630,7 +3630,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "7ec4667a501eee55aba9fa3462bb1b635c3f838a5f29dc4b4973f285ac475f99"
+      "digest": "54f0fb2d8cacb726c9e38672577ef9f7232a5f3e7a3f249a8eee00915a9d3a42"
     },
     {
       "id": "ace_b10_map_orientation",
@@ -3689,7 +3689,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -3708,7 +3708,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "2c6ee53aed9784d2bb8dbd9f8adc84c7564995dbb9d9515089efa3c067d10ab4"
+      "digest": "e7c5818a9fdf9093e09644cf305bf0d7584c8309df5b76d4b7bc0cabe9ebdbd9"
     },
     {
       "id": "ace_b10_inspect_distant_sound",
@@ -3755,7 +3755,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -3774,7 +3774,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "0cb8f8589b9973d1e51474bc67f89a414ac1eb15b8e5d0792abbb4cc2a0b647a"
+      "digest": "f12f84e76f1cb93113b505d94bc0345c7f469acf4b3e737895a7cc22349720de"
     },
     {
       "id": "ace_b10_uncertain_route",
@@ -3823,7 +3823,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -3842,7 +3842,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "5b268cbf96201cd20e1db6f9a35328e9452761b90749f79ffea2e965595c29cb"
+      "digest": "29a93ba4103c62e8ba77569eeba8db85dc31a86a7484e26ca8f309d8478209d9"
     },
     {
       "id": "ace_b10_return_with_report",
@@ -3912,7 +3912,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -3931,7 +3931,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "111f21987c77c27b30a8979b4bb92f4122c0e9e75929bdc73a32976ecbc7748b"
+      "digest": "2cf0560aacb5b1e2c472dec7b9e6c64e8a3a1d3d91569232ee2fc3d650005fd8"
     },
     {
       "id": "ace_b10_sip_then_converse",
@@ -3990,7 +3990,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -4009,7 +4009,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "41692ff125f5b34eb48f577bc852fbca3e74ff21d8140efac5c5b64fd688bb32"
+      "digest": "3a428ca08c54c8fda96a2a6b2bd7d91793a3bbf10cafc0b869bd7f716b4e2eb8"
     },
     {
       "id": "ace_b10_show_cup_then_hide",
@@ -4050,7 +4050,7 @@
         "visible": true,
         "localX": 0,
         "itemR": "hidden",
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -4069,7 +4069,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "694c8766c3abaa8ba5b061512831ae5b3f09057854c776b25bd516fd5120c599"
+      "digest": "5a14059a4a6b421614ba426db31ca9f677e254b9ddca6601b748159239afbe5f"
     },
     {
       "id": "ace_b10_retrieve_cup_and_sip",
@@ -4110,7 +4110,7 @@
         "visible": true,
         "localX": 0,
         "itemR": "shown",
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -4129,7 +4129,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "e1d03bc4be84ef6b0a6747c66ce9e0903b9580c70d4a279e1a96634512178e9f"
+      "digest": "7f940049d7ac04fbcfc7b1a67d0c5e1a997e684fa8b0a5e0fe8825b2dcb40cfb"
     },
     {
       "id": "ace_b10_write_and_report",
@@ -4194,7 +4194,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -4213,7 +4213,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "0c182ae1288b06b7bfb4a9bba8ae0282d90ec4e072fb706ab0b6e48968f519be"
+      "digest": "236d073ed0ec82accae7cf5be93dc76097a2ae4002bcd0c97c495b6f29e0b2af"
     },
     {
       "id": "ace_b10_phone_check_and_show",
@@ -4257,7 +4257,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -4276,7 +4276,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "be6178574df74528327ffe11f3533ad814c52f80b3c84c2a196777fdbc6ea8cb"
+      "digest": "313087d6fe9fbdf9fa6224dae7928fbc644b8ab90d5139b95de9bcb6f1591fb9"
     },
     {
       "id": "ace_b10_phone_call_then_stow",
@@ -4322,7 +4322,7 @@
         "visible": true,
         "localX": 0,
         "itemR": "hidden",
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -4341,7 +4341,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "866baa6bd7c5d9dd33c870f1d7d505d5502482a29c768009584a84d16d62d6d2"
+      "digest": "77ee8d18336acc8d198c3111e9588a09278f067a4ee58af841bf492fc10e94af"
     },
     {
       "id": "ace_b10_display_instruction_sign",
@@ -4381,7 +4381,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -4400,7 +4400,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "5266f08db4be4d03d2f9c63e0e39b837ee81d25f3367fccc722a0c58ffb5d5b5"
+      "digest": "fe6fd29ca655335d1eba97f82945dee3a7cba7d5798e7d0b5ec44b24ab1d3d9f"
     },
     {
       "id": "ace_b10_clipboard_review",
@@ -4445,7 +4445,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -4464,7 +4464,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "054681e5b8c18135d5a8b83f5ec6c2273f2503f658e0c9164fd0b72cd132fb41"
+      "digest": "e33570b14a04ab404919ead53eebb1a27d92e9f46ed3c86e2e5ef3857b362928"
     },
     {
       "id": "ace_b10_reciprocal_greeting",
@@ -4508,7 +4508,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -4528,7 +4528,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "b34278cd34f6e3d2c6d0248dc8f9571f3dd7189da1014fdc7820d9d497fc4400"
+      "digest": "7cf2e4749d9765dd95092ed08a0d7a2be8cf0606cb95bb1ca5a1b53e772ef297"
     },
     {
       "id": "ace_b10_shared_agreement",
@@ -4572,7 +4572,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -4592,7 +4592,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "5b0760d1641aba5ee1d956bf188fbcbac2a6d5c8a07014d8b5394cd424b3caa9"
+      "digest": "1b25b397dc47d765eaf3f6375bb236aa56b3c36232ee61a7a42373d258bad15d"
     },
     {
       "id": "ace_b10_partner_briefing",
@@ -4660,7 +4660,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -4680,7 +4680,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "5bbc91e4baee903248cc21704f5d37173e45373b62af71fec22f64f807078adb"
+      "digest": "0088bbbcbc988862743e70110658f150fddec45faf0efe352292f82c0cf0b63b"
     },
     {
       "id": "ace_b10_joint_celebration",
@@ -4724,7 +4724,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -4744,7 +4744,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "b5e9dcdd559754fc4e2c45f5279d60f243a97901e3e2892bba6765235cfaa029"
+      "digest": "a50f819606139f86f6694dd6ee62694381a6aa4bd75d8921932de4ea880d4d37"
     },
     {
       "id": "ace_b10_two_way_handshake",
@@ -4794,7 +4794,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -4814,7 +4814,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "699fbd99f6ec539a1e1570b48bc63db81cbb5d38d3c2ecb014d0c5a6b4301bff"
+      "digest": "f145db955e47a41c1ae37283f6f7e2da8e12d9f88b638a2609f8f54e658d64f5"
     },
     {
       "id": "ace_b10_shared_high_five",
@@ -4864,7 +4864,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -4884,7 +4884,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "ee0bc57c6c66469e344abffd42c8b7ddebb5bbeb567c1f5f190b5e3215dda469"
+      "digest": "ff2c63fffb63a3b60a7b5f670382e9dee08cff6442984781bdce6ac77ef6c107"
     },
     {
       "id": "ace_b10_cup_handoff",
@@ -4938,7 +4938,7 @@
         "visible": true,
         "localX": 0,
         "itemR": "hidden",
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -4958,7 +4958,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "35aad3985da433f0104f0df79d15dbf466b149584a7c8034b4f0b18fde8fd9eb"
+      "digest": "d46e2fda8840fee90481cefe9e5150425e325758f3cf8a799654ecee6989a949"
     },
     {
       "id": "ace_b10_pet_reassurance",
@@ -5009,7 +5009,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -5029,7 +5029,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "e6a51a996f159ac27f4cac915ce0e1c6e7957190abbddf5dca5eacb34362da9b"
+      "digest": "cbd7f9f94b9f6588be9b4c8fbcefce06041f28ccc7d1e5865b8029783ae4337d"
     },
     {
       "id": "ace_b10_historical_deference",
@@ -5086,7 +5086,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -5105,7 +5105,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "4fa9c16e95e76d243d36ef6832224d5d51b12316c82717a8935b13da575e7e36"
+      "digest": "bce75331302b9d618ee5a83702bad058b5553792c52f665340a841cb3efe539d"
     },
     {
       "id": "ace_b10_council_orator",
@@ -5169,7 +5169,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -5188,7 +5188,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "d64a9a01478c9c611f8782f6d48ea89cb004e3b4c35de088cb3ddc07dedefaf4"
+      "digest": "4efcd4389fe2957ad1d9556cfa454a44f5b4d7129300919b34dd1a5a509e0542"
     },
     {
       "id": "ace_b10_fantasy_guard",
@@ -5225,7 +5225,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -5244,7 +5244,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "3dd8aa2202f7522d84cbfabd8d485b43483d2fab970491d820eeebcb1aa2c73b"
+      "digest": "cbe3cab21dbbf3597ac0cfe9479d046d3a4b89f0b15d70933b46f1aa945a26d9"
     },
     {
       "id": "ace_b10_quest_revelation",
@@ -5285,7 +5285,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -5304,7 +5304,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "dadcde05fcb99608d24451ce36d60b1f3dbb28cf403a57381f41c5070f647da4"
+      "digest": "872f9892ebcf0debdcb150312dd6e779d25c833ad5242060508431ff26c49586"
     },
     {
       "id": "ace_b10_science_officer",
@@ -5378,7 +5378,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -5397,7 +5397,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "d81eb1cde811fa9292854b211fc6a527fc19accd46391d97268c421114245530"
+      "digest": "a07d2506df92f6c09cac3d2bfc7c2dcd1d66457f4b5f1191f8953b31bda69650"
     },
     {
       "id": "ace_b10_alarm_response",
@@ -5438,7 +5438,7 @@
         "visible": true,
         "localX": 45,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -5457,7 +5457,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "e232cf497de96cda9e3d4ba3f07064e28931ed23e8148bdef377ff02f1a9d59a"
+      "digest": "b54bcbb2ce5746b6acbd248f7103a7b4a5bb64f765f992ce55b8ae2b9068c290"
     },
     {
       "id": "ace_b10_ceremonial_procession",
@@ -5496,7 +5496,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -5515,7 +5515,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "4f36d9027df401ba7a9e5f376050efd53e223a62a3658450971d3b2953f0dfe5"
+      "digest": "ff5bea0f4d698811552f56a93d0039c43ab59f54a38c5eef0c5f103a3361c250"
     },
     {
       "id": "ace_b10_diplomatic_conclusion",
@@ -5573,7 +5573,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -5592,7 +5592,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "6ffddb3ef029e7fca04d171f8eb6a1411473797046a2b65bad178c00b5dc9aed"
+      "digest": "f05cc9375d7f99cc8b256822ef8c3413302402dd046a0debb933eea67c1dfa91"
     },
     {
       "id": "ace_b10_scent_investigation",
@@ -5637,7 +5637,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -5656,7 +5656,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "5677ac6e95aece1cb05a01d4b3324f981145af92eeff7c72e7b29a8ac27d7c39"
+      "digest": "6b64299e7e9b2cc35241bf4ecdfa1142b2c7f25cc286dd78f7c9a3f3fc95859b"
     },
     {
       "id": "ace_b10_trained_attention",
@@ -5693,7 +5693,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -5712,7 +5712,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "d74a9b4acbf8a89150af2710c886d40ddaa3f355576a163ed19753a384ae7267"
+      "digest": "2d0fca6a4dad4061f863e2911a86bc757d86791df06d294f79bad1a3803c87ab"
     },
     {
       "id": "ace_b10_friendly_approach",
@@ -5752,7 +5752,7 @@
         "visible": true,
         "localX": 35,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -5771,7 +5771,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "748cddeaa8eedfc5a3423a8107ebfadf27733f17a1ea40d9c315c77194a4911e"
+      "digest": "157065835c1186df9ec24a107e9ef216c844e2c52170a0a6071efef364bf71c1"
     },
     {
       "id": "ace_b10_alert_to_calm",
@@ -5815,7 +5815,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -5834,7 +5834,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "673920af9ef2adeaeab59da7d235f777d0736bc35200a8262594eb7ac405237b"
+      "digest": "4b99768a4fbdced5adae6c07119461273f990eeb735972b048e70cc627d1e9e1"
     },
     {
       "id": "ace_b10_play_invitation",
@@ -5870,7 +5870,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -5889,7 +5889,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "5bab7e50519d2549ed949f774746764986001b9ebfdf5c93ff29770d3e7ee387"
+      "digest": "92ab31f5c0a12b79ab2ad635322cdb98ff4f38321b721bc99c7241390610ae23"
     },
     {
       "id": "ace_b10_tired_traveler",
@@ -5939,7 +5939,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -5958,7 +5958,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "cbda0f87453a0eba2714a02f8bd4acb35e209dd3712220fb60db5cfac945ed42"
+      "digest": "a972aa2e06dae9a06d8d7dedcd519af32ead91acea23d6921f1f8880a48d856a"
     },
     {
       "id": "ace_b10_meal_then_attention",
@@ -5997,7 +5997,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -6016,7 +6016,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "c6d9ec5a8c1781cb022be79d7cd2ed69999e143fd13110e927135fb18c88ff32"
+      "digest": "ee8654b8038e277f904b138f1cb45db068a70db86a3391078fd00d5ba8ec299b"
     },
     {
       "id": "ace_b10_cautious_inspection",
@@ -6052,7 +6052,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -6071,7 +6071,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "a46c9c0e5d75dcf0bc38f3b5921fff649a41abe09e45c369b9b41485112283ff"
+      "digest": "41f2cc678f7bba4900e28e55b0715b798b50d4c0ca7c94062c26f1878d69a43d"
     },
     {
       "id": "ace_b10_curious_approach",
@@ -6111,7 +6111,7 @@
         "visible": true,
         "localX": 30,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -6130,7 +6130,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "03d688990f58f6f45ee536b32a5e23026b1778a44f846b9e8d007e6681dc1fc9"
+      "digest": "ac0cb466b1da45a2865e6f416366cc2ae515b8e57a580235f57033a755c4cf6d"
     },
     {
       "id": "ace_b10_groom_then_greet",
@@ -6166,7 +6166,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -6185,7 +6185,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "0a5bf80847f87db074f73d9ed2846fd849c9f5e337b1dac1f9055b84f992f43f"
+      "digest": "dc824e3f91b5f196d4647f7d08df54e38d99d465f650f936449e8330eac22146"
     },
     {
       "id": "ace_b10_defensive_to_relaxed",
@@ -6221,7 +6221,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -6240,7 +6240,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "79d2e0e883430b7e560f39837a4ab319530abf28c022a1be4a6eb5192ac7873b"
+      "digest": "c0ba76f2783d58d0aa4446eee6ce209254066c200f9faec56373a4fbd7a250ef"
     },
     {
       "id": "ace_b10_nap_then_stretch",
@@ -6280,7 +6280,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -6299,7 +6299,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "44fc93c593cd8641c9c9fb8102466498836c21561d592b976ebccde65947438c"
+      "digest": "7698c22feaefe434b113497ece3ddc4f73f60fa386335b3c90fe4627bd620408"
     },
     {
       "id": "ace_b10_play_then_rest",
@@ -6340,7 +6340,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -6359,7 +6359,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "e3008ed4f9607d2957414daabf71d02c8b1d5b74d8ae4d99a9bf7340dbba2b3d"
+      "digest": "ab072915adaf773b14cd6efa24ad08547170546a47856fa41f232f01465442f5"
     },
     {
       "id": "ace_b10_attention_to_friend",
@@ -6402,7 +6402,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -6421,7 +6421,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "342bfcee008db441993159848825b43e5e6da34d778dbbf1dd48fa0b8c6dce63"
+      "digest": "ee38128d1d86437ab4194f1443f76c6a2413fd8cc9032cda31ed041c0e4dbc89"
     },
     {
       "id": "ace_b10_forage_and_alert",
@@ -6457,7 +6457,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -6476,7 +6476,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "83ba502fffefb415c8cfd68cc998fc3c9c7058da5c77f1a634ea5835c077d635"
+      "digest": "1c74883ae158e648562fa50d2a7e6736f56d9ad9b832f6b1bffed5bf10a918f0"
     },
     {
       "id": "ace_b10_cautious_hops",
@@ -6515,7 +6515,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -6534,7 +6534,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "71bc5d8255e6d3ab597e11d2aef04678034b751247a19f43409b166a14053266"
+      "digest": "f268e4d39e5c810b3273ebe4416cb580761dd935adf95bb3f54dbdb06742c9bd"
     },
     {
       "id": "ace_b10_warning_then_calm",
@@ -6578,7 +6578,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -6597,7 +6597,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "a8a9d9f7dbd64921d308841b13ef2df11eb22cf5ede46661ccdae3d62ca1313b"
+      "digest": "c473a7be5a824908d3650ddaf1a9f8f71400eeb99a21621fe87ca692ac278cc0"
     },
     {
       "id": "ace_b10_happy_arrival",
@@ -6638,7 +6638,7 @@
         "visible": true,
         "localX": 32,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -6657,7 +6657,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "9b98e545a66687f0e3a87c658cbb4cec9f3a7b544751d9d61c5dbe0d649ae16f"
+      "digest": "74a0efccc61ba0b4fd6107d5b6f7edfea1983a0bc5a0d9ed514ed96d679436f3"
     },
     {
       "id": "ace_b10_quiet_rest",
@@ -6697,7 +6697,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -6716,7 +6716,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "e4e4d402f54d1f8904b54364fdee9fbd671271c867183551f8502ed742bd998e"
+      "digest": "470a4850fad28e525195d68dbbeb0351b0e761e52b9130af6b00178e7be14c4b"
     },
     {
       "id": "ace_b10_explore_return",
@@ -6761,7 +6761,7 @@
         "visible": true,
         "localX": 0,
         "itemR": null,
-        "closedMouth": true
+        "mouth": "rest_aperture"
       },
       "duration": {
         "kind": "measured_native",
@@ -6780,7 +6780,7 @@
       "license": "MIT",
       "provenance": "Original semantic choreography on existing tested native primitives",
       "status": "candidate",
-      "digest": "c66df32afa541b275988f9b259917a241252e09c9ecbe65b4f2b7ea3c0d63029"
+      "digest": "a8d1bac6e471b20472716eb5d4fcfe417a5cb7a219dd9e959032c1f1d25765ef"
     }
   ]
 }
