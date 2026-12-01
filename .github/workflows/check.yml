@@ -87,6 +87,20 @@ jobs:
             done < <(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
             if [[ "$b84" == true ]]; then scoped=true; fi
           fi
+          b9=false
+          if [[ "$HEAD_REF" == "campaign-b/B09-environment-props" && "$BASE_SHA" == "1f22153811df423c6f0be6da9df399cfdd5a169c" ]] &&
+             git merge-base --is-ancestor "$BASE_SHA" "$HEAD_SHA"; then
+            b9=true
+            while IFS= read -r path; do
+              case "$path" in
+                foundry/b9-catalog.mjs|foundry/b9-render.mjs|foundry/b9-cli.mjs|foundry/collections/b9-environments.json|tests/test_b9_environments.mjs|tools/check_b9.py|tools/b9_evidence.py|.github/workflows/check.yml|docs/campaign-b/B09-CONTRACT.md|docs/campaign-b/B09-ENVIRONMENTS.md|docs/campaign-b/STATE.md|foundry/README.md) ;;
+                *) b9=false ;;
+              esac
+            done < <(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
+            if [[ "$b9" == true ]]; then scoped=true; fi
+          fi
+          echo "b9=$b9" >> "$GITHUB_OUTPUT"
+          echo "B9 scope: $b9 (exact green B8.4 base and named file whitelist)"
           echo "b84=$b84" >> "$GITHUB_OUTPUT"
           echo "B8.2-4 scope: $b84 (exact green B8.1 base and named file whitelist)"
           echo "species=$species" >> "$GITHUB_OUTPUT"
@@ -274,6 +288,52 @@ jobs:
         with:
           name: ace-b84-qualification-evidence
           path: ${{ runner.temp }}/ace-b84-evidence
+          if-no-files-found: warn
+      - name: B9 environment contracts and inherited B7/B8 regressions
+        id: b9_node
+        if: github.head_ref == 'campaign-b/B09-environment-props'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ace-b9-evidence"
+          python tools/build.py --check
+          node --test tests/test_b7_people.mjs tests/test_b72_assets.mjs tests/test_b8_species.mjs tests/test_b82_mechanics.mjs tests/test_b9_environments.mjs | tee "$RUNNER_TEMP/ace-b9-evidence/node.log"
+          node foundry/b9-cli.mjs list > "$RUNNER_TEMP/ace-b9-evidence/catalog.json"
+      - name: B9 real browser all environments, interactions and camera
+        id: b9_browser
+        if: ${{ !cancelled() && github.head_ref == 'campaign-b/B09-environment-props' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          test -n "$CHROME_BIN"
+          mkdir -p "$RUNNER_TEMP/ace-b9-evidence"
+          python tools/check_b9.py --chrome "$CHROME_BIN" --out "$RUNNER_TEMP/ace-b9-evidence/gallery"
+      - name: B9 inherited mixed-species stage browser regression
+        id: b9_mixed
+        if: ${{ !cancelled() && github.head_ref == 'campaign-b/B09-environment-props' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          test -n "$CHROME_BIN"
+          mkdir -p "$RUNNER_TEMP/ace-b9-evidence"
+          python tools/check_b84.py --chrome "$CHROME_BIN" --out "$RUNNER_TEMP/ace-b9-evidence/mixed"
+      - name: B9 requirement evidence closure
+        if: ${{ !cancelled() && github.head_ref == 'campaign-b/B09-environment-props' }}
+        env:
+          ACE_HEAD: ${{ github.event.pull_request.head.sha }}
+          ACE_BASE: ${{ github.event.pull_request.base.sha }}
+          NODE_RESULT: ${{ steps.b9_node.outcome }}
+          BROWSER_RESULT: ${{ steps.b9_browser.outcome }}
+          MIXED_RESULT: ${{ steps.b9_mixed.outcome }}
+        run: python tools/b9_evidence.py --out "$RUNNER_TEMP/ace-b9-evidence" --candidate "$ACE_HEAD" --base "$ACE_BASE" --node "$NODE_RESULT" --browser "$BROWSER_RESULT" --mixed "$MIXED_RESULT"
+      - name: Retain B9 revision evidence
+        if: always() && github.head_ref == 'campaign-b/B09-environment-props'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ace-b9-environment-evidence
+          path: ${{ runner.temp }}/ace-b9-evidence
           if-no-files-found: warn
       - name: ACE local browser smoke
         if: startsWith(github.head_ref, 'campaign-b/B06-')

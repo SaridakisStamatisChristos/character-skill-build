@@ -54,3 +54,7 @@ See [B8 species contracts and local preview](../docs/campaign-b/B08-SPECIES.md).
 ## B8.2–B8.4 mechanical and mixed-cast stage
 
 See [qualification and local commands](../docs/campaign-b/B082-084-QUALIFICATION.md). Generate a self-contained offline preview with `node foundry/b84-cli.mjs preview mixed-species.html`.
+
+## B9 Environment and Prop Foundry
+
+See [catalog and local preview](../docs/campaign-b/B09-ENVIRONMENTS.md). Run `node foundry/b9-cli.mjs preview library library.html` to explore the offline scene library.
