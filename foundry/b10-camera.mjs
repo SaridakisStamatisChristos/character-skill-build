@@ -42,7 +42,7 @@ const world=[
  W('inspection_path','Inspect low objects, then raise and recenter for the actor',[K(-45,-8,10,.85),K(25,4,10,.85),K(0,0,3,1)]),
  W('follow_mark','Follow a measured walking performer within the approved stage range',[K(0,0,6,.85)],'track')
 ];
-const entries=[...flat,...world].map(r=>({...r,subjectBounds:r.engine==='native_shot'?'native face/chest/full bounds; crop limited to native framing; required subjects must be visible at keys':'all principal actor heads and safe marks must stay in the B9 frame',caption:'fixed screen-space caption, not transformed by the shot',collision:r.engine==='native_shot'?'native avoid/subject bounds; no true rear view or 3D collision claim':'approved B9 bounded camera values; native billboard rendering; no physical camera through arbitrary geometry',parameters:{duration:{min:.15,max:12,default:1.5},progress:{min:0,max:1}},license:'MIT',status:'candidate'}));
+const entries=[...flat,...world].map(r=>({...r,subjectBounds:r.engine==='native_shot'?'native face/chest/full bounds; crop limited to native framing; required subjects must be visible at keys':'all principal actor heads and safe marks must stay in the B9 frame',caption:'fixed screen-space caption, not transformed by the shot',collision:r.engine==='native_shot'?'native avoid/subject bounds; no true rear view or 3D collision claim':'approved B9 bounded camera values; native billboard rendering; no physical camera through arbitrary geometry',parameters:{duration:{min:.15,max:40,default:1.5},progress:{min:0,max:1}},license:'MIT',status:'candidate'}));
 const by=new Map(entries.map(e=>[e.id,e]));
 const get=id=>{if(typeof id!=='string'||!by.has(id))throw Error('unknown camera preset');return cleanData(by.get(id));};
 const catalog=()=>entries.map(e=>({...cleanData(e),digest:sha256(canonical(e))}));
@@ -54,7 +54,7 @@ function segments(frames,t,cut=false){
  return cut?[frames[Math.min(frames.length-1,Math.floor(t*frames.length))],frames[Math.min(frames.length-1,Math.floor(t*frames.length))],0]:[frames[i],frames[i+1],ease(q-i)];
 }
 const interpolate=(a,b,t)=>Object.fromEntries(Object.keys(a).map(k=>[k,a[k]+(b[k]-a[k])*t]));
-function validateDuration(d){if(!finite(d)||d<.15||d>12)throw Error('invalid camera duration');return d;}
+function validateDuration(d){if(!finite(d)||d<.15||d>40)throw Error('invalid camera duration');return d;}
 function worldPose(id,t,track=0){
  const e=get(id);if(e.engine!=='native_set'||!unit(t))throw Error('not a world camera or invalid progress');
  if(e.mode==='track'){

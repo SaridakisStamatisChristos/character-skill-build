@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceDigest": "946ec2708503a51dc43fad9fc2a551d9e10860ab7c4adb150bec84db4a7eb98a",
+  "sourceDigest": "bfe76d7fb73eb6a15448da07fd0d4e8fcfe39bb0e6d1a49e21f9061a9a2a1484",
   "presets": [
     {
       "id": "establishing",
@@ -21,7 +21,7 @@
       "parameters": {
         "duration": {
           "min": 0.15,
-          "max": 12,
+          "max": 40,
           "default": 1.5
         },
         "progress": {
@@ -31,7 +31,7 @@
       },
       "license": "MIT",
       "status": "candidate",
-      "digest": "4d273c4ca293f7f817e701a72660248dc823ce926d2099d130b65381890e3e59"
+      "digest": "58559c822025dfb6ce51fff362670177b902f35603988a77bacb55188f6100c9"
     },
     {
       "id": "solo_full",
@@ -52,7 +52,7 @@
       "parameters": {
         "duration": {
           "min": 0.15,
-          "max": 12,
+          "max": 40,
           "default": 1.5
         },
         "progress": {
@@ -62,7 +62,7 @@
       },
       "license": "MIT",
       "status": "candidate",
-      "digest": "fe69a8df03fb47b9e647897f5ce9c18e5724936b6cea84a73a246d1be2039ad9"
+      "digest": "ba6f93164c74d9f589c2a3399bea4f5057ca4e9b05a26849ebfcf8277da1be8a"
     },
     {
       "id": "speaker_medium",
@@ -83,7 +83,7 @@
       "parameters": {
         "duration": {
           "min": 0.15,
-          "max": 12,
+          "max": 40,
           "default": 1.5
         },
         "progress": {
@@ -93,7 +93,7 @@
       },
       "license": "MIT",
       "status": "candidate",
-      "digest": "51f3b7cc9b87d308369e752aa99a1eae1b2c4a06c698d95ce99fe6438bf0cbaa"
+      "digest": "d324d2abadef1e864f54cf1b8683ad6a3fd8d7014593f380dba5e69de717d5ca"
     },
     {
       "id": "speaker_close",
@@ -114,7 +114,7 @@
       "parameters": {
         "duration": {
           "min": 0.15,
-          "max": 12,
+          "max": 40,
           "default": 1.5
         },
         "progress": {
@@ -124,7 +124,7 @@
       },
       "license": "MIT",
       "status": "candidate",
-      "digest": "3dbeb6eddd82bdd12469092d082a59ca43a25f4672d565b5b7c0b3d7414ed8e1"
+      "digest": "cf138070f765bf4c3fb78008cdaa8a8d2b163d8bd3800262dd2a56f8f5761e7d"
     },
     {
       "id": "listener_reaction",
@@ -145,7 +145,7 @@
       "parameters": {
         "duration": {
           "min": 0.15,
-          "max": 12,
+          "max": 40,
           "default": 1.5
         },
         "progress": {
@@ -155,7 +155,7 @@
       },
       "license": "MIT",
       "status": "candidate",
-      "digest": "fccf51e37bb23965af40ad0e00b7ccb7b3ad264cb7d726ed41fd1051b8e96ced"
+      "digest": "f86d0e45625f4fef845d0331fddd75ad592d6a767206b1fa8323fbc4a66aeb51"
     },
     {
       "id": "two_shot_full",
@@ -176,7 +176,7 @@
       "parameters": {
         "duration": {
           "min": 0.15,
-          "max": 12,
+          "max": 40,
           "default": 1.5
         },
         "progress": {
@@ -186,7 +186,7 @@
       },
       "license": "MIT",
       "status": "candidate",
-      "digest": "8053b28b8ff06c303855151ba3265904fccbdd7700bcb508d3a73cad4198591d"
+      "digest": "e6773c5397d66ec0bcf1748bd7492905599825b4b454705caa874d1deaae3c7f"
     },
     {
       "id": "two_shot_dialogue",
@@ -207,7 +207,7 @@
       "parameters": {
         "duration": {
           "min": 0.15,
-          "max": 12,
+          "max": 40,
           "default": 1.5
         },
         "progress": {
@@ -217,7 +217,7 @@
       },
       "license": "MIT",
       "status": "candidate",
-      "digest": "fa5d5389a6fbb28220b83928ad477a123c886ab320cb6d3b88d89d0a90d2957c"
+      "digest": "5cc743e19d6e93d71e6f5ba6f033e19b3871efe0961a898d15d047ac05c509e9"
     },
     {
       "id": "group_tableau",
@@ -238,7 +238,7 @@
       "parameters": {
         "duration": {
           "min": 0.15,
-          "max": 12,
+          "max": 40,
           "default": 1.5
         },
         "progress": {
@@ -248,7 +248,7 @@
       },
       "license": "MIT",
       "status": "candidate",
-      "digest": "e32ad98350524c2c381ce3213a09bea6fbcb7ca85ca50fb5db048a3502ccdd33"
+      "digest": "b278ca9ee8de031c4fb35e467d512736d5fa2c02330de59214eab53d4043e507"
     },
     {
       "id": "animal_cutaway",
@@ -269,7 +269,7 @@
       "parameters": {
         "duration": {
           "min": 0.15,
-          "max": 12,
+          "max": 40,
           "default": 1.5
         },
         "progress": {
@@ -279,7 +279,7 @@
       },
       "license": "MIT",
       "status": "candidate",
-      "digest": "d1f64555a5196aac468bc1778576aa0268634a02e37da06d437bb2e86f735717"
+      "digest": "7b0d66254ae59a29bf1b0ca423af0730a78c59fabd34eb0e1924e9f60ad49afd"
     },
     {
       "id": "animal_reaction",
@@ -300,7 +300,7 @@
       "parameters": {
         "duration": {
           "min": 0.15,
-          "max": 12,
+          "max": 40,
           "default": 1.5
         },
         "progress": {
@@ -310,7 +310,7 @@
       },
       "license": "MIT",
       "status": "candidate",
-      "digest": "546989e6b8757a74aa22213b3eec47da7561e827e0a38b2d954f05aafe62a635"
+      "digest": "a7f14e4ff6b9e5f41ccfd21e27914a3f7447ea760abfebe4d23ac0555c1d9eff"
     },
     {
       "id": "establish_to_medium",
@@ -336,7 +336,7 @@
       "parameters": {
         "duration": {
           "min": 0.15,
-          "max": 12,
+          "max": 40,
           "default": 1.5
         },
         "progress": {
@@ -346,7 +346,7 @@
       },
       "license": "MIT",
       "status": "candidate",
-      "digest": "0331f52deac37a3432524d9a1a329ef4189e3d6fb8c29f437c3cb375485272e2"
+      "digest": "597e861cc5f2e4d6b1c640a386fc8d343e85d83a48a3c6183045b3452537809c"
     },
     {
       "id": "medium_to_close",
@@ -372,7 +372,7 @@
       "parameters": {
         "duration": {
           "min": 0.15,
-          "max": 12,
+          "max": 40,
           "default": 1.5
         },
         "progress": {
@@ -382,7 +382,7 @@
       },
       "license": "MIT",
       "status": "candidate",
-      "digest": "eda908d4ad3e8b3ad81cb773f93f121eb7fb1839248b913ec6308db66fea9d72"
+      "digest": "d8e695eb0ba8657848cb2ce045a83cfb27ffce7420d48392ba9880ce423f4bff"
     },
     {
       "id": "close_to_establish",
@@ -408,7 +408,7 @@
       "parameters": {
         "duration": {
           "min": 0.15,
-          "max": 12,
+          "max": 40,
           "default": 1.5
         },
         "progress": {
@@ -418,7 +418,7 @@
       },
       "license": "MIT",
       "status": "candidate",
-      "digest": "2bb2dbfdf02385c77f907710cfb5e2fa523db7a58afb3fbc66f3c995bcaf8768"
+      "digest": "6b9801be9c38ecb2288653a97cad3a282d9779f9ce39ad76529342529631e4b7"
     },
     {
       "id": "speaker_listener_pan",
@@ -449,7 +449,7 @@
       "parameters": {
         "duration": {
           "min": 0.15,
-          "max": 12,
+          "max": 40,
           "default": 1.5
         },
         "progress": {
@@ -459,7 +459,7 @@
       },
       "license": "MIT",
       "status": "candidate",
-      "digest": "70bbdeb3528b70df4f15a3d945464bbb4a91f4f8da2e2958a3d4470b7700d42a"
+      "digest": "ed705e57788a059bcb52d3bdff5d5dc510e24814828642f7ca362fad31572066"
     },
     {
       "id": "pair_to_speaker",
@@ -485,7 +485,7 @@
       "parameters": {
         "duration": {
           "min": 0.15,
-          "max": 12,
+          "max": 40,
           "default": 1.5
         },
         "progress": {
@@ -495,7 +495,7 @@
       },
       "license": "MIT",
       "status": "candidate",
-      "digest": "617640d93c008b1e56d41f7fce029219a9c83fdbafb45b42c2f935b8730aaf4a"
+      "digest": "343fa97c035d92a980446cfa6723164d6f638facd38733921c475e6ee8276fa4"
     },
     {
       "id": "speaker_to_pair",
@@ -521,7 +521,7 @@
       "parameters": {
         "duration": {
           "min": 0.15,
-          "max": 12,
+          "max": 40,
           "default": 1.5
         },
         "progress": {
@@ -531,7 +531,7 @@
       },
       "license": "MIT",
       "status": "candidate",
-      "digest": "03895cb4219aec46af6d72b43099811d01d562b46851a04566b399d94fdc8237"
+      "digest": "a844fc5de709d350cd084368452e13863d465aaba85d4692c502360c06137382"
     },
     {
       "id": "group_to_pair",
@@ -557,7 +557,7 @@
       "parameters": {
         "duration": {
           "min": 0.15,
-          "max": 12,
+          "max": 40,
           "default": 1.5
         },
         "progress": {
@@ -567,7 +567,7 @@
       },
       "license": "MIT",
       "status": "candidate",
-      "digest": "f2c175a1e3fd01c405acef165f5794220e9cc4c733680db4383946570c602292"
+      "digest": "bf90817d2fb2288fc578e0933192a5b010efbd69662d664b81bd1d25617cf7d3"
     },
     {
       "id": "pair_to_group",
@@ -593,7 +593,7 @@
       "parameters": {
         "duration": {
           "min": 0.15,
-          "max": 12,
+          "max": 40,
           "default": 1.5
         },
         "progress": {
@@ -603,7 +603,7 @@
       },
       "license": "MIT",
       "status": "candidate",
-      "digest": "e1a9c12a6355db1a6ea8700d05d0dcaed54aaa4c82ead8ff15cb8caaab1fdb5f"
+      "digest": "d19c6c6712d21f5305b49af24fe631df97622589281704c77adb95465760e278"
     },
     {
       "id": "animal_to_dialogue",
@@ -629,7 +629,7 @@
       "parameters": {
         "duration": {
           "min": 0.15,
-          "max": 12,
+          "max": 40,
           "default": 1.5
         },
         "progress": {
@@ -639,7 +639,7 @@
       },
       "license": "MIT",
       "status": "candidate",
-      "digest": "dbce92a1dcb6a8af432aafed29b05f64a120aab410e080bdb31a088bfb72b313"
+      "digest": "44a877e30dbdc040e35ca8996aea09faee82265784e3f0027a244893a45684ec"
     },
     {
       "id": "reaction_montage",
@@ -670,7 +670,7 @@
       "parameters": {
         "duration": {
           "min": 0.15,
-          "max": 12,
+          "max": 40,
           "default": 1.5
         },
         "progress": {
@@ -680,7 +680,7 @@
       },
       "license": "MIT",
       "status": "candidate",
-      "digest": "bf9ad5165609a9b480331e402fe6f3cd917f3d7db9361e4aed019ea71a350fcd"
+      "digest": "d8add7f9f0a530e19fc2a2bac5a95289a171573abc9e072680927b1db13a7e4f"
     },
     {
       "id": "lateral_reveal",
@@ -709,7 +709,7 @@
       "parameters": {
         "duration": {
           "min": 0.15,
-          "max": 12,
+          "max": 40,
           "default": 1.5
         },
         "progress": {
@@ -719,7 +719,7 @@
       },
       "license": "MIT",
       "status": "candidate",
-      "digest": "fcfa99698191cd20626e4d8b8e2e606bd9015b09e059cc028a6b0a10fa68f510"
+      "digest": "637a1c344e48ad35624833bfd53e9652ce0c1f1f7c3d271c28ec704bbe7e9509"
     },
     {
       "id": "arc_reveal",
@@ -748,7 +748,7 @@
       "parameters": {
         "duration": {
           "min": 0.15,
-          "max": 12,
+          "max": 40,
           "default": 1.5
         },
         "progress": {
@@ -758,7 +758,7 @@
       },
       "license": "MIT",
       "status": "candidate",
-      "digest": "fc8afa982a93570d054b5a6d238df1f55d348cb31bf789829613d764d4df8f9f"
+      "digest": "02d25b3005dfa69d3558fb671d04f0106e34d2b5c4564dab7e558ffb461e9b23"
     },
     {
       "id": "dolly_in",
@@ -787,7 +787,7 @@
       "parameters": {
         "duration": {
           "min": 0.15,
-          "max": 12,
+          "max": 40,
           "default": 1.5
         },
         "progress": {
@@ -797,7 +797,7 @@
       },
       "license": "MIT",
       "status": "candidate",
-      "digest": "b51d010c8d70fd98a7efc400150b760f7965f95508e42aa4bff24133ccd903e0"
+      "digest": "2392bfd43d4f1b06ac93be262edcbe2ec5bdfe9678b7bf938b9bcabc42bbde53"
     },
     {
       "id": "dolly_out",
@@ -826,7 +826,7 @@
       "parameters": {
         "duration": {
           "min": 0.15,
-          "max": 12,
+          "max": 40,
           "default": 1.5
         },
         "progress": {
@@ -836,7 +836,7 @@
       },
       "license": "MIT",
       "status": "candidate",
-      "digest": "b69fa1c4bead23fd2e2734f5091d40c88e18b9679198f0bdc1bd76a259abaad1"
+      "digest": "64274794c2420c4f9368e8fe445b74f67c9b10947b0426be564a58308064049a"
     },
     {
       "id": "tilt_down",
@@ -865,7 +865,7 @@
       "parameters": {
         "duration": {
           "min": 0.15,
-          "max": 12,
+          "max": 40,
           "default": 1.5
         },
         "progress": {
@@ -875,7 +875,7 @@
       },
       "license": "MIT",
       "status": "candidate",
-      "digest": "f78c1d407bfb7bd6964e6870872353189acb245e97e2ba52601a15d1a5d8eb3b"
+      "digest": "1e0ce0b15f8d12bd86208f89dd596ab0ffbe2eaeb10d7f0a441ba141bbe6f628"
     },
     {
       "id": "tilt_up",
@@ -904,7 +904,7 @@
       "parameters": {
         "duration": {
           "min": 0.15,
-          "max": 12,
+          "max": 40,
           "default": 1.5
         },
         "progress": {
@@ -914,7 +914,7 @@
       },
       "license": "MIT",
       "status": "candidate",
-      "digest": "30930543881712422e3a2feeceb0a9252edec197039c8dff244581511259f60f"
+      "digest": "fcb4ed9340c84282e312976a780f5bfd9410eaba18860a44b310977d2fed5e40"
     },
     {
       "id": "parallax_dolly",
@@ -943,7 +943,7 @@
       "parameters": {
         "duration": {
           "min": 0.15,
-          "max": 12,
+          "max": 40,
           "default": 1.5
         },
         "progress": {
@@ -953,7 +953,7 @@
       },
       "license": "MIT",
       "status": "candidate",
-      "digest": "f2a866716181f9dd94d637931baedfb92578d227477ceb266a05d9b59b2c0b57"
+      "digest": "a992bead575bc4d09c76792510014a9bdfa849aff82b7182945971e57454bfc1"
     },
     {
       "id": "dialogue_reframe",
@@ -988,7 +988,7 @@
       "parameters": {
         "duration": {
           "min": 0.15,
-          "max": 12,
+          "max": 40,
           "default": 1.5
         },
         "progress": {
@@ -998,7 +998,7 @@
       },
       "license": "MIT",
       "status": "candidate",
-      "digest": "969f89fb64387de238189a6e13c87086688145137a14a6fb5aa3186cc785af32"
+      "digest": "e8dc43294656b43d3d7968968bb765a5c237a57a1e172746aa0a371b27189674"
     },
     {
       "id": "inspection_path",
@@ -1033,7 +1033,7 @@
       "parameters": {
         "duration": {
           "min": 0.15,
-          "max": 12,
+          "max": 40,
           "default": 1.5
         },
         "progress": {
@@ -1043,7 +1043,7 @@
       },
       "license": "MIT",
       "status": "candidate",
-      "digest": "57247c7c42a984fce03262746c4333d812560034150dba6263e49add60c34226"
+      "digest": "bf10f14e73d97fd51fc9bbabff7b01c2b85ebcaee2eb8a7ae8b6f90fabd63dfc"
     },
     {
       "id": "follow_mark",
@@ -1066,7 +1066,7 @@
       "parameters": {
         "duration": {
           "min": 0.15,
-          "max": 12,
+          "max": 40,
           "default": 1.5
         },
         "progress": {
@@ -1076,7 +1076,7 @@
       },
       "license": "MIT",
       "status": "candidate",
-      "digest": "5f7590209c066a4985f666af8ae4dd0238df7bc21774318287123a8c39707b4d"
+      "digest": "7423bd5ba52558d5b0b464c1c20d2fe14d0fe40a2380381f90704ebc616b8648"
     }
   ]
 }
