@@ -2502,5 +2502,35 @@
     "static markers exist",
     "catalog references exist"
   ],
-  "qualification": "PARTIAL; no browser parity observed"
+  "qualification": "PARTIAL; no browser parity observed",
+  "verification": {
+    "sourceCommit": "ceafc99bb87913f1887bf5b29f38dcc949a53fbe",
+    "initialFocusedAssertions": 15,
+    "independentChecks": [
+      "executed parameter definitions match",
+      "numeric mutation rejected",
+      "39 static DOM identities unchanged",
+      "check page only startup title changed",
+      "message inventory corresponds",
+      "text and aria updates",
+      "fallback preserves literal markup as data",
+      "newlines and Unicode preserved",
+      "prototype interpolation rejected"
+    ],
+    "execution": "JavaScript V8 connector execution against actual fetched candidate and immutable predecessor source; no independent process/browser execution",
+    "failures": [
+      {
+        "id": "B1-F01",
+        "cause": "numeric regex counted digits in message IDs",
+        "repair": "reverse every label substitution and compare exact original code; independently evaluate parameter data and reject numeric mutation"
+      },
+      {
+        "id": "B1-F02",
+        "cause": "DOM identity regex included dynamically translated template text",
+        "repair": "compare actual static markup before module script; 39 attributes match in order"
+      }
+    ],
+    "browser": "UNVERIFIED; test added but browser workflow not run",
+    "catalogLocale": "English only; Vietnamese source strings retained in evidence where extracted, not a selectable runtime locale"
+  }
 }
