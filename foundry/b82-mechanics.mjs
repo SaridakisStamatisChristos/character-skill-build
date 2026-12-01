@@ -82,10 +82,10 @@ const M82=(()=>{
   function draw(d,p){
     const s=get(d.profile),c=d.palette,parts=[];
     const b=p.body,h=p.head;
-    if(p.legs.length)for(const leg of p.legs){
-      parts.push(line(leg.root,leg.joint,c.ink,13),line(leg.root,leg.joint,c.shell,9),line(leg.joint,leg.end,c.ink,12),line(leg.joint,leg.end,c.trim,8),circle(leg.joint,7,c.ink),circle(leg.joint,3.8,c.light),rect(leg.end.x-s.footWidth/2,leg.end.y,s.footWidth,s.footHeight,2,c.ink));
+    if(p.legs.length)for(const [legIndex,leg] of p.legs.entries()){
+      parts.push(line(leg.root,leg.joint,c.ink,13),line(leg.root,leg.joint,c.shell,9),line(leg.joint,leg.end,c.ink,12),line(leg.joint,leg.end,c.trim,8),circle(leg.joint,7,c.ink),circle(leg.joint,3.8,c.light),rect(leg.end.x-s.footWidth/2,leg.end.y,s.footWidth,s.footHeight,2,c.ink).replace('<rect ','<rect data-foot="'+legIndex+'" '));
     }else{
-      parts.push(rect(p.x-43,250,86,42,19,c.ink),rect(p.x-37,255,74,32,14,c.trim));
+      parts.push(rect(p.x-43,250,86,42,19,c.ink).replace('<rect ','<rect data-track="base" '),rect(p.x-37,255,74,32,14,c.trim));
       for(const dx of [-24,0,24]){
         const v=pt(p.x+dx,278);parts.push(circle(v,s.wheelRadius,c.shell),circle(v,10,c.ink));
         for(let j=0;j<3;j++){const angle=p.wheel+j*Math.PI*2/3;parts.push(line(v,pt(v.x+8*Math.cos(angle),v.y+8*Math.sin(angle)),c.light,2));}
@@ -102,7 +102,7 @@ const M82=(()=>{
     parts.push(line(pt(h.x+9,h.y-15),antenna,c.trim,3),circle(antenna,4,c.light));
     if(p.mood==='happy')parts.push('<path d="M '+(h.x-7)+' '+(h.y+3)+' q 7 '+(8*p.level)+' 14 0" fill="none" stroke="'+c.light+'" stroke-width="2"/>');
     if(p.mood==='curious')parts.push(circle(pt(h.x-7,h.y-2),3+2*p.level,c.light));
-    const a=p.arm;parts.push(line(a.root,a.joint,c.ink,13),line(a.root,a.joint,c.shell,8),line(a.joint,a.end,c.ink,11),line(a.joint,a.end,c.trim,7),circle(a.root,8,c.ink),circle(a.joint,7,c.ink),circle(a.joint,3,c.light),circle(a.end,6,c.ink),line(pt(a.end.x-4,a.end.y-3),pt(a.end.x-9,a.end.y+2),c.shell,4),line(pt(a.end.x+4,a.end.y-3),pt(a.end.x+9,a.end.y+2),c.shell,4));
+    const a=p.arm;parts.push(line(a.root,a.joint,c.ink,13),line(a.root,a.joint,c.shell,8),line(a.joint,a.end,c.ink,11),line(a.joint,a.end,c.trim,7),circle(a.root,8,c.ink),circle(a.joint,7,c.ink),circle(a.joint,3,c.light),circle(a.end,6,c.ink).replace('<circle ','<circle data-gripper="center" '),line(pt(a.end.x-4,a.end.y-3),pt(a.end.x-9,a.end.y+2),c.shell,4),line(pt(a.end.x+4,a.end.y-3),pt(a.end.x+9,a.end.y+2),c.shell,4));
     for(const [name,v] of Object.entries(p.anchors))parts.push('<circle data-anchor="'+name+'" cx="'+v.x+'" cy="'+v.y+'" r="0.5" fill="none" opacity="0"/>');
     return parts.join('');
   }
