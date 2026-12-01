@@ -1,13 +1,12 @@
 """Voice lines (voice-tts), audio lengths and the per-action sound clips."""
-import hashlib, os, re, shutil, subprocess
+import hashlib, math, os, re, shutil, subprocess, wave
 from .assets import copy_asset
 from .util import fail, slug
 
 
 def audio_length(path):
-    """Độ dài (giây) của một tệp tiếng: WAV đọc thẳng, dạng khác hỏi ffprobe; không đo được thì 1 s."""
+    """Legacy duration in seconds: read WAV directly, otherwise query ffprobe; fall back to 1 s."""
     try:
-        import wave
         with wave.open(path) as clip: return clip.getnframes() / clip.getframerate()
     except Exception: pass
     try:
@@ -16,9 +15,52 @@ def audio_length(path):
     except Exception: return 1.0
 
 
+def strict_audio_length(path):
+    """Measure a local audio file or raise ValueError; never synthesize a duration.
+
+    Unlike audio_length(), this opt-in contract rejects missing, empty, truncated
+    and non-finite media. Legacy scene timing continues to use audio_length().
+    """
+    filename = os.path.abspath(os.fspath(path))
+    if not os.path.isfile(filename):
+        raise ValueError(f'not a local audio file: {filename}')
+    try:
+        with wave.open(filename, 'rb') as clip:
+            frames, rate = clip.getnframes(), clip.getframerate()
+            frame_size = clip.getsampwidth() * clip.getnchannels()
+            if frames <= 0 or rate <= 0 or frame_size <= 0:
+                raise ValueError('empty or invalid PCM audio')
+            remaining = frames
+            while remaining:
+                count = min(remaining, 65536)
+                if len(clip.readframes(count)) != count * frame_size:
+                    raise ValueError('truncated PCM audio')
+                remaining -= count
+            return frames / rate
+    except (wave.Error, EOFError):
+        # A non-WAV format may be handled by the local ffprobe executable.
+        # A recognizable corrupt RIFF/WAVE must not be reinterpreted as valid.
+        with open(filename, 'rb') as stream:
+            header = stream.read(12)
+        if header[:4] == b'RIFF' and header[8:12] == b'WAVE':
+            raise ValueError('invalid PCM WAV audio') from None
+    try:
+        result = subprocess.run(
+            ['ffprobe', '-v', 'error', '-protocol_whitelist', 'file',
+             '-select_streams', 'a:0', '-show_entries', 'stream=duration',
+             '-of', 'default=noprint_wrappers=1:nokey=1', '-i', filename],
+            capture_output=True, text=True, timeout=30, check=True)
+        seconds = float(result.stdout.strip())
+    except (OSError, subprocess.SubprocessError, ValueError) as error:
+        raise ValueError(f'could not measure audio duration: {filename}') from error
+    if not math.isfinite(seconds) or seconds <= 0:
+        raise ValueError(f'invalid audio duration: {filename}')
+    return seconds
+
+
 def place_sounds(html, timings, sounds, base, out, copied):
-    """Một clip <audio> cho mỗi lần một động tác có trong "sounds" diễn — đúng lúc nó bắt đầu. Khoá "who.action" thắng
-    khoá "action". Mỗi clip một rãnh riêng (hai tiếng sủa gối nhau vẫn kêu đủ)."""
+    """Insert a clip at each matching action start. "who.action" takes precedence over "action".
+    Each clip uses its own track so overlapping sounds remain audible."""
     if not sounds: return html, 0
     track = max([int(n) for n in re.findall(r'data-track-index="(\d+)"', html)] + [0]) + 1
     clips = []
@@ -30,7 +72,7 @@ def place_sounds(html, timings, sounds, base, out, copied):
         clips.append(f'  <audio id="sound-{len(clips) + 1}" class="clip" src="{name}" data-start="{start:.2f}" data-duration="{length:.2f}" data-track-index="{track + len(clips)}" data-volume="{float(spec.get("volume", 1)):g}"></audio>')
     if not clips: return html, 0
     marker = '\n\n  <script src="gsap.min.js'
-    if marker not in html: marker = '\n\n  <script src="https://cdn.jsdelivr.net/npm/gsap'      # composition dựng trước đợt 27
+    if marker not in html: marker = '\n\n  <script src="https://cdn.jsdelivr.net/npm/gsap'      # composition created before wave 27
     if marker not in html: fail('could not place the "sounds" clips (the composition has no gsap <script> after its clips)')
     return html.replace(marker, '\n  <!-- "sounds": one clip each time the action plays -->\n' + '\n'.join(clips) + marker, 1), len(clips)
 
