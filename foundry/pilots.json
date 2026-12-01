@@ -1,0 +1,410 @@
+[
+  {
+    "schemaVersion": 1,
+    "characterId": "ace_pilot_adult",
+    "revision": 1,
+    "displayName": "Mara Vale",
+    "family": "human",
+    "species": "human",
+    "baseRig": "default",
+    "seed": 120,
+    "provenance": {
+      "author": "Aether Character Foundry",
+      "license": "MIT",
+      "source": "Hand curated pilot using existing rig templates"
+    },
+    "morphology": {
+      "bodyPreset": "tall",
+      "hairPreset": "sidePart",
+      "faceDetail": "none",
+      "proportions": {
+        "torsoWidth": 1.04
+      },
+      "faceShape": {
+        "halfWidth": 44,
+        "chinLength": 57,
+        "jawSquareness": 0.18
+      },
+      "brows": {},
+      "features": {},
+      "colors": {
+        "skin": "#c58b65",
+        "skinShadow": "#955d43",
+        "hair": "#3b2b1f",
+        "hairHighlight": "#674d35",
+        "iris": "#415d70"
+      }
+    },
+    "wardrobe": {
+      "outfitId": "shirt",
+      "shoes": "outfit",
+      "accessories": [],
+      "colors": {
+        "top": "#335c81",
+        "topShadow": "#24405c",
+        "trousers": "#33363c",
+        "shoes": "#282b32"
+      }
+    },
+    "voice": {
+      "voiceId": "unassigned",
+      "language": "en",
+      "rate": 1,
+      "style": "Neutral"
+    },
+    "acting": {
+      "defaultPose": {
+        "smile": 0.3
+      },
+      "expression": "happy",
+      "motionRanges": {
+        "smile": [
+          -1,
+          1
+        ]
+      },
+      "handedness": "right",
+      "tags": [
+        "pilot"
+      ]
+    },
+    "capabilities": {
+      "skeleton": "biped",
+      "actions": [
+        "express",
+        "idle",
+        "nod",
+        "walk",
+        "wave"
+      ],
+      "slots": [
+        "face_wear",
+        "hands",
+        "head_wear",
+        "held_left",
+        "held_right"
+      ]
+    },
+    "assets": [
+      {
+        "id": "base:default",
+        "digest": "95820685158052ea5d21d06327616250745ee42b2abb26c20086a0847b789334",
+        "slot": "base"
+      },
+      {
+        "id": "body:tall",
+        "digest": "7411569085643a170c61b816e95d7b0742635f27c790ad439fff31ed752248e7",
+        "slot": "body"
+      },
+      {
+        "id": "hair:sidePart",
+        "digest": "81165ba6e71c75485bf6720b36d9b89e80a033f287216633fd05dc8ed5b445fe",
+        "slot": "hair"
+      },
+      {
+        "id": "outfit:shirt",
+        "digest": "aab492124e863982f7ecc9e481ed6b5d3c2bf0a8b757a3fd117df6c8173bdcdf",
+        "slot": "outfit"
+      }
+    ],
+    "visualFingerprint": "6e6c6758c16e2dc2e0f7fdfb82a911f9888e71ced567aa6683778a3303eebeb9"
+  },
+  {
+    "schemaVersion": 1,
+    "characterId": "ace_pilot_child",
+    "revision": 1,
+    "displayName": "Theo Vale",
+    "family": "human",
+    "species": "human",
+    "baseRig": "default",
+    "seed": 121,
+    "provenance": {
+      "author": "Aether Character Foundry",
+      "license": "MIT",
+      "source": "Hand curated pilot using existing rig templates"
+    },
+    "morphology": {
+      "bodyPreset": "child",
+      "hairPreset": "curly",
+      "faceDetail": "none",
+      "proportions": {
+        "headSize": 1.62,
+        "legScale": 0.5
+      },
+      "faceShape": {
+        "halfWidth": 53,
+        "chinLength": 43,
+        "foreheadWidth": 1.13
+      },
+      "brows": {},
+      "features": {},
+      "colors": {
+        "skin": "#eabf9c",
+        "skinShadow": "#cf9b78",
+        "hair": "#71482e",
+        "hairHighlight": "#ac7448",
+        "iris": "#514c35"
+      }
+    },
+    "wardrobe": {
+      "outfitId": "hoodie",
+      "shoes": "outfit",
+      "accessories": [],
+      "colors": {
+        "top": "#d5a74d",
+        "topShadow": "#a97e35",
+        "trousers": "#354a60",
+        "shoes": "#282b32"
+      }
+    },
+    "voice": {
+      "voiceId": "unassigned",
+      "language": "en",
+      "rate": 1,
+      "style": "Neutral"
+    },
+    "acting": {
+      "defaultPose": {
+        "smile": 0.3
+      },
+      "expression": "surprised",
+      "motionRanges": {
+        "smile": [
+          -1,
+          1
+        ]
+      },
+      "handedness": "right",
+      "tags": [
+        "pilot"
+      ]
+    },
+    "capabilities": {
+      "skeleton": "biped",
+      "actions": [
+        "express",
+        "idle",
+        "nod",
+        "walk",
+        "wave"
+      ],
+      "slots": [
+        "face_wear",
+        "hands",
+        "head_wear",
+        "held_left",
+        "held_right"
+      ]
+    },
+    "assets": [
+      {
+        "id": "base:default",
+        "digest": "95820685158052ea5d21d06327616250745ee42b2abb26c20086a0847b789334",
+        "slot": "base"
+      },
+      {
+        "id": "body:child",
+        "digest": "7411569085643a170c61b816e95d7b0742635f27c790ad439fff31ed752248e7",
+        "slot": "body"
+      },
+      {
+        "id": "hair:curly",
+        "digest": "81165ba6e71c75485bf6720b36d9b89e80a033f287216633fd05dc8ed5b445fe",
+        "slot": "hair"
+      },
+      {
+        "id": "outfit:hoodie",
+        "digest": "aab492124e863982f7ecc9e481ed6b5d3c2bf0a8b757a3fd117df6c8173bdcdf",
+        "slot": "outfit"
+      }
+    ],
+    "visualFingerprint": "4a27eabbe182b7f8e597f2f1b705964734743544e2a5786febe5675ff20b0c85"
+  },
+  {
+    "schemaVersion": 1,
+    "characterId": "ace_pilot_elder",
+    "revision": 1,
+    "displayName": "Iris Vale",
+    "family": "human",
+    "species": "human",
+    "baseRig": "default",
+    "seed": 122,
+    "provenance": {
+      "author": "Aether Character Foundry",
+      "license": "MIT",
+      "source": "Hand curated pilot using existing rig templates"
+    },
+    "morphology": {
+      "bodyPreset": "stocky",
+      "hairPreset": "bun",
+      "faceDetail": "wrinkles",
+      "proportions": {
+        "stoop": 0.4,
+        "torsoWidth": 1.2
+      },
+      "faceShape": {
+        "halfWidth": 50,
+        "chinLength": 54,
+        "chinWidth": 1.16
+      },
+      "brows": {},
+      "features": {},
+      "colors": {
+        "skin": "#f2d3b5",
+        "skinShadow": "#d8a98b",
+        "hair": "#b8b4b1",
+        "hairHighlight": "#e4dfdb",
+        "iris": "#3b3027"
+      }
+    },
+    "wardrobe": {
+      "outfitId": "dress",
+      "shoes": "outfit",
+      "accessories": [],
+      "colors": {
+        "top": "#635381",
+        "topShadow": "#473b5e",
+        "trousers": "#37444b",
+        "shoes": "#282b32"
+      }
+    },
+    "voice": {
+      "voiceId": "unassigned",
+      "language": "en",
+      "rate": 1,
+      "style": "Neutral"
+    },
+    "acting": {
+      "defaultPose": {
+        "smile": 0.3
+      },
+      "expression": "thinking",
+      "motionRanges": {
+        "smile": [
+          -1,
+          1
+        ]
+      },
+      "handedness": "right",
+      "tags": [
+        "pilot"
+      ]
+    },
+    "capabilities": {
+      "skeleton": "biped",
+      "actions": [
+        "express",
+        "idle",
+        "nod",
+        "walk",
+        "wave"
+      ],
+      "slots": [
+        "face_wear",
+        "hands",
+        "head_wear",
+        "held_left",
+        "held_right"
+      ]
+    },
+    "assets": [
+      {
+        "id": "base:default",
+        "digest": "95820685158052ea5d21d06327616250745ee42b2abb26c20086a0847b789334",
+        "slot": "base"
+      },
+      {
+        "id": "body:stocky",
+        "digest": "7411569085643a170c61b816e95d7b0742635f27c790ad439fff31ed752248e7",
+        "slot": "body"
+      },
+      {
+        "id": "face:wrinkles",
+        "digest": "6510730376b96a7e24008b7eb0ba74fc0bddedabc851221cabb645a067023e1e",
+        "slot": "face"
+      },
+      {
+        "id": "hair:bun",
+        "digest": "81165ba6e71c75485bf6720b36d9b89e80a033f287216633fd05dc8ed5b445fe",
+        "slot": "hair"
+      },
+      {
+        "id": "outfit:dress",
+        "digest": "aab492124e863982f7ecc9e481ed6b5d3c2bf0a8b757a3fd117df6c8173bdcdf",
+        "slot": "outfit"
+      }
+    ],
+    "visualFingerprint": "e055daf8298f202e04e43e4b66875327d74dc452ed1d3cc1e2632d0ca97e532b"
+  },
+  {
+    "schemaVersion": 1,
+    "characterId": "ace_pilot_pet",
+    "revision": 1,
+    "displayName": "Pip",
+    "family": "pet",
+    "species": "dog",
+    "baseRig": "dog",
+    "seed": 123,
+    "provenance": {
+      "author": "Aether Character Foundry",
+      "license": "MIT",
+      "source": "Hand curated pilot using existing dog rig"
+    },
+    "morphology": {
+      "shape": {
+        "headSize": 1.18,
+        "bodyLength": 1.1,
+        "tailLength": 0.9
+      },
+      "colors": {
+        "fur": "#9d714c",
+        "furLight": "#e3bb87",
+        "furDark": "#68462f"
+      }
+    },
+    "wardrobe": {
+      "outfitId": "none",
+      "shoes": "none",
+      "accessories": [],
+      "colors": {
+        "collar": "#397383"
+      }
+    },
+    "voice": {
+      "voiceId": "unassigned",
+      "language": "en",
+      "rate": 1,
+      "style": "Neutral"
+    },
+    "acting": {
+      "defaultPose": {},
+      "expression": "neutral",
+      "motionRanges": {},
+      "handedness": "none",
+      "tags": [
+        "pilot"
+      ]
+    },
+    "capabilities": {
+      "skeleton": "quadruped",
+      "actions": [
+        "idle",
+        "tiltHead",
+        "wagTail",
+        "walk"
+      ],
+      "slots": [
+        "foreleg",
+        "head_wear"
+      ]
+    },
+    "assets": [
+      {
+        "id": "species:dog",
+        "digest": "b46fa8646550992aea1ce14b258f3b21b4c567f5a89ed5f5bfa8b0a6ff5cc3c2",
+        "slot": "base"
+      }
+    ],
+    "visualFingerprint": "2b3e45b24a8ff0f8baef9d33ae5e3b036fb439dfd932486f64e91dec29c0161d"
+  }
+]
