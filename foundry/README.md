@@ -50,3 +50,7 @@ See [asset batch and qualification](../docs/campaign-b/B072-VISUAL-ASSETS.md). R
 ## B8 species pilot
 
 See [B8 species contracts and local preview](../docs/campaign-b/B08-SPECIES.md). Run `node foundry/b8-cli.mjs preview foundry/collections/b8-pilots.json species.html` for the native quadruped actor gallery.
+
+## B8.2–B8.4 mechanical and mixed-cast stage
+
+See [qualification and local commands](../docs/campaign-b/B082-084-QUALIFICATION.md). Generate a self-contained offline preview with `node foundry/b84-cli.mjs preview mixed-species.html`.

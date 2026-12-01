@@ -75,6 +75,20 @@ jobs:
             done < <(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
             if [[ "$species" == true ]]; then scoped=true; fi
           fi
+          b84=false
+          if [[ "$HEAD_REF" == "campaign-b/B08-02-04-rig-qualification" && "$BASE_SHA" == "c02475ac99d62eb05768f3456d0f00092dab25cc" ]] &&
+             git merge-base --is-ancestor "$BASE_SHA" "$HEAD_SHA"; then
+            b84=true
+            while IFS= read -r path; do
+              case "$path" in
+                foundry/b82-mechanics.mjs|foundry/b83-stage.mjs|foundry/b84-cli.mjs|foundry/collections/b82-mechanics.json|tests/test_b82_mechanics.mjs|tools/check_b84.py|tools/b84_evidence.py|.github/workflows/check.yml|docs/campaign-b/B082-084-CONTRACT.md|docs/campaign-b/B082-084-QUALIFICATION.md|docs/campaign-b/STATE.md|foundry/README.md) ;;
+                *) b84=false ;;
+              esac
+            done < <(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
+            if [[ "$b84" == true ]]; then scoped=true; fi
+          fi
+          echo "b84=$b84" >> "$GITHUB_OUTPUT"
+          echo "B8.2-4 scope: $b84 (exact green B8.1 base and named file whitelist)"
           echo "species=$species" >> "$GITHUB_OUTPUT"
           echo "B8 species scope: $species (exact green B7.2 base and named file whitelist)"
           echo "visual=$visual" >> "$GITHUB_OUTPUT"
@@ -186,6 +200,80 @@ jobs:
         with:
           name: ace-b8-species-evidence
           path: ${{ runner.temp }}/ace-b8-evidence
+          if-no-files-found: warn
+      - name: B8.2 mechanical geometry, limits, contacts and inherited tests
+        id: b84_node
+        if: github.head_ref == 'campaign-b/B08-02-04-rig-qualification'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ace-b84-evidence"
+          python tools/build.py --check
+          node --test tests/test_b7_people.mjs tests/test_b72_assets.mjs tests/test_b8_species.mjs tests/test_b82_mechanics.mjs | tee "$RUNNER_TEMP/ace-b84-evidence/node.log"
+          node foundry/b84-cli.mjs list > "$RUNNER_TEMP/ace-b84-evidence/catalog.json"
+      - name: B8.1 inherited native species browser requalification
+        id: b84_native
+        if: ${{ !cancelled() && github.head_ref == 'campaign-b/B08-02-04-rig-qualification' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          test -n "$CHROME_BIN"
+          mkdir -p "$RUNNER_TEMP/ace-b84-evidence"
+          python tools/check_b8_species.py --chrome "$CHROME_BIN" --out "$RUNNER_TEMP/ace-b84-evidence/native"
+      - name: B8.3 mechanical browser and independent cross-species contact oracle
+        id: b84_mixed
+        if: ${{ !cancelled() && github.head_ref == 'campaign-b/B08-02-04-rig-qualification' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          test -n "$CHROME_BIN"
+          mkdir -p "$RUNNER_TEMP/ace-b84-evidence"
+          python tools/check_b84.py --chrome "$CHROME_BIN" --out "$RUNNER_TEMP/ace-b84-evidence/mixed"
+      - name: B8.4 targeted legacy veterinary and pet scene regressions
+        id: b84_legacy
+        if: ${{ !cancelled() && github.head_ref == 'campaign-b/B08-02-04-rig-qualification' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ace-b84-evidence"
+          python -m pip install --quiet Pillow
+          if ! command -v ffprobe >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          python tools/check_scene.py --only interact,clinic40c,pets40b -j 2 | tee "$RUNNER_TEMP/ace-b84-evidence/legacy.log"
+      - name: B8.4 exact frozen B0 revision smoke parity
+        id: b84_parity
+        if: ${{ !cancelled() && github.head_ref == 'campaign-b/B08-02-04-rig-qualification' }}
+        env:
+          ACE_HEAD: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          test -n "$CHROME_BIN"
+          mkdir -p "$RUNNER_TEMP/ace-b84-evidence"
+          python tools/campaign_b_baseline.py --baseline 8e4cfee8e416d79d740202bf0e1d7aa8225b4be3 --candidate "$ACE_HEAD" --mode smoke --out "$RUNNER_TEMP/ace-b84-evidence/parity"
+          python -c "import json,sys; p=json.load(open(sys.argv[1])); c=p.get('cross_revision'); sys.exit(not (c and all(v is True for v in c.values()) and not p.get('cross_revision_exports',{}).get('removed')))" "$RUNNER_TEMP/ace-b84-evidence/parity/report.json"
+      - name: B8.4 evidence inventory and technical gate closure
+        if: ${{ !cancelled() && github.head_ref == 'campaign-b/B08-02-04-rig-qualification' }}
+        shell: bash
+        env:
+          ACE_HEAD: ${{ github.event.pull_request.head.sha }}
+          ACE_BASE: ${{ github.event.pull_request.base.sha }}
+          NODE_RESULT: ${{ steps.b84_node.outcome }}
+          NATIVE_RESULT: ${{ steps.b84_native.outcome }}
+          MIXED_RESULT: ${{ steps.b84_mixed.outcome }}
+          LEGACY_RESULT: ${{ steps.b84_legacy.outcome }}
+          PARITY_RESULT: ${{ steps.b84_parity.outcome }}
+        run: |
+          set -euo pipefail
+          python tools/b84_evidence.py --out "$RUNNER_TEMP/ace-b84-evidence" --candidate "$ACE_HEAD" --base "$ACE_BASE" --node "$NODE_RESULT" --native "$NATIVE_RESULT" --mixed "$MIXED_RESULT" --legacy "$LEGACY_RESULT" --parity "$PARITY_RESULT"
+      - name: Retain B8.2-4 exact revision evidence
+        if: always() && github.head_ref == 'campaign-b/B08-02-04-rig-qualification'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ace-b84-qualification-evidence
+          path: ${{ runner.temp }}/ace-b84-evidence
           if-no-files-found: warn
       - name: ACE local browser smoke
         if: startsWith(github.head_ref, 'campaign-b/B06-')
