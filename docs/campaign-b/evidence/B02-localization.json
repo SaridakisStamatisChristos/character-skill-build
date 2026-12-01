@@ -275,7 +275,7 @@
   ],
   "residual": "Original shorthand keywords, example fixtures, proper names and upstream historical changelog are retained. Exhaustive remaining diagnostic/comment/reference audit and actual command/render execution pending.",
   "repair": {
-    "failure": "Existing negative tests assert localized diagnostic substrings. Five assertions in four test modules would otherwise fail on intentional English text.",
+    "failure": "Existing negative tests assert localized diagnostic substrings. Six assertions in four test modules would otherwise fail on intentional English text.",
     "updatedNeedles": {
       "tools/ci/w15.py": [
         [

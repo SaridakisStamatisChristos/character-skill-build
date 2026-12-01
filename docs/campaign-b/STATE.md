@@ -1,11 +1,11 @@
 # ACE Campaign B checkpoint
 
-Campaign: ACE-B-1.0; lifecycle ACTIVE; current milestone B2 (implementation partial; B0/B1 acceptance remains pending).
+Campaign: ACE-B-1.0; lifecycle ACTIVE; current milestone B3 (implementation partial; B0–B2 acceptance remains pending).
 
 Owner decision, 2026-12-01: independent fork development authorized before A10, with Studio integration deferred until A10 acceptance. Keep original specification's other invariants, milestone order, and release gates. No Studio/HyperFrames/upstream edits. No merge or release authorization inferred. No heavy hosted CI on intermediate pushes.
 
 - Target: SaridakisStamatisChristos/character-skill-build
-- Branch: campaign-b/B02-english-tools (stacked on B01; original fork main unchanged)
+- Branch: campaign-b/B03-english-runtime (stacked on B02; original fork main unchanged)
 - Studio compatibility baseline: 59e01db29626fd90a265a8d4b5b30b45a7c4f133
 - Fork main at activation: 8e4cfee8e416d79d740202bf0e1d7aa8225b4be3
 - Studio A7 merged: 2cc6dc2e1b823e3282900ead873e2b669dc0c2d8; A8 branch in progress; A10 unaccepted.
@@ -25,7 +25,8 @@ Owner decision, 2026-12-01: independent fork development authorized before A10, 
 | A10 integration | DEFERRED | Owner-approved independent development; required for B5/B12 and adoption; do not claim Studio compatibility |
 | B1 English UI | PARTIAL | Central 401-entry message catalog, localized Studio/params, local assets, focused V8 source checks; real browser workflow and B0 parity pending |
 | B2 English tools/docs | PARTIAL | CLI diagnostics, English data examples and quickstart implemented; remaining audit and execution pending |
-| B3–B12 | PLANNED | No gate promoted without evidence |
+| B3 runtime modernization | PARTIAL | Drawing module refactor; 2,108 V8 assertions, including 1,575 exact SVG comparisons; browser and full rebuild pending |
+| B4–B12 | PLANNED | No gate promoted without evidence |
 
 ## Next executable action
 
@@ -58,3 +59,5 @@ B2 adversarial repair: inspection of existing shorthand failure assertions ident
 ## B3 — first implementation slice
 
 Scoped drawing-helper and private binding modernization, contextual symbol map, full/slim bundle execution, source-derived incremental generation and exact SVG-string differential checks. Full Python rebuild, browser visual parity, and remaining JS modules are pending. No legacy keys removed. B2 remains provisional pending local Python/renderer checks. B5 qualification remains mandatory before B6 expansion.
+
+B3 repeatable regression: `node --test tests/test_campaign_b_runtime.mjs`. First-pass equivalent tests ran in connector V8, not Node CLI. The committed regression suite requires local execution. The original source wrapper and slim transformation were checked byte-for-byte before source-derived incremental generation; full build must be verified with `python tools/build.py` and `git diff --exit-code -- dist/`.
