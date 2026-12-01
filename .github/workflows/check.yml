@@ -369,6 +369,13 @@ jobs:
           test -n "$CHROME_BIN"
           mkdir -p "$RUNNER_TEMP/ace-b10-evidence"
           python tools/check_b10.py --chrome "$CHROME_BIN" --out "$RUNNER_TEMP/ace-b10-evidence/acting"
+      - name: Retain immediate B10 browser diagnostics
+        if: always() && github.head_ref == 'campaign-b/B10-acting-camera'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ace-b10-browser-diagnostics
+          path: ${{ runner.temp }}/ace-b10-evidence/acting
+          if-no-files-found: warn
       - name: B10 inherited B9 environment/interaction browser regression
         id: b10_b9
         if: ${{ !cancelled() && github.head_ref == 'campaign-b/B10-acting-camera' }}
@@ -381,7 +388,7 @@ jobs:
           python tools/check_b9.py --chrome "$CHROME_BIN" --out "$RUNNER_TEMP/ace-b10-evidence/b9"
       - name: B10 original action sweep and targeted native acting/camera scene regressions
         id: b10_legacy
-        if: ${{ !cancelled() && github.head_ref == 'campaign-b/B10-acting-camera' }}
+        if: ${{ !cancelled() && github.head_ref == 'campaign-b/B10-acting-camera' && steps.b10_node.outcome == 'success' && steps.b10_browser.outcome == 'success' }}
         timeout-minutes: 30
         shell: bash
         run: |

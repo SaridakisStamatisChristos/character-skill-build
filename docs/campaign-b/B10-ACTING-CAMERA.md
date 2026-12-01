@@ -37,3 +37,7 @@ Before CI: actual slim native COMBOS installation accepted 100, idempotent reins
 | R106 | PARTIAL: original B9 exact green, original native bytes unchanged; full action sweep and new gates pending |
 
 Manual visual/semantic acceptance, true audio A10, full frozen B0/B5, Windows and B12 remain open. R7 no automatic release or completion by counts alone. Rollback by dropping B10 branch. Original B7/B8/B9 PRs remain isolated. If any gate fails, retain exact reproducer and repair affected surfaces without weakening upstream tests.
+
+### F10-01 — Browser failure diagnostics delayed by original sweep
+
+Run 46771356077: Node/build and B9 browser regression passed; B10 browser gate failed; legacy action sweep still running and GitHub job logs not yet accessible. Exact browser reproducer is not yet available; do not infer root cause. The workflow now retains the new browser evidence immediately and only starts the expensive native sweep when B10 Node/browser gates pass. Existing sweep remains mandatory in the closure report; a skipped sweep cannot pass. This is a changed diagnostic evidence path, not a production or acceptance relaxation. Preserve the prior run and obtain the exact error report before any source repair.
