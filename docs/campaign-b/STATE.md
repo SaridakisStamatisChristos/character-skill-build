@@ -81,3 +81,8 @@ Refactored the Python builder into a side-effect-free generation function and ex
 - Owner requested immediate hosted CI initiation; this documentation-only synchronization requests the consolidated B6 checks without modifying runtime code or weakening gates.
 
 - After the owner enabled GitHub Actions, requested a fresh B6 qualification run via this documentation-only PR synchronization.
+
+## B6 hosted recovery and B7 pilot continuation (2026-12-01)
+
+- B6 scoped CI run 46700645359 passed Foundry regression, browser smoke and exact-revision parity on `c0ad5c4b996be7e73a206cb0a0b51134ee63d469`. Earlier full-check run 46681549711 passed 21 Python and 17 Node tests, upstream character/action check and dist consistency; the English browser workflow passed. Example lint/check skipped after failure and was not subsequently executed. Full B5/Windows/HyperFrames/A10 acceptance remains open. PR #1 is open; no merge or release authorized.
+- Owner instructed next campaign after green B6. B7.1 is implemented on an isolated branch stacked on the exact B6 candidate, pending prerequisite acceptance and visual review. See B07-PEOPLE.md for the precise pilot contract and evidence ledger. Twelve individually authored fictional designs and 12 enhanced body-profile candidates, with 12 alternate wardrobe variants, no expansion or accepted original asset count yet. Closed-shoe factory bug discovered and repaired during actual IIFE/slim registration. Both bundles accepted all 24 registrations each and distinct numerical geometry for 12 identities; legacy registry retained. Hosted B7 tests and visual evidence pending.

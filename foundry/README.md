@@ -38,3 +38,7 @@ Voice metadata is provider-neutral and does not synthesize audio. Acting profile
 Load the unchanged GSAP and VGCharacter bundle, then the generated cast preload script. Before creating actors, `window.ACEFoundryCast.mapping` maps each stable character ID to an existing registry ID or species/config. `ACEFoundryCast.create(host, "ace_pilot_adult")` invokes the existing rig API, not a separate renderer. You can also use the mapping with the existing `createCharacter` / `createPet` APIs. Legacy composition scripts that do not load this additive adapter are unchanged. Automatic screenplay-to-Foundry integration remains an adoption task, not a change to the Python scene schema.
 
 B6 acceptance requires actual browser motion and pixel evidence, B5 modernization qualification, A10 compatibility evidence and the existing full upstream regression gates. Source-only and connector-V8 results are not a substitute.
+
+## B7 pilot collection
+
+See [B7 pilot contract](../docs/campaign-b/B07-PEOPLE.md). Browse twelve original design candidates with `node foundry/b7-library.mjs list`; preview with `node foundry/cli.mjs preview foundry/collections/b7-people.json people.html`. The catalog remains provisional until visual review and milestone acceptance.
