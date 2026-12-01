@@ -94,8 +94,23 @@ SETUP=r"""(() => {
    const entered=end('enter'),walked=end('walk'),sat=end('sitDown'),stood=end('standUp'),exited=end('exit');
    if(Math.abs(entered.x)>.1||Math.abs(walked.x-r.walkDistance)>.1||sat.seat<.95||stood.seat>.05||exited.opacity>.05)throw Error('native step endpoints '+JSON.stringify({entered,walked,sat,stood,exited}));
    // Native z-order for a foreground solid placed in front of one person.
-   const solid=r.env.set.box({x:-190,z:-310,width:120,depth:55,height:90,colors:'#596f68',name:'occlusion_probe'});
-   r.seek(.35);r.env.set.update();
+   r.seek(.35);
+   // Place a real foreground solid in front of all actors, at the selected
+   // person's projected lower body. The previous box was interleaved with
+   // props and actors in the native layer ordering, not a valid foreground fixture.
+   const body=r.main.rig.shotBox('full'),svgMain=r.main.rig.svg;
+   const lower=point(svgMain,body.x+body.width/2,body.y+body.height*.83);
+   const z=-100,w=160,h=125;
+   const q0=screen(r,[0,h/2,z]),q1=screen(r,[100,h/2,z]);
+   const centerX=(lower.x-q0.x)*100/(q1.x-q0.x);
+   const solid=r.env.set.box({x:centerX-w/2,z,width:w,depth:55,height:h,colors:'#596f68',name:'occlusion_probe'});
+   r.env.set.update();
+   const personBounds=bbox(svgMain);
+   const faces=[...solid.group.children].map(bbox).filter(b=>b.width>0&&b.height>0);
+   const overlap=faces.some(b=>Math.min(b.right,personBounds.right)>Math.max(b.left,personBounds.left)&&Math.min(b.bottom,personBounds.bottom)>Math.max(b.top,personBounds.top));
+   if(!overlap)throw Error('foreground fixture does not overlap the rendered actor');
+   const actorAt=r.env.project([r.mainSpot.x+r.main.rig.s.x*300/470,0,r.mainSpot.z]),boxAt=r.env.project(solid.centre);
+   if(!(boxAt.depth>actorAt.depth))throw Error('foreground fixture not nearer to camera');
    const depth=Number(getComputedStyle(solid.group.parentElement).zIndex),actorDepth=Number(getComputedStyle(r.main.rig.svg.parentElement).zIndex);
    if(!finite(depth)||!finite(actorDepth)||depth<=actorDepth)throw Error('native foreground occlusion ordering '+JSON.stringify({depth,actorDepth}));
    // Mutation: displacement of a physical prop must be detected by the independent DOM ground oracle.
@@ -103,7 +118,7 @@ SETUP=r"""(() => {
    const good=dist(point(svg,v.width/2,v.height),screen(r,[r.objectSpot.x,0,r.objectSpot.z]));
    r.objectSpot.y=12;r.env.set.update();const bad=dist(point(svg,v.width/2,v.height),screen(r,[r.objectSpot.x,0,r.objectSpot.z]));
    r.seek(1);if(good>2.5||bad<=2.5)throw Error('floating prop negative control survived');
-   return {steps:rows,entered,walked,sat,stood,exited,holdSamples:hold,maxGrip,maxFloor,negativeControl:bad,occlusion:{depth,actorDepth}};
+   return {steps:rows,entered,walked,sat,stood,exited,holdSamples:hold,maxGrip,maxFloor,negativeControl:bad,occlusion:{depth,actorDepth,overlap,boxCameraDepth:boxAt.depth,actorCameraDepth:actorAt.depth}};
  }
  function transition(){
    const a=ACEB9.selectEnvironment({id:'home'}),b=ACEB9.selectEnvironment({id:'library'}),samples=new Map();
