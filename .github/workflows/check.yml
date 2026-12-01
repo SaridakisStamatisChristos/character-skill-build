@@ -34,13 +34,13 @@ jobs:
             scoped=true
             while IFS= read -r path; do
               case "$path" in
-                tools/check_foundry.py|.github/workflows/check.yml) ;;
+                tools/check_foundry.py|foundry/cli.mjs|.github/workflows/check.yml) ;;
                 *) scoped=false ;;
               esac
             done < <(git diff --name-only "$prior" "$HEAD_SHA")
           fi
           echo "scoped=$scoped" >> "$GITHUB_OUTPUT"
-          echo "Scoped B6 repair: $scoped (prior run 46681549711; only probe/workflow changes allowed)"
+          echo "Scoped B6 repair: $scoped (prior run 46681549711; only Foundry CLI/probe/workflow changes allowed)"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -78,6 +78,9 @@ jobs:
           python tools/build.py --check
           python -m unittest discover -s tests -p 'test_campaign_b_*.py' -v
           node --test tests/test_campaign_b_localization.mjs tests/test_campaign_b_runtime.mjs tests/test_foundry.mjs
+      - name: ACE scoped Foundry regression tests
+        if: steps.repair.outputs.scoped == 'true'
+        run: node --test tests/test_foundry.mjs
       - name: ACE local browser smoke
         if: startsWith(github.head_ref, 'campaign-b/B06-')
         env:

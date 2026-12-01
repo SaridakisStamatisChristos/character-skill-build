@@ -32,7 +32,12 @@ PROBE = r"""(() => {
         const duration=p.seek(f);
         const state=Object.fromEntries(Object.entries(p.actor.rig.state));
         if(!Number.isFinite(duration)||duration<=0||Object.values(state).some(v=>typeof v==='number'&&!Number.isFinite(v)))throw Error('invalid timeline '+action);
-        const geometry=[...svg.querySelectorAll('path,ellipse,circle,rect,g,line,polygon')].map(e=>[e.tagName,...['d','transform','cx','cy','rx','ry','r','x','y','width','height','points'].map(k=>e.getAttribute(k))]);
+        // Hidden teeth/tongue must have canonical empty paths, not a stale
+        // earlier frame's path. Compare actual DOM; no masking or tolerance.
+        if(d.family==='human')for(const el of svg.querySelectorAll('path[id$="-rang"],path[id$="-luoi"]')){
+          if(el.getAttribute('opacity')==='0'&&el.getAttribute('d')!=='')throw Error('stale hidden mouth geometry '+el.id);
+        }
+        const geometry=[...svg.querySelectorAll('path,ellipse,circle,rect,g,line,polygon')].map(e=>[e.tagName,...['d','transform','cx','cy','rx','ry','r','x','y','width','height','points','opacity','visibility','display'].map(k=>e.getAttribute(k))]);
         samples.push({f,state,geometry});
       }
       context={actor:d.characterId,action,phase:"seek consistency"};
