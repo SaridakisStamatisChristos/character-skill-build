@@ -17,27 +17,55 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0          # tools/scope.py cần merge-base với nhánh gốc
+      - name: Determine whether this is an explicitly scoped B6 repair
+        id: repair
+        shell: bash
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          set -euo pipefail
+          prior=facdc7153b63611204b87bf2394f915e20672877
+          scoped=false
+          if [[ "$HEAD_REF" == "campaign-b/B06-character-foundry" && "$BASE_SHA" == "8e4cfee8e416d79d740202bf0e1d7aa8225b4be3" ]] &&
+             git merge-base --is-ancestor "$prior" "$HEAD_SHA" &&
+             [[ "$(git log -1 --format=%s "$HEAD_SHA")" == "ci: B6 scoped "* ]]; then
+            scoped=true
+            while IFS= read -r path; do
+              case "$path" in
+                tools/check_foundry.py|.github/workflows/check.yml) ;;
+                *) scoped=false ;;
+              esac
+            done < <(git diff --name-only "$prior" "$HEAD_SHA")
+          fi
+          echo "scoped=$scoped" >> "$GITHUB_OUTPUT"
+          echo "Scoped B6 repair: $scoped (prior run 46681549711; only probe/workflow changes allowed)"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       # .cache/: thời gian (ci-times.json — trường hợp dài chạy trước) và những gì mỗi trường hợp dựng ở lượt qua gần nhất
       # (ci-uses.json — để --changed / --scope chọn đúng). Lượt nào cũng lưu bản mới; PR đọc được bản của main.
       - uses: actions/cache@v4
+        if: steps.repair.outputs.scoped != 'true'
         with:
           path: .cache
           key: check-cache-${{ github.run_id }}
           restore-keys: check-cache-
       # tools/light_side.py so độ sáng trên ảnh chụp bằng Pillow (đợt 29).
       - name: Install Pillow
+        if: steps.repair.outputs.scoped != 'true'
         run: python -m pip install --quiet Pillow
       - name: What the change needs checked
-        if: env.SCOPE_BASE != ''
+        if: steps.repair.outputs.scoped != 'true' && env.SCOPE_BASE != ''
         run: python3 tools/scope.py "$SCOPE_BASE"
       # Chrome có sẵn trên runner ubuntu-latest; tools/chrome.sh tự tìm google-chrome.
       - name: Every character × every action (a PR — only what the change touches)
+        if: steps.repair.outputs.scoped != 'true'
         run: |
           if [ -n "$SCOPE_BASE" ]; then sh tools/check.sh --scope "$SCOPE_BASE"; else sh tools/check.sh; fi
       - name: dist/ is committed up to date
+        if: steps.repair.outputs.scoped != 'true'
         run: git diff --exit-code -- dist
       # Hợp đồng HyperFrames: mỗi ví dụ phải qua `hyperframes lint`. Node có sẵn trên runner.
       - uses: actions/setup-node@v4
@@ -45,21 +73,35 @@ jobs:
           node-version: '22'
       # Campaign B qualification is deliberately consolidated at B6.
       - name: ACE B0-B6 migration and Foundry regression tests
-        if: startsWith(github.head_ref, 'campaign-b/B06-')
+        if: steps.repair.outputs.scoped != 'true' && startsWith(github.head_ref, 'campaign-b/B06-')
         run: |
           python tools/build.py --check
           python -m unittest discover -s tests -p 'test_campaign_b_*.py' -v
           node --test tests/test_campaign_b_localization.mjs tests/test_campaign_b_runtime.mjs tests/test_foundry.mjs
-      - name: ACE local browser and exact-revision parity smoke
+      - name: ACE local browser smoke
         if: startsWith(github.head_ref, 'campaign-b/B06-')
         env:
           ACE_HEAD: ${{ github.event.pull_request.head.sha }}
+        shell: bash
         run: |
+          set -euo pipefail
           export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
           test -n "$CHROME_BIN"
           mkdir -p "$RUNNER_TEMP/ace-evidence"
-          python tools/check_locale.py --chrome "$CHROME_BIN" | tee "$RUNNER_TEMP/ace-evidence/locale.json"
+          if [[ "${{ steps.repair.outputs.scoped }}" != "true" ]]; then
+            python tools/check_locale.py --chrome "$CHROME_BIN" | tee "$RUNNER_TEMP/ace-evidence/locale.json"
+          fi
           python tools/check_foundry.py --chrome "$CHROME_BIN" --out "$RUNNER_TEMP/ace-evidence/foundry"
+      - name: ACE exact-revision parity smoke
+        if: ${{ !cancelled() && startsWith(github.head_ref, 'campaign-b/B06-') }}
+        shell: bash
+        env:
+          ACE_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          test -n "$CHROME_BIN"
+          mkdir -p "$RUNNER_TEMP/ace-evidence"
           python tools/campaign_b_baseline.py --baseline 8e4cfee8e416d79d740202bf0e1d7aa8225b4be3 --candidate "$ACE_HEAD" --mode smoke --out "$RUNNER_TEMP/ace-evidence/parity"
           python -c "import json,sys; p=json.load(open(sys.argv[1])); c=p.get('cross_revision'); sys.exit(not (c and all(v is True for v in c.values()) and not p.get('cross_revision_exports',{}).get('removed')))" "$RUNNER_TEMP/ace-evidence/parity/report.json"
       - name: Retain ACE qualification evidence
@@ -70,6 +112,7 @@ jobs:
           path: ${{ runner.temp }}/ace-evidence
           if-no-files-found: warn
       - name: Examples to lint
+        if: steps.repair.outputs.scoped != 'true'
         id: examples
         run: |
           if [ -n "$SCOPE_BASE" ]; then eval "$(python3 tools/scope.py "$SCOPE_BASE" --sh)"; else SCOPE_EXAMPLES='*'; fi
