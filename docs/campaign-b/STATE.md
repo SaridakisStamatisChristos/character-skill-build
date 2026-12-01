@@ -79,3 +79,5 @@ Refactored the Python builder into a side-effect-free generation function and ex
 - OmO native fallback used; no exposed external OmO execution runtime. No merge, release, B7 expansion, or change to Studio dependency lock authorized. Next: one consolidated B6 qualification PR, inspect evidence, repair failures without weakening gates. Preserve all prior evidence.
 
 - Owner requested immediate hosted CI initiation; this documentation-only synchronization requests the consolidated B6 checks without modifying runtime code or weakening gates.
+
+- After the owner enabled GitHub Actions, requested a fresh B6 qualification run via this documentation-only PR synchronization.
