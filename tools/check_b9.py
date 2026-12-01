@@ -53,6 +53,22 @@ SETUP=r"""(() => {
    if(!within(caption,view)||css.color!=='rgb(255, 255, 255)'||css.backgroundColor!=='rgb(23, 33, 43)'||parseFloat(css.fontSize)<18||r.captions.getAttribute('role')!=='status')throw Error('caption contrast/layout/accessibility');
    return {id:r.selection.id,aspect:r.selection.aspect,mood:r.selection.lighting,marks,objects,actorIdentity:[r.main.definition.visualFingerprint,r.partner.definition.visualFingerprint,r.pet.visualFingerprint],caption:{font:css.fontSize,color:css.color,background:css.backgroundColor}};
  }
+ function allProps(){
+   const root=document.createElement('div');Object.assign(root.style,{position:'absolute',left:'-10000px',top:'0',width:'500px',height:'500px'});document.body.append(root);
+   const failures=[],rows=[];
+   try{
+     for(const p of aceB9.catalog.props){
+       root.innerHTML=ACEB9.renderEnvironmentProp(p.id);
+       const svg=root.querySelector('svg'),v=svg.viewBox.baseVal,b=svg.getBBox();
+       if(!b.width||!b.height||b.x<-.01||b.y<-.01||b.x+b.width>v.width+.01||b.y+b.height>v.height+.01)failures.push({id:p.id,bounds:[b.x,b.y,b.width,b.height],frame:[v.width,v.height]});
+       if(Math.abs(b.y+b.height-v.height)>.01)failures.push({id:p.id,reason:'base does not reach floor'});
+       if(p.id==='storage_chest'&&Math.abs(b.y)>.01)failures.push({id:p.id,reason:'grasp top not at declared anchor'});
+       rows.push({id:p.id,bounds:[b.x,b.y,b.width,b.height],frame:[v.width,v.height]});
+     }
+   }finally{root.remove();}
+   if(failures.length)throw Error('prop atlas bounds '+JSON.stringify(failures));
+   return rows;
+ }
  function scene(id,aspect,mood){
    const r=aceB9.create(id,aspect,mood),samples=new Map();let value;
    for(const t of [0,.37,1,.37,0]){
@@ -98,7 +114,7 @@ SETUP=r"""(() => {
      samples.set(t,JSON.stringify(v));
    }return {samples:samples.size,kind:'fade through matte'};
  }
- window.b9={scene,demo,transition};return true;
+ window.b9={allProps,scene,demo,transition};return true;
 })()"""
 
 def evaluate(page, source):
@@ -122,22 +138,35 @@ def main():
             subprocess.run(['node','foundry/b9-cli.mjs','preview','home',str(output)],cwd=ROOT,check=True)
             with Page45(output.as_uri(),args.chrome,size=(1200,1200),wait_js="['DONE','ERROR'].includes(document.title)",timeout=120) as chrome:
                 evaluate(chrome,SETUP)
+                report['props']=evaluate(chrome,'b9.allProps()')
                 ids=evaluate(chrome,'aceB9.catalog.environments.map(e=>e.id)')
+                failures=[]
                 for name in ids:
                     for aspect in ['16:9','9:16']:
-                        result=evaluate(chrome,'b9.scene('+','.join(json.dumps(v) for v in (name,aspect,'day'))+')')
-                        report['scenes'].append(result);capture(chrome,name+'-'+aspect.replace(':','x'))
-                identity=report['scenes'][0]['actorIdentity']
+                        try:
+                            result=evaluate(chrome,'b9.scene('+','.join(json.dumps(v) for v in (name,aspect,'day'))+')')
+                            report['scenes'].append(result);capture(chrome,name+'-'+aspect.replace(':','x'))
+                        except Exception as exc:
+                            failures.append({'scene':name,'aspect':aspect,'error':str(exc)})
+                identity=report['scenes'][0]['actorIdentity'] if report['scenes'] else None
                 if any(r['actorIdentity']!=identity for r in report['scenes']):raise RuntimeError('identity drift')
                 report['lighting']=[]
                 for mood in ['evening','night']:
                     result=evaluate(chrome,'b9.scene("cafe","16:9",'+json.dumps(mood)+')')
                     if result['actorIdentity']!=identity:raise RuntimeError('lighting identity drift')
                     report['lighting'].append(result);capture(chrome,'cafe-'+mood)
-                report['interaction']=evaluate(chrome,'b9.demo()')
-                for t in [0,.35,.5,.7,1]:
-                    evaluate(chrome,'aceB9.current().seek('+str(t)+')');capture(chrome,'interaction-'+str(t))
-                report['transition']=evaluate(chrome,'b9.transition()')
+                try:
+                    report['interaction']=evaluate(chrome,'b9.demo()')
+                    for t in [0,.35,.5,.7,1]:
+                        evaluate(chrome,'aceB9.current().seek('+str(t)+')');capture(chrome,'interaction-'+str(t))
+                except Exception as exc:
+                    failures.append({'gate':'interaction','error':str(exc)})
+                try:
+                    report['transition']=evaluate(chrome,'b9.transition()')
+                except Exception as exc:
+                    failures.append({'gate':'transition','error':str(exc)})
+                report['failures']=failures
+                if failures:raise RuntimeError('B9 independent gate failures: '+json.dumps(failures))
                 if chrome.errors():raise RuntimeError('browser errors: '+'; '.join(chrome.errors()[:5]))
         report['screenshots']={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(args.out.glob('*.png'))}
         if len(report['scenes'])!=20 or len(report['screenshots'])!=27:raise RuntimeError('incomplete scene evidence')

@@ -32,7 +32,7 @@ function propSvg(id){
    for(let x=14;x<90;x+=15)g+=L(x,36,x,93,d,1);break;
  case 'planter':
    g=R(10,57,80,43,a,4)+R(4,53,92,12,d,3)+R(20,66,60,25,c,2);
-   for(let i=0;i<9;i++){let x=10+i*10,y=16+(i*13)%26;g+=L(50,56,x,y,d,3)+path('M '+x+' '+y+' q -13 -14 -7 -18 q 18 2 7 18 Z',i%2?c:'#8eac79');}break;
+   for(let i=0;i<9;i++){let x=10+i*10,y=20+(i*13)%26;g+=L(50,56,x,y,d,3)+path('M '+x+' '+y+' q -13 -14 -7 -18 q 18 2 7 18 Z',i%2?c:'#8eac79');}break;
  case 'lab':
    g=R(5,23,90,8,a,2)+R(9,31,82,37,c,2)+R(10,68,8,32,d)+R(82,68,8,32,d)+R(13,37,32,26,d,2)+R(53,37,32,26,d,2);
    for(let x=18;x<80;x+=17)g+=R(x,2,11,21,iColor(x),2)+R(x+2,8,7,13,a,1);
@@ -54,7 +54,7 @@ function propSvg(id){
    g=R(36,38,28,56,d,3)+R(12,93,76,7,d,2)+path('M 13 0 H 87 L 76 41 H 24 Z',c)+path('M 24 6 H 76 L 68 35 H 32 Z',a);
    g+=L(36,7,42,34,d,4)+L(64,7,58,34,d,4);break;
  case 'chest':
-   g=R(4,15,92,85,d,5)+R(8,25,84,68,c,3)+R(2,8,96,22,a,5);
+   g=R(4,15,92,85,d,5)+R(8,25,84,68,c,3)+R(2,0,96,30,a,5);
    for(const x of [12,54])g+=R(x,39,34,42,d,3)+R(x+4,43,26,34,c,2);
    g+=R(44,23,12,17,d,2)+circle(50,34,2,a);break;
  default:throw Error('unknown prop drawing');

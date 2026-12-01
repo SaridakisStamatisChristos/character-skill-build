@@ -55,3 +55,7 @@ R7 technical closure requires observed passing gates and actual screenshot hashe
 ### F9-01 — Shelf frame overflow
 
 Scoped run 46755105496: Node/build and B8 browser gates passed, B9 browser correctly rejected shelf geometry (height 308.05 vs declared 305). Root cause: final normalized shelf rail extended to y=101. Repaired rail placement to stay within y=100; no bound or tolerance change. Reverify all B9 browser frames and dependent closure.
+
+### F9-02 — Planter frame overflow and independent prop atlas
+
+Run 46755313382 passed inherited tests and B8 browser, but rejected planter foliage at y=-2.84. The earliest leaf originated at normalized y=16 while its path reaches y-18. Raise the minimum origin to 20 without changing the existing geometry threshold. Independent DOM atlas now checks all twelve props for frame containment, nonempty geometry, and grounded bases. Storage chest lid is extended to its declared top grasp anchor (previously a blank margin); this prevents measuring contact against empty SVG space. Scene/aspect and interaction failures are retained together instead of stopping at the first composition. No legacy runtime changes or relaxed assertions.
