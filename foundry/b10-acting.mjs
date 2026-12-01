@@ -2014,12 +2014,23 @@ function demoRows(){
  return clone({people,pets});
 }
 const familyOf=(runtime,rig)=>rig instanceof runtime.RigSVG?'human':rig instanceof runtime.RigThu?rig.nv.loai:null;
-const busy=new WeakMap();
+const busy=new WeakMap(),itemBindings=new WeakMap();
 function assertRig(runtime,rig,family,items,hidden=false){
  if(!rig||familyOf(runtime,rig)!==family||!rig.s||!rig.NGHI||typeof rig.render!=='function'||typeof rig.reset!=='function')throw Error('incompatible actor family');
  if(busy.has(rig))throw Error('actor channel ownership conflict');
  if(Math.abs(rig.s.x||0)>.05||rig.s.mo<.95||(rig.s.seat||rig.s.ngoi||rig.s.nam||rig.s.lie42e||rig.s.kneel||0)>.05)throw Error('actor must begin at visible standing mark');
+ if(Object.keys(items).length&&canonical(itemBindings.get(rig)||{})!==canonical(items))throw Error('required held item must use trusted acting actor factory');
  for(const side of Object.keys(items))if(!rig.holds?.[side]||Math.abs(rig.s['item'+side]-(hidden?0:1))>.05)throw Error('required held item or visibility missing: '+side);
+}
+function actor(runtime,host,id,role='main',{personId='default',species=null}={}){
+ const e=get(id),r=e.requirements;if(!['main','partner'].includes(role)||role==='partner'&&!r.partner)throw Error('unsupported cast role');
+ validateCatalog(runtime);
+ const family=role==='main'?e.family:r.partner,items=role==='main'?r.items:r.partnerItems,hidden=role==='main'?r.itemsHidden:r.partnerHidden;
+ let created;
+ if(family==='human'){if(typeof personId!=='string'||!own(runtime.list().people,personId))throw Error('unknown person identity');created=runtime.createCharacter(host,{id:personId,config:null,items:clone(items),itemsHidden:hidden});}
+ else{const name=species||family;if(typeof name!=='string'||!own(runtime.list().pets,name)||runtime.RigThu.LOAI[name].loai!==family)throw Error('incompatible pet species');created=runtime.createPet(host,{species:name,config:null});}
+ itemBindings.set(created.rig,clone(items));
+ return created;
 }
 function controller(runtime,id,rig,input={},context={}){
  const e=get(id),args=bind(id,input);
@@ -2045,10 +2056,10 @@ function controller(runtime,id,rig,input={},context={}){
    for(const tl of timelines)tl.pause(0);
  }catch(err){rollback();throw err;}
  function seek(f){if(closed||!finite(f)||f<0||f>1)throw Error('invalid or released composite seek');for(const tl of timelines){tl.pause();tl.time(Math.min(duration*f,tl.duration()));}for(const r of rigs)r.render();pos=f;return f;}
- function release(){if(closed)return;if(pos!==0&&pos!==1)throw Error('release only at explicit start/end boundary');for(const tl of timelines)tl.kill();for(const r of rigs)if(busy.get(r)===token)busy.delete(r);closed=true;}
+ function release(){if(closed)return;if(pos!==0&&pos!==1)throw Error('release only at explicit start/end boundary');for(const tl of timelines)tl.kill();if(pos===0)for(let i=0;i<rigs.length;i++){Object.assign(rigs[i].s,snapshots[i]);rigs[i].render();}for(const r of rigs)if(busy.get(r)===token)busy.delete(r);closed=true;}
  return Object.freeze({id,definition:e,duration,timelines,conversation,rigs,seek,pause(){if(closed)throw Error('released');for(const tl of timelines)tl.pause();return pos;},position:()=>pos,release});
 }
-return Object.freeze({catalog,get,validateCatalog,install,bind,expandSample,demoRows,controller,names,shape});
+return Object.freeze({catalog,get,validateCatalog,install,bind,expandSample,demoRows,actor,controller,names,shape});
 })();
 export const actingCatalog=A10.catalog;
 export const getActingComposite=A10.get;
@@ -2057,4 +2068,5 @@ export const installActingCombos=A10.install;
 export const bindActingParameters=A10.bind;
 export const expandActingSample=A10.expandSample;
 export const actingDemoRows=A10.demoRows;
+export const createActingActor=A10.actor;
 export const createActingController=A10.controller;
