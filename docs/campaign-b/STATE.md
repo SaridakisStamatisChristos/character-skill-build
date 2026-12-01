@@ -1,11 +1,11 @@
 # ACE Campaign B checkpoint
 
-Campaign: ACE-B-1.0; lifecycle ACTIVE; current milestone B1 (implementation partial; B0 remains unaccepted).
+Campaign: ACE-B-1.0; lifecycle ACTIVE; current milestone B2 (implementation partial; B0/B1 acceptance remains pending).
 
 Owner decision, 2026-12-01: independent fork development authorized before A10, with Studio integration deferred until A10 acceptance. Keep original specification's other invariants, milestone order, and release gates. No Studio/HyperFrames/upstream edits. No merge or release authorization inferred. No heavy hosted CI on intermediate pushes.
 
 - Target: SaridakisStamatisChristos/character-skill-build
-- Branch: campaign-b/B01-english-ui (stacked on B00; original fork main unchanged)
+- Branch: campaign-b/B02-english-tools (stacked on B01; original fork main unchanged)
 - Studio compatibility baseline: 59e01db29626fd90a265a8d4b5b30b45a7c4f133
 - Fork main at activation: 8e4cfee8e416d79d740202bf0e1d7aa8225b4be3
 - Studio A7 merged: 2cc6dc2e1b823e3282900ead873e2b669dc0c2d8; A8 branch in progress; A10 unaccepted.
@@ -24,7 +24,8 @@ Owner decision, 2026-12-01: independent fork development authorized before A10, 
 | B0 full baseline/delta parity | UNVERIFIED | Run smoke and full capture on a local clone with pinned dependencies; capture screenshots, independent region comparisons, scene timings, and actual renderer evidence |
 | A10 integration | DEFERRED | Owner-approved independent development; required for B5/B12 and adoption; do not claim Studio compatibility |
 | B1 English UI | PARTIAL | Central 401-entry message catalog, localized Studio/params, local assets, focused V8 source checks; real browser workflow and B0 parity pending |
-| B2–B12 | PLANNED | No gate promoted without evidence |
+| B2 English tools/docs | PARTIAL | CLI diagnostics, English data examples and quickstart implemented; remaining audit and execution pending |
+| B3–B12 | PLANNED | No gate promoted without evidence |
 
 ## Next executable action
 
@@ -47,3 +48,7 @@ Static registration inspection of both pinned revisions identifies 17 people (2 
 - Added repeatable Node tests and a focused real-browser authoring probe in a temporary copy. Actual browser save/undo/export/reload, font layout, network-request audit, Windows smoke and full upstream tests remain unexecuted. Browser development tools' original diagnostics/fixture scripts and generated code comments are B2/B3 scope; tool startup titles are English.
 - No hosted CI requested. No merge or release. Next: run `node --test tests/test_campaign_b_localization.mjs`, `python tools/check_locale.py --chrome <path>` and B0 smoke/full when the local browser environment permits. Then B2 can proceed while acceptance remains evidence-gated.
 - Rollback: return to B00 at 77448c935a344c82e5dc88bea319b3e11c22502f; no runtime or Studio dependency lock change.
+
+## B2 checkpoint
+
+Translated all 43 ScriptError sites in the legacy shorthand compiler and its primary help/CLI text; exact control-flow/grammar source comparison passed after normalizing only diagnostic expressions. Added six English JSON siblings and an English-dialogue shorthand example; original fixtures untouched. Removed legacy automatic TTS and mismatched WAV from English examples, with explicit estimated durations. README/SKILL/reference corrections and Windows/Linux quickstart. 14 focused source/data assertions passed in connector execution; Python CLI and actual renders not executed. Other remaining Python/JS human-facing messages, tool pages, references and catalog review must be audited before B2 acceptance. No hosted CI or changes to main/Studio. Rollback: 26c3c6f90f358054cb1c90b692739617bcbb5997.

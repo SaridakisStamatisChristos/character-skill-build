@@ -1,99 +1,35 @@
 #!/usr/bin/env python3
-"""KỊCH BẢN BẰNG CHỮ THƯỜNG → tệp cảnh (scene.json) → composition HyperFrames.
+"""Compile the legacy shorthand script grammar into scene JSON, then optionally build HyperFrames output.
 
-    python3 tools/script.py kich-ban.txt              → kich-ban.scene.json, rồi dựng bằng tools/scene.py
-    python3 tools/script.py kich-ban.txt --no-build   → chỉ viết kich-ban.scene.json (sửa tay tiếp được)
+    python3 tools/script.py script.txt
+    python3 tools/script.py script.txt --no-build
 
-Một tệp kịch bản:
+The shorthand grammar retains its original Vietnamese keywords for compatibility.
+Character labels and dialogue may be English; actions and moods also accept their
+supported original IDs. Use JSON and tools/scene.py for a fully English-keyed
+authoring interface. Full original grammar: docs/legacy/script-grammar-vi.md.
 
-    bối cảnh: phòng khám · máy: tự động · khung: dọc
-    mở đầu: Đặt lịch khám trong 30 giây | Nhắc lịch tái khám tự động
-    kết thúc: VetGo | Phòng khám thú y trong túi bạn | Tải app VetGo ngay
-    logo: logo.png
-    bác sĩ (vet) · bé trai (boy) · chó (corgi, trên bàn) · mèo (calico)
+Example (unchanged shorthand keywords, English speech):
+    bối cảnh: phòng khám · máy: tự động · khung: ngang
+    doctor (vet) · child (boy) · dog (corgi, trên bàn)
+    doctor: Welcome to the clinic.
+    dog: [wagTail]
+    child: Thank you.
+    doctor: [wave]
 
-    chó: [sợ]
-    bác sĩ: Đừng sợ, cô khám nhẹ thôi mà!
-    bác sĩ → chó: cho thuốc
-    bác sĩ (vui): Giỏi lắm!
-    bé trai (lo lắng): Dạ... hôm qua bé ăn vụng sô-cô-la ạ.
-    chó: [hối lỗi, vẫy đuôi]
-    cùng lúc: bác sĩ: [gật đầu] | chó: [vẫy đuôi]
-
-  Dòng đầu (khoá: giá trị, nối nhau bằng " · "):
-    bối cảnh   phòng khám · lễ tân · nhà thuốc · công viên · đường phố · phòng khách
-    ánh sáng   ngày (mặc định) · chiều (chạng vạng, nắng xiên, bóng dài) · tối (đèn là nguồn sáng)
-               · "chiều → tối" (trời tối dần từ giữa cảnh, đèn tự bật)
-    máy        tự động (mặc định: máy tự chọn mọi góc) · cố định (một góc toàn cảnh)
-    khung      ngang (1920×1080, mặc định) · dọc (1080×1920: TikTok, Reels, Shorts)
-    mở đầu / kết thúc   tiêu đề | dòng phụ | nút (thẻ đầu / cuối phim) · logo  tệp ảnh · nhạc  tệp nhạc nền
-  Dòng nhân vật: tên (mã, tuỳ chọn, …) nối bằng " · ". Mã: vet, boy, granny… hoặc loài thú dog, cat, corgi, calico,
-    rabbit… Tuỳ chọn: "trên bàn" / "trên ghế" / "trên quầy" (đứng / ngồi trên hộp của bối cảnh), "ngồi" (người ngồi
-    trên ghế), "đeo loa", "băng chân", "trong chậu" (thú đứng trong chậu tắm), "giọng maichi" (tự tạo giọng đọc bằng voice-tts).
-  Dòng kịch bản:
-    tên: lời thoại                     tên (tâm trạng): lời thoại
-    tên: [hành động, hành động]        thú: [sợ] — một cảm xúc; [sợ, run] — giữ nét mặt sợ trong lúc run
-    tên: [bật đèn] / [tắt đèn]         bật / tắt cây đèn của bối cảnh (phòng khách, công viên…)
-    tên: [mất điện] / [có điện]        mọi đèn và màn hình tắt phụt / bật lại
-    tên: [trời tối dần] / [hoàng hôn] / [trời sáng]   trời chuyển giờ trong 6 giây
-    tên: [giơ bảng: Giảm 20%]          người giơ tấm bảng chữ trước ngực (1–3 dòng ngắn, ngắt bằng |; chữ có dấu phẩy thì đặt trong "…")
-    tên: [to cỡ này] [nhỏ cỡ này] [ra dấu kích thước]   hai bàn tay ra dấu kích thước · [selfie] [chụp ảnh tự sướng] [chụp hình] (tự có điện
-                                       thoại) · [ngáp] [vươn vai] (người: ngáp + vươn hai tay qua đầu; thú vẫn ngáp / vươn vai kiểu thú)
-    tên → tên khác: selfie             chụp ảnh tự sướng CÙNG người / con vật kia (họ nghiêng vào khung hình, bước lại gần)
-    tên → tên khác: hành động          cho thuốc, cho bánh, vuốt ve, khám, bế, chải lông, tiêm, nghe tim, bắt tay, chỉ vào, rọi đèn (đèn pin),
-                                       cân (tự có cái cân cạnh người cân), đo nhiệt độ, cho uống thuốc (giữ đầu, đưa viên thuốc vào mõm)
-                                       băng chân, đeo loa (băng / loa còn lại trên con vật)
-                                       cắt móng, nhỏ mắt, vệ sinh tai / lau tai, quét chip (hay "quét chip 900 123 456 789": mã hiện trên thẻ)
-                                       giữ (giữ con vật cho người khác: "cùng lúc: y tá → chó: giữ | bác sĩ → chó: tiêm")
-                                       tắm (con vật tự đứng trong chậu tắm: xối nước, xoa bọt, xả, rũ nước), đánh răng, lau khô (khăn tắm, lông bông)
-                                       sấy lông / sấy khô (vòi máy sấy, lông khô bông), tỉa lông / cắt tỉa (kéo, túm lông rụng), cạo lông / tông đơ (tông-đơ)
-                                       sờ bụng / sờ nắn / khám bụng, sờ sườn (hai tay ấn nhẹ), siêu âm (con vật nằm nghiêng, gel, đầu dò, ảnh siêu âm;
-                                       liếc xe đẩy siêu âm của bối cảnh nếu có — con vật phải ở trên bàn)
-    tên: [soi kính hiển vi] [xem kính hiển vi]   cúi vào kính hiển vi của bối cảnh (bước tới cạnh nó), vặn núm, gật · thú: [nằm phơi bụng] (nằm nghiêng)
-                                       quét mã / quét mã vạch (thu ngân nhận món hàng khách đưa rồi quét: tia đỏ, bíp, giá) · combo: tính tiền món hàng
-    tên: [lấy hàng] [lấy túi hạt trên kệ cao] [lấy lon pate kệ dưới] [lấy bánh thưởng]   lấy một món hàng trên kệ (kiễng chân / với / ngồi xổm), xoay đọc nhãn, cầm
-                                       · [quét mã vạch] quét món hàng đang cầm (máy quét cầm tay, tia đỏ, bíp, giá)
-    tên: [chạy] [nhảy lên] [nhảy cẫng] [nhảy] [nhảy múa] [quẩy]   chạy tại chỗ, nhảy mừng (hai chân rời sàn), nhảy múa theo nhịp (người;
-                                       "[nhảy]" của thú vẫn là nhảy chồm) · tên → tên khác: chạy tới (chạy lại đứng cạnh người / con vật ấy)
-    tên → con vật: dắt đi dạo           dắt chó (hay mèo đeo yếm) đi dạo — tự móc dây, chó kiệu trước, đánh hơi, ngoái lại; "dắt chó đi dạo",
-                                       "dắt đi", "dắt đi dạo sang trái", "dắt đi dạo 200" (quãng, đơn vị khung); dây vẫn móc ("tháo dây" sau)
-    tên → con vật: đặt bát / cho ăn / cho uống nước   đặt bát xuống trước mõm, đổ hạt (hay nước — "cho uống", "đặt bát nước"), lùi lại; con vật
-                                       tự tới ăn / uống, bát ở lại dưới sàn ("bé → chó: nhặt bát" nhặt nó lên)
-    tên → con vật: cho vào lồng / bỏ vào lồng   cho vào lồng vận chuyển (tự đặt một cái lồng cạnh người ấy): mở cửa lưới, đặt vào, đóng; "cho vào lồng
-                                       rồi xách" — xách lồng lên luôn · thả ra khỏi lồng / cho ra khỏi lồng — mở cửa, con vật tự bước ra (đang xách thì đặt
-                                       lồng xuống trước) · tên: [xách lồng] [đặt lồng xuống]
-    tên: [rửa tay] [đeo găng] [tháo găng]   rửa tay (bọt xà phòng, vẩy khô), đeo / tháo găng tay y tế (găng còn đeo tới khi tháo)
-    tên: [đọc bệnh án]                 cầm bìa hồ sơ (tự giao), đọc, lật trang, ngẩng lên gật
-    tên: [chỉ phim]                    quay sang đèn đọc phim X-quang (tự đặt cạnh người ấy), chỉ vào chỗ rạn, quay lại
-                                       con vật → người: liếm (tay; người bế nó thì liếm mặt), nấp (chạy nấp sau người ấy)
-    con vật: [lăn ngửa] [đuổi đuôi] [nhào] [gặm cà rốt]   chó / mèo lăn ngửa, chó đuổi đuôi, mèo nhào, thỏ gặm cà rốt
-    COMBO (cả một chuỗi):              bác sĩ → chó: khám tổng quát · bác sĩ → chó: tiêm phòng (cân, tiêm, cho bánh) · bé → chó: chơi ném bóng · bé: [quẩy mừng]
-                                       bác sĩ → chó → bé trai: trả thú (bế, trao cho chủ, dặn ba điều, vẫy chào)
-                                       lễ tân: [chào khách] · bé trai: [tin vui] / [tin buồn] / [sốt ruột]
-    cùng lúc: tên: … | tên: …          các lượt diễn cùng một lúc
-    LỒNG TIẾNG (lời dẫn đè lên hình):  máy quay vào ĐỘNG TÁC, không cắt sang người nói
-      mẹ (lồng tiếng) → mèo: [chui hộp] | Mèo nhà mình thích chui hộp lắm.     người (hay người dẫn) nói câu sau dấu "|", con vật làm động tác
-      cùng lúc (quay mèo): mẹ: Mèo nhà mình … | mèo: [chui hộp]                 dạng đầy đủ — "quay …" chọn ai vào khung; thêm cận / trung / toàn
-                                                                                  (cùng lúc (quay mèo, cận): …). Không ghi "(quay …)" mà trong nhóm có người dẫn
-                                                                                  không hiện hình thì máy tự vào những ai đang diễn (không nói).
-      Cỡ cảnh tự chọn: một con thú → cận (một mình, scene.py chọn độ choán khung theo động tác: 0,62–0,95); thú + người, hay nhiều thú → trung.
-    NGƯỜI DẪN KHÔNG HIỆN HÌNH (chỉ có giọng + phụ đề, không có thân trên màn hình, máy không bao giờ quay vào):
-      khai ở dòng nhân vật với mã "lồng tiếng" (hay "không hiện"):   lời dẫn (lồng tiếng, giọng baotrang) · mèo (calico) · chó (corgi)
-      rồi:  lời dẫn: Chào mừng các bạn tới nhà bé Mốc.       (lượt riêng: máy giữ góc đang có)
-            cùng lúc (quay mèo): lời dẫn: Mèo thích chui hộp. | mèo: [chui hộp]       hay      lời dẫn (lồng tiếng) → mèo: [chui hộp] | Mèo thích chui hộp.
-      Người dẫn chỉ nói (không [hành động], không tâm trạng); "giọng …" nếu muốn có tiếng đọc (voice-tts), không thì phụ đề ước lượng giờ.
-    thông báo: Tiêu đề | nội dung      thẻ thông báo của ứng dụng trượt vào khung ở lượt kế tiếp
-    tên: [xem điện thoại]              cúi đọc điện thoại cầm trước ngực (lưng máy quay ra ngoài) — cũng "đọc điện thoại", "đọc tin nhắn"
-    tên: [mở tin nhắn: Người gửi | tin 1 | tin 2 | nút: Xác nhận | trả lời: Dạ em cảm ơn]   GÓC NHÌN CẦM ĐIỆN THOẠI suốt lượt (bối cảnh 3D):
-                                       bàn tay của chính người ấy cầm máy, thông báo trượt vào, chạm mở, khung chat; rồi cắt về (tự có điện thoại)
-  Dòng bắt đầu bằng # là ghi chú. Hành động / tâm trạng viết tiếng Việt hay tên gốc (wave, happy…) đều được.
-
-  "mở đầu: hook | Tiêu đề | dòng phụ" — chữ lớn bật lên trên cảnh đầu đang diễn, thay cho thẻ tĩnh (video ngắn).
-
-  PHIM NHIỀU CẢNH: mỗi dòng "=== tên · bối cảnh: … · ánh sáng: … · máy: …" mở một cảnh. Phần trước dòng === đầu tiên
-  là phần chung: khung, nhạc (nhạc nền cả phim), mở đầu (cảnh đầu), kết thúc (cảnh cuối), logo, dàn nhân vật (mỗi cảnh
-  chỉ giữ ai có mặt; một dòng nhân vật trong cảnh thêm / đổi người cho cảnh ấy). Viết kich-ban-1.scene.json,
-  kich-ban-2.scene.json…, kich-ban.film.json rồi dựng cả phim (tools/film.py → kich-ban.mp4, .srt, .jpg).
+Headers: bối cảnh (setting), ánh sáng (lighting), máy (camera), khung (frame),
+mở đầu / kết thúc (intro/outro), logo, nhạc (music), âm lượng nhạc (volume).
+Set values include phòng khám, lễ tân, nhà thuốc, công viên, đường phố,
+phòng khách. Lighting: ngày, chiều, tối, or chiều → tối.
+Camera: tự động (automatic) or cố định (fixed). Frame: ngang or dọc.
+Separate headers and cast entries with the middle dot (·).
+Use name (id, options) for cast members, name: dialogue for speech,
+name: [action] for actions, name → target: action for targeted actions,
+and cùng lúc: turn | turn for simultaneous turns. Preserve original IDs.
+Use === name · bối cảnh: … to start a new scene in a multi-scene film.
+A leading # denotes a comment. See the legacy grammar reference for
+the full list of special forms, synonyms, narrator and voiceover syntax.
+No automatic English speech synthesis is provided by this tool.
 """
 import argparse, json, os, re, subprocess, sys, unicodedata
 
@@ -287,7 +223,7 @@ def parse(text, first_line=1):
         if '(' in line and (':' not in line or line.index('(') < line.index(':')) and not lines and '→' not in line and re.search(r'\)\s*(·|$)', line):
             for item in re.split(r'\s*·\s*', line):
                 m = re.match(r'^(.+?)\s*\(([^)]*)\)$', item.strip())
-                if not m: raise ScriptError(f'{where}: nhân vật phải viết "tên (mã)" — "{item}"')
+                if not m: raise ScriptError(f'{where}: a cast entry must use "name (id)" — "{item}"')
                 options = [part.strip() for part in m.group(2).split(',') if part.strip()]
                 cast.append({'label': m.group(1).strip(), 'id': options[0], 'options': options[1:], 'where': where})
             continue
@@ -335,13 +271,13 @@ def build_scene(text, base):
 
 
 def build_parsed(head, cast, lines, base, soft_boxes=False):
-    if not cast: raise ScriptError('chưa có dòng nhân vật, ví dụ: bác sĩ (vet) · chó (corgi, trên bàn)')
+    if not cast: raise ScriptError('missing cast line; example: doctor (vet) · dog (corgi, trên bàn)')
     preset = PRESETS.get(head.get('bối cảnh', 'phòng khám').lower())
-    if not preset: raise ScriptError(f'bối cảnh "{head.get("bối cảnh")}" chưa có — dùng: {", ".join(sorted(set(PRESETS)))}')
+    if not preset: raise ScriptError(f'unknown setting "{head.get("bối cảnh")}" — use: {", ".join(sorted(set(PRESETS)))}')
     portrait = head.get('khung', 'ngang').lower() == 'dọc'
-    if head.get('khung', 'ngang').lower() not in ('ngang', 'dọc'): raise ScriptError(f'khung phải là "ngang" hoặc "dọc" — "{head.get("khung")}"')
+    if head.get('khung', 'ngang').lower() not in ('ngang', 'dọc'): raise ScriptError(f'frame must be "ngang" (landscape) or "dọc" (portrait) — "{head.get("khung")}"')
     camera = head.get('máy', 'tự động').lower()
-    if camera not in ('tự động', 'cố định'): raise ScriptError(f'máy phải là "tự động" hoặc "cố định" — "{head.get("máy")}"')
+    if camera not in ('tự động', 'cố định'): raise ScriptError(f'camera must be "tự động" (auto) or "cố định" (fixed) — "{head.get("máy")}"')
 
     # NHÂN VẬT và CHỖ ĐỨNG. Ai "trên bàn / ghế / quầy" thì lên hộp ấy; người đầu tiên đứng cạnh hộp có thú trên đó; còn
     # lại dàn sang trái (hay ra hai bên khi không có hộp nào), cùng một độ sâu để tay với tới nhau.
@@ -357,7 +293,7 @@ def build_parsed(head, cast, lines, base, soft_boxes=False):
             voice = None
             for option in who['options']:
                 if option.lower().startswith('giọng '): voice = option.split(' ', 1)[1].strip()
-                else: raise ScriptError(f'{who["where"]}: người dẫn không hiện hình chỉ nhận tuỳ chọn "giọng …" — thấy "{option}"')
+                else: raise ScriptError(f'{who["where"]}: off-screen narrator accepts only the "giọng …" (voice) option; got "{option}"')
             narrators.append({'name': name, 'narrator': True, **({'voice': voice} if voice else {})})
             narrator_labels.add(name)
             continue
@@ -368,14 +304,14 @@ def build_parsed(head, cast, lines, base, soft_boxes=False):
                 word = low[4:].strip() if low.startswith('trên ') else 'ghế'
                 choice = next((box for box in ON_WORDS.get(word, ()) if box in boxes), None)
                 if not choice and soft_boxes: continue                   # phim nhiều cảnh: cảnh này không có cái bàn ấy — đứng dưới sàn
-                if not choice: raise ScriptError(f'{who["where"]}: bối cảnh này không có "{word}" để {who["label"]} lên — có: {", ".join(boxes) or "không có hộp nào"}')
+                if not choice: raise ScriptError(f'{who["where"]}: setting has no "{word}" support for {who["label"]}; available: {", ".join(boxes) or "no boxes"}')
                 entry['on'] = choice
                 if low == 'ngồi' or (not pet and word in ('ghế', 'sofa', 'ghế đá')): entry['seated'] = True
             elif low == 'đeo loa': entry.setdefault('wears', []).append('cone')
             elif low in ('băng chân', 'băng'): entry.setdefault('wears', []).append('bandage')
             elif low.startswith('giọng '): entry['voice'] = option.split(' ', 1)[1].strip()
             elif low in ('trong chậu', 'trong chậu tắm') and pet: entry['inTub'] = True          # đợt 42 F
-            else: raise ScriptError(f'{who["where"]}: không hiểu tuỳ chọn "{option}" của {who["label"]} (trên bàn, ngồi, đeo loa, băng chân, giọng …)')
+            else: raise ScriptError(f'{who["where"]}: unknown option "{option}" for {who["label"]} (trên bàn, ngồi, đeo loa, băng chân, giọng …)')
         if 'on' in entry:
             x, z, width, depth = boxes[entry['on']]
             entry['x'], entry['z'] = x + width / 2, z - depth / 2
@@ -406,7 +342,7 @@ def build_parsed(head, cast, lines, base, soft_boxes=False):
 
     def who_of(label, where):
         key = label.strip().lower()
-        if key not in labels: raise ScriptError(f'{where}: "{label.strip()}" không có trong dòng nhân vật ({", ".join(c["label"] for c in cast)})')
+        if key not in labels: raise ScriptError(f'{where}: "{label.strip()}" is not in the cast line ({", ".join(c["label"] for c in cast)})')
         return labels[key]
 
     def is_pet(name): return any(c['name'] == name and 'species' in c for c in characters)
@@ -420,12 +356,12 @@ def build_parsed(head, cast, lines, base, soft_boxes=False):
         for word in [part.strip() for part in (option or '').split(',') if part.strip()]:
             if word.lower() in SHOT_SIZES: size = SHOT_SIZES[word.lower()]
             elif word.lower().startswith('quay '): subjects += [who_of(label, where) for label in re.split(r'\s+và\s+|\s*\+\s*', word[5:].strip()) if label]
-            else: raise ScriptError(f'{where}: không hiểu "{word}" trong "cùng lúc (…)" — viết "quay mèo" hay "quay mèo và mẹ", rồi cận / trung / toàn: "cùng lúc (quay mèo, cận): …"')
-        if option is not None and not subjects and size is None: raise ScriptError(f'{where}: "cùng lúc (…)" cần "quay <ai>" — ví dụ "cùng lúc (quay mèo): mẹ: Mèo nhà mình… | mèo: [chui hộp]"')
+            else: raise ScriptError(f'{where}: unknown option "{word}" in simultaneous turns ("cùng lúc (…)"); write "quay mèo" hay "quay mèo và mẹ", then cận / trung / toàn (close / medium / wide): "cùng lúc (quay mèo, cận): …"')
+        if option is not None and not subjects and size is None: raise ScriptError(f'{where}: "cùng lúc (…)" requires "quay <subject>" — example "cùng lúc (quay mèo): mẹ: Mèo nhà mình… | mèo: [chui hộp]"')
         actors = [turn['who'] for turn in turns if turn['who'] not in narrator_labels]
         subjects = list(dict.fromkeys(subjects or [who for who in actors if not any(t['who'] == who and 'say' in t for t in turns)] or actors))
-        if not subjects: raise ScriptError(f'{where}: nhóm này không có ai hiện trên hình để máy quay — thêm một nhân vật diễn')
-        if any(who in narrator_labels for who in subjects): raise ScriptError(f'{where}: người dẫn không hiện hình, máy không quay được — "quay …" phải là một người hay con vật trong cảnh')
+        if not subjects: raise ScriptError(f'{where}: this group has no visible camera subject; add an acting character')
+        if any(who in narrator_labels for who in subjects): raise ScriptError(f'{where}: an off-screen narrator cannot be framed; "quay …" must name a visible person or pet')
         size = size or ('close' if len(subjects) == 1 and is_pet(subjects[0]) else 'medium')
         entry['view'] = {'on': subjects, 'size': size, **({'alone': True} if len(subjects) == 1 else {})}
         return entry
@@ -434,46 +370,46 @@ def build_parsed(head, cast, lines, base, soft_boxes=False):
         """Một lượt: "tên (tâm trạng): lời" · "tên: [hành động…]" · "tên → tên khác: hành động"."""
         m = re.match(r'^(.+?)\s*→\s*(.+?)\s*:\s*(.+)$', body)
         if m and m.group(3).strip().lower().strip('[]') in COMBO_WORDS:
-            if who_of(m.group(1), where) in narrator_labels: raise ScriptError(f'{where}: người dẫn không hiện hình chỉ nói được — "{m.group(1).strip()}: <lời>"')
+            if who_of(m.group(1), where) in narrator_labels: raise ScriptError(f'{where}: an off-screen narrator can only speak — "{m.group(1).strip()}: <dialogue>"')
             who, verb = who_of(m.group(1), where), m.group(3).strip().lower().strip('[]')
             name = COMBO_WORDS[verb]
             targets = [f'@{who_of(part, where)}' for part in re.split(r'\s*→\s*', m.group(2))]
             params = COMBOS[name]['params']
             if len(targets) > len(params) or not params:
-                raise ScriptError(f'{where}: "{verb}" cần {len(params)} đích ({", ".join(params) or "không có"}) — ví dụ: "bác sĩ → chó → bé trai: trả thú"')
+                raise ScriptError(f'{where}: "{verb}" requires {len(params)} targets ({", ".join(params) or "none"}) — example: "bác sĩ → chó → bé trai: trả thú"')
             if 'scale' in params and len(targets) == params.index('scale'): targets.append(SCALE_NAME)      # tiêm phòng: cân bằng cái cân tự thêm
             return {'who': who, 'do': [[name] + targets]}
         if m:
             who, target, verb = who_of(m.group(1), where), who_of(m.group(2), where), m.group(3).strip().lower().strip('[]')
-            if who in narrator_labels or target in narrator_labels: raise ScriptError(f'{where}: người dẫn không hiện hình chỉ nói được — "{m.group(1).strip()}: <lời>"')
+            if who in narrator_labels or target in narrator_labels: raise ScriptError(f'{where}: an off-screen narrator can only speak — "{m.group(1).strip()}: <dialogue>"')
             chip = CHIP_VERB.match(verb)
             if chip: return {'who': who, 'do': [['scanChip', f'@{target}', {'id': chip.group(2)}]]}
             if verb in TARGETED_PRESENTER:          # ĐỢT 39 C: "bác sĩ → bé trai: selfie" — chụp ảnh tự sướng CÙNG người / con vật kia
-                if is_pet(who): raise ScriptError(f'{where}: "{verb}" là việc của người — thú không cầm điện thoại')
-                if target == who: raise ScriptError(f'{where}: "{verb}" cùng một người khác — "bác sĩ → bé trai: {verb}"')
+                if is_pet(who): raise ScriptError(f'{where}: "{verb}" requires a person; pets cannot hold a phone')
+                if target == who: raise ScriptError(f'{where}: "{verb}" requires a different participant — "bác sĩ → bé trai: {verb}"')
                 return {'who': who, 'do': [[TARGETED_PRESENTER[verb], 1.6, {'with': f'@{target}'}]]}
             walk49c = WALK_49C.match(verb)          # ĐỢT 49 C: "bé → chó: dắt đi dạo" (sang trái / phải, quãng tuỳ chọn)
             if walk49c:
-                if is_pet(who): raise ScriptError(f'{where}: "{verb}" là việc của người cầm dây — "bé → chó: dắt đi dạo"')
+                if is_pet(who): raise ScriptError(f'{where}: "{verb}" requires a person holding the leash — "bé → chó: dắt đi dạo"')
                 return {'who': who, 'do': [['walkOnLeash', f'@{target}', 4, (-1 if walk49c.group(1) and 'trái' in walk49c.group(1) else 1) * int(walk49c.group(2) or 300)]]}
-            if verb not in TARGETED: raise ScriptError(f'{where}: không biết "{verb}" — dùng: {", ".join(TARGETED)}')
+            if verb not in TARGETED: raise ScriptError(f'{where}: unknown targeted action "{verb}" — use: {", ".join(TARGETED)}')
             action, extra = TARGETED[verb]
             step = [action, f'@{target}'] + ([extra] if extra else [])
             return {'who': who, 'do': [step]}
         m = re.match(r'^(.+?)(?:\s*\(([^)]*)\))?\s*:\s*(.+)$', body)
-        if not m: raise ScriptError(f'{where}: không hiểu dòng này — viết "tên: lời", "tên: [hành động]" hay "tên → tên khác: hành động"')
+        if not m: raise ScriptError(f'{where}: invalid script line; use "name: dialogue", "name: [action]" or "name → other: action"')
         who, mood_word, rest = who_of(m.group(1), where), (m.group(2) or '').strip().lower(), m.group(3).strip()
         pet, turn = is_pet(who), {'who': who}
-        if who in narrator_labels and (mood_word or rest.startswith('[')): raise ScriptError(f'{where}: "{m.group(1).strip()}" là người dẫn không hiện hình — chỉ có lời ("{m.group(1).strip()}: <lời>"), không tâm trạng, không [hành động]')
+        if who in narrator_labels and (mood_word or rest.startswith('[')): raise ScriptError(f'{where}: "{m.group(1).strip()}" is an off-screen narrator; dialogue only ("{m.group(1).strip()}: <dialogue>"), no mood or action')
         if mood_word:
             table = PET_MOODS if pet else PERSON_MOODS
             mood = table.get(mood_word) or (mood_word if mood_word in table.values() else None)
-            if not mood: raise ScriptError(f'{where}: tâm trạng "{mood_word}" chưa có — dùng: {", ".join(table)}')
+            if not mood: raise ScriptError(f'{where}: unknown mood "{mood_word}" — use: {", ".join(table)}')
             turn['mood'] = mood
         pov51 = PHONE_POV51.match(rest)          # đợt 51: góc nhìn cầm điện thoại
         if pov51:
-            if pet: raise ScriptError(f'{where}: {m.group(1).strip()} là thú — không cầm điện thoại')
-            if who in narrator_labels: raise ScriptError(f'{where}: người dẫn không hiện hình không cầm điện thoại')
+            if pet: raise ScriptError(f'{where}: {m.group(1).strip()} is a pet and cannot hold a phone')
+            if who in narrator_labels: raise ScriptError(f'{where}: an off-screen narrator cannot hold a phone')
             parts = [part.strip() for part in pov51.group(2).split('|') if part.strip()]
             phone = {'from': parts[0] if parts else ''}
             for part in parts[1:]:
@@ -481,35 +417,35 @@ def build_parsed(head, cast, lines, base, soft_boxes=False):
                 if low.startswith('trả lời:'): phone['reply'] = part.split(':', 1)[1].strip()
                 elif low.startswith('nút:'): phone['chip'] = part.split(':', 1)[1].strip()
                 else: phone.setdefault('messages', []).append(part)
-            if not phone['from'] or not phone.get('messages'): raise ScriptError(f'{where}: "{pov51.group(1)}" cần người gửi và ít nhất một tin — "[mở tin nhắn: PHÒNG KHÁM THÚ Y MẪU | Nhắc lịch: bé Mít tiêm mũi 2 ngày 15/12]"')
+            if not phone['from'] or not phone.get('messages'): raise ScriptError(f'{where}: "{pov51.group(1)}" requires a sender and at least one message — "[mở tin nhắn: PHÒNG KHÁM THÚ Y MẪU | Nhắc lịch: bé Mít tiêm mũi 2 ngày 15/12]"')
             turn['view'] = {'phone': phone}
             return turn
         if rest.startswith('['):
-            if not rest.endswith(']'): raise ScriptError(f'{where}: thiếu "]"')
+            if not rest.endswith(']'): raise ScriptError(f'{where}: missing closing "]"')
             # ĐỢT 39 C: chữ trên bảng ("giơ bảng: Giảm 20%") có thể chứa dấu cách và "|" — rút ra trước khi tách theo dấu phẩy.
             signs = []
             inner = SIGN_TEXT.sub(lambda m: (signs.append(m.group(2).strip().strip('"').strip()) or f'giơ bảng#{len(signs) - 1}'), rest[1:-1])
             for word in [part.strip().lower() for part in inner.split(',') if part.strip()]:
                 table = PET_MOODS if pet else PERSON_MOODS
                 if (word in table or word in table.values()) and not (word in BRACKET_FIRST and not pet):
-                    if 'mood' in turn: raise ScriptError(f'{where}: hai tâm trạng trong một lượt')
+                    if 'mood' in turn: raise ScriptError(f'{where}: two moods in one turn')
                     turn['mood'] = table.get(word, word)
                 elif word in MARKS: turn['mark'] = MARKS[word]
                 elif word in SWITCHES: turn['lamp'] = SWITCHES[word]
                 elif word in POWER: turn['power'] = POWER[word]
                 elif word in SKIES: turn['sky'] = SKIES[word]
                 elif word in COMBO_WORDS and not COMBOS[COMBO_WORDS[word]]['params']: turn.setdefault('do', []).append(COMBO_WORDS[word])
-                elif word in COMBO_WORDS: raise ScriptError(f'{where}: "{word}" cần đích — viết "tên → con vật: {word}"')
+                elif word in COMBO_WORDS: raise ScriptError(f'{where}: "{word}" requires a target; write "name → pet: {word}"')
                 elif word.startswith('giơ bảng#') or word in SIGN_WORDS or (not pet and word in PRESENTER_WORDS):         # ĐỢT 39 C
-                    if pet: raise ScriptError(f'{where}: {m.group(1).strip()} là thú — "{word}" chỉ dành cho người')
+                    if pet: raise ScriptError(f'{where}: {m.group(1).strip()} is a pet; "{word}" is for people only')
                     if word in SIGN_WORDS or (word.startswith('giơ bảng#') and not signs[int(word.split('#')[1])]):
-                        raise ScriptError(f'{where}: "giơ bảng" cần chữ trên bảng — "{m.group(1).strip()}: [giơ bảng: Giảm 20%]" (1–3 dòng ngắn, ngắt bằng |)')
+                        raise ScriptError(f'{where}: "giơ bảng" (hold sign) requires sign text — "{m.group(1).strip()}: [giơ bảng: Giảm 20%]" (1–3 short lines, separated by |)')
                     turn.setdefault('do', []).append(['holdSign', signs[int(word.split('#')[1])]] if word.startswith('giơ bảng#') else list(PRESENTER_WORDS[word]))
                 elif not pet and word in PERSON_ACTIONS: turn.setdefault('do', []).append(PERSON_ACTIONS[word])          # đợt 42 D: người "nhảy" là nhảy múa
                 elif word in ACTIONS or re.match(r'^[a-zA-Z]+$', word): turn.setdefault('do', []).append(ACTIONS.get(word, word))
-                else: raise ScriptError(f'{where}: không biết hành động "{word}" — ví dụ: {", ".join(list(ACTIONS)[:14])}…')
+                else: raise ScriptError(f'{where}: unknown action "{word}" — examples: {", ".join(list(ACTIONS)[:14])}…')
         else:
-            if pet: raise ScriptError(f'{where}: {m.group(1).strip()} là thú, không nói được — dùng [sủa], [kêu] hay một cảm xúc [vui]')
+            if pet: raise ScriptError(f'{where}: {m.group(1).strip()} is a pet and cannot speak; use [sủa] (bark), [kêu] (meow) or a mood such as [vui]')
             turn['say'] = rest
         return turn
 
@@ -526,7 +462,7 @@ def build_parsed(head, cast, lines, base, soft_boxes=False):
         if line.lower().startswith('thông báo:'):
             # THÔNG BÁO của ứng dụng ("thông báo: Nhắc lịch tái khám | Thứ Bảy 9:00"): thẻ trượt vào khung ở lượt KẾ TIẾP.
             parts = [part.strip() for part in line.split(':', 1)[1].split('|')]
-            if not parts[0]: raise ScriptError(f'{where}: "thông báo:" cần một tiêu đề — "thông báo: Nhắc lịch tái khám | Thứ Bảy 9:00"')
+            if not parts[0]: raise ScriptError(f'{where}: "thông báo:" (notification) requires a title — "thông báo: Nhắc lịch tái khám | Thứ Bảy 9:00"')
             pending = {'title': parts[0], **({'text': parts[1]} if len(parts) > 1 and parts[1] else {})}
             continue
         # ĐỢT 42 A — "mẹ (lồng tiếng) → mèo: [chui hộp] | Mèo nhà mình thích chui hộp lắm." = "cùng lúc (quay mèo): mẹ: Mèo nhà mình… | mèo: [chui hộp]"
@@ -537,20 +473,20 @@ def build_parsed(head, cast, lines, base, soft_boxes=False):
             script.append(together_entry([turn_of(f'{speaker}: {words}', where), turn_of(f'{actor}: {action}', where)], f'quay {actor}', where))
         elif together:
             parts = [part.strip() for part in together.group(2).split('|') if part.strip()]
-            if len(parts) < 2: raise ScriptError(f'{where}: "cùng lúc:" cần ít nhất hai lượt, cách nhau bằng "|"')
+            if len(parts) < 2: raise ScriptError(f'{where}: "cùng lúc:" requires at least two turns separated by "|"')
             script.append(together_entry([turn_of(part, where) for part in parts], together.group(1), where))
         else:
             script.append(turn_of(line, where))
         if pending and attach_toast(script[-1], pending): pending = None
-    if pending and script and not attach_toast(script[-1], pending): raise ScriptError('thông báo: không có nhân vật nào trên hình để gắn thẻ — đặt nó trước lượt của một người hay con vật')
-    if not script: raise ScriptError('kịch bản chưa có dòng thoại / hành động nào')
+    if pending and script and not attach_toast(script[-1], pending): raise ScriptError('notification: no visible character to attach the card to; place it before a person or pet turn')
+    if not script: raise ScriptError('script has no dialogue or action lines')
     script = expand_combos(script)              # combo → từng lượt: đồ cầm (ống tiêm, bìa hồ sơ), cái cân… tính như viết tay
     stage_sofa(script, characters, boxes, portrait)
 
     # Chỉ giữ nhân vật CÓ MẶT trong kịch bản của cảnh này (phim nhiều cảnh: dàn nhân vật khai một lần cho cả phim).
     used = {name for pair in re.findall(r'"who": "([^"]+)"|"@([^"]+)"', json.dumps(script, ensure_ascii=False)) for name in pair if name}
     characters = [c for c in characters if c['name'] in used] or characters
-    if narrators and not characters: raise ScriptError('chỉ có người dẫn không hiện hình — cần ít nhất một nhân vật trên hình')
+    if narrators and not characters: raise ScriptError('only off-screen narrators are present; at least one visible character is required')
     # ĐỒ CẦN CẦM cho một động tác: "tiêm" cần ống tiêm, "dắt" cần dây dắt — người viết kịch bản không phải tự khai (đợt 28:
     # "bác sĩ → mèo: tiêm" dừng hẳn với lỗi "not holding a syringe").
     needs = {'inject': 'syringe', 'leash': 'leash', 'readChart': 'clipboard', 'handOverBag': 'bag',
@@ -651,7 +587,7 @@ def build_parsed(head, cast, lines, base, soft_boxes=False):
         # "chiều → tối": cảnh bắt đầu lúc chiều, trời tối dần từ giữa cảnh (6 giây).
         parts = [part.strip().lower() for part in re.split(r'→|->', head['ánh sáng'])]
         moods = [LIGHTS.get(part) for part in parts]
-        if len(parts) > 2 or not all(moods): raise ScriptError(f'ánh sáng phải là {", ".join(LIGHTS)}, hay "chiều → tối" — "{head["ánh sáng"]}"')
+        if len(parts) > 2 or not all(moods): raise ScriptError(f'lighting must be {", ".join(LIGHTS)}, or "chiều → tối" (dusk to night) — "{head["ánh sáng"]}"')
         scene['set']['light'] = moods[0]
         if len(moods) == 2 and script:
             middle = script[len(script) // 2]
@@ -662,7 +598,7 @@ def build_parsed(head, cast, lines, base, soft_boxes=False):
         if head.get(key) and key == 'mở đầu' and head[key].split('|')[0].strip().lower() == 'hook':
             # "mở đầu: hook | Tiêu đề | dòng phụ": chữ lớn bật lên trên cảnh đầu (không phải thẻ tĩnh).
             parts = [part.strip() for part in head[key].split('|')[1:]]
-            if not parts or not parts[0]: raise ScriptError('"mở đầu: hook | Tiêu đề | dòng phụ" — thiếu tiêu đề')
+            if not parts or not parts[0]: raise ScriptError('"mở đầu: hook | Tiêu đề | dòng phụ" — missing title')
             scene['hook'] = {'title': parts[0], **({'text': parts[1]} if len(parts) > 1 and parts[1] else {})}
             continue
         if head.get(key):
@@ -681,7 +617,7 @@ def build_film(text, base):
     marks = [n for n, line in enumerate(raw) if line.strip().startswith('===')]
     if not marks: return [build_scene(text, base)], {}
     head, cast, loose = parse('\n'.join(raw[:marks[0]]))
-    if loose: raise ScriptError(f'{loose[0][0]}: dòng kịch bản nằm trước cảnh đầu tiên — đặt nó sau một dòng "=== tên cảnh · bối cảnh: …"')
+    if loose: raise ScriptError(f'{loose[0][0]}: script line occurs before the first scene; place it after a line such as "=== tên cảnh · bối cảnh: …"')
     scenes = []
     for index, start in enumerate(marks):
         end = marks[index + 1] if index + 1 < len(marks) else len(raw)
@@ -690,7 +626,7 @@ def build_film(text, base):
         for part in re.split(r'\s*·\s*', marker):
             if ':' in part:
                 key, value = part.split(':', 1)
-                if key.strip().lower() not in HEAD_KEYS: raise ScriptError(f'dòng {start + 1}: không hiểu "{key.strip()}" — dùng: {", ".join(HEAD_KEYS)}')
+                if key.strip().lower() not in HEAD_KEYS: raise ScriptError(f'line {start + 1}: unknown header "{key.strip()}" — use: {", ".join(HEAD_KEYS)}')
                 local[key.strip().lower()] = value.strip()
         section_head, section_cast, lines = parse('\n'.join(raw[start + 1:end]), start + 2)
         merged = dict({k: v for k, v in head.items() if k not in ('mở đầu', 'kết thúc', 'nhạc', 'âm lượng nhạc')}, **local, **section_head)
@@ -704,18 +640,18 @@ def build_film(text, base):
     if head.get('nhạc'): film['music'] = head['nhạc']
     if head.get('âm lượng nhạc'):
         try: film['musicVolume'] = float(head['âm lượng nhạc'])
-        except ValueError: raise ScriptError(f'âm lượng nhạc phải là một số (0.2) — "{head["âm lượng nhạc"]}"')
+        except ValueError: raise ScriptError(f'music volume must be numeric (0.2) — "{head["âm lượng nhạc"]}"')
     for scene in scenes: scene.pop('music', None)
     return scenes, film
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Kịch bản chữ thường → scene.json → composition (tools/scene.py).')
-    parser.add_argument('script', help='tệp kịch bản .txt')
-    parser.add_argument('--no-build', action='store_true', help='chỉ viết .scene.json, không dựng')
+    parser = argparse.ArgumentParser(description='Legacy shorthand script → scene JSON → composition (tools/scene.py).')
+    parser.add_argument('script', help='UTF-8 shorthand script file (.txt)')
+    parser.add_argument('--no-build', action='store_true', help='write scene JSON only; do not build')
     args = parser.parse_args()
     try: text = open(args.script, encoding='utf-8').read()
-    except OSError as error: sys.exit(f'script: không đọc được {args.script}: {error}')
+    except OSError as error: sys.exit(f'script: could not read {args.script}: {error}')
     stem = os.path.splitext(args.script)[0]
     try: scenes, film = build_film(text, args.script)
     except ScriptError as error: sys.exit(f'script: {args.script}: {error}')

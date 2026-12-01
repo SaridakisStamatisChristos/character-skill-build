@@ -36,8 +36,7 @@ There are two jobs. Do the one you were asked for; most videos need both.
 - **[Make a character](#make-a-character)** — a definition file, checked and looked at.
 - **[Make a scene](#make-a-scene)** — a HyperFrames composition where characters act and talk.
 
-Everything you read and write is English: definitions, scene files, API, errors, tool
-output. (The two rig source files and the studio's UI are Vietnamese; you need neither.)
+Prefer English JSON scene files, the public API and the English Studio. Some internal names, legacy script grammar, fixtures and diagnostics remain Vietnamese for compatibility. See `docs/english-quickstart.md` and the live campaign ledger; never assume a candidate is qualified.
 
 ## What exists already
 
@@ -47,6 +46,10 @@ output. (The two rig source files and the studio's UI are Vietnamese; you need n
 | Pets | dogs `dog`, `shiba`, `corgi`, `poodle`, `husky`, `black_dog`; cats `cat`, `orange_cat`, `black_cat`, `white_cat`, `calico`; `rabbit` | body shape (seven dials) and colours |
 
 `docs/characters.png` shows them all; `sh tools/gallery.sh out.png` regenerates it.
+
+## Engineering and provenance contract
+
+Work only in the owner-authorized repository and branch. Use valid local data, public action IDs and trusted, reviewed drawing modules. Do not execute arbitrary imported scripts or SVG from untrusted briefs. Preserve the existing config, runtime and serialized contracts. Use supplied local audio or approved Studio TTS, not an unrequested cloud provider. Preserve source, license and asset provenance, seeds, compiler/toolchain versions and actual test evidence. Never claim rendered output or qualification without observing it. Keep expensive hosted CI for required qualification gates; use targeted local checks during development.
 
 ## Make a character
 
@@ -97,7 +100,7 @@ mid-action, and some failures are silent (see [Pitfalls](#pitfalls)).
    covered that should show, that the outfit reads when arms move and when the character
    turns, and that hands land where the rest pose intends. Fix and repeat from step 4.
 6. **Optional: tune numbers in the studio.** `python3 tools/serve.py`, open
-   `http://127.0.0.1:8300/studio/?nv=<id>`, adjust, press **Lưu** (Save). That writes
+   `http://127.0.0.1:8300/studio/?nv=<id>`, adjust, press **Save**. That writes
    `configs/<id>.json`, which the next build bakes into the bundle.
 
 ```js
@@ -148,7 +151,7 @@ clips for every voice file.
 
    `say` + `audio` lip-syncs to the file; `say` + `dur` estimates the mouth; with the
    `voice-tts` command installed, `"voice": "maichi"` on a character speaks its lines for you
-   (Vietnamese; made once into `voice/` and reused). `mood` is the
+   (legacy Vietnamese adapter; made once into `voice/` and reused). For English speech use supplied WAV files or the separately maintained AetherCartoonStudio Kokoro pipeline. Do not invoke voice-tts for English by default. `mood` is the
    tone of the line (`happy`, `sad`, `surprised`, `angry`, `thinking`, `laughing`, `worried`,
    `confused`, `tired`); on a pet's turn it is the pet's face (`happy`, `excited`, `sad`, `scared`, `angry`,
    `curious`, `guilty`, `pain`, `sleepy`), held through that turn's `do` — give it a close `"view"`. `do` takes any action step; `"enter"` / `"exit"` on a turn bring a
@@ -158,7 +161,7 @@ clips for every voice file.
    **A whole film from plain words:** the same script with `=== tên cảnh · bối cảnh: …` lines — one scene each,
    built and joined into one film (`mở đầu: hook | …` for a hook opening, `thông báo: … | …` for an app notification).
 
-**A scene from plain words:** `python3 tools/script.py kich-ban.txt` — a header (`bối cảnh: phòng khám · máy: tự
+**A scene from legacy shorthand (Vietnamese grammar keywords, dialogue may be English):** `python3 tools/script.py kich-ban.txt` — a header (`bối cảnh: phòng khám · máy: tự
    động · khung: dọc`), the cast (`bác sĩ (vet) · chó (corgi, trên bàn)`), then `bác sĩ (vui): lời`, `chó: [sợ]`,
    `bác sĩ → chó: cho thuốc`, `cùng lúc: … | …` — written to a `.scene.json` and built (`--help` for every word).
    **Voice-over** (a line over an action, the camera stays on the action): `mẹ (lồng tiếng) → mèo: [chui hộp] | Mèo nhà mình thích chui hộp lắm.`
@@ -332,7 +335,7 @@ characters/     _template.js · samples · index.js (registry)
 configs/        tuned numbers written by the studio, baked into dist/
 dist/           character.slim.js (use this) · character.iife.js (same, commented) — generated
 runtime/        the library sources (ES modules)
-studio/         visual editor (Vietnamese UI)
+studio/         visual editor (English-first candidate)
 examples/       hyperframes/ · conversation/ · voiceover/ · scene/ · scene-vertical/ · scene-presenter/ · scene-interact/
 tools/          check.sh (everything, must PASS) · shot.sh (pose sheet) · describe.sh · gallery.sh ·
                 scene.py (scene file → composition; --retime) · cues.py (mouth cues from audio) ·

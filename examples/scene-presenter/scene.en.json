@@ -1,0 +1,65 @@
+{
+  "id": "checkup-tips-en",
+  "layout": "presenter",
+  "background": {
+    "wall": "#1f4a5c",
+    "wallDark": "#0c1c26",
+    "floor": "#0f2a38"
+  },
+  "characters": [
+    {
+      "name": "host",
+      "id": "receptionist",
+      "x": 1480
+    }
+  ],
+  "script": [
+    {
+      "who": "host",
+      "say": "Three things to remember before a routine pet check-up.",
+      "show": {
+        "title": "Routine pet check-ups"
+      },
+      "dur": 3.5
+    },
+    {
+      "who": "host",
+      "say": "First, bring vaccination records. Second, ask the clinic about preparation. Third, note any recent changes you have observed.",
+      "show": {
+        "title": "Three things to remember",
+        "bullets": [
+          "Bring vaccination records",
+          "Ask the clinic about preparation",
+          "Note recent changes"
+        ]
+      },
+      "dur": 8
+    },
+    {
+      "who": "host",
+      "say": "Our team is ready to welcome you.",
+      "mood": "happy",
+      "show": {
+        "title": "The clinic team",
+        "image": "../../docs/characters.png"
+      },
+      "dur": 2.8
+    },
+    {
+      "who": "host",
+      "do": [
+        [
+          "holdSign",
+          "Routine check-ups|Ask your veterinarian",
+          2.2
+        ]
+      ]
+    },
+    {
+      "who": "host",
+      "do": [
+        "wave"
+      ]
+    }
+  ]
+}

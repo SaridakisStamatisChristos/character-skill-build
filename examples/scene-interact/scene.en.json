@@ -1,0 +1,112 @@
+{
+  "id": "checkup-notes-en",
+  "width": 1920,
+  "height": 1080,
+  "seed": 8,
+  "background": {
+    "preset": "clinic"
+  },
+  "characters": [
+    {
+      "name": "vet",
+      "id": "vet",
+      "x": 640,
+      "faces": "ba",
+      "holds": "clipboard"
+    },
+    {
+      "name": "miu",
+      "species": "orange_cat",
+      "x": 850,
+      "faces": "vet"
+    },
+    {
+      "name": "ba",
+      "id": "granny",
+      "x": 1320,
+      "enter": true,
+      "faces": "vet",
+      "holds": {
+        "L": "clipboard"
+      },
+      "holdsHidden": true
+    }
+  ],
+  "script": [
+    {
+      "who": "vet",
+      "say": "Good morning. How is Miu feeling today?",
+      "dur": 2.8
+    },
+    {
+      "who": "ba",
+      "say": "She has been eating less lately. Could you take a look?",
+      "mood": "worried",
+      "dur": 3.8
+    },
+    {
+      "who": "vet",
+      "do": [
+        [
+          "face",
+          "@miu"
+        ],
+        [
+          "stroke",
+          "@miu"
+        ]
+      ]
+    },
+    {
+      "who": "vet",
+      "say": "She is very well behaved. Let me write down a few notes.",
+      "do": [
+        "write"
+      ],
+      "dur": 3.5
+    },
+    {
+      "who": "vet",
+      "say": "Here are the notes from our check-up. We can discuss the next steps.",
+      "mood": "happy",
+      "do": [
+        [
+          "face",
+          "@ba"
+        ]
+      ],
+      "dur": 4
+    },
+    {
+      "together": [
+        {
+          "who": "vet",
+          "do": [
+            [
+              "handOver",
+              "@ba"
+            ]
+          ]
+        },
+        {
+          "who": "ba",
+          "do": [
+            [
+              "take",
+              "@vet"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "ba",
+      "say": "Thank you very much, doctor.",
+      "mood": "happy",
+      "do": [
+        "nod"
+      ],
+      "dur": 2
+    }
+  ]
+}

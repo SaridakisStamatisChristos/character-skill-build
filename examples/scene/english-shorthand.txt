@@ -1,0 +1,6 @@
+bối cảnh: phòng khám · máy: tự động · khung: ngang
+Doctor (vet) · Child (boy) · Bella (corgi, trên bàn)
+Doctor: Welcome to the clinic.
+Bella: [wagTail]
+Child: Thank you.
+Doctor: [wave]
