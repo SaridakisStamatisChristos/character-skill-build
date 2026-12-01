@@ -69,6 +69,8 @@ def main():
         with tempfile.TemporaryDirectory() as work:
             page=Path(work)/'atelier.html'
             subprocess.run(['node','foundry/b72-cli.mjs','preview','foundry/collections/b72-pilots.json',str(page)],cwd=ROOT,check=True)
+            cast=Path(work)/'cast.js'
+            subprocess.run(['node','foundry/b72-cli.mjs','compile','foundry/collections/b72-pilots.json',str(cast)],cwd=ROOT,check=True)
             with Page45(page.as_uri(),args.chrome,size=(1600,1250),wait_js="['DONE','ERROR'].includes(document.title)",timeout=120) as chrome:
                 evaluate(chrome,SETUP)
                 rows=evaluate(chrome,'b72.check()')
@@ -82,7 +84,19 @@ def main():
                     image=chrome.capture()
                     if not image.startswith(b'\x89PNG\r\n\x1a\n') or len(image)<4096:raise RuntimeError('invalid PNG '+label)
                     (args.out/(label+'.png')).write_bytes(image)
+                # Execute the generated cast in a fresh browser document to avoid
+                # collisions with the preview's deliberately separate registry.
                 if chrome.errors(): raise RuntimeError('browser errors: '+'; '.join(chrome.errors()[:5]))
+            clean=Path(work)/'compiled.html'
+            # Script bytes originate from the verified local repository and generated preload.
+            import base64
+            def enc(p):return base64.b64encode(p.read_bytes()).decode('ascii')
+            scripts=[ROOT/'vendor/gsap-3.15.1.min.js',ROOT/'dist/character.slim.js',cast]
+            payload=json.dumps([enc(p) for p in scripts])
+            clean.write_text('<!doctype html><meta charset="utf-8"><title>Compile probe</title><div id="host" style="width:300px;height:350px"></div><script>for(const s of '+payload+'){const e=document.createElement("script");e.textContent=new TextDecoder().decode(Uint8Array.from(atob(s),x=>x.charCodeAt(0)));document.head.append(e)}try{window.compiledActor=ACEVisualCast.create(document.getElementById("host"),0);document.title="DONE"}catch(e){document.title="ERROR";throw e}</script>',encoding='utf-8')
+            with Page45(clean.as_uri(),args.chrome,size=(800,600),wait_js="['DONE','ERROR'].includes(document.title)",timeout=120) as chrome:
+                report['compiled']=evaluate(chrome,'({ok:document.title==="DONE"&&!!document.querySelector("#host svg")&&ACEVisualCast.list().length===8,actors:ACEVisualCast.list().length})')
+                if not report['compiled']['ok'] or chrome.errors():raise RuntimeError('compiled cast did not render')
         report['screenshots']={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(args.out.glob('*.png'))}
         report['status']='PASS'
     except Exception as exc:

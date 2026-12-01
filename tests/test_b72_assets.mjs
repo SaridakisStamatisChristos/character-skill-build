@@ -87,7 +87,7 @@ test('real CLI natural invocation, compile and fail-closed output',()=>{
     const ok=(...args)=>{const r=call(...args);assert.equal(r.status,0,r.stderr);return r.stdout};
     assert.equal(JSON.parse(ok('list')).assets.length,34);assert.equal(JSON.parse(ok('validate',path)).actors.length,8);
     ok('preview',path,html);assert.match(readFileSync(html,'utf8'),/Content-Security-Policy/);
-    ok('compile',path,js);assert.match(readFileSync(js,'utf8'),/ACEVisualCast/);
+    ok('compile',path,js);assert.match(readFileSync(js,'utf8'),/ACEVisualCast/);assert.doesNotThrow(()=>new Function(readFileSync(js,'utf8')));
     assert.notEqual(call('preview',path,html).status,0);
     const bad=join(dir,'bad.json');writeFileSync(bad,'[{"characterId":"missing","selection":{}}]');
     assert.notEqual(call('validate',bad).status,0);
