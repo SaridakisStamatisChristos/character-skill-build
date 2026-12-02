@@ -10,3 +10,5 @@ B11.03 scoped green. B11.04 100 original character candidates and 20 body profil
 B11.04 exact scoped CI green. B11.05 candidate inventory now reaches 50 hair, 100 clothing, 100 accessories; all old digests retained and local two-body native geometry verified, browser qualification pending. All numerical targets implemented; no accepted art count claimed. A10 and unified production integration remain open.
 
 B11.05 green 46813034469, all numerical asset inventories technically qualified; artistic review remains pending. B11.06 pinned visual native compiler and Studio integration implemented, qualification pending. Mechanical and native environment/compiler parity, actual A10 film and B12 are not closed.
+
+B11.06 scoped green. B11.07 native B9/B82 production bridge candidate; fixed camera and one independent mechanical track per actor, scoped evidence pending. No A10 or B12 acceptance.

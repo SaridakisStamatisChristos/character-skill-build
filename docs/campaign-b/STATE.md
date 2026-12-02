@@ -125,3 +125,5 @@ Refactored the Python builder into a side-effect-free generation function and ex
 - B11.04 `1ed0bc634e3a81d699904326b5202240db97d869`: scoped run 46786016980 green (78 humans, 5 pets, 78 alternate outfits, 44 screenshots, actual Studio authoring). B11.05 authored expansion to 50 hair, 100 clothing, 100 accessories; previous 58 asset records preserved, two-body native geometry pass; scoped visual coverage pending. Manual review and production integration remain open.
 
 - B11.05 exact `0c991a33e4e2e09954ac13310820226ed4588b53`: scoped run 46813034469 green, full candidate visual inventory and 400 action checks, artifact 15572217569. B11.06 adds native visual pin and profile compilation and Studio look editor. Scoped verification pending. No A10 acceptance inferred.
+
+- B11.06 exact `318dc0df8af1d8ccd090087cb651113509d5c14e`: green 46813747384, pinned visual compiler and native profile reverse seeks both aspects. B11.07 adds native world and separate mechanical timeline bridge; scoped qualification pending.

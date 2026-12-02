@@ -2,6 +2,7 @@
 import json, os, re
 from .camera import check_camera
 from .foundry import prepare_foundry_cast
+from .world import prepare_foundry_world
 from .expand import expand_combos, narrator_split, pair_restrain
 from . import cage as cage49a          # đợt 49 A
 from . import feed50c          # đợt 50 C
@@ -24,6 +25,7 @@ def load_scene(st):
     if args.no_outro: scene.pop('outro', None)
     if args.no_grain and isinstance(scene.get('set'), dict): scene['set']['grain'] = False
     known('scene', scene, TOP_KEYS)
+    prepare_foundry_world(st, scene)
     prepare_foundry_cast(st, scene)
     scene['script'] = expand_combos(scene.get('script'))
     scene['script'] = pair_restrain(scene['script'])                    # đợt 38 B: giữ con vật vừa khít phần việc người kia
