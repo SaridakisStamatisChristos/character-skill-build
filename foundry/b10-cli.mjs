@@ -43,6 +43,15 @@ function planeFor(f){
  plane.style.background='linear-gradient(#dbe7e3 0 78%,#b5a58b 78%)';
  f.frame.append(plane);return plane;
 }
+// Native captions retain the last text while invisible. Canonicalize only gaps;
+// do not clear a line at its exact fade boundary (native show caches its identity).
+function seekCaption(timeline,seconds){
+ const time=Math.min(timeline.duration(),seconds);
+ timeline.time(time);
+ if(!timeline.data.lines.some(line=>time>=line.start-.15&&time<=line.end+.3+.15)){
+   caption.textContent='';caption.style.translate='none';
+ }
+}
 function acting(id,aspect='16:9',params={}){
  dispose();const e=api.getActingComposite(id),f=createFrame(aspect),plane=planeFor(f),r=e.requirements;
  const scale=aspect==='16:9'?.64:.52,floor=f.height*.81,cx=f.width/2;
@@ -61,7 +70,7 @@ function acting(id,aspect='16:9',params={}){
  let captions=null;
  const source=ctl.conversation||ctl.timelines[0],hasSpeech=e.nativeParams.includes('text')||e.steps.some(s=>Array.isArray(s)&&s[0]==='call');
  if(hasSpeech){captions=runtime.captions(source,caption,{readable:true,speaker:false});captions.pause(0);}
- function seek(fraction){ctl.seek(fraction);if(captions)captions.time(Math.min(captions.duration(),fraction*ctl.duration));else caption.textContent=e.label;position=fraction;scrub.value=Math.round(position*1000);return fraction;}
+ function seek(fraction){ctl.seek(fraction);if(captions)seekCaption(captions,fraction*ctl.duration);else caption.textContent=e.label;position=fraction;scrub.value=Math.round(position*1000);return fraction;}
  const result={kind:'acting',...f,plane,controller:ctl,main,partner,caption,captions,seek,duration:ctl.duration,dispose(){if(captions)captions.kill();ctl.seek(0);ctl.release();}};
  current=result;seek(0);status.textContent=e.purpose;return result;
 }
@@ -99,7 +108,7 @@ function worldStage(id='follow_mark',aspect='16:9',environment='classroom'){
  function seek(t){
    if(typeof t!=='number'||!Number.isFinite(t)||t<0||t>1)throw Error('invalid world sample progress');
    for(const tl of talk.sequences){tl.pause();tl.time(Math.min(talk.duration*t,tl.duration()));}
-   main.rig.render();partner.rig.render();petTL.time(Math.min(petTL.duration(),talk.duration*t));pet.rig.render();ct.time(Math.min(ct.duration(),talk.duration*t));
+   main.rig.render();partner.rig.render();petTL.time(Math.min(petTL.duration(),talk.duration*t));pet.rig.render();seekCaption(ct,talk.duration*t);
    const pose=cam.seek(t);set.update();position=t;scrub.value=Math.round(t*1000);return pose;
  }
  const result={kind:'world',...f,env,main,partner,pet,talk,petTL,captions:ct,cues,controller:cam,seek,duration:talk.duration,dispose(){for(const tl of talk.sequences)tl.kill();petTL.kill();ct.kill();if(talk.camera)talk.camera.kill();}};
