@@ -219,7 +219,7 @@ jobs:
             b1110=true
             while IFS= read -r path; do
               case "$path" in
-                tools/b1110_performance_probe.html|tools/check_b1110_performance.py|docs/campaign-b/B1110-PERFORMANCE.md|docs/campaign-b/STATE.md|docs/campaign-b/B12-READINESS.md|.github/workflows/check.yml) ;;
+                tools/b1110_performance_probe.html|tools/check_b1110_performance.py|tests/test_b1110_reporting.py|docs/campaign-b/B1110-PERFORMANCE.md|docs/campaign-b/STATE.md|docs/campaign-b/B12-READINESS.md|.github/workflows/check.yml) ;;
                 *) b1110=false ;;
               esac
             done < <(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
@@ -740,6 +740,7 @@ jobs:
           python tools/check_checkout_bytes.py
           python tools/build.py --check
           export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          python tests/test_b1110_reporting.py
           python tools/check_b1110_performance.py --candidate "$ACE_HEAD" --chrome "$CHROME_BIN" --out "$RUNNER_TEMP/ace-b1110-performance" --rounds 3
       - name: Retain B11.10 performance evidence
         if: always() && github.head_ref == 'campaign-b/B11-10-performance-scale'

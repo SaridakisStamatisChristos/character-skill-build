@@ -85,6 +85,9 @@ def compare(base,candidate):
         out[key]={'baselineMedian':a,'candidateMedian':b,'ratio':b/a,'baselineRange':[min(x),max(x)],'candidateRange':[min(y),max(y)]}
         if b/a>1.10 and b-a>20*1024**2:flags.append(key)
     return out,flags
+def summarize(report):
+    """Render the already-qualified report without altering raw measurements."""
+    return {'status':report['status'],'performanceVerdict':report['performanceVerdict'],'investigation':report['investigation'],'buildRatio':report['build']['ratio'],'nativeChangedPaths':report['nativeChangedPaths'],'modes':{m:{k:round(v['ratio'],4) for k,v in row['metrics'].items() if v.get('ratio') is not None} for m,row in report['modes'].items()}}
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--baseline',default=FROZEN);p.add_argument('--candidate',required=True);p.add_argument('--chrome',default=find_chrome());p.add_argument('--out',type=Path,required=True);p.add_argument('--rounds',type=int,default=3);a=p.parse_args()
     if sys.platform!='linux' or not a.chrome or not 3<=a.rounds<=7:p.error('Linux, Chrome and 3–7 rounds required')
@@ -105,13 +108,13 @@ def main():
                 original={p:{'bytes':(tree/p).stat().st_size,'sha256':digest((tree/p).read_bytes())} for p in BUNDLES}
                 report['build'][label]={'bundles':original,'ms':[]}
                 (tree/'tools'/'b1110_performance_probe.html').write_bytes((ROOT/'tools'/'b1110_performance_probe.html').read_bytes())
-            for round in range(a.rounds):
-                order=('baseline','candidate') if round%2==0 else ('candidate','baseline')
+            for build_round in range(a.rounds):
+                order=('baseline','candidate') if build_round%2==0 else ('candidate','baseline')
                 for label in order:
                     tree=trees[label];started=time.perf_counter()
                     done=subprocess.run([sys.executable,'tools/build.py'],cwd=tree,capture_output=True,timeout=60)
                     elapsed=(time.perf_counter()-started)*1000
-                    (out/label/f'build-{round}.log').write_bytes(done.stdout+done.stderr)
+                    (out/label/f'build-{build_round}.log').write_bytes(done.stdout+done.stderr)
                     if done.returncode:raise RuntimeError('build failed '+label)
                     rebuilt={p:{'bytes':(tree/p).stat().st_size,'sha256':digest((tree/p).read_bytes())} for p in BUNDLES}
                     if rebuilt!=report['build'][label]['bundles']:raise RuntimeError('non-reproducible bundle '+label)
@@ -135,8 +138,9 @@ def main():
                 b=report['build']['baseline']['bundles'][p]['bytes'];c=report['build']['candidate']['bundles'][p]['bytes']
                 if c/b>1.10:report['investigation'].append({'mode':'bundle','metric':p})
         report['status']='PASS';report['performanceVerdict']='INVESTIGATE' if report['investigation'] else 'NO_TRIGGER'
-    except Exception as exc:report['error']=str(exc);raise
+        output=json.dumps(summarize(report),allow_nan=False)
+        print(output)
+    except Exception as exc:
+        report['status']='FAIL';report['error']=str(exc);raise
     finally:save(out/'report.json',report)
-    summary={'status':report['status'],'performanceVerdict':report['performanceVerdict'],'investigation':report['investigation'],'buildRatio':report['build']['ratio'],'nativeChangedPaths':report['nativeChangedPaths'],'modes':{m:{k:round(v['ratio'],4) for k,v in row['metrics'].items() if v.get('ratio') is not None} for m,row in report['modes'].items()}}
-    print(json.dumps(summary))
 if __name__=='__main__':main()
