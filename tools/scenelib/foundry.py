@@ -21,8 +21,11 @@ def _acting_step(step):
 
 def _acting_turns(scene):
     result = []
-    for entry in scene.get('script') or []:
+    script=scene.get('script')
+    if not isinstance(script,list): return result
+    for entry in script:
         turns = entry.get('together', []) if isinstance(entry, dict) and 'together' in entry else [entry]
+        if not isinstance(turns,list): continue
         for turn in turns:
             if isinstance(turn, dict) and isinstance(turn.get('do'), list) and any(_acting_step(s) for s in turn['do']):
                 if entry is not turn or set(turn) != {'who','do'} or len(turn['do']) != 1:
@@ -65,6 +68,8 @@ def _validate_acting_scene(scene, pinned, acting_turns):
         if entry['who'] not in named:
             fail('aceAct scene has unknown actor')
         if entry not in acting_turns:
+            if set(entry)-{'who','do','say','audio','dur'} or not isinstance(entry.get('do',[]),list):
+                fail('aceAct scene other cast requires stationary standalone turns')
             for step in entry.get('do',[]):
                 name=step[0] if isinstance(step,list) and step else step
                 if name not in ('idle','wave','express','aceProfile'):
@@ -96,6 +101,7 @@ def prepare_foundry_cast(st, scene):
     acting_turns=_acting_turns(scene)
     characters = scene.get('characters')
     if not isinstance(characters, list):
+        if acting_turns: fail('aceAct requires digest-pinned cast')
         return
     pinned = [c for c in characters if isinstance(c, dict) and 'foundry' in c]
     if not pinned:

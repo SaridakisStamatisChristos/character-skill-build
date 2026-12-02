@@ -69,9 +69,11 @@ function compile(input){
   }
   const sources=['core.mjs','b8-species.mjs'].map(p=>readFileSync(new URL(p,import.meta.url),'utf8').replace(/^import .*;\n/gm,'').replace(/^export /gm,''));
   const hasActing=rows.some(r=>r.acting);
+  let actingSources;
   if(hasActing){
     const raw=readFileSync(new URL('b10-acting.mjs',import.meta.url),'utf8'),stored=JSON.parse(readFileSync(new URL('collections/b10-acting.json',import.meta.url),'utf8'));
     if(stored.sourceDigest!==sha256(raw)||canonical(stored.composites)!==canonical(actingCatalog()))throw Error('acting catalog integrity mismatch');
+    actingSources={catalog:sha256(raw),admission:sha256(readFileSync(new URL('b1111-acting.mjs',import.meta.url),'utf8'))};
   }
   const hasVisual=rows.some(r=>r.ref.kind==='visual');
   if(hasVisual){
@@ -81,13 +83,13 @@ function compile(input){
     const look=strip(readFileSync(new URL('b116-look.mjs',import.meta.url),'utf8'));
     sources.push('const visualModule=(()=>{\n'+strip(raw)+'\n'+look+'\nreturn {createVisualAdapter,attachVisualProfile};\n})();');
   }
-  const payload=Buffer.from(canonical({manifest,rows}),'utf8').toString('base64');
+  const payload=Buffer.from(canonical({manifest,rows,...(hasActing?{actingSources}:{})}),'utf8').toString('base64');
   let loader='(function(){\n"use strict";\n'+sources.join('\n')+'\nconst payload=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob('+JSON.stringify(payload)+'),c=>c.charCodeAt(0))));\nconst f=createFoundry(payload.manifest),a=createRuntimeAdapter(f,window.VGCharacter),b=createSpeciesAdapter(window.VGCharacter);\nconst cast=new Map(payload.rows.map(row=>[row.name,row.ref]));\nfor(const ref of cast.values())(ref.kind==="core"?a:b).prepare(ref.definition);\nwindow.ACEB11Cast=Object.freeze({create(host,name){const ref=cast.get(name);if(!ref)throw Error("unknown pinned cast member");return (ref.kind==="core"?a:b).create(host,ref.definition);}});\n})();\n';
   const guard=source=>hasActing?source.replace('window.ACEB11Cast=Object.freeze({create(host,name){','function assertActing(name,created){const s=created.rig.s;if(payload.rows.some(r=>r.name===name&&r.acting)&&(!s||Math.abs(s.x||0)>.05||s.mo<.95||(s.seat||s.ngoi||s.nam||s.lie42e||s.kneel||0)>.05))throw Error("acting requires native standing rest");return created;}\nwindow.ACEB11Cast=Object.freeze({create(host,name){').replace('return (ref.kind==="core"?a:b).create(host,ref.definition);','return assertActing(name,(ref.kind==="core"?a:b).create(host,ref.definition));').replace('return visualModule.attachVisualProfile(v.create(host,ref.definition.base,ref.definition.selection),window.gsap);','return assertActing(name,visualModule.attachVisualProfile(v.create(host,ref.definition.base,ref.definition.selection),window.gsap));'):source;
   if(hasVisual){
     let integrated=loader.replace('const cast=new Map(payload.rows.map(row=>[row.name,row.ref]));','const v=visualModule.createVisualAdapter(f,window.VGCharacter,a);\nconst cast=new Map(payload.rows.map(row=>[row.name,row.ref]));').replace('for(const ref of cast.values())(ref.kind==="core"?a:b).prepare(ref.definition);','for(const ref of cast.values())if(ref.kind==="visual")v.prepare(ref.definition.base,ref.definition.selection);else (ref.kind==="core"?a:b).prepare(ref.definition);').replace('return (ref.kind==="core"?a:b).create(host,ref.definition);','if(ref.kind==="visual")return visualModule.attachVisualProfile(v.create(host,ref.definition.base,ref.definition.selection),window.gsap);return (ref.kind==="core"?a:b).create(host,ref.definition);');
     integrated=guard(integrated);
-    return {rows,loader:integrated,digest:sha256(integrated),sources:sources.map(sha256)};
+    return {rows,loader:integrated,digest:sha256(integrated),sources:sources.map(sha256),...(hasActing?{actingSources}:{})};
   }
   loader=guard(loader);
   return {rows,loader,digest:sha256(loader),sources:sources.map(sha256)};
