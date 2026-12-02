@@ -841,7 +841,7 @@
         "evening",
         "night"
       ],
-      "assetDigest": "a37f7fe2ede107aaa444fd567549d8aeaa802de0f8bf7f807359829c395afe6a",
+      "assetDigest": "4c4200af451995496808771bb12bc8934505208c4d399a0fee87a2b9d704065f",
       "license": "MIT",
       "provenance": "Original authored composition using native createSet and local trusted prop geometry",
       "marks": [
@@ -1254,7 +1254,7 @@
         "evening",
         "night"
       ],
-      "assetDigest": "2ac182d3ef4ab3a1fd85996efe37180fb508bc8da9809276a48cef42e7e2295b",
+      "assetDigest": "5667b1544259b18d4a7262fe888a8c6236ae2239d138a07eb06de3bb3c2950bf",
       "license": "MIT",
       "provenance": "Original authored composition using native createSet and local trusted prop geometry",
       "marks": [
@@ -1414,7 +1414,7 @@
         "evening",
         "night"
       ],
-      "assetDigest": "cdfb14e2161df28c5dc530510fccf39834cc95bd395da583f21b4e0ef4813b2d",
+      "assetDigest": "42cd03b80321d3364a9942a2022a38a8b3d592d18657f0760505a908ac662beb",
       "license": "MIT",
       "provenance": "Original authored composition using native createSet and local trusted prop geometry",
       "marks": [
@@ -1446,7 +1446,7 @@
         "evening",
         "night"
       ],
-      "assetDigest": "1f50d2f90156218758a8791fd8b7da15e15d4e7968c16286607f83a3f732f941",
+      "assetDigest": "36f5435f18fc9ebae2701da2c9fa35befe1212235771adf08153402ba0db23a1",
       "license": "MIT",
       "provenance": "Original authored composition using native createSet and local trusted prop geometry",
       "marks": [
@@ -1478,7 +1478,7 @@
         "evening",
         "night"
       ],
-      "assetDigest": "d7039158b0d1d0fb8d409c00744117dd8545fe019821695ff12b382d62b37c2b",
+      "assetDigest": "b23ba7f02b293e22db98b69f462fb8eb45de5a5939d1fa3127a3e8f04eeadac1",
       "license": "MIT",
       "provenance": "Original authored composition using native createSet and local trusted prop geometry",
       "marks": [
@@ -1542,7 +1542,7 @@
         "evening",
         "night"
       ],
-      "assetDigest": "b75e246102e72960bde1d0dbf2aa7d2aacedfa336dc6e141d7f856de60d9a18d",
+      "assetDigest": "d129eab87d91cfce5fb0b40ce7ffc5a1bc631cfa7a3f31cc4b3d2283cd5e8fc0",
       "license": "MIT",
       "provenance": "Original authored composition using native createSet and local trusted prop geometry",
       "marks": [
@@ -1775,5 +1775,5 @@
       "status": "candidate"
     }
   ],
-  "sourceDigest": "6ae570a65d722dedaab763f8e3812c14969330ee8a30eadc22644e55415a14cd"
+  "sourceDigest": "0d91c2b9a30fab721046a660d64e8529f6b47ed6962853786c116314c1237395"
 }
