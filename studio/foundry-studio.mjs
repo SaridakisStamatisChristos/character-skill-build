@@ -45,7 +45,7 @@ function sync(preview=false){
  if(preview)render();
 }
 function render(){
- frames.clear();previewResults.clear();$('previews').replaceChildren();
+ frames.clear();previewResults.clear();$('previews').replaceChildren();say('Rendering preview…');
  const d=state?.value||animal;if(!d)return;
  for(const [label,definition] of [['Current',d],...($('compare').checked&&state?[['Loaded revision',state.baseline]]:[])]){
   const section=document.createElement('section'),title=document.createElement('h3'),iframe=document.createElement('iframe');title.textContent=label;iframe.title=label+' character preview';iframe.src='./foundry-preview.html';
@@ -68,7 +68,7 @@ $('search').addEventListener('input',list);
 $('load').onclick=run(async()=>{if(!guardDiscard())return;const [kind,id,rev]=$('library').value.split(':');if(kind==='c')load(curated.find(d=>d.characterId===id));else if(kind==='a')loadAnimal(animals.find(d=>d.id===id));else if(kind==='l')load(foundry.validate(await json('/api/foundry/definitions/'+id+'/'+rev)));});
 $('duplicate').onclick=run(async()=>{await refreshInventory();if(state)load(duplicate(foundry,state.value,freshId($('id').value),$('name').value));});
 $('generate').onclick=run(async()=>{if(!guardDiscard())return;await refreshInventory();const id=freshId($('id').value);const seed=$('seed').valueAsNumber;load(foundry.generate({seed,characterId:id,displayName:$('name').value}));});
-$('apply').onclick=run(async()=>{if(!local()||state.value.family!=='human')throw Error('Duplicate a human template first');state.edit(d=>{const m=d.morphology;m.bodyPreset=$('body').value;m.hairPreset=$('hair').value;m.faceDetail=$('face').value;m.proportions.headSize=$('head').valueAsNumber;m.faceShape.halfWidth=$('width').valueAsNumber;d.wardrobe.outfitId=$('outfit').value;d.wardrobe.colors.top=$('color').value;});sync(true);});
+$('apply').onclick=run(async()=>{if(!local()||state.value.family!=='human')throw Error('Duplicate a human template first');state.edit(d=>{const m=d.morphology;m.bodyPreset=$('body').value;m.hairPreset=$('hair').value;m.faceDetail=$('face').value;if($('head').valueAsNumber!==(m.proportions.headSize??1))m.proportions.headSize=$('head').valueAsNumber;if($('width').valueAsNumber!==(m.faceShape.halfWidth??44))m.faceShape.halfWidth=$('width').valueAsNumber;d.wardrobe.outfitId=$('outfit').value;d.wardrobe.colors.top=$('color').value;});sync(true);});
 $('undo').onclick=()=>{if(!busy){state.undo();sync(true);}};$('redo').onclick=()=>{if(!busy){state.redo();sync(true);}};
 $('preview').onclick=render;$('compare').onchange=render;$('aspect').onchange=render;
 $('import').onchange=run(async()=>{const file=$('import').files[0];if(!file)return;if(file.size>200000)throw Error('Definition exceeds 200 KB');if(guardDiscard()){await refreshInventory();const d=importLocal(foundry,await file.text());const existing=inventory.find(x=>x.characterId===d.characterId&&x.revision===d.revision);if(existing&&canonical(foundry.validate(await json('/api/foundry/definitions/'+d.characterId+'/'+d.revision)))!==canonical(d))throw Error('Imported revision conflicts with existing immutable content');load(d);}$('import').value='';});

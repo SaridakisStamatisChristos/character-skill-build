@@ -117,7 +117,7 @@ jobs:
             b11=true
             while IFS= read -r path; do
               case "$path" in
-                .gitignore|tools/serve.py|foundry/b11-validate.mjs|studio/index.html|studio/foundry-model.mjs|studio/foundry-preview.html|studio/foundry-preview.mjs|studio/foundry-studio.mjs|tests/test_b11_studio.mjs|tests/test_b11_server.py|tools/check_b11.py|.github/workflows/check.yml|docs/campaign-b/B11-STUDIO.md|docs/campaign-b/STATE.md) ;;
+                .gitignore|tools/serve.py|foundry/b11-validate.mjs|studio/index.html|studio/foundry-model.mjs|studio/foundry-preview.html|studio/foundry-preview.mjs|studio/foundry-studio.mjs|tests/test_b11_studio.mjs|tests/test_b11_server.py|tests/test_campaign_b_localization.mjs|tools/check_b11.py|.github/workflows/check.yml|docs/campaign-b/B11-STUDIO.md|docs/campaign-b/STATE.md) ;;
                 *) b11=false ;;
               esac
             done < <(git diff --name-only "$BASE_SHA" "$HEAD_SHA")

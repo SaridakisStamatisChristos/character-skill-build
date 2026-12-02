@@ -1,5 +1,6 @@
 """HTTP security, persistence and actual Node publication validator."""
 import concurrent.futures
+from contextlib import closing
 import functools
 import http.client
 import http.server
@@ -47,7 +48,7 @@ class ServerTests(unittest.TestCase):
         h.update(headers or {})
         if isinstance(body, dict):
             body = json.dumps(body).encode()
-        with http.client.HTTPConnection('127.0.0.1', self.server.server_port, timeout=30) as c:
+        with closing(http.client.HTTPConnection('127.0.0.1', self.server.server_port, timeout=30)) as c:
             c.request(method, path, body=body, headers=h)
             response = c.getresponse()
             return response.status, dict(response.getheaders()), response.read()

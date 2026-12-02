@@ -48,7 +48,7 @@ def main():
             wait(page,"document.getElementById('ace-library').textContent.includes('ace_local_browser · r2')",timeout=30)
             second=root/'studio-library'/'ace_local_browser--2.json'
             check(first.read_bytes()==original,'previous revision overwritten')
-            check(json.loads(second.read_bytes())['visualFingerprint']==d['visualFingerprint'] or json.loads(second.read_bytes())['morphology']!=d['morphology'],'identity validation failed')
+            check(json.loads(second.read_bytes())['visualFingerprint']==d['visualFingerprint'],'costume-only edit changed identity fingerprint')
             page.load()
             click('foundry-open')
             wait(page,"document.getElementById('ace-library')?.textContent.includes('ace_local_browser · r2')")
