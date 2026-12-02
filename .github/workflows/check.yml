@@ -181,6 +181,18 @@ jobs:
             done < <(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
             if [[ "$b116" == true ]]; then scoped=true; fi
           fi
+          b117=false
+          if [[ "$HEAD_REF" == "campaign-b/B11-07-native-world-mechanics" && "$BASE_SHA" == "318dc0df8af1d8ccd090087cb651113509d5c14e" ]] && git merge-base --is-ancestor "$BASE_SHA" "$HEAD_SHA"; then
+            b117=true
+            while IFS= read -r path; do
+              case "$path" in
+                foundry/b117-world.mjs|foundry/b117-world-browser.mjs|tools/scenelib/world.py|tools/scenelib/schema.py|tools/scenelib/load.py|tools/scenelib/layers.py|tools/scenelib/output.py|tests/test_b117_world.mjs|tools/check_b117_world.py|docs/campaign-b/B117-NATIVE-WORLD.md|docs/campaign-b/STATE.md|docs/campaign-b/B12-READINESS.md|.github/workflows/check.yml) ;;
+                *) b117=false ;;
+              esac
+            done < <(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
+            if [[ "$b117" == true ]]; then scoped=true; fi
+          fi
+          echo "b117=$b117" >> "$GITHUB_OUTPUT"
           echo "b116=$b116" >> "$GITHUB_OUTPUT"
           echo "b115=$b115" >> "$GITHUB_OUTPUT"
           echo "b114=$b114" >> "$GITHUB_OUTPUT"
@@ -620,6 +632,25 @@ jobs:
         with:
           name: ace-b116-production-look
           path: ${{ runner.temp }}/ace-b116-evidence
+          if-no-files-found: warn
+      - name: B11.07 native world and mechanical timeline
+        if: github.head_ref == 'campaign-b/B11-07-native-world-mechanics'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "${{ steps.repair.outputs.b117 }}" = true
+          python tools/build.py --check
+          node --test tests/test_b117_world.mjs tests/test_b116_look.mjs
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          mkdir -p "$RUNNER_TEMP/ace-b117-evidence"
+          python tools/check_b117_world.py --chrome "$CHROME_BIN" --out "$RUNNER_TEMP/ace-b117-evidence/world"
+          python tools/check_b116_look.py --chrome "$CHROME_BIN" --out "$RUNNER_TEMP/ace-b117-evidence/legacy-look"
+      - name: Retain B11.07 evidence
+        if: always() && github.head_ref == 'campaign-b/B11-07-native-world-mechanics'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ace-b117-world-evidence
+          path: ${{ runner.temp }}/ace-b117-evidence
           if-no-files-found: warn
       - name: ACE local browser smoke
         if: startsWith(github.head_ref, 'campaign-b/B06-')
