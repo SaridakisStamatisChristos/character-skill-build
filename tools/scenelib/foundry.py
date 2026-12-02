@@ -1,6 +1,7 @@
 """Opt-in digest-pinned Foundry cast; no changes to legacy scene paths."""
 import hashlib
 import json
+import math
 import subprocess
 from pathlib import Path
 from .util import ROOT, fail
@@ -15,13 +16,92 @@ def _contains_target(value, names):
         return any(_contains_target(v, names) for v in value.values())
     return False
 
+def _acting_step(step):
+    return step == 'aceAct' or (isinstance(step, list) and bool(step) and step[0] == 'aceAct')
+
+def _acting_turns(scene):
+    result = []
+    for entry in scene.get('script') or []:
+        turns = entry.get('together', []) if isinstance(entry, dict) and 'together' in entry else [entry]
+        for turn in turns:
+            if isinstance(turn, dict) and isinstance(turn.get('do'), list) and any(_acting_step(s) for s in turn['do']):
+                if entry is not turn or set(turn) != {'who','do'} or len(turn['do']) != 1:
+                    fail('aceAct requires a standalone exclusive recipe turn')
+                result.append(turn)
+    return result
+
+def _validate_acting_scene(scene, pinned, acting_turns):
+    if not acting_turns:
+        return
+    # Deliberately narrow admission: stationary actors, explicit flat marks,
+    # no external prop/partner state and no automatic camera changes.
+    if scene.get('camera') is not False or set(scene) & {'set','foundryEnvironment','mechanicalCast','cameraTrack','props','layout','sides','marks','sounds','intro','outro','hook'}:
+        fail('aceAct production requires a flat scene with camera:false and no additional stage tracks')
+    if len(pinned) != len(scene['characters']) or len(pinned) > 8:
+        fail('aceAct requires a fully pinned cast of at most eight actors')
+    width=scene.get('width',1920)
+    height=scene.get('height',1080)
+    if type(width) is not int or type(height) is not int or not 360<=width<=3840 or not 360<=height<=3840:
+        fail('aceAct invalid frame size')
+    named=set()
+    for c in pinned:
+        x,h=c.get('x'),c.get('height')
+        if type(x) not in (int,float) or type(h) not in (int,float) or not math.isfinite(x) or not math.isfinite(h) or not 100<=h<=min(350,height*.8) or not 0<=x<=width:
+            fail('aceAct requires explicit bounded x and height for all actors')
+        if c.get('name') in named or set(c)-{'name','foundry','x','height'}:
+            fail('aceAct requires distinct standing cast members with explicit marks')
+        named.add(c.get('name'))
+    if any(not isinstance(t.get('who'),str) for t in acting_turns):
+        fail('aceAct actor must have an explicit name')
+    active={t['who'] for t in acting_turns}
+    if not active <= named or len(active)!=len(acting_turns):
+        fail('aceAct actor must be pinned and own one recipe per scene')
+    for entry in scene.get('script') or []:
+        if not isinstance(entry,dict) or 'together' in entry:
+            fail('aceAct scene uses sequential standalone turns')
+        if not isinstance(entry.get('who'),str): fail('aceAct scene has invalid actor')
+        if entry['who'] in active and entry not in acting_turns:
+            fail('aceAct actor cannot have another turn in the scene')
+        if entry['who'] not in named:
+            fail('aceAct scene has unknown actor')
+        if entry not in acting_turns:
+            for step in entry.get('do',[]):
+                name=step[0] if isinstance(step,list) and step else step
+                if name not in ('idle','wave','express','aceProfile'):
+                    fail('aceAct scene other cast must remain at their marks')
+
+def _expand_acting_scene(scene, pinned, acting_turns, rows):
+    if not acting_turns:
+        return
+    width=scene.get('width',1920)
+    occupied=[]
+    for c in pinned:
+        row=rows[c['name']]
+        scale=c['height']/(470 if row['family']=='human' else 330)
+        half=200*scale
+        pad=(row.get('acting') or {}).get('minimumClearance',0)*scale
+        lo,hi=c['x']-half-pad,c['x']+half+pad
+        if lo<0 or hi>width:
+            fail('aceAct mark lacks frame-edge clearance')
+        if any(max(lo,a)<min(hi,b) for a,b in occupied):
+            fail('aceAct cast marks lack recipe clearance')
+        occupied.append((lo,hi))
+    for turn in acting_turns:
+        recipe=rows[turn['who']].get('acting')
+        if not recipe or recipe['pin']!=turn['do'][0][1]:
+            fail('aceAct missing compiler-authorized recipe')
+        turn['do']=recipe['steps']
+
 def prepare_foundry_cast(st, scene):
+    acting_turns=_acting_turns(scene)
     characters = scene.get('characters')
     if not isinstance(characters, list):
         return
     pinned = [c for c in characters if isinstance(c, dict) and 'foundry' in c]
     if not pinned:
+        if acting_turns: fail('aceAct requires digest-pinned cast')
         return
+    _validate_acting_scene(scene,pinned,acting_turns)
     entries = {}
     for c in pinned:
         name = c.get('name')
@@ -84,6 +164,7 @@ def prepare_foundry_cast(st, scene):
     except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
         fail(f'Foundry cast compilation failed: {exc}')
     rows = {row['name']: row for row in report['rows']}
+    _expand_acting_scene(scene,pinned,acting_turns,rows)
     for c in pinned:
         row = rows[c['name']]
         c.pop('foundry')
