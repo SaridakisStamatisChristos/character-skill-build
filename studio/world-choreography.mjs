@@ -11,7 +11,7 @@ const option=(text,value)=>new Option(text,value);
 $('environment').replaceChildren(...environmentCatalog().environments.map(e=>option(e.label,e.id)));
 $('environment').value='classroom';
 $('actor').replaceChildren(...defs.map(d=>option(d.name,d.id)));
-function invalidate(){fragment=null;$('export').disabled=true;$('status').textContent='Changes require validation';$('output').value='';}
+function invalidate(){fragment=null;$('export').disabled=true;$('scrub').disabled=true;$('status').textContent='Changes require validation';$('output').value='';}
 function field(name,type,value,min,max,step){
  const label=document.createElement('label'),input=document.createElement('input');label.textContent=name;input.type=type;input.value=value;
  if(min!==undefined)input.min=min;if(max!==undefined)input.max=max;if(step!==undefined)input.step=step;
@@ -35,7 +35,7 @@ function addRow(kind,initial={}){
    if(a==='turn'||a==='mood'){const l=document.createElement('label'),s=document.createElement('select');l.textContent=a==='turn'?'Direction':'Mood';s.dataset.arg='choice';s.replaceChildren(...(a==='turn'?['left','right']:['alert','happy','curious','sleepy']).map(x=>option(x,x)));l.append(s);args.append(l);}
    if(a==='reach'){for(const [name,value,max] of [['X',259,400],['Y',202,292]]){const f=field(name,'number',value,0,max,1);f.input.dataset.arg=name.toLowerCase();args.append(f.label);}}
  }
- select.onchange=()=>{argsFor();invalidate();};row.addEventListener('input',invalidate);
+ select.onchange=()=>{argsFor();invalidate();};row.addEventListener('input',invalidate,true);row.addEventListener('change',invalidate,true);
  row.append(start.label,duration.label,label,args,remove);root.append(row);argsFor();invalidate();
 }
 function rows(root,kind){return [...$(root).children].map(row=>{
@@ -60,7 +60,7 @@ function preview(){
  }catch(e){dispose();fragment=null;$('status').textContent=String(e.message||e);$('export').disabled=true;}
 }
 function seek(){if(!current)return;const t=current.timeline.duration()*Number($('scrub').value)/1000;current.timeline.seek(t,true);current.world.set.update();$('time').textContent=t.toFixed(3)+' s';}
-for(const id of ['environment','lighting','aspect','actor','mark','height'])$(id).onchange=invalidate;
+for(const id of ['environment','lighting','aspect','actor','mark','height']){const el=$(id);el.onchange=invalidate;el.oninput=invalidate;}
 $('add-action').onclick=()=>addRow('action');$('add-camera').onclick=()=>addRow('camera');
 $('preview').onclick=preview;$('scrub').oninput=seek;
 $('export').onclick=()=>{if(!fragment)return;const url=URL.createObjectURL(new Blob([canonical(fragment)+'\n'],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='foundry-world-fragment.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};

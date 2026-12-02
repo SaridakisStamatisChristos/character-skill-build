@@ -20,3 +20,7 @@ CLI: node foundry/b117-world.mjs camera arc_reveal. Studio: open World choreogra
 | Artistic review and downstream A10/B12 | human review, adoption and final full qualification | OPEN |
 
 No runtime/dist/vendor asset bytes changed. B82 sourceDigest updated because of the optional advanced context; original mechanical profile and definition digests are unchanged.
+
+## Repair F119-01
+
+Run 46819778960 Linux: legacy and new Node geometry/camera gates passed, native scene browser checks reached Studio. Studio invalidation test failed because a non-bubbling programmatic input event did not reach a delegated bubble listener, leaving a validated export accessible. Earliest invalidation: UI integration. Capture both input and change events, invalidate export and timeline scrub, independently recompile the actual Studio-exported fragment. Retain the original negative-control event and require stale output to be cleared; no lowered thresholds. Requalification pending.
