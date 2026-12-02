@@ -15,13 +15,13 @@ const fill=(select,values)=>{select.replaceChildren(...values.map(v=>new Option(
 for(const [id,values] of Object.entries({body:['child','teen','adult','tall','stocky'],hair:['crop','sidePart','bob','long','ponytail','bun','pigtails','curly','spiky','tufts','bald'],face:['none','roundGlasses','wrinkles','shortBeard','moustache'],outfit:['tee','shirt','dress','hoodie','suit','plainCoat','scrubs','coat','pawTunic']}))fill($(id),values);
 function list(){
  const q=$('search').value.toLowerCase(),selected=$('library').value;
- const options=[...curated.map(d=>({key:'c:'+d.characterId,label:d.displayName+' · '+d.characterId})),...animals.map(d=>({key:'a:'+d.id,label:d.name+' · '+d.id})),...inventory.map(d=>({key:'l:'+d.characterId+':'+d.revision,label:d.characterId+' · r'+d.revision}))];
+ const options=[...curated.map(d=>({key:'c:'+d.characterId,label:d.displayName+' · '+d.characterId})),...animals.map(d=>({key:'a:'+d.id,label:d.displayName+' · '+d.id})),...inventory.map(d=>({key:'l:'+d.characterId+':'+d.revision,label:d.characterId+' · r'+d.revision}))];
  $('library').replaceChildren(...options.filter(x=>x.label.toLowerCase().includes(q)).map(x=>new Option(x.label,x.key)));
  if([...$('library').options].some(o=>o.value===selected))$('library').value=selected;
 }
 async function refreshInventory(){inventory=(await json('/api/foundry/definitions')).definitions;list();}
 async function init(){
- if(foundry)return;
+ if(foundry){await refreshInventory();return;}
  const [manifest,pilots,people,pets,environments]=await Promise.all(['asset-manifest.json','pilots.json','collections/b7-people.json','collections/b8-pilots.json','collections/b9-environments.json'].map(p=>json('../foundry/'+p)));
  const f=createFoundry(manifest);const c=f.resolveAll([...pilots,...people]);const a=pets.map(validateSpeciesPreset);
  foundry=f;curated=c;animals=a;
@@ -29,6 +29,7 @@ async function init(){
  await refreshInventory();
 }
 function guardDiscard(){return !state?.dirty||confirm('Discard the unpublished appearance changes?');}
+function freshId(id){if(!LOCAL_ID.test(id)||inventory.some(x=>x.characterId===id))throw Error('Choose an unused ace_local_ identifier');return id;}
 function load(d){state=history(foundry,d);animal=null;$('name').value=d.displayName;$('seed').value=d.seed;sync(true);}
 function loadAnimal(d){state=null;animal=d;sync(true);}
 function sync(preview=false){
@@ -65,11 +66,11 @@ open.addEventListener('click',run(async()=>{dialog.showModal();say('Loading loca
 dialog.addEventListener('close',()=>{frames.clear();$('previews').replaceChildren();open.focus();});
 $('search').addEventListener('input',list);
 $('load').onclick=run(async()=>{if(!guardDiscard())return;const [kind,id,rev]=$('library').value.split(':');if(kind==='c')load(curated.find(d=>d.characterId===id));else if(kind==='a')loadAnimal(animals.find(d=>d.id===id));else if(kind==='l')load(foundry.validate(await json('/api/foundry/definitions/'+id+'/'+rev)));});
-$('duplicate').onclick=run(async()=>{if(state)load(duplicate(foundry,state.value,$('id').value,$('name').value));});
-$('generate').onclick=run(async()=>{if(!guardDiscard())return;const id=$('id').value;if(!LOCAL_ID.test(id))throw Error('Use an ace_local_ identifier');const seed=$('seed').valueAsNumber;load(foundry.generate({seed,characterId:id,displayName:$('name').value}));});
+$('duplicate').onclick=run(async()=>{await refreshInventory();if(state)load(duplicate(foundry,state.value,freshId($('id').value),$('name').value));});
+$('generate').onclick=run(async()=>{if(!guardDiscard())return;await refreshInventory();const id=freshId($('id').value);const seed=$('seed').valueAsNumber;load(foundry.generate({seed,characterId:id,displayName:$('name').value}));});
 $('apply').onclick=run(async()=>{if(!local()||state.value.family!=='human')throw Error('Duplicate a human template first');state.edit(d=>{const m=d.morphology;m.bodyPreset=$('body').value;m.hairPreset=$('hair').value;m.faceDetail=$('face').value;m.proportions.headSize=$('head').valueAsNumber;m.faceShape.halfWidth=$('width').valueAsNumber;d.wardrobe.outfitId=$('outfit').value;d.wardrobe.colors.top=$('color').value;});sync(true);});
-$('undo').onclick=()=>{state.undo();sync(true);};$('redo').onclick=()=>{state.redo();sync(true);};
+$('undo').onclick=()=>{if(!busy){state.undo();sync(true);}};$('redo').onclick=()=>{if(!busy){state.redo();sync(true);}};
 $('preview').onclick=render;$('compare').onchange=render;$('aspect').onchange=render;
-$('import').onchange=run(async()=>{const file=$('import').files[0];if(!file)return;if(file.size>200000)throw Error('Definition exceeds 200 KB');if(guardDiscard())load(importLocal(foundry,await file.text()));$('import').value='';});
-$('export').onclick=run(async()=>{const d=state.value;const url=URL.createObjectURL(new Blob([canonical(d)+'\n'],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=d.characterId+'--'+d.revision+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+$('import').onchange=run(async()=>{const file=$('import').files[0];if(!file)return;if(file.size>200000)throw Error('Definition exceeds 200 KB');if(guardDiscard()){await refreshInventory();const d=importLocal(foundry,await file.text());const existing=inventory.find(x=>x.characterId===d.characterId&&x.revision===d.revision);if(existing&&canonical(foundry.validate(await json('/api/foundry/definitions/'+d.characterId+'/'+d.revision)))!==canonical(d))throw Error('Imported revision conflicts with existing immutable content');load(d);}$('import').value='';});
+$('export').onclick=run(async()=>{let d=state.value;if(state.dirty){await refreshInventory();d=nextRevision(foundry,d,inventory);if(!confirm('Export an unpublished candidate revision? Publish it before pinning it in a film.'))return;}const url=URL.createObjectURL(new Blob([canonical(d)+'\n'],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=d.characterId+'--'+d.revision+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
 $('save').onclick=run(async()=>{await refreshInventory();const d=nextRevision(foundry,state.value,inventory);const res=await fetch('/api/foundry/definitions/'+d.characterId+'/'+d.revision,{method:'POST',headers:{'Content-Type':'application/json'},body:canonical(d)});const result=await res.json();if(!res.ok)throw Error(result.error||'Publication failed');load(d);await refreshInventory();say('Published '+d.characterId+' revision '+d.revision);});

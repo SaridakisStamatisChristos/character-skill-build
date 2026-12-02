@@ -961,6 +961,20 @@ $('chonNV').addEventListener('change', (e) => khoiDong(e.target.value));
 veNutPhat();
 khoiDong(dau);
 </script>
-<script type="module" src="./foundry-studio.mjs"></script>
+<script type="module">
+const foundryOpen = document.getElementById('ace-foundry-open');
+foundryOpen.addEventListener('click', async function bootFoundry() {
+  foundryOpen.disabled = true;
+  try {
+    await import('./foundry-studio.mjs');
+    foundryOpen.removeEventListener('click', bootFoundry);
+    foundryOpen.disabled = false;
+    foundryOpen.click();
+  } catch (error) {
+    foundryOpen.disabled = false;
+    alert('Foundry could not load: ' + error.message);
+  }
+}, {once:false});
+</script>
 </body>
 </html>
