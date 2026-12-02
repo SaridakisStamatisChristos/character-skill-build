@@ -111,6 +111,20 @@ jobs:
             done < <(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
             if [[ "$b10" == true ]]; then scoped=true; fi
           fi
+          b11=false
+          if [[ "$HEAD_REF" == "campaign-b/B11-studio-production" && "$BASE_SHA" == "050e282339387ea00b1132202db27f8731837bde" ]] &&
+             git merge-base --is-ancestor "$BASE_SHA" "$HEAD_SHA"; then
+            b11=true
+            while IFS= read -r path; do
+              case "$path" in
+                .gitignore|tools/serve.py|foundry/b11-validate.mjs|studio/index.html|studio/foundry-model.mjs|studio/foundry-preview.html|studio/foundry-preview.mjs|studio/foundry-studio.mjs|tests/test_b11_studio.mjs|tests/test_b11_server.py|tests/test_campaign_b_localization.mjs|tools/check_b11.py|.github/workflows/check.yml|docs/campaign-b/B11-STUDIO.md|docs/campaign-b/STATE.md) ;;
+                *) b11=false ;;
+              esac
+            done < <(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
+            if [[ "$b11" == true ]]; then scoped=true; fi
+          fi
+          echo "b11=$b11" >> "$GITHUB_OUTPUT"
+          echo "B11 scope: $b11 (exact green B10 base and named file whitelist)"
           echo "b10=$b10" >> "$GITHUB_OUTPUT"
           echo "B10 scope: $b10 (exact green B9 base and named file whitelist)"
           echo "b9=$b9" >> "$GITHUB_OUTPUT"
@@ -417,6 +431,33 @@ jobs:
         with:
           name: ace-b10-acting-camera-evidence
           path: ${{ runner.temp }}/ace-b10-evidence
+          if-no-files-found: warn
+      - name: B11 exact scope guard and Studio model/HTTP regression
+        if: github.head_ref == 'campaign-b/B11-studio-production'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "${{ steps.repair.outputs.b11 }}" = true
+          mkdir -p "$RUNNER_TEMP/ace-b11-evidence"
+          python tools/build.py --check
+          node --test tests/test_b11_studio.mjs tests/test_campaign_b_localization.mjs | tee "$RUNNER_TEMP/ace-b11-evidence/node.log"
+          python -m unittest discover -s tests -p test_b11_server.py -v 2>&1 | tee "$RUNNER_TEMP/ace-b11-evidence/server.log"
+      - name: B11 legacy and new authoring browser workflows
+        if: github.head_ref == 'campaign-b/B11-studio-production'
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          test -n "$CHROME_BIN"
+          mkdir -p "$RUNNER_TEMP/ace-b11-evidence"
+          python tools/check_locale.py --chrome "$CHROME_BIN" | tee "$RUNNER_TEMP/ace-b11-evidence/locale.json"
+          python tools/check_b11.py --chrome "$CHROME_BIN" --out "$RUNNER_TEMP/ace-b11-evidence/studio"
+      - name: Retain B11 scoped evidence
+        if: always() && github.head_ref == 'campaign-b/B11-studio-production'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ace-b11-studio-evidence
+          path: ${{ runner.temp }}/ace-b11-evidence
           if-no-files-found: warn
       - name: ACE local browser smoke
         if: startsWith(github.head_ref, 'campaign-b/B06-')

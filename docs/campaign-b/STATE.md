@@ -111,3 +111,7 @@ Refactored the Python builder into a side-effect-free generation function and ex
 
 - Exact B9 run 46763255504 green at `5a7c0c2475cf27f00a33a6417db593b1b3ede9a3`; owner requested next campaign with R7 and needed skills. Original §13 targets 100 composite acting sequences and 30 meaningful reusable camera presets by B12.
 - Authored 100 semantic acting candidates, 30 camera candidates, additive immutable native COMBOS registration, 92 appended review recipes, bound native item/partner/controller contracts, offline acting/camera atelier, mixed B7/B8/B9 educational scene, native caption and local cue fixture, independent actual browser and full native action sweep. Local connector verified native slim registration of 100 and numeric 1,010 camera poses; hosted evidence pending. See B10-CONTRACT.md and B10-ACTING-CAMERA.md. Manual review, actual audio/Studio compilation, full frozen baseline and B12 outstanding. No legacy runtime/vendor/dist/Studio modifications or automatic merge.
+
+## Recovery 2026-12-02 — B10 and B11
+- B10 head `050e282339387ea00b1132202db27f8731837bde`: scoped run [46778819740](https://github.com/SaridakisStamatisChristos/character-skill-build/actions/runs/46778819740) green (all composites/camera/legacy/evidence gates); full B12 remains deferred.
+- B11 successor branch `campaign-b/B11-studio-production`: hardened server, immutable local Foundry revision storage, Studio authoring and isolated previews implemented; focused verification pending. No main merge or adoption.

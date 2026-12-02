@@ -205,6 +205,7 @@
   <header class="tren">
     <div class="ten-app"><i><svg class="net" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.5"/><path d="M6 21v-5a6 6 0 0 1 12 0v5"/></svg></i><span data-msg-text="studio.title">Character Studio</span></div>
     <select class="chon" id="chonNV" aria-label="Character" data-msg-aria-label="studio.character"></select>
+    <button class="nut" id="ace-foundry-open">Foundry</button>
     <div class="gian"></div>
     <button class="nut-bt" id="hoanTac" title="Undo (Ctrl+Z)" aria-label="Undo" data-msg-title="studio.undoHint" data-msg-aria-label="studio.undo"><svg class="net" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
     <button class="nut-bt" id="lamLai" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" data-msg-title="studio.redoHint" data-msg-aria-label="studio.redo"><svg class="net" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
@@ -530,18 +531,26 @@ function toast(chu, loi = false) {
   clearTimeout(henToast); henToast = setTimeout(() => t.classList.remove('hien'), loi ? 6000 : 2600);
 }
 
+let configTag = undefined, configLoadGeneration = 0, configSaving = false;
 async function luu() {
+  if (configSaving) return;
   const nut = $('luu'), c = configToPublic(raConfig(tt), laThu());
+  const key = khoa, generation = configLoadGeneration, snapshot = sao(tt), tag = configTag;
+  if (tag === undefined) { toast(message('studio.saveError', {error: 'Reload from the local server before saving'}), true); return; }
+  configSaving = true;
   nut.disabled = true; nut.textContent = message("studio.saving");
   try {
-    const res = await fetch('/api/character/config/' + khoa, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(c) });
+    const res = await fetch('/api/character/config/' + key, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(tag === null ? {'If-None-Match':'*'} : {'If-Match':tag}) }, body: JSON.stringify(c) });
     if (!res.ok) throw new Error(message("studio.serverStatus") + res.status);
-    daLuu = sao(tt);
-    sauKhiDoi();
-    toast(message("studio.saveSuccess", {name: tenNV()}));
+    if (generation === configLoadGeneration) {
+      configTag = res.headers.get('ETag') || undefined;
+      daLuu = snapshot;
+      sauKhiDoi();
+      toast(message('studio.saveSuccess', {name: tenNV()}));
+    }
   } catch (e) {
     toast(message("studio.saveError", {error: e.message}), true);
-  } finally { nut.disabled = false; nut.textContent = message("studio.save"); }
+  } finally { configSaving = false; nut.disabled = false; nut.textContent = message('studio.save'); }
 }
 
 /* ───────────────────────────────────────────────────────────── sân khấu */
@@ -873,6 +882,7 @@ $('chepNhung').addEventListener('click', async () => {
 });
 
 document.addEventListener('keydown', (e) => {
+  if (document.getElementById('ace-foundry-dialog')?.open) return;
   const go = /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) && e.target.type !== 'range';
   const lenh = e.metaKey || e.ctrlKey;
   if (lenh && e.key.toLowerCase() === 's') { e.preventDefault(); luu(); }
@@ -886,6 +896,8 @@ document.addEventListener('keydown', (e) => {
 
 /* ───────────────────────────────────────────────────────────── khởi động */
 async function khoiDong(k) {
+  const generation = ++configLoadGeneration;
+  configTag = undefined;
   khoa = k;
   dungTl();
   luotHinh++; hinhNho = [];
@@ -902,9 +914,25 @@ async function khoiDong(k) {
   // Bản đã lưu trên máy chủ (nếu có) là mốc "Đã lưu"; bản nháp trên máy này đè lên trên.
   daLuu = sao(goc);
   try {
-    const res = await fetch(`../configs/${khoa}.json`, { cache: 'no-store' });
-    if (res.ok) daLuu = tuConfig(configToInternal(await res.json(), laThu()), goc);
-  } catch (e) { /* chưa lưu lần nào: dùng số gốc */ }
+    const res = await fetch('/api/character/config/' + k, { cache: 'no-store' });
+    if (generation !== configLoadGeneration) return;
+    if (res.ok) {
+      const data = await res.json();
+      if (generation !== configLoadGeneration) return;
+      daLuu = tuConfig(configToInternal(data, laThu()), goc);
+      configTag = res.headers.get('ETag') || undefined;
+    } else if (res.status === 404) {
+      // Static hosting can read old configs but cannot claim safe write capability.
+      const fallback = await fetch('../configs/' + k + '.json', {cache:'no-store'});
+      if (generation !== configLoadGeneration) return;
+      if (fallback.ok) {
+        const data = await fallback.json();
+        if (generation !== configLoadGeneration) return;
+        daLuu = tuConfig(configToInternal(data, laThu()), goc);
+      } else configTag = null;
+    }
+  } catch (e) { configTag = undefined; }
+  if (generation !== configLoadGeneration) return;
   let nhap = null;
   try { nhap = JSON.parse(localStorage.getItem(KHOA_NHAP()) || 'null'); } catch (e) {}
   const batDau = nhap && (nhap.mat || (laThu() && nhap.petShape)) ? { ...sao(daLuu), ...nhap } : daLuu;
@@ -932,6 +960,21 @@ $('chonNV').value = dau;
 $('chonNV').addEventListener('change', (e) => khoiDong(e.target.value));
 veNutPhat();
 khoiDong(dau);
+</script>
+<script type="module">
+const foundryOpen = document.getElementById('ace-foundry-open');
+foundryOpen.addEventListener('click', async function bootFoundry() {
+  foundryOpen.disabled = true;
+  try {
+    await import('./foundry-studio.mjs');
+    foundryOpen.removeEventListener('click', bootFoundry);
+    foundryOpen.disabled = false;
+    foundryOpen.click();
+  } catch (error) {
+    foundryOpen.disabled = false;
+    alert('Foundry could not load: ' + error.message);
+  }
+}, {once:false});
 </script>
 </body>
 </html>

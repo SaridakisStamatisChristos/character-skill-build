@@ -77,9 +77,16 @@ test('execute parameter definitions and compare all non-presentation values with
 test('static IDs, config endpoint and draft key are unchanged; local assets only', () => {
   const head = s=>s.slice(0,s.indexOf('<script type="module">'));
   const identities = s=>[...head(s).matchAll(/\s((?:id|data-[\w-]+|value)="[^"]*")/g)].map(x=>x[1]).filter(x=>!x.startsWith('data-msg-')&&!x.includes('Xin chào')&&!x.includes('Hello, I&#39;m'));
-  assert.deepEqual(identities(old('studio/index.html')),identities(studio));
+  const original=identities(old('studio/index.html'));
+  const current=identities(studio);
+  // B11 intentionally adds exactly one new entry point; all legacy identities remain in order.
+  const added=original.slice();added.splice(original.indexOf('id="chonNV"')+1,0,'id="ace-foundry-open"');
+  assert.deepEqual(current,added);
   assert(studio.includes("'studio-nhan-vat/v2/' + khoa"));
-  assert(studio.includes("fetch('/api/character/config/' + khoa"));
+  assert(studio.includes("fetch('/api/character/config/' + key"));
+  assert(studio.includes("fetch('/api/character/config/' + k,"));
+  assert(studio.includes("const key = khoa, generation = configLoadGeneration"));
+  assert(studio.includes("'If-Match':tag") && studio.includes("'If-None-Match':'*'"));
   assert(head(studio).includes('../vendor/gsap-3.15.1.min.js'));
   assert(!/<(?:script|link)[^>]+(?:src|href)="https?:/i.test(head(studio)));
   assert.equal(old('tools/check.html').replace('<title>đang kiểm…</title>','<title>Checking…</title>'),read('tools/check.html'));

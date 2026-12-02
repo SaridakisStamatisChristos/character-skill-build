@@ -6,3 +6,6 @@ node_modules/
 examples/scene*/*/
 !examples/scene*/voice/
 .cache/
+
+/studio-library/
+/configs/*.json.bak
