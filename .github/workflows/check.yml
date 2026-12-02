@@ -203,6 +203,18 @@ jobs:
             done < <(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
             if [[ "$b118" == true ]]; then scoped=true; fi
           fi
+          b119=false
+          if [[ "$HEAD_REF" == "campaign-b/B11-09-world-choreography" && "$BASE_SHA" == "d3c8c1c899e2b447ba3be321b47f9423b27b69fb" ]] && git merge-base --is-ancestor "$BASE_SHA" "$HEAD_SHA"; then
+            b119=true
+            while IFS= read -r path; do
+              case "$path" in
+                foundry/b82-mechanics.mjs|foundry/collections/b82-mechanics.json|foundry/b119-choreography.mjs|foundry/b117-world.mjs|foundry/b117-world-browser.mjs|tools/scenelib/world.py|tools/scenelib/schema.py|studio/world-choreography.html|studio/world-choreography.mjs|studio/foundry-studio.mjs|tests/test_b119_choreography.mjs|tools/check_b119_choreography.py|docs/campaign-b/B119-CHOREOGRAPHY.md|docs/campaign-b/STATE.md|docs/campaign-b/B12-READINESS.md|.github/workflows/check.yml) ;;
+                *) b119=false ;;
+              esac
+            done < <(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
+            if [[ "$b119" == true ]]; then scoped=true; fi
+          fi
+          echo "b119=$b119" >> "$GITHUB_OUTPUT"
           echo "b118=$b118" >> "$GITHUB_OUTPUT"
           echo "b117=$b117" >> "$GITHUB_OUTPUT"
           echo "b116=$b116" >> "$GITHUB_OUTPUT"
@@ -684,6 +696,27 @@ jobs:
           name: ace-b118-linux
           path: ${{ runner.temp }}/ace-b118-evidence
           if-no-files-found: warn
+      - name: B11.09 deterministic native world choreography
+        if: github.head_ref == 'campaign-b/B11-09-world-choreography'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "${{ steps.repair.outputs.b119 }}" = true
+          python tools/check_checkout_bytes.py
+          python tools/build.py --check
+          node --test tests/test_b82_mechanics.mjs tests/test_b117_world.mjs tests/test_b119_choreography.mjs tests/test_b116_look.mjs
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          mkdir -p "$RUNNER_TEMP/ace-b119-evidence"
+          python tools/check_b119_choreography.py --chrome "$CHROME_BIN" --out "$RUNNER_TEMP/ace-b119-evidence/choreography"
+          python tools/check_b117_world.py --chrome "$CHROME_BIN" --out "$RUNNER_TEMP/ace-b119-evidence/legacy-world"
+          python tools/check_b11.py --chrome "$CHROME_BIN" --out "$RUNNER_TEMP/ace-b119-evidence/legacy-studio"
+      - name: Retain B11.09 Linux evidence
+        if: always() && github.head_ref == 'campaign-b/B11-09-world-choreography'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ace-b119-linux
+          path: ${{ runner.temp }}/ace-b119-evidence
+          if-no-files-found: warn
       - name: ACE local browser smoke
         if: startsWith(github.head_ref, 'campaign-b/B06-')
         env:
@@ -767,4 +800,40 @@ jobs:
         with:
           name: ace-b118-windows
           path: ${{ runner.temp }}/ace-b118-windows
+          if-no-files-found: warn
+
+  b119-windows:
+    if: github.event_name == 'pull_request' && github.head_ref == 'campaign-b/B11-09-world-choreography' && github.event.pull_request.base.sha == 'd3c8c1c899e2b447ba3be321b47f9423b27b69fb'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: B11.09 Windows choreography qualification
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:PYTHONUTF8 = '1'
+          $env:CHROME = python -c "import sys; sys.path.insert(0,'tools'); from chrome_run import find_chrome; print(find_chrome() or '')"
+          if (-not $env:CHROME) { throw 'Chrome unavailable' }
+          python tools/check_checkout_bytes.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tools/build.py --check
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node --test tests/test_b82_mechanics.mjs tests/test_b117_world.mjs tests/test_b119_choreography.mjs
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tools/check_b119_choreography.py --chrome "$env:CHROME" --out "$env:RUNNER_TEMP/ace-b119-windows/choreography"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tools/check_b117_world.py --chrome "$env:CHROME" --out "$env:RUNNER_TEMP/ace-b119-windows/legacy-world"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Retain B11.09 Windows evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ace-b119-windows
+          path: ${{ runner.temp }}/ace-b119-windows
           if-no-files-found: warn

@@ -41,7 +41,9 @@ def main():
                     bad=json.loads(json.dumps(scene))
                     if patch=='digest':bad['cameraTrack'][0]['preset']['digest']='0'*64
                     elif patch=='overlap':bad['mechanicalCast'][0]['steps'][1]['start']=.8
-                    else:bad['mechanicalCast'][0]['mark']='seat'
+                    else:
+                        bad['mechanicalCast'][0]['mark']='seat'
+                        bad['mechanicalCast'][0]['steps'][0]['action']=['walk',-40]
                     src.write_text(json.dumps(bad),encoding='utf-8');invalid=work/f'invalid-{i}-{n}'
                     run([sys.executable,'tools/scene.py',str(src),'-o',str(invalid)],False);assert not invalid.exists()
         with isolated_server() as (root,_,origin):
