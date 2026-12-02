@@ -49,3 +49,7 @@ Run 46771356077: Node/build and B9 browser regression passed; B10 browser gate f
 ### F10-03 — Diagnostic probe syntax corruption
 
 Run 46772999431 did not execute the B10 browser: Python reported unmatched ')' at line 224. JavaScript replacement-string interpolation expanded a dollar/quote sequence into the untouched suffix of the probe. Restore the last syntactically valid probe, apply only the three intended diagnostic changes using literal callback replacements, and compile the embedded JavaScript before committing. Hosted Node qualification now also compiles both Python scripts and parses the actual extracted JavaScript. No source behavior or acceptance thresholds changed. Reverify the standing-rest, raised-platform and first-frame replay repairs on the exact new revision.
+
+### F10-04 — Stale subtitle on silent first frame
+
+Exact run 46774900442 at `8d5284f`: all 100 composites passed; 23/35 camera checks passed, 12 world checks failed exclusively at snapshot root.2 (caption text, first seek at zero versus reverse seek at zero). Native captions retain the previous text when no line is selected, despite zero opacity. Canonicalize silent gaps at the additive B10 preview boundary, including the acting preview, preserving native API and fade boundaries. Verify exact text, opacity and translation on repeated seeks and assert silent first-frame text is empty. No native bundle changes or threshold relaxation. New revision browser evidence pending.
