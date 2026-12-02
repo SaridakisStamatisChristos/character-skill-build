@@ -131,3 +131,5 @@ Refactored the Python builder into a side-effect-free generation function and ex
 - B11.07 exact `c31519603c6a43d68eb5e7282efd534f96e63abc`: scoped green 46814766516, 100 environment/aspect compiler combinations, both mechanical rigs actual Chrome ground and reverse seeks. B11.08 portability and local audio qualification candidate.
 
 - B11.08 run 46815150014 Linux green (19 cues/poses per aspect, ten audio negatives, mechanical world smoke), Windows failed at bundle byte parity before speech. F118-01 fixes checkout byte preservation and adds independent Git blob check; scoped requalification pending.
+
+- B11.08 exact d3c8c1c green on Linux and Windows run 46816582598; checkout 106/106, local speech 19 cues and poses per aspect, ten audio negatives per OS. B11.09 adds sequenced mechanical tracks, persistent pose context, digest-pinned native camera tracks including bounded follow, and local Studio editor; scoped qualification pending.
