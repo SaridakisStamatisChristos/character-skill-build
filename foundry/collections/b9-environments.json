@@ -317,6 +317,1280 @@
         "floor_lantern"
       ],
       "status": "candidate"
+    },
+    {
+      "id": "train_station",
+      "label": "Brassgate Railway Hall",
+      "category": "transport",
+      "indoors": true,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "681c4df1976f22a6f4c2577affb676193e8783b3a374b2599996c7d30c00deac",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "reading_bench",
+        "street_kiosk",
+        "floor_lantern"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "harbor",
+      "label": "Saltwind Harbor",
+      "category": "outdoor",
+      "indoors": false,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "282cf1a8e7714ffc3446d24f99a34e0a9e75b3c188d6a1649de54c7eed53b6bf",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "storage_chest",
+        "stone_column",
+        "reading_bench"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "bakery",
+      "label": "Honeycrust Bakery",
+      "category": "hospitality",
+      "indoors": true,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "c30357571da5718daab9b947cbf3b230bf59eec96704169b30954b748f532875",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "cafe_service",
+        "archive_shelf",
+        "storage_chest"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "music_room",
+      "label": "Lark Music Room",
+      "category": "education",
+      "indoors": true,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "f942756f51595e523945956d6d78aee823eea30cc48c8a8b029e8582e7ba2edc",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "reading_bench",
+        "study_desk",
+        "floor_lantern"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "observatory",
+      "label": "Northstar Observatory",
+      "category": "science",
+      "indoors": true,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "16ec8ea43dadacb041c545bd0662994dfc0aacf66cb7de8e58f35f7783f167a2",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "navigation_console",
+        "lab_station",
+        "floor_lantern"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "courtyard_school",
+      "label": "Cypress School Courtyard",
+      "category": "education",
+      "indoors": false,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "ca129c24cbc2ab92b41a2de62e7d4dee180899ac33979b8b052a359f878fc589",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "reading_bench",
+        "garden_planter",
+        "stone_column"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "museum",
+      "label": "Gallery of Quiet Inventions",
+      "category": "culture",
+      "indoors": true,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "fb8ed8e852b0e816fbd06a0108fcfa4e5537349838a3c88d488528ea682ca1d7",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "stone_column",
+        "navigation_console",
+        "reading_bench"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "clinic_waiting",
+      "label": "Fernhill Clinic Waiting Room",
+      "category": "professional",
+      "indoors": true,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "12883afb1f687ddaf36f80e8462b4a2944c8c0607136e1af020cfd1ef49d0196",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "reading_bench",
+        "garden_planter"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "greenhouse",
+      "label": "Glassleaf Greenhouse",
+      "category": "science",
+      "indoors": true,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "0f2fe3a20d6a9a493377e05e64eaaf46224eb269e0572c4e45a16e006211babb",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "garden_planter",
+        "lab_station"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "bookshop",
+      "label": "Ink and Paper Bookshop",
+      "category": "retail",
+      "indoors": true,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "e735f15a246ffa660898c940121c5d6efa87ae0bc3904e538aee905e3d0c6c2e",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "archive_shelf",
+        "cafe_service",
+        "storage_chest"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "theatre",
+      "label": "Velvet Lantern Theatre",
+      "category": "culture",
+      "indoors": true,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "cc707442491f54f80c691b1ad748bdd11dff2a53dc5aa35e362cef7a225aa9a2",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "floor_lantern",
+        "storage_chest"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "market_square",
+      "label": "Marigold Market Square",
+      "category": "retail",
+      "indoors": false,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "b6c2f6704d07857ab45f55b68b4607e93e879941094645897a24d8c848c4de90",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "street_kiosk",
+        "cafe_service",
+        "garden_planter"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "mountain_lodge",
+      "label": "Pinecrest Mountain Lodge",
+      "category": "hospitality",
+      "indoors": true,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "82539f642f36affe57bb4d722ee0cb2c8180a9549ff8708a04361d311aa0a708",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "reading_bench",
+        "storage_chest",
+        "floor_lantern"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "desert_oasis",
+      "label": "Copper Dune Oasis",
+      "category": "outdoor",
+      "indoors": false,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "06bb14ca0d4e6feb0ac123446972ef7f4120678c1dfccd0deef8da7cdbc32324",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "stone_column",
+        "garden_planter",
+        "reading_bench"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "lighthouse",
+      "label": "Seabird Lighthouse Watchroom",
+      "category": "professional",
+      "indoors": true,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "10b5cb266aa583a2ffa773ec07fe8c802c4c42b7614cf09cc73c889895d0e4d8",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "navigation_console",
+        "study_desk",
+        "floor_lantern"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "farmyard",
+      "label": "Sunrise Orchard Farm",
+      "category": "outdoor",
+      "indoors": false,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "c8a3ebcb86ce50dcf520fbb56af1d9c7834567f58a970bcb7c0410530ce70e16",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "storage_chest",
+        "garden_planter",
+        "tool_rack"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "aquarium",
+      "label": "Blueglass Aquarium Hall",
+      "category": "culture",
+      "indoors": true,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "4c4200af451995496808771bb12bc8934505208c4d399a0fee87a2b9d704065f",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "reading_bench",
+        "navigation_console",
+        "stone_column"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "ice_station",
+      "label": "Aurora Polar Station",
+      "category": "science-fiction",
+      "indoors": true,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "1a184c6158983db1cadbd79071119e8bc226a0f91a0c7df7358fd18baa049522",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "lab_station",
+        "navigation_console",
+        "storage_chest"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "city_rooftop",
+      "label": "Skyline Roof Garden",
+      "category": "outdoor",
+      "indoors": false,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "f11635e0052735902307a747e6daaa3f0bed19b0f267c242248d6a505de02d0f",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "garden_planter",
+        "reading_bench"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "ancient_library",
+      "label": "Marble Archive Hall",
+      "category": "historical-inspired",
+      "indoors": true,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "55b736980b51de214126200dfdf66e6e39e79bea5c98b7b73d5c78f343d27844",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "stone_column",
+        "study_desk"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "pottery_studio",
+      "label": "Claywheel Pottery Studio",
+      "category": "professional",
+      "indoors": true,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "1437edef62e0e1568eba34eee7812f47aa6e3463d2a771dea5e182fa03e2db74",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "study_desk",
+        "tool_rack",
+        "storage_chest"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "forest_camp",
+      "label": "Birchfire Forest Camp",
+      "category": "outdoor",
+      "indoors": false,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "5cf02288573891d5c25a3069fe2e3c5d4b87c8282365df19cc4f5c79d72af568",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "storage_chest",
+        "reading_bench",
+        "floor_lantern"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "space_hangar",
+      "label": "Kepler Shuttle Hangar",
+      "category": "science-fiction",
+      "indoors": true,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "e8816215708c66a4a3a7f2150992a19584749ea36389ddef2aea08fc772000e1",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "tool_rack",
+        "navigation_console",
+        "storage_chest"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "riverside",
+      "label": "Willowbend River Walk",
+      "category": "outdoor",
+      "indoors": false,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "68d293ee70189137aaa341623f9f628cba1f7bc1e386673529b7f0ec04f710b9",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "reading_bench",
+        "garden_planter",
+        "stone_column"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "print_shop",
+      "label": "Gutenberg Print Workshop",
+      "category": "historical-inspired",
+      "indoors": true,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "3ea2c3174780bd0d5746f7815249494a78868ea9064a85e31051e2f08ca701b1",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "tool_rack",
+        "study_desk",
+        "archive_shelf"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "sports_hall",
+      "label": "Cedar Athletics Hall",
+      "category": "education",
+      "indoors": true,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "30aa0acf912c8fc4584950e5fe0a54a8822ca1f5addc483c9e77fba090224515",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "reading_bench",
+        "storage_chest"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "radio_studio",
+      "label": "Lantern Radio Studio",
+      "category": "professional",
+      "indoors": true,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "7429f9dea3eeedb0de0a4db47d7b141b38276663e70f422ff3f734706faee9cd",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "navigation_console",
+        "study_desk",
+        "archive_shelf"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "clockmakers",
+      "label": "Meridian Clockmaker",
+      "category": "professional",
+      "indoors": true,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "0fbfe0c0ed9a41626bbbf57abff132863e440bc991dd7e36171027100aa4e743",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "tool_rack",
+        "study_desk",
+        "floor_lantern"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "castle_gate",
+      "label": "Windward Citadel Gate",
+      "category": "fantasy",
+      "indoors": false,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "da2f7346dff409cb0a3c1bca0c0f78fa7a35bf90376368bbe0c1a036e771b4d9",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "stone_column",
+        "floor_lantern",
+        "storage_chest"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "alchemist",
+      "label": "Amber Alchemist's Study",
+      "category": "fantasy",
+      "indoors": true,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "5667b1544259b18d4a7262fe888a8c6236ae2239d138a07eb06de3bb3c2950bf",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "lab_station",
+        "archive_shelf",
+        "floor_lantern"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "moon_base",
+      "label": "Selene Habitat",
+      "category": "science-fiction",
+      "indoors": true,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "dc942037c314bcd1d3e40af58526e3bba08019df05d3f703d96b8d2bff113acf",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "navigation_console",
+        "lab_station",
+        "storage_chest"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "craft_market",
+      "label": "Indigo Artisan Arcade",
+      "category": "retail",
+      "indoors": false,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "f68fd7cf301dcf705032f9584e50dbd2d8b4c7964d0043fbb8410c96d810a1c7",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "street_kiosk",
+        "study_desk",
+        "garden_planter"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "tea_house",
+      "label": "Jasmine Tea House",
+      "category": "hospitality",
+      "indoors": true,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "5884c29a0f5be3fa3befb5fea1c46526953d560d412f68ba9f752c578a877081",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "reading_bench",
+        "cafe_service",
+        "garden_planter"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "canal_lock",
+      "label": "Lockkeeper's Canal",
+      "category": "outdoor",
+      "indoors": false,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "cf2228c8b68a0be7a9e75a0e0ab877f29b1670705aec8761201e358910e666ce",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "navigation_console",
+        "stone_column",
+        "reading_bench"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "planetarium",
+      "label": "Orbits Planetarium",
+      "category": "education",
+      "indoors": true,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "42cd03b80321d3364a9942a2022a38a8b3d592d18657f0760505a908ac662beb",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "reading_bench",
+        "navigation_console",
+        "floor_lantern"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "winter_market",
+      "label": "Frostberry Winter Market",
+      "category": "retail",
+      "indoors": false,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "36f5435f18fc9ebae2701da2c9fa35befe1212235771adf08153402ba0db23a1",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "street_kiosk",
+        "cafe_service",
+        "floor_lantern"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "cave_archive",
+      "label": "Crystal Cavern Archive",
+      "category": "fantasy",
+      "indoors": false,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "b23ba7f02b293e22db98b69f462fb8eb45de5a5939d1fa3127a3e8f04eeadac1",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "stone_column",
+        "storage_chest",
+        "floor_lantern"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "botanical_lab",
+      "label": "Seedbank Research Centre",
+      "category": "science",
+      "indoors": true,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "92ce10de6e1ef3268d09b740ec82004c3a4ba00b5828f7006d4549df19858ad4",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "lab_station",
+        "garden_planter",
+        "archive_shelf"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "airship_deck",
+      "label": "Zephyr Airship Deck",
+      "category": "fantasy",
+      "indoors": false,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "d129eab87d91cfce5fb0b40ce7ffc5a1bc631cfa7a3f31cc4b3d2283cd5e8fc0",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "navigation_console",
+        "storage_chest",
+        "floor_lantern"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "civic_forum",
+      "label": "Civic Forum of Linden",
+      "category": "culture",
+      "indoors": true,
+      "aspects": [
+        "16:9",
+        "9:16"
+      ],
+      "lighting": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "assetDigest": "3ed4e74e5177721825193056a775c58f3cfc8c68c7cad403f28a85be41bfc6e0",
+      "license": "MIT",
+      "provenance": "Original authored composition using native createSet and local trusted prop geometry",
+      "marks": [
+        "entry",
+        "center",
+        "partner",
+        "exit",
+        "seat",
+        "interaction"
+      ],
+      "propIds": [
+        "reading_bench",
+        "study_desk",
+        "stone_column"
+      ],
+      "status": "candidate"
     }
   ],
   "props": [
@@ -501,5 +1775,5 @@
       "status": "candidate"
     }
   ],
-  "sourceDigest": "1b90fe974caf174fc995a6816c447629dffddafaf745af405e88bf16cb9de443"
+  "sourceDigest": "0d91c2b9a30fab721046a660d64e8529f6b47ed6962853786c116314c1237395"
 }

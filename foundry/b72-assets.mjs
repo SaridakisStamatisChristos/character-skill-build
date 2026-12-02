@@ -60,6 +60,33 @@ const data={
     wistful:{label:'Wistful remembrance',target:{smile:.32,mouthOpen:.06,eyesClosed:.15,browL:1.4,browR:1.4,headTilt:7,lookX:.5}}
   }
 };
+// Individually authored semantic expression profiles, not palette or timing aliases.
+Object.assign(data.expression,{
+    astonished:{"label":"Open-eyed astonishment","target":{"smile":0.08,"mouthOpen":0.82,"eyesClosed":0.02,"browL":3.8,"browR":3.8,"headTilt":-7,"lookX":0}},
+    disbelief:{"label":"Disbelieving double-take","target":{"smile":-0.18,"mouthOpen":0.24,"eyesClosed":0.18,"browL":4,"browR":-2,"headTilt":9,"lookX":-0.75}},
+    tenderness:{"label":"Tender affection","target":{"smile":0.72,"mouthOpen":0.03,"eyesClosed":0.38,"browL":1.3,"browR":1.3,"headTilt":6,"lookX":0.1}},
+    concentration:{"label":"Deep concentration","target":{"smile":-0.12,"mouthOpen":0.02,"eyesClosed":0.46,"browL":-2.5,"browR":-2.5,"headTilt":4,"lookX":-0.12}},
+    embarrassment:{"label":"Embarrassed half-smile","target":{"smile":0.48,"mouthOpen":0.13,"eyesClosed":0.27,"browL":2.2,"browR":-0.4,"headTilt":11,"lookX":-0.62}},
+    exasperation:{"label":"Exasperated sigh","target":{"smile":-0.68,"mouthOpen":0.38,"eyesClosed":0.76,"browL":-1.2,"browR":1.1,"headTilt":-9,"lookX":0.45}},
+    amusement:{"label":"Suppressed amusement","target":{"smile":0.58,"mouthOpen":0.08,"eyesClosed":0.51,"browL":0.5,"browR":2.2,"headTilt":-3,"lookX":0.4}},
+    triumph:{"label":"Triumphant grin","target":{"smile":1,"mouthOpen":0.53,"eyesClosed":0.2,"browL":2.5,"browR":2.5,"headTilt":-5,"lookX":0}},
+    alarm:{"label":"Sudden alarm","target":{"smile":-0.5,"mouthOpen":0.66,"eyesClosed":0.02,"browL":4.4,"browR":4.4,"headTilt":-12,"lookX":0}},
+    grief:{"label":"Quiet grief","target":{"smile":-0.88,"mouthOpen":0.17,"eyesClosed":0.45,"browL":3.6,"browR":3.6,"headTilt":12,"lookX":-0.05}},
+    annoyance:{"label":"Restrained annoyance","target":{"smile":-0.49,"mouthOpen":0.04,"eyesClosed":0.32,"browL":-3,"browR":-1.8,"headTilt":-3,"lookX":0.65}},
+    curiosity:{"label":"Curious tilt","target":{"smile":0.28,"mouthOpen":0.17,"eyesClosed":0.03,"browL":3,"browR":0.6,"headTilt":13,"lookX":0.4}},
+    suspicion:{"label":"Narrow-eyed suspicion","target":{"smile":-0.24,"mouthOpen":0.01,"eyesClosed":0.58,"browL":-2.8,"browR":2.1,"headTilt":-8,"lookX":-0.52}},
+    pride:{"label":"Reserved pride","target":{"smile":0.44,"mouthOpen":0.01,"eyesClosed":0.13,"browL":0.2,"browR":0.2,"headTilt":-10,"lookX":0}},
+    fatigue:{"label":"Heavy-lidded fatigue","target":{"smile":-0.18,"mouthOpen":0.14,"eyesClosed":0.8,"browL":0,"browR":0,"headTilt":14,"lookX":-0.12}},
+    drowsiness:{"label":"Drowsy drifting","target":{"smile":0.05,"mouthOpen":0.34,"eyesClosed":0.92,"browL":0.6,"browR":0.6,"headTilt":17,"lookX":0.26}},
+    startled:{"label":"Startled recoil","target":{"smile":-0.1,"mouthOpen":0.63,"eyesClosed":0.08,"browL":4.2,"browR":2.9,"headTilt":-17,"lookX":-0.16}},
+    contempt:{"label":"Asymmetric contempt","target":{"smile":-0.72,"mouthOpen":0.025,"eyesClosed":0.42,"browL":-0.8,"browR":2.6,"headTilt":-6,"lookX":0.7}},
+    regret:{"label":"Regretful recognition","target":{"smile":-0.43,"mouthOpen":0.08,"eyesClosed":0.37,"browL":2.3,"browR":2.8,"headTilt":16,"lookX":0.21}},
+    hope:{"label":"Tentative hope","target":{"smile":0.36,"mouthOpen":0.1,"eyesClosed":0.07,"browL":2.7,"browR":2.7,"headTilt":-2,"lookX":-0.25}},
+    frustration:{"label":"Frustrated determination","target":{"smile":-0.57,"mouthOpen":0.28,"eyesClosed":0.24,"browL":-3.6,"browR":-3.6,"headTilt":7,"lookX":0}},
+    relief:{"label":"Visible relief","target":{"smile":0.62,"mouthOpen":0.31,"eyesClosed":0.66,"browL":1.4,"browR":1.4,"headTilt":-4,"lookX":0}},
+    shy_joy:{"label":"Shy delight","target":{"smile":0.81,"mouthOpen":0.06,"eyesClosed":0.42,"browL":1.8,"browR":0.4,"headTilt":14,"lookX":0.68}},
+    thoughtful:{"label":"Reflective consideration","target":{"smile":0.12,"mouthOpen":0.025,"eyesClosed":0.23,"browL":1.8,"browR":-1.7,"headTilt":-12,"lookX":0.82}}
+});
 export const ASSET_SCHEMA=1;
 function asset(kind,id){
   if(typeof id!=='string'||!own(data,kind)||!own(data[kind],id))throw Error('unknown '+kind+' asset: '+String(id));

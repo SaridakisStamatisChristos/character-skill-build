@@ -137,6 +137,18 @@ jobs:
             done < <(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
             if [[ "$b112" == true ]]; then scoped=true; fi
           fi
+          b113=false
+          if [[ "$HEAD_REF" == "campaign-b/B11-03-library-expansion" && "$BASE_SHA" == "b2e89ef70c86af7f969325684759530c42ef987e" ]] && git merge-base --is-ancestor "$BASE_SHA" "$HEAD_SHA"; then
+            b113=true
+            while IFS= read -r path; do
+              case "$path" in
+                foundry/b9-catalog.mjs|foundry/b9-render.mjs|foundry/collections/b9-environments.json|foundry/b72-assets.mjs|foundry/collections/b72-catalog.json|tests/test_b9_environments.mjs|tests/test_b72_assets.mjs|tools/check_b9.py|tools/b9_evidence.py|tools/check_b113_expressions.py|docs/campaign-b/B113-LIBRARY-EXPANSION.md|.github/workflows/check.yml|docs/campaign-b/STATE.md|docs/campaign-b/B12-READINESS.md) ;;
+                *) b113=false ;;
+              esac
+            done < <(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
+            if [[ "$b113" == true ]]; then scoped=true; fi
+          fi
+          echo "b113=$b113" >> "$GITHUB_OUTPUT"
           echo "b112=$b112" >> "$GITHUB_OUTPUT"
           echo "b10=$b10" >> "$GITHUB_OUTPUT"
           echo "B10 scope: $b10 (exact green B9 base and named file whitelist)"
@@ -491,6 +503,26 @@ jobs:
         with:
           name: ace-b112-scene-evidence
           path: ${{ runner.temp }}/ace-b112-evidence
+          if-no-files-found: warn
+      - name: B11.03 cumulative environment and expression qualification
+        if: github.head_ref == 'campaign-b/B11-03-library-expansion'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "${{ steps.repair.outputs.b113 }}" = true
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          test -n "$CHROME_BIN"
+          mkdir -p "$RUNNER_TEMP/ace-b113-evidence"
+          python tools/build.py --check
+          node --test tests/test_b72_assets.mjs tests/test_b9_environments.mjs tests/test_b11_cast.mjs | tee "$RUNNER_TEMP/ace-b113-evidence/node.log"
+          python tools/check_b113_expressions.py --chrome "$CHROME_BIN" --out "$RUNNER_TEMP/ace-b113-evidence/expressions"
+          python tools/check_b9.py --chrome "$CHROME_BIN" --out "$RUNNER_TEMP/ace-b113-evidence/environments"
+      - name: Retain B11.03 evidence
+        if: always() && github.head_ref == 'campaign-b/B11-03-library-expansion'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ace-b113-expanded-library
+          path: ${{ runner.temp }}/ace-b113-evidence
           if-no-files-found: warn
       - name: ACE local browser smoke
         if: startsWith(github.head_ref, 'campaign-b/B06-')

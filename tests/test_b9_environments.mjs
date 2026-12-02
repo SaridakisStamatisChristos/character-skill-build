@@ -9,10 +9,10 @@ import {canonical} from '../foundry/core.mjs';
 import {environmentCatalog,getEnvironment,getEnvironmentProp,validateEnvironment,validateEnvironmentProp,selectEnvironment,validateEnvironmentSelection,environmentCamera} from '../foundry/b9-catalog.mjs';
 import {renderEnvironmentProp} from '../foundry/b9-render.mjs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8'),catalog=environmentCatalog();
-test('ten unique compositions and twelve non-palette prop constructions with pinned source',()=>{
+test('fifty unique compositions and twelve non-palette prop constructions with pinned source',()=>{
  const {sourceDigest,...stored}=JSON.parse(read('foundry/collections/b9-environments.json'));
  assert.equal(sourceDigest,createHash('sha256').update(read('foundry/b9-catalog.mjs')).digest('hex'));
- assert.deepEqual(stored,catalog);assert.equal(catalog.environments.length,10);assert.equal(catalog.props.length,12);
+ assert.deepEqual(stored,catalog);assert.equal(catalog.environments.length,50);assert.equal(catalog.props.length,12);
  const layouts=new Set(),props=new Set(),used=new Set();
  for(const entry of catalog.environments){
    const s=getEnvironment(entry.id);
@@ -22,7 +22,7 @@ test('ten unique compositions and twelve non-palette prop constructions with pin
    for(const a of s.aspects)for(const l of s.lighting)assert.deepEqual(validateEnvironmentSelection(selectEnvironment({id:s.id,aspect:a,lighting:l})),selectEnvironment({id:s.id,aspect:a,lighting:l}));
    assert.equal(s.marks.find(m=>m.id==='seat').z,s.marks.find(m=>m.id==='center').z);
  }
- assert.equal(layouts.size,10);
+ assert.equal(layouts.size,50);
  for(const entry of catalog.props){
    const p=getEnvironmentProp(entry.id);assert.deepEqual(validateEnvironmentProp(p),p);
    assert.equal(entry.assetDigest,createHash('sha256').update(canonical(p)).digest('hex'));
@@ -47,7 +47,7 @@ test('native renderer dependency failure and local CLI deterministic output',()=
  try{
    const call=(...args)=>spawnSync(process.execPath,['foundry/b9-cli.mjs',...args],{cwd:new URL('../',import.meta.url),encoding:'utf8'});
    const ok=(...args)=>{const r=call(...args);assert.equal(r.status,0,r.stderr);return r.stdout};
-   assert.equal(JSON.parse(ok('list')).environments.length,10);
+   assert.equal(JSON.parse(ok('list')).environments.length,50);
    ok('preview','home',file,'16:9','day');ok('preview','home',second,'16:9','day');
    const html=readFileSync(file,'utf8');assert.equal(html,readFileSync(second,'utf8'));assert.match(html,/Content-Security-Policy/);
    assert.match(html,/connect-src 'none'/);assert.notEqual(call('preview','home',file).status,0);

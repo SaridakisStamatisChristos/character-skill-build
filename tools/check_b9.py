@@ -220,7 +220,7 @@ def main():
                 if failures:raise RuntimeError('B9 independent gate failures: '+json.dumps(failures))
                 if chrome.errors():raise RuntimeError('browser errors: '+'; '.join(chrome.errors()[:5]))
         report['screenshots']={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(args.out.glob('*.png'))}
-        if len(report['scenes'])!=20 or len(report['screenshots'])!=27:raise RuntimeError('incomplete scene evidence')
+        if len(report['scenes'])!=100 or len(report['screenshots'])!=107:raise RuntimeError('incomplete scene evidence')
         report['status']='PASS'
     except Exception as exc:
         report['status']='FAIL';report['error']=str(exc);raise
