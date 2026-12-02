@@ -1,0 +1,71 @@
+name: Campaign B consolidated scoped qualification
+
+on:
+  push:
+    branches: [campaign-b/consolidated]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: campaign-b-scoped-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  integration:
+    if: github.ref == 'refs/heads/campaign-b/consolidated'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify consolidated ancestry and bounded scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/check_b_consolidation.py
+          python tools/check_checkout_bytes.py
+          python tools/build.py --check
+      - name: Native acting admission and legacy cast contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --test tests/test_b11_cast.mjs tests/test_b116_look.mjs tests/test_b1111_acting.mjs
+      - name: Real native acting scenes
+        shell: bash
+        run: |
+          set -euo pipefail
+          CHROME="$(python -c "import sys; sys.path.insert(0,'tools'); from chrome_run import find_chrome; print(find_chrome() or '')")"
+          test -n "$CHROME"
+          export CHROME_BIN="$CHROME"
+          python tools/check_b1111_acting.py --chrome "$CHROME" --out "$RUNNER_TEMP/ace-b1111/acting"
+      - name: Legacy native scene and look regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          CHROME="$(python -c "import sys; sys.path.insert(0,'tools'); from chrome_run import find_chrome; print(find_chrome() or '')")"
+          test -n "$CHROME"
+          export CHROME_BIN="$CHROME"
+          python tools/check_b11_cast.py --out "$RUNNER_TEMP/ace-b1111/legacy-cast"
+          python tools/check_b116_look.py --chrome "$CHROME" --out "$RUNNER_TEMP/ace-b1111/legacy-look"
+      - name: Retain scoped evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ace-b1111-${{ matrix.os }}
+          path: ${{ runner.temp }}/ace-b1111
+          if-no-files-found: warn
