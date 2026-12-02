@@ -4,6 +4,8 @@ import {canonical,cleanData,sha256,parseDefinition,createRuntimeAdapter} from '.
 import {createSpeciesAdapter,validateSpeciesPreset,validateSpeciesAction} from './b8-species.mjs';
 import {createVisualAdapter,catalog} from './b72-assets.mjs';
 import {pinVisual,attachVisualProfile} from './b116-look.mjs';
+import {actingCatalog} from './b10-acting.mjs';
+import {pinProductionAct,productionActingCatalog,resolveProductionAct} from './b1111-acting.mjs';
 import {loadTrusted} from './b11-trusted.mjs';
 const {manifest,foundry,runtime}=loadTrusted();
 const core=createRuntimeAdapter(foundry,runtime),species=createSpeciesAdapter(runtime),visual=createVisualAdapter(foundry,runtime,core);
@@ -29,6 +31,11 @@ function action(ref,name,args){
   else if(name==='express'){if(args.length!==2||!runtime.list().expressions.includes(args[0])||!num(args[1],.5,3))throw Error('invalid expression');}
   else if(args.length)throw Error('unexpected action arguments');
 }
+function actingFamily(ref){
+  if(ref.kind==='species')return species.prepare(ref.definition).blueprint.loai;
+  const d=ref.kind==='visual'?ref.definition.base:ref.definition;
+  return d.family==='human'?'human':runtime.RigThu.LOAI[d.species]?.loai;
+}
 function compile(input){
   if(!Array.isArray(input)||!input.length||input.length>32)throw Error('bounded nonempty cast required');
   const names=new Set(),ids=new Map(),rows=[];
@@ -40,7 +47,17 @@ function compile(input){
     if(ids.has(ref.characterId)&&ids.get(ref.characterId)!==ref.digest)throw Error('conflicting identity revisions');
     ids.set(ref.characterId,ref.digest);
     if(!Array.isArray(entry.steps)||entry.steps.length>512)throw Error('invalid action list');
-    for(const step of entry.steps){if(!Array.isArray(step)||!step.length||typeof step[0]!=='string')throw Error('explicit action tuple required');action(ref,step[0],step.slice(1));}
+    let acting;
+    for(const step of entry.steps){
+      if(!Array.isArray(step)||!step.length||typeof step[0]!=='string')throw Error('explicit action tuple required');
+      if(step[0]==='aceAct'){
+        if(step.length!==2||entry.steps.length!==1)throw Error('acting requires exclusive standalone recipe');
+        const d=ref.kind==='visual'?ref.definition.base:ref.definition;
+        if(d.acting&&Object.keys(d.acting.defaultPose).some(k=>k!=='smile'))throw Error('acting requires standing rest pose');
+        if(d.acting&&Object.entries(d.acting.motionRanges).some(([k,v])=>k!=='smile'||v[0]>-1||v[1]<1))throw Error('acting recipe conflicts with explicit motion range');
+        acting=resolveProductionAct(step[1],actingFamily(ref),runtime);
+      }else action(ref,step[0],step.slice(1));
+    }
     if(ref.kind==='visual'){
       const p=visual.prepare(ref.definition.base,ref.definition.selection);
       rows.push({name:entry.name,ref,family:'human',base:'default',visualFingerprint:p.visualFingerprint});
@@ -48,8 +65,14 @@ function compile(input){
       const p=ref.kind==='core'?core.prepare(ref.definition):species.prepare(ref.definition);
       rows.push({name:entry.name,ref,family:ref.kind==='core'?p.d.family:'pet',base:ref.kind==='core'?(p.d.family==='human'?'default':p.d.species):p.metadata.base,visualFingerprint:ref.kind==='core'?p.d.visualFingerprint:p.visualFingerprint});
     }
+    if(acting)rows.at(-1).acting=acting;
   }
   const sources=['core.mjs','b8-species.mjs'].map(p=>readFileSync(new URL(p,import.meta.url),'utf8').replace(/^import .*;\n/gm,'').replace(/^export /gm,''));
+  const hasActing=rows.some(r=>r.acting);
+  if(hasActing){
+    const raw=readFileSync(new URL('b10-acting.mjs',import.meta.url),'utf8'),stored=JSON.parse(readFileSync(new URL('collections/b10-acting.json',import.meta.url),'utf8'));
+    if(stored.sourceDigest!==sha256(raw)||canonical(stored.composites)!==canonical(actingCatalog()))throw Error('acting catalog integrity mismatch');
+  }
   const hasVisual=rows.some(r=>r.ref.kind==='visual');
   if(hasVisual){
     const raw=readFileSync(new URL('b72-assets.mjs',import.meta.url),'utf8'),stored=JSON.parse(readFileSync(new URL('collections/b72-catalog.json',import.meta.url),'utf8'));
@@ -67,7 +90,10 @@ function compile(input){
   return {rows,loader,digest:sha256(loader),sources:sources.map(sha256)};
 }
 try{
-  const cmd=process.argv[2],bytes=readFileSync(cmd==='pin'?process.argv[3]:0);
+  const cmd=process.argv[2];
+  if(cmd==='acting-pin'){process.stdout.write(canonical(pinProductionAct(process.argv[3]))+'\n');process.exit(0);}
+  if(cmd==='acting-list'){process.stdout.write(canonical(productionActingCatalog())+'\n');process.exit(0);}
+  const bytes=readFileSync(cmd==='pin'?process.argv[3]:0);
   if(bytes.length>2000000)throw Error('cast input too large');
   const data=parseDefinition(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
   if(cmd==='pin')process.stdout.write(canonical(pin(data))+'\n');
