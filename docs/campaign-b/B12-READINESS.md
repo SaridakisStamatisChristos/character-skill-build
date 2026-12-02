@@ -1,3 +1,6 @@
 # B12 readiness — NOT a release
 
 B10 and the initial B11 Studio slice have green scoped evidence. B11-02 scene bridge is a candidate pending its scoped test. Original content targets remain unclosed: 100 reviewed characters, 50 hairstyles, 100 clothing presets, 100 accessories, 30 facial expression presets, 20 body morphologies, 50 environments. Do not equate candidate catalog entries with reviewed assets or count palette variants. 100 acting composites and 30 camera presets are present and scoped B10 is green. Remaining gates: unified authoring/compiler coverage for B7.2 and B8.2, actual A10 pin validation and English local speech multiscene film, Windows/Linux clean checkout and render, baseline performance and B0 full frozen parity, full upstream checks, dependency/license audit and complete negative control inventory. Full CI is intentionally deferred until implementation is complete. No main merge, adoption or release is authorized by this document.
+
+
+B11.03: 50 environment candidates and 30 expression candidates now implemented, preserving old asset digests. Full rendered/visual acceptance pending.
