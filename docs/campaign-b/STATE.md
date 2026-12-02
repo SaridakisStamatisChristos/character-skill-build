@@ -115,3 +115,5 @@ Refactored the Python builder into a side-effect-free generation function and ex
 ## Recovery 2026-12-02 — B10 and B11
 - B10 head `050e282339387ea00b1132202db27f8731837bde`: scoped run [46778819740](https://github.com/SaridakisStamatisChristos/character-skill-build/actions/runs/46778819740) green (all composites/camera/legacy/evidence gates); full B12 remains deferred.
 - B11 successor branch `campaign-b/B11-studio-production`: hardened server, immutable local Foundry revision storage, Studio authoring and isolated previews implemented; focused verification pending. No main merge or adoption.
+
+- B11 head `35d2986ae5005c4eeffdd683cf620adec0707f7d`: [scoped run 46780875726](https://github.com/SaridakisStamatisChristos/character-skill-build/actions/runs/46780875726) green, including publication security and real-browser Studio. B11-02 successor adds native pinned scene compilation; qualification pending.
