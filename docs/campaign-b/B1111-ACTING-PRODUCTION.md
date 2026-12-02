@@ -14,3 +14,6 @@ Admission covers 30 of 100 original B10 recipes (22 human, 2 dog, 4 cat, 2 rabbi
 - Actual scene.py output for every admitted recipe, both aspects represented, one mixed group repeated in opposite aspect. Observe native ordered steps, nonempty visible SVG, six sample positions, reverse/random callback-suppressed seeks, screenshot evidence. Nine negative scene controls.
 - Existing native cast and visual-look tests rerun on Linux and Windows.
 - Branch-only workflow, no full suite. Status PENDING until exact revision observed green. A10 acceptance and B12 remain blocked/unqualified. Retain reports and failures; no threshold relaxation.
+
+## F1111-01
+First consolidated run 46841098633: ancestry/integrity/build gate passed; native admission passed, but the non-visual cast report omitted actingSources while the payload and visual report contained it. Test caught undefined catalog provenance. Earliest invalidation: report integration. Add the identical conditional provenance field to non-visual return; existing no-recipe report shape remains unchanged. Re-run all scoped gates.

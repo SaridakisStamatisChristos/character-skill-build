@@ -92,7 +92,7 @@ function compile(input){
     return {rows,loader:integrated,digest:sha256(integrated),sources:sources.map(sha256),...(hasActing?{actingSources}:{})};
   }
   loader=guard(loader);
-  return {rows,loader,digest:sha256(loader),sources:sources.map(sha256)};
+  return {rows,loader,digest:sha256(loader),sources:sources.map(sha256),...(hasActing?{actingSources}:{})};
 }
 try{
   const cmd=process.argv[2];
