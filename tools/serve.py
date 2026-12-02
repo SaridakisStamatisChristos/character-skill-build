@@ -188,6 +188,11 @@ def validate_definition(data, identifier, revision):
     return result.stdout
 
 class H(http.server.SimpleHTTPRequestHandler):
+    def handle(self):
+        try:
+            super().handle()
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+            pass  # client closed a preview or connection during response
     def setup(self):
         super().setup()
         self.connection.settimeout(15)
@@ -298,6 +303,8 @@ class H(http.server.SimpleHTTPRequestHandler):
                 base()
         except RequestError as exc:
             self._tra(exc.status, {'error': str(exc)})
+        except ConnectionError:
+            return
         except OSError:
             self._tra(500, {'error': 'local storage error'})
 
@@ -320,6 +327,8 @@ class H(http.server.SimpleHTTPRequestHandler):
                 self._save_definition(definition[1], int(definition[2]), data)
         except RequestError as exc:
             self._tra(exc.status, {'error': str(exc)})
+        except ConnectionError:
+            return
         except (OSError, ValueError, RecursionError):
             self._tra(500, {'error': 'local storage or validation error'})
 

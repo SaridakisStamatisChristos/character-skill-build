@@ -125,6 +125,19 @@ jobs:
           fi
           echo "b11=$b11" >> "$GITHUB_OUTPUT"
           echo "B11 scope: $b11 (exact green B10 base and named file whitelist)"
+          b112=false
+          if [[ "$HEAD_REF" == "campaign-b/B11-02-scene-bridge" && "$BASE_SHA" == "35d2986ae5005c4eeffdd683cf620adec0707f7d" ]] &&
+             git merge-base --is-ancestor "$BASE_SHA" "$HEAD_SHA"; then
+            b112=true
+            while IFS= read -r file; do
+              case "$file" in
+                foundry/b11-trusted.mjs|foundry/b11-validate.mjs|foundry/b11-cast.mjs|tools/scenelib/foundry.py|tools/scenelib/load.py|tools/scenelib/timeline.py|tools/scenelib/output.py|tools/serve.py|tests/test_b11_cast.mjs|tools/check_b11_cast.py|.github/workflows/check.yml|docs/campaign-b/STATE.md|docs/campaign-b/B11-SCENE-BRIDGE.md|docs/campaign-b/B12-READINESS.md) ;;
+                *) b112=false ;;
+              esac
+            done < <(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
+            if [[ "$b112" == true ]]; then scoped=true; fi
+          fi
+          echo "b112=$b112" >> "$GITHUB_OUTPUT"
           echo "b10=$b10" >> "$GITHUB_OUTPUT"
           echo "B10 scope: $b10 (exact green B9 base and named file whitelist)"
           echo "b9=$b9" >> "$GITHUB_OUTPUT"
@@ -458,6 +471,26 @@ jobs:
         with:
           name: ace-b11-studio-evidence
           path: ${{ runner.temp }}/ace-b11-evidence
+          if-no-files-found: warn
+      - name: B11 scene bridge exact scope and native browser compile
+        if: github.head_ref == 'campaign-b/B11-02-scene-bridge'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "${{ steps.repair.outputs.b112 }}" = true
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          test -n "$CHROME_BIN"
+          mkdir -p "$RUNNER_TEMP/ace-b112-evidence"
+          python tools/build.py --check
+          node --test tests/test_b11_cast.mjs tests/test_b11_studio.mjs tests/test_b8_species.mjs tests/test_campaign_b_localization.mjs | tee "$RUNNER_TEMP/ace-b112-evidence/node.log"
+          python -m unittest discover -s tests -p test_b11_server.py -v
+          python tools/check_b11_cast.py --out "$RUNNER_TEMP/ace-b112-evidence/scenes"
+      - name: Retain B11 bridge evidence
+        if: always() && github.head_ref == 'campaign-b/B11-02-scene-bridge'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ace-b112-scene-evidence
+          path: ${{ runner.temp }}/ace-b112-evidence
           if-no-files-found: warn
       - name: ACE local browser smoke
         if: startsWith(github.head_ref, 'campaign-b/B06-')
