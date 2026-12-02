@@ -16,3 +16,5 @@ B11.06 scoped green. B11.07 native B9/B82 production bridge candidate; fixed cam
 B11.07 scoped green. B11.08 local English speech and portable scene timing candidate. A10 Kokoro multi-scene film, complete platform render and full B12 still open.
 
 B11.08 exact cross-platform scoped green. B11.09 choreography and Studio authoring candidate expands single-track/fixed-camera boundary; scoped evidence pending. Explicitly no human artistic approval, A10 or B12 release acceptance.
+
+B11.09 exact cross-platform green. B11.10 identical-workload baseline performance benchmark pending. B12 full regression and A10 remain unaccepted.

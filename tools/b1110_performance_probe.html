@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'"><title>ACE identical-workload performance</title>
+<style>html,body{margin:0;width:720px;height:405px;overflow:hidden;background:#e5e0d7}#stage{width:720px;height:405px;position:relative;background:linear-gradient(#dbe7e8 0 76%,#b5a58b 76%)}.host{position:absolute;bottom:15px;width:230px;height:300px}#a{left:10px}#b{left:245px}#c{left:480px;height:230px}</style>
+<script src="../vendor/gsap-3.15.1.min.js"></script></head>
+<body><main id="stage"><div class="host" id="a"></div><div class="host" id="b"></div><div class="host" id="c"></div></main>
+<script type="module">
+const started=performance.now();
+try{
+ const mode=new URLSearchParams(location.search).get('mode');
+ let api;
+ if(mode==='esm')api=await import('../runtime/index.js');
+ else if(mode==='iife'||mode==='slim'){
+   await new Promise((ok,fail)=>{const s=document.createElement('script');s.src='../dist/character.'+mode+'.js';s.onload=ok;s.onerror=fail;document.head.append(s)});
+   api=window.VGCharacter;
+ }else throw Error('unknown interface');
+ const loaded=performance.now(),specs=[
+  {host:'a',id:'vet',steps:[['idle',.4],'wave',['explain','Hello!',1.2]]},
+  {host:'b',id:'girl',steps:[['idle',.4],'wave']},
+  {host:'c',species:'dog',steps:[['idle',.4],'sitDown','standUp']}
+ ];
+ api.seed(1701);
+ const rigs=specs.map(s=>{const host=document.getElementById(s.host),{rig}=s.species?api.createPet(host,{species:s.species}):api.createCharacter(host,{id:s.id});const timeline=api.sequence(rig,s.steps,{breathe:false});timeline.pause();if(!Number.isFinite(timeline.duration())||timeline.duration()<=0)throw Error('invalid timeline');return {host,rig,timeline};});
+ function seek(f){
+  if(typeof f!=='number'||f<0||f>1||!Number.isFinite(f))throw Error('invalid progress');
+  for(const {rig,timeline,host} of rigs){timeline.progress(f,true);rig.render();const svg=host.querySelector('svg');if(!svg||!svg.getBoundingClientRect().width)throw Error('missing geometry');}
+ }
+ function snapshot(f){
+  seek(f);
+  return rigs.map(({rig,host,timeline})=>({duration:timeline.duration(),state:Object.fromEntries(Object.entries(rig.state)),geometry:[...host.querySelectorAll('svg *')].map(e=>[e.tagName,[...e.attributes].map(a=>[a.name,a.value]).sort((a,b)=>a[0].localeCompare(b[0]))])}));
+ }
+ function frameLoop(){
+  const fractions=Array.from({length:60},(_,i)=>(i*37%61)/60);
+  for(const f of fractions.slice(0,8))seek(f);
+  const a=performance.now();
+  for(const f of fractions)seek(f);
+  return {frames:fractions.length,ms:performance.now()-a};
+ }
+ seek(0);
+ await new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok)));
+ window.__bench={ready:true,loadedMs:loaded-started,firstFrameMs:performance.now()-started,seek,snapshot,frameLoop};
+ document.title='DONE';
+}catch(e){window.__bench={error:String(e.stack||e)};document.title='ERROR';}
+</script></body></html>

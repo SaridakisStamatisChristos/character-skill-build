@@ -133,3 +133,5 @@ Refactored the Python builder into a side-effect-free generation function and ex
 - B11.08 run 46815150014 Linux green (19 cues/poses per aspect, ten audio negatives, mechanical world smoke), Windows failed at bundle byte parity before speech. F118-01 fixes checkout byte preservation and adds independent Git blob check; scoped requalification pending.
 
 - B11.08 exact d3c8c1c green on Linux and Windows run 46816582598; checkout 106/106, local speech 19 cues and poses per aspect, ten audio negatives per OS. B11.09 adds sequenced mechanical tracks, persistent pose context, digest-pinned native camera tracks including bounded follow, and local Studio editor; scoped qualification pending.
+
+- B11.09 exact abf80dc66601c1b6f4e9b0b9ad65d35e276ddd48 green on both OS run 46820244977; persistent mechanical state, 10 native world camera presets, real Studio export/compiler and MIME verification. B11.10 baseline performance and scale qualification candidate; evidence pending.
