@@ -7,11 +7,11 @@ from .util import ROOT, fail
 
 def prepare_foundry_world(st, scene):
     if 'foundryEnvironment' not in scene:
-        if 'mechanicalCast' in scene: fail('mechanicalCast requires foundryEnvironment')
+        if 'mechanicalCast' in scene or 'cameraTrack' in scene: fail('mechanicalCast and cameraTrack require foundryEnvironment')
         return
     if set(scene) & {'set','background','props','camera','layout','sides','marks','sounds'}:
         fail('Foundry environment cannot be combined with legacy layout or camera options')
-    request={'environment':scene['foundryEnvironment'],'mechanical':scene.get('mechanicalCast',[]),'width':scene.get('width',1920),'height':scene.get('height',1080)}
+    request={'environment':scene['foundryEnvironment'],'mechanical':scene.get('mechanicalCast',[]),'width':scene.get('width',1920),'height':scene.get('height',1080),'cameraTrack':scene.get('cameraTrack',[])}
     try:
         run=subprocess.run(['node',str(Path(ROOT)/'foundry'/'b117-world.mjs'),'compile'],input=json.dumps(request,allow_nan=False).encode(),capture_output=True,timeout=30)
         if run.returncode: fail('Foundry world validation: '+run.stderr.decode(errors='replace').strip())
@@ -38,6 +38,20 @@ def prepare_foundry_world(st, scene):
         if type(c['height']) not in (int,float) or not 100<=c['height']<=350: fail('world native height outside qualified range')
         used.append((c['x'],c['z']))
     if len(used)!=len(set(used)): fail('duplicate world actor placement')
+    # Conservative clearance for new moving tracks. Envelopes may not enter
+    # another actor's occupied corridor; legacy one-step scenes are unchanged.
+    for m in report['mechanical']:
+        seq=m.get('sequence')
+        if not seq: continue
+        lo=m['x']+seq['min']*m['height']/330-55
+        hi=m['x']+seq['max']*m['height']/330+55
+        for x,z in used:
+            if (x,z)==(m['x'],m['z']): continue
+            if abs(z-m['z'])<100 and lo-55<x<hi+55: fail('mechanical travel enters another actor corridor')
+        for other in report['mechanical']:
+            if other['name']==m['name'] or not other.get('sequence'): continue
+            o=other['sequence'];a=other['x']+o['min']*other['height']/330-55;b=other['x']+o['max']*other['height']/330+55
+            if abs(other['z']-m['z'])<100 and max(lo,a)<min(hi,b): fail('mechanical travel corridors overlap')
     for entry in scene.get('script') or []:
         turns=entry.get('together',[]) if isinstance(entry,dict) and 'together' in entry else [entry]
         for turn in turns:
@@ -46,7 +60,7 @@ def prepare_foundry_world(st, scene):
             for step in turn.get('do',[]):
                 action=step[0] if isinstance(step,list) and step else step
                 if action not in ('idle','wave','express','aceProfile'): fail('world native action not qualified: '+str(action))
-    scene.pop('foundryEnvironment');scene.pop('mechanicalCast',None);scene['set']={}
+    scene.pop('foundryEnvironment');scene.pop('mechanicalCast',None);scene.pop('cameraTrack',None);scene['set']={}
     st.keep(foundry_world=report)
 
 def write_foundry_world(st,out):
