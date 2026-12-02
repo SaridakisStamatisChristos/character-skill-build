@@ -135,3 +135,5 @@ Refactored the Python builder into a side-effect-free generation function and ex
 - B11.08 exact d3c8c1c green on Linux and Windows run 46816582598; checkout 106/106, local speech 19 cues and poses per aspect, ten audio negatives per OS. B11.09 adds sequenced mechanical tracks, persistent pose context, digest-pinned native camera tracks including bounded follow, and local Studio editor; scoped qualification pending.
 
 - B11.09 exact abf80dc66601c1b6f4e9b0b9ad65d35e276ddd48 green on both OS run 46820244977; persistent mechanical state, 10 native world camera presets, real Studio export/compiler and MIME verification. B11.10 baseline performance and scale qualification candidate; evidence pending.
+
+- B11.10 exact f9b4b8a green run 46827014381, NO_TRIGGER and exact sampled ESM/IIFE/slim parity. Owner authorized consolidated branch from this exact tree; all 17 historical PRs preserved. B11.11 stationary production acting candidate on campaign-b/consolidated; branch-only qualification pending. No main merge or B12 full CI.

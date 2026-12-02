@@ -18,3 +18,5 @@ B11.07 scoped green. B11.08 local English speech and portable scene timing candi
 B11.08 exact cross-platform scoped green. B11.09 choreography and Studio authoring candidate expands single-track/fixed-camera boundary; scoped evidence pending. Explicitly no human artistic approval, A10 or B12 release acceptance.
 
 B11.09 exact cross-platform green. B11.10 identical-workload baseline performance benchmark pending. B12 full regression and A10 remain unaccepted.
+
+B11.10 green: run 46827014381, same-runner performance NO_TRIGGER, exact sampled SVG/PNG parity. Consolidated history anchored at f9b4b8a. B11.11 admits 30 stationary acting recipes under a narrow flat-scene contract; actual native and platform qualification pending. Remaining recipe contexts, direct Studio visual authoring verification, A10 and full B12 remain open.

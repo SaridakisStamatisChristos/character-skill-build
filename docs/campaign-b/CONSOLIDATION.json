@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "baseline": "8e4cfee8e416d79d740202bf0e1d7aa8225b4be3",
+  "anchor": "f9b4b8aa90b4b494993c1ecdc59969e017e8a57f",
+  "anchorTree": "62bfb76198e3c6eca517bc95b3a355d2b2e7b331",
+  "branch": "campaign-b/consolidated",
+  "commitsAheadAtAnchor": 102,
+  "changedFilesAtAnchor": 168,
+  "anchorCI": 46827014381,
+  "anchorArtifact": 15578039296,
+  "prHeads": [
+    {
+      "number": 1,
+      "base": "8e4cfee8e416d79d740202bf0e1d7aa8225b4be3",
+      "head": "c0ad5c4b996be7e73a206cb0a0b51134ee63d469",
+      "branch": "campaign-b/B06-character-foundry"
+    },
+    {
+      "number": 2,
+      "base": "c0ad5c4b996be7e73a206cb0a0b51134ee63d469",
+      "head": "25eb0ac294b0934c787962ad96251032700f9ca9",
+      "branch": "campaign-b/B07-original-people"
+    },
+    {
+      "number": 3,
+      "base": "25eb0ac294b0934c787962ad96251032700f9ca9",
+      "head": "ba1dd7610aef3f2597a4f451e49b019812c53319",
+      "branch": "campaign-b/B07-02-visual-assets"
+    },
+    {
+      "number": 4,
+      "base": "ba1dd7610aef3f2597a4f451e49b019812c53319",
+      "head": "c02475ac99d62eb05768f3456d0f00092dab25cc",
+      "branch": "campaign-b/B08-nonhuman-rigs"
+    },
+    {
+      "number": 5,
+      "base": "c02475ac99d62eb05768f3456d0f00092dab25cc",
+      "head": "1f22153811df423c6f0be6da9df399cfdd5a169c",
+      "branch": "campaign-b/B08-02-04-rig-qualification"
+    },
+    {
+      "number": 6,
+      "base": "1f22153811df423c6f0be6da9df399cfdd5a169c",
+      "head": "5a7c0c2475cf27f00a33a6417db593b1b3ede9a3",
+      "branch": "campaign-b/B09-environment-props"
+    },
+    {
+      "number": 7,
+      "base": "5a7c0c2475cf27f00a33a6417db593b1b3ede9a3",
+      "head": "050e282339387ea00b1132202db27f8731837bde",
+      "branch": "campaign-b/B10-acting-camera"
+    },
+    {
+      "number": 8,
+      "base": "050e282339387ea00b1132202db27f8731837bde",
+      "head": "35d2986ae5005c4eeffdd683cf620adec0707f7d",
+      "branch": "campaign-b/B11-studio-production"
+    },
+    {
+      "number": 9,
+      "base": "35d2986ae5005c4eeffdd683cf620adec0707f7d",
+      "head": "b2e89ef70c86af7f969325684759530c42ef987e",
+      "branch": "campaign-b/B11-02-scene-bridge"
+    },
+    {
+      "number": 10,
+      "base": "b2e89ef70c86af7f969325684759530c42ef987e",
+      "head": "35b1e09cac840c3c83cc92be5a62b3fc9a98d41c",
+      "branch": "campaign-b/B11-03-library-expansion"
+    },
+    {
+      "number": 11,
+      "base": "35b1e09cac840c3c83cc92be5a62b3fc9a98d41c",
+      "head": "1ed0bc634e3a81d699904326b5202240db97d869",
+      "branch": "campaign-b/B11-04-character-library"
+    },
+    {
+      "number": 12,
+      "base": "1ed0bc634e3a81d699904326b5202240db97d869",
+      "head": "0c991a33e4e2e09954ac13310820226ed4588b53",
+      "branch": "campaign-b/B11-05-visual-atelier"
+    },
+    {
+      "number": 13,
+      "base": "0c991a33e4e2e09954ac13310820226ed4588b53",
+      "head": "318dc0df8af1d8ccd090087cb651113509d5c14e",
+      "branch": "campaign-b/B11-06-production-visual-bridge"
+    },
+    {
+      "number": 14,
+      "base": "318dc0df8af1d8ccd090087cb651113509d5c14e",
+      "head": "c31519603c6a43d68eb5e7282efd534f96e63abc",
+      "branch": "campaign-b/B11-07-native-world-mechanics"
+    },
+    {
+      "number": 15,
+      "base": "c31519603c6a43d68eb5e7282efd534f96e63abc",
+      "head": "d3c8c1c899e2b447ba3be321b47f9423b27b69fb",
+      "branch": "campaign-b/B11-08-portable-local-audio"
+    },
+    {
+      "number": 16,
+      "base": "d3c8c1c899e2b447ba3be321b47f9423b27b69fb",
+      "head": "abf80dc66601c1b6f4e9b0b9ad65d35e276ddd48",
+      "branch": "campaign-b/B11-09-world-choreography"
+    },
+    {
+      "number": 17,
+      "base": "abf80dc66601c1b6f4e9b0b9ad65d35e276ddd48",
+      "head": "f9b4b8aa90b4b494993c1ecdc59969e017e8a57f",
+      "branch": "campaign-b/B11-10-performance-scale"
+    }
+  ],
+  "preserved": true
+}
