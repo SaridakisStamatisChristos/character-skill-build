@@ -93,7 +93,12 @@ def build_layers(st):
 
     # Nền: một ẢNH phủ kín khung (thì không vẽ dải sàn đè lên, trừ khi kịch bản khai màu sàn), hoặc tường + sàn màu trơn.
     picture = scene.get('background', {}).get('image')
-    if stage_set is not None:
+    if getattr(st, 'foundry_world', None):
+        clip('view', 'position: absolute; inset: 0;')
+        start = st.foundry_world['camera']
+        lamp_names = []
+        setup.append("    const aceWorld = ACEB117World.create($('view'), VGCharacter), set = aceWorld.set; window.__set = set; window.__aceWorld = aceWorld;")
+    elif stage_set is not None:
         # BỐI CẢNH 3D: một clip `view` phủ kín khung; phòng, đồ vật và host của nhân vật do `createSet` dựng bên trong nó.
         clip('view', f'position: absolute; inset: 0; background: {stage_set.get("sky", "linear-gradient(#cfe3ea, #e9f1f3)")};')
         room = dict(ROOM_DEFAULTS, **stage_set.get('room', {}))
