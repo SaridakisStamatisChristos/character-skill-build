@@ -1,0 +1,1082 @@
+{
+  "schemaVersion": 1,
+  "sourceDigest": "bfe76d7fb73eb6a15448da07fd0d4e8fcfe39bb0e6d1a49e21f9061a9a2a1484",
+  "presets": [
+    {
+      "id": "establishing",
+      "purpose": "Introduce the entire setting",
+      "engine": "native_shot",
+      "frames": [
+        {
+          "role": "none",
+          "kind": "wide",
+          "fill": 0.82
+        }
+      ],
+      "transition": "cut",
+      "guard": "endpoints",
+      "subjectBounds": "native face/chest/full bounds; crop limited to native framing; required subjects must be visible at keys",
+      "caption": "fixed screen-space caption, not transformed by the shot",
+      "collision": "native avoid/subject bounds; no true rear view or 3D collision claim",
+      "parameters": {
+        "duration": {
+          "min": 0.15,
+          "max": 40,
+          "default": 1.5
+        },
+        "progress": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "license": "MIT",
+      "status": "candidate",
+      "digest": "58559c822025dfb6ce51fff362670177b902f35603988a77bacb55188f6100c9"
+    },
+    {
+      "id": "solo_full",
+      "purpose": "Show a performer’s complete body and gesture",
+      "engine": "native_shot",
+      "frames": [
+        {
+          "role": "speaker",
+          "kind": "full",
+          "fill": 0.75
+        }
+      ],
+      "transition": "cut",
+      "guard": "endpoints",
+      "subjectBounds": "native face/chest/full bounds; crop limited to native framing; required subjects must be visible at keys",
+      "caption": "fixed screen-space caption, not transformed by the shot",
+      "collision": "native avoid/subject bounds; no true rear view or 3D collision claim",
+      "parameters": {
+        "duration": {
+          "min": 0.15,
+          "max": 40,
+          "default": 1.5
+        },
+        "progress": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "license": "MIT",
+      "status": "candidate",
+      "digest": "ba6f93164c74d9f589c2a3399bea4f5057ca4e9b05a26849ebfcf8277da1be8a"
+    },
+    {
+      "id": "speaker_medium",
+      "purpose": "Frame a speaking performer from the chest up",
+      "engine": "native_shot",
+      "frames": [
+        {
+          "role": "speaker",
+          "kind": "chest",
+          "fill": 0.78
+        }
+      ],
+      "transition": "cut",
+      "guard": "endpoints",
+      "subjectBounds": "native face/chest/full bounds; crop limited to native framing; required subjects must be visible at keys",
+      "caption": "fixed screen-space caption, not transformed by the shot",
+      "collision": "native avoid/subject bounds; no true rear view or 3D collision claim",
+      "parameters": {
+        "duration": {
+          "min": 0.15,
+          "max": 40,
+          "default": 1.5
+        },
+        "progress": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "license": "MIT",
+      "status": "candidate",
+      "digest": "d324d2abadef1e864f54cf1b8683ad6a3fd8d7014593f380dba5e69de717d5ca"
+    },
+    {
+      "id": "speaker_close",
+      "purpose": "Isolate a speaker’s facial performance",
+      "engine": "native_shot",
+      "frames": [
+        {
+          "role": "speaker",
+          "kind": "face",
+          "fill": 0.72
+        }
+      ],
+      "transition": "cut",
+      "guard": "endpoints",
+      "subjectBounds": "native face/chest/full bounds; crop limited to native framing; required subjects must be visible at keys",
+      "caption": "fixed screen-space caption, not transformed by the shot",
+      "collision": "native avoid/subject bounds; no true rear view or 3D collision claim",
+      "parameters": {
+        "duration": {
+          "min": 0.15,
+          "max": 40,
+          "default": 1.5
+        },
+        "progress": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "license": "MIT",
+      "status": "candidate",
+      "digest": "cf138070f765bf4c3fb78008cdaa8a8d2b163d8bd3800262dd2a56f8f5761e7d"
+    },
+    {
+      "id": "listener_reaction",
+      "purpose": "Cut to the listening performer’s reaction",
+      "engine": "native_shot",
+      "frames": [
+        {
+          "role": "listener",
+          "kind": "face",
+          "fill": 0.7
+        }
+      ],
+      "transition": "cut",
+      "guard": "endpoints",
+      "subjectBounds": "native face/chest/full bounds; crop limited to native framing; required subjects must be visible at keys",
+      "caption": "fixed screen-space caption, not transformed by the shot",
+      "collision": "native avoid/subject bounds; no true rear view or 3D collision claim",
+      "parameters": {
+        "duration": {
+          "min": 0.15,
+          "max": 40,
+          "default": 1.5
+        },
+        "progress": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "license": "MIT",
+      "status": "candidate",
+      "digest": "f86d0e45625f4fef845d0331fddd75ad592d6a767206b1fa8323fbc4a66aeb51"
+    },
+    {
+      "id": "two_shot_full",
+      "purpose": "Show two actors and their body language",
+      "engine": "native_shot",
+      "frames": [
+        {
+          "role": "pair",
+          "kind": "full",
+          "fill": 0.78
+        }
+      ],
+      "transition": "cut",
+      "guard": "endpoints",
+      "subjectBounds": "native face/chest/full bounds; crop limited to native framing; required subjects must be visible at keys",
+      "caption": "fixed screen-space caption, not transformed by the shot",
+      "collision": "native avoid/subject bounds; no true rear view or 3D collision claim",
+      "parameters": {
+        "duration": {
+          "min": 0.15,
+          "max": 40,
+          "default": 1.5
+        },
+        "progress": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "license": "MIT",
+      "status": "candidate",
+      "digest": "e6773c5397d66ec0bcf1748bd7492905599825b4b454705caa874d1deaae3c7f"
+    },
+    {
+      "id": "two_shot_dialogue",
+      "purpose": "Keep two conversing faces in a shared medium frame",
+      "engine": "native_shot",
+      "frames": [
+        {
+          "role": "pair",
+          "kind": "chest",
+          "fill": 0.78
+        }
+      ],
+      "transition": "cut",
+      "guard": "endpoints",
+      "subjectBounds": "native face/chest/full bounds; crop limited to native framing; required subjects must be visible at keys",
+      "caption": "fixed screen-space caption, not transformed by the shot",
+      "collision": "native avoid/subject bounds; no true rear view or 3D collision claim",
+      "parameters": {
+        "duration": {
+          "min": 0.15,
+          "max": 40,
+          "default": 1.5
+        },
+        "progress": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "license": "MIT",
+      "status": "candidate",
+      "digest": "5cc743e19d6e93d71e6f5ba6f033e19b3871efe0961a898d15d047ac05c509e9"
+    },
+    {
+      "id": "group_tableau",
+      "purpose": "Frame the cast as an ensemble",
+      "engine": "native_shot",
+      "frames": [
+        {
+          "role": "group",
+          "kind": "full",
+          "fill": 0.8
+        }
+      ],
+      "transition": "cut",
+      "guard": "endpoints",
+      "subjectBounds": "native face/chest/full bounds; crop limited to native framing; required subjects must be visible at keys",
+      "caption": "fixed screen-space caption, not transformed by the shot",
+      "collision": "native avoid/subject bounds; no true rear view or 3D collision claim",
+      "parameters": {
+        "duration": {
+          "min": 0.15,
+          "max": 40,
+          "default": 1.5
+        },
+        "progress": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "license": "MIT",
+      "status": "candidate",
+      "digest": "b278ca9ee8de031c4fb35e467d512736d5fa2c02330de59214eab53d4043e507"
+    },
+    {
+      "id": "animal_cutaway",
+      "purpose": "Show the complete animal during an interruption",
+      "engine": "native_shot",
+      "frames": [
+        {
+          "role": "animal",
+          "kind": "full",
+          "fill": 0.72
+        }
+      ],
+      "transition": "cut",
+      "guard": "endpoints",
+      "subjectBounds": "native face/chest/full bounds; crop limited to native framing; required subjects must be visible at keys",
+      "caption": "fixed screen-space caption, not transformed by the shot",
+      "collision": "native avoid/subject bounds; no true rear view or 3D collision claim",
+      "parameters": {
+        "duration": {
+          "min": 0.15,
+          "max": 40,
+          "default": 1.5
+        },
+        "progress": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "license": "MIT",
+      "status": "candidate",
+      "digest": "7b0d66254ae59a29bf1b0ca423af0730a78c59fabd34eb0e1924e9f60ad49afd"
+    },
+    {
+      "id": "animal_reaction",
+      "purpose": "Show a pet’s facial reaction",
+      "engine": "native_shot",
+      "frames": [
+        {
+          "role": "animal",
+          "kind": "face",
+          "fill": 0.69
+        }
+      ],
+      "transition": "cut",
+      "guard": "endpoints",
+      "subjectBounds": "native face/chest/full bounds; crop limited to native framing; required subjects must be visible at keys",
+      "caption": "fixed screen-space caption, not transformed by the shot",
+      "collision": "native avoid/subject bounds; no true rear view or 3D collision claim",
+      "parameters": {
+        "duration": {
+          "min": 0.15,
+          "max": 40,
+          "default": 1.5
+        },
+        "progress": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "license": "MIT",
+      "status": "candidate",
+      "digest": "a7f14e4ff6b9e5f41ccfd21e27914a3f7447ea760abfebe4d23ac0555c1d9eff"
+    },
+    {
+      "id": "establish_to_medium",
+      "purpose": "Introduce the setting, then settle on the speaker",
+      "engine": "native_shot",
+      "frames": [
+        {
+          "role": "none",
+          "kind": "wide",
+          "fill": 0.82
+        },
+        {
+          "role": "speaker",
+          "kind": "chest",
+          "fill": 0.78
+        }
+      ],
+      "transition": "smooth",
+      "guard": "endpoints",
+      "subjectBounds": "native face/chest/full bounds; crop limited to native framing; required subjects must be visible at keys",
+      "caption": "fixed screen-space caption, not transformed by the shot",
+      "collision": "native avoid/subject bounds; no true rear view or 3D collision claim",
+      "parameters": {
+        "duration": {
+          "min": 0.15,
+          "max": 40,
+          "default": 1.5
+        },
+        "progress": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "license": "MIT",
+      "status": "candidate",
+      "digest": "597e861cc5f2e4d6b1c640a386fc8d343e85d83a48a3c6183045b3452537809c"
+    },
+    {
+      "id": "medium_to_close",
+      "purpose": "Move from speech gestures to facial emphasis",
+      "engine": "native_shot",
+      "frames": [
+        {
+          "role": "speaker",
+          "kind": "chest",
+          "fill": 0.78
+        },
+        {
+          "role": "speaker",
+          "kind": "face",
+          "fill": 0.72
+        }
+      ],
+      "transition": "smooth",
+      "guard": "endpoints",
+      "subjectBounds": "native face/chest/full bounds; crop limited to native framing; required subjects must be visible at keys",
+      "caption": "fixed screen-space caption, not transformed by the shot",
+      "collision": "native avoid/subject bounds; no true rear view or 3D collision claim",
+      "parameters": {
+        "duration": {
+          "min": 0.15,
+          "max": 40,
+          "default": 1.5
+        },
+        "progress": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "license": "MIT",
+      "status": "candidate",
+      "digest": "d8e695eb0ba8657848cb2ce045a83cfb27ffce7420d48392ba9880ce423f4bff"
+    },
+    {
+      "id": "close_to_establish",
+      "purpose": "Pull away from a personal beat to reveal context",
+      "engine": "native_shot",
+      "frames": [
+        {
+          "role": "speaker",
+          "kind": "face",
+          "fill": 0.72
+        },
+        {
+          "role": "none",
+          "kind": "wide",
+          "fill": 0.82
+        }
+      ],
+      "transition": "smooth",
+      "guard": "endpoints",
+      "subjectBounds": "native face/chest/full bounds; crop limited to native framing; required subjects must be visible at keys",
+      "caption": "fixed screen-space caption, not transformed by the shot",
+      "collision": "native avoid/subject bounds; no true rear view or 3D collision claim",
+      "parameters": {
+        "duration": {
+          "min": 0.15,
+          "max": 40,
+          "default": 1.5
+        },
+        "progress": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "license": "MIT",
+      "status": "candidate",
+      "digest": "6b9801be9c38ecb2288653a97cad3a282d9779f9ce39ad76529342529631e4b7"
+    },
+    {
+      "id": "speaker_listener_pan",
+      "purpose": "Reframe from speaker to listener through a shared view",
+      "engine": "native_shot",
+      "frames": [
+        {
+          "role": "speaker",
+          "kind": "face",
+          "fill": 0.72
+        },
+        {
+          "role": "pair",
+          "kind": "chest",
+          "fill": 0.78
+        },
+        {
+          "role": "listener",
+          "kind": "face",
+          "fill": 0.7
+        }
+      ],
+      "transition": "smooth",
+      "guard": "endpoints",
+      "subjectBounds": "native face/chest/full bounds; crop limited to native framing; required subjects must be visible at keys",
+      "caption": "fixed screen-space caption, not transformed by the shot",
+      "collision": "native avoid/subject bounds; no true rear view or 3D collision claim",
+      "parameters": {
+        "duration": {
+          "min": 0.15,
+          "max": 40,
+          "default": 1.5
+        },
+        "progress": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "license": "MIT",
+      "status": "candidate",
+      "digest": "ed705e57788a059bcb52d3bdff5d5dc510e24814828642f7ca362fad31572066"
+    },
+    {
+      "id": "pair_to_speaker",
+      "purpose": "Focus on one person after shared dialogue",
+      "engine": "native_shot",
+      "frames": [
+        {
+          "role": "pair",
+          "kind": "chest",
+          "fill": 0.78
+        },
+        {
+          "role": "speaker",
+          "kind": "chest",
+          "fill": 0.78
+        }
+      ],
+      "transition": "smooth",
+      "guard": "endpoints",
+      "subjectBounds": "native face/chest/full bounds; crop limited to native framing; required subjects must be visible at keys",
+      "caption": "fixed screen-space caption, not transformed by the shot",
+      "collision": "native avoid/subject bounds; no true rear view or 3D collision claim",
+      "parameters": {
+        "duration": {
+          "min": 0.15,
+          "max": 40,
+          "default": 1.5
+        },
+        "progress": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "license": "MIT",
+      "status": "candidate",
+      "digest": "343fa97c035d92a980446cfa6723164d6f638facd38733921c475e6ee8276fa4"
+    },
+    {
+      "id": "speaker_to_pair",
+      "purpose": "Reveal the conversation partner from an isolated speaker",
+      "engine": "native_shot",
+      "frames": [
+        {
+          "role": "speaker",
+          "kind": "chest",
+          "fill": 0.78
+        },
+        {
+          "role": "pair",
+          "kind": "chest",
+          "fill": 0.78
+        }
+      ],
+      "transition": "smooth",
+      "guard": "endpoints",
+      "subjectBounds": "native face/chest/full bounds; crop limited to native framing; required subjects must be visible at keys",
+      "caption": "fixed screen-space caption, not transformed by the shot",
+      "collision": "native avoid/subject bounds; no true rear view or 3D collision claim",
+      "parameters": {
+        "duration": {
+          "min": 0.15,
+          "max": 40,
+          "default": 1.5
+        },
+        "progress": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "license": "MIT",
+      "status": "candidate",
+      "digest": "a844fc5de709d350cd084368452e13863d465aaba85d4692c502360c06137382"
+    },
+    {
+      "id": "group_to_pair",
+      "purpose": "Shift attention from ensemble to central pair",
+      "engine": "native_shot",
+      "frames": [
+        {
+          "role": "group",
+          "kind": "full",
+          "fill": 0.8
+        },
+        {
+          "role": "pair",
+          "kind": "chest",
+          "fill": 0.78
+        }
+      ],
+      "transition": "smooth",
+      "guard": "endpoints",
+      "subjectBounds": "native face/chest/full bounds; crop limited to native framing; required subjects must be visible at keys",
+      "caption": "fixed screen-space caption, not transformed by the shot",
+      "collision": "native avoid/subject bounds; no true rear view or 3D collision claim",
+      "parameters": {
+        "duration": {
+          "min": 0.15,
+          "max": 40,
+          "default": 1.5
+        },
+        "progress": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "license": "MIT",
+      "status": "candidate",
+      "digest": "bf90817d2fb2288fc578e0933192a5b010efbd69662d664b81bd1d25617cf7d3"
+    },
+    {
+      "id": "pair_to_group",
+      "purpose": "Reveal the rest of the cast after a dialogue beat",
+      "engine": "native_shot",
+      "frames": [
+        {
+          "role": "pair",
+          "kind": "chest",
+          "fill": 0.78
+        },
+        {
+          "role": "group",
+          "kind": "full",
+          "fill": 0.8
+        }
+      ],
+      "transition": "smooth",
+      "guard": "endpoints",
+      "subjectBounds": "native face/chest/full bounds; crop limited to native framing; required subjects must be visible at keys",
+      "caption": "fixed screen-space caption, not transformed by the shot",
+      "collision": "native avoid/subject bounds; no true rear view or 3D collision claim",
+      "parameters": {
+        "duration": {
+          "min": 0.15,
+          "max": 40,
+          "default": 1.5
+        },
+        "progress": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "license": "MIT",
+      "status": "candidate",
+      "digest": "d19c6c6712d21f5305b49af24fe631df97622589281704c77adb95465760e278"
+    },
+    {
+      "id": "animal_to_dialogue",
+      "purpose": "Return from an animal cutaway to the human conversation",
+      "engine": "native_shot",
+      "frames": [
+        {
+          "role": "animal",
+          "kind": "full",
+          "fill": 0.72
+        },
+        {
+          "role": "pair",
+          "kind": "chest",
+          "fill": 0.78
+        }
+      ],
+      "transition": "cut_sequence",
+      "guard": "all_keys",
+      "subjectBounds": "native face/chest/full bounds; crop limited to native framing; required subjects must be visible at keys",
+      "caption": "fixed screen-space caption, not transformed by the shot",
+      "collision": "native avoid/subject bounds; no true rear view or 3D collision claim",
+      "parameters": {
+        "duration": {
+          "min": 0.15,
+          "max": 40,
+          "default": 1.5
+        },
+        "progress": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "license": "MIT",
+      "status": "candidate",
+      "digest": "44a877e30dbdc040e35ca8996aea09faee82265784e3f0027a244893a45684ec"
+    },
+    {
+      "id": "reaction_montage",
+      "purpose": "Editorial cuts between speaker, listener and animal reactions",
+      "engine": "native_shot",
+      "frames": [
+        {
+          "role": "speaker",
+          "kind": "face",
+          "fill": 0.72
+        },
+        {
+          "role": "listener",
+          "kind": "face",
+          "fill": 0.7
+        },
+        {
+          "role": "animal",
+          "kind": "face",
+          "fill": 0.69
+        }
+      ],
+      "transition": "cut_sequence",
+      "guard": "all_keys",
+      "subjectBounds": "native face/chest/full bounds; crop limited to native framing; required subjects must be visible at keys",
+      "caption": "fixed screen-space caption, not transformed by the shot",
+      "collision": "native avoid/subject bounds; no true rear view or 3D collision claim",
+      "parameters": {
+        "duration": {
+          "min": 0.15,
+          "max": 40,
+          "default": 1.5
+        },
+        "progress": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "license": "MIT",
+      "status": "candidate",
+      "digest": "d8add7f9f0a530e19fc2a2bac5a95289a171573abc9e072680927b1db13a7e4f"
+    },
+    {
+      "id": "lateral_reveal",
+      "purpose": "Translate sideways to reveal architectural context",
+      "engine": "native_set",
+      "frames": [
+        {
+          "x": -50,
+          "yaw": 0,
+          "pitch": 6,
+          "zoom": 1
+        },
+        {
+          "x": 50,
+          "yaw": 0,
+          "pitch": 6,
+          "zoom": 1
+        }
+      ],
+      "mode": "keyframes",
+      "transition": "smooth",
+      "guard": "all_sampled_safe_marks",
+      "subjectBounds": "all principal actor heads and safe marks must stay in the B9 frame",
+      "caption": "fixed screen-space caption, not transformed by the shot",
+      "collision": "approved B9 bounded camera values; native billboard rendering; no physical camera through arbitrary geometry",
+      "parameters": {
+        "duration": {
+          "min": 0.15,
+          "max": 40,
+          "default": 1.5
+        },
+        "progress": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "license": "MIT",
+      "status": "candidate",
+      "digest": "637a1c344e48ad35624833bfd53e9652ce0c1f1f7c3d271c28ec704bbe7e9509"
+    },
+    {
+      "id": "arc_reveal",
+      "purpose": "Rotate the view around the staged actors to reveal depth",
+      "engine": "native_set",
+      "frames": [
+        {
+          "x": 0,
+          "yaw": -9,
+          "pitch": 6,
+          "zoom": 1
+        },
+        {
+          "x": 0,
+          "yaw": 9,
+          "pitch": 6,
+          "zoom": 1
+        }
+      ],
+      "mode": "keyframes",
+      "transition": "smooth",
+      "guard": "all_sampled_safe_marks",
+      "subjectBounds": "all principal actor heads and safe marks must stay in the B9 frame",
+      "caption": "fixed screen-space caption, not transformed by the shot",
+      "collision": "approved B9 bounded camera values; native billboard rendering; no physical camera through arbitrary geometry",
+      "parameters": {
+        "duration": {
+          "min": 0.15,
+          "max": 40,
+          "default": 1.5
+        },
+        "progress": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "license": "MIT",
+      "status": "candidate",
+      "digest": "02d25b3005dfa69d3558fb671d04f0106e34d2b5c4564dab7e558ffb461e9b23"
+    },
+    {
+      "id": "dolly_in",
+      "purpose": "Move attention from wider context to the ensemble",
+      "engine": "native_set",
+      "frames": [
+        {
+          "x": 0,
+          "yaw": 0,
+          "pitch": 6,
+          "zoom": 0.72
+        },
+        {
+          "x": 0,
+          "yaw": 0,
+          "pitch": 6,
+          "zoom": 1.08
+        }
+      ],
+      "mode": "keyframes",
+      "transition": "smooth",
+      "guard": "all_sampled_safe_marks",
+      "subjectBounds": "all principal actor heads and safe marks must stay in the B9 frame",
+      "caption": "fixed screen-space caption, not transformed by the shot",
+      "collision": "approved B9 bounded camera values; native billboard rendering; no physical camera through arbitrary geometry",
+      "parameters": {
+        "duration": {
+          "min": 0.15,
+          "max": 40,
+          "default": 1.5
+        },
+        "progress": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "license": "MIT",
+      "status": "candidate",
+      "digest": "2392bfd43d4f1b06ac93be262edcbe2ec5bdfe9678b7bf938b9bcabc42bbde53"
+    },
+    {
+      "id": "dolly_out",
+      "purpose": "Release emphasis and restore context",
+      "engine": "native_set",
+      "frames": [
+        {
+          "x": 0,
+          "yaw": 0,
+          "pitch": 6,
+          "zoom": 1.08
+        },
+        {
+          "x": 0,
+          "yaw": 0,
+          "pitch": 6,
+          "zoom": 0.72
+        }
+      ],
+      "mode": "keyframes",
+      "transition": "smooth",
+      "guard": "all_sampled_safe_marks",
+      "subjectBounds": "all principal actor heads and safe marks must stay in the B9 frame",
+      "caption": "fixed screen-space caption, not transformed by the shot",
+      "collision": "approved B9 bounded camera values; native billboard rendering; no physical camera through arbitrary geometry",
+      "parameters": {
+        "duration": {
+          "min": 0.15,
+          "max": 40,
+          "default": 1.5
+        },
+        "progress": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "license": "MIT",
+      "status": "candidate",
+      "digest": "64274794c2420c4f9368e8fe445b74f67c9b10947b0426be564a58308064049a"
+    },
+    {
+      "id": "tilt_down",
+      "purpose": "Shift attention downward toward floor-level action",
+      "engine": "native_set",
+      "frames": [
+        {
+          "x": 0,
+          "yaw": 0,
+          "pitch": 3,
+          "zoom": 0.9
+        },
+        {
+          "x": 0,
+          "yaw": 0,
+          "pitch": 10,
+          "zoom": 0.9
+        }
+      ],
+      "mode": "keyframes",
+      "transition": "smooth",
+      "guard": "all_sampled_safe_marks",
+      "subjectBounds": "all principal actor heads and safe marks must stay in the B9 frame",
+      "caption": "fixed screen-space caption, not transformed by the shot",
+      "collision": "approved B9 bounded camera values; native billboard rendering; no physical camera through arbitrary geometry",
+      "parameters": {
+        "duration": {
+          "min": 0.15,
+          "max": 40,
+          "default": 1.5
+        },
+        "progress": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "license": "MIT",
+      "status": "candidate",
+      "digest": "1e0ce0b15f8d12bd86208f89dd596ab0ffbe2eaeb10d7f0a441ba141bbe6f628"
+    },
+    {
+      "id": "tilt_up",
+      "purpose": "Shift attention upward toward a standing performer",
+      "engine": "native_set",
+      "frames": [
+        {
+          "x": 0,
+          "yaw": 0,
+          "pitch": 10,
+          "zoom": 0.9
+        },
+        {
+          "x": 0,
+          "yaw": 0,
+          "pitch": 3,
+          "zoom": 0.9
+        }
+      ],
+      "mode": "keyframes",
+      "transition": "smooth",
+      "guard": "all_sampled_safe_marks",
+      "subjectBounds": "all principal actor heads and safe marks must stay in the B9 frame",
+      "caption": "fixed screen-space caption, not transformed by the shot",
+      "collision": "approved B9 bounded camera values; native billboard rendering; no physical camera through arbitrary geometry",
+      "parameters": {
+        "duration": {
+          "min": 0.15,
+          "max": 40,
+          "default": 1.5
+        },
+        "progress": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "license": "MIT",
+      "status": "candidate",
+      "digest": "fcb4ed9340c84282e312976a780f5bfd9410eaba18860a44b310977d2fed5e40"
+    },
+    {
+      "id": "parallax_dolly",
+      "purpose": "Translate while counter-rotating to retain the staged center",
+      "engine": "native_set",
+      "frames": [
+        {
+          "x": -45,
+          "yaw": 8,
+          "pitch": 6,
+          "zoom": 0.9
+        },
+        {
+          "x": 45,
+          "yaw": -8,
+          "pitch": 6,
+          "zoom": 0.9
+        }
+      ],
+      "mode": "keyframes",
+      "transition": "smooth",
+      "guard": "all_sampled_safe_marks",
+      "subjectBounds": "all principal actor heads and safe marks must stay in the B9 frame",
+      "caption": "fixed screen-space caption, not transformed by the shot",
+      "collision": "approved B9 bounded camera values; native billboard rendering; no physical camera through arbitrary geometry",
+      "parameters": {
+        "duration": {
+          "min": 0.15,
+          "max": 40,
+          "default": 1.5
+        },
+        "progress": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "license": "MIT",
+      "status": "candidate",
+      "digest": "a992bead575bc4d09c76792510014a9bdfa849aff82b7182945971e57454bfc1"
+    },
+    {
+      "id": "dialogue_reframe",
+      "purpose": "Widen between two focal marks before tightening again",
+      "engine": "native_set",
+      "frames": [
+        {
+          "x": -48,
+          "yaw": 0,
+          "pitch": 6,
+          "zoom": 1.04
+        },
+        {
+          "x": 0,
+          "yaw": 0,
+          "pitch": 6,
+          "zoom": 0.72
+        },
+        {
+          "x": 48,
+          "yaw": 0,
+          "pitch": 6,
+          "zoom": 1.04
+        }
+      ],
+      "mode": "keyframes",
+      "transition": "smooth",
+      "guard": "all_sampled_safe_marks",
+      "subjectBounds": "all principal actor heads and safe marks must stay in the B9 frame",
+      "caption": "fixed screen-space caption, not transformed by the shot",
+      "collision": "approved B9 bounded camera values; native billboard rendering; no physical camera through arbitrary geometry",
+      "parameters": {
+        "duration": {
+          "min": 0.15,
+          "max": 40,
+          "default": 1.5
+        },
+        "progress": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "license": "MIT",
+      "status": "candidate",
+      "digest": "e8dc43294656b43d3d7968968bb765a5c237a57a1e172746aa0a371b27189674"
+    },
+    {
+      "id": "inspection_path",
+      "purpose": "Inspect low objects, then raise and recenter for the actor",
+      "engine": "native_set",
+      "frames": [
+        {
+          "x": -45,
+          "yaw": -8,
+          "pitch": 10,
+          "zoom": 0.85
+        },
+        {
+          "x": 25,
+          "yaw": 4,
+          "pitch": 10,
+          "zoom": 0.85
+        },
+        {
+          "x": 0,
+          "yaw": 0,
+          "pitch": 3,
+          "zoom": 1
+        }
+      ],
+      "mode": "keyframes",
+      "transition": "smooth",
+      "guard": "all_sampled_safe_marks",
+      "subjectBounds": "all principal actor heads and safe marks must stay in the B9 frame",
+      "caption": "fixed screen-space caption, not transformed by the shot",
+      "collision": "approved B9 bounded camera values; native billboard rendering; no physical camera through arbitrary geometry",
+      "parameters": {
+        "duration": {
+          "min": 0.15,
+          "max": 40,
+          "default": 1.5
+        },
+        "progress": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "license": "MIT",
+      "status": "candidate",
+      "digest": "bf10f14e73d97fd51fc9bbabff7b01c2b85ebcaee2eb8a7ae8b6f90fabd63dfc"
+    },
+    {
+      "id": "follow_mark",
+      "purpose": "Follow a measured walking performer within the approved stage range",
+      "engine": "native_set",
+      "frames": [
+        {
+          "x": 0,
+          "yaw": 0,
+          "pitch": 6,
+          "zoom": 0.85
+        }
+      ],
+      "mode": "track",
+      "transition": "smooth",
+      "guard": "all_sampled_safe_marks",
+      "subjectBounds": "all principal actor heads and safe marks must stay in the B9 frame",
+      "caption": "fixed screen-space caption, not transformed by the shot",
+      "collision": "approved B9 bounded camera values; native billboard rendering; no physical camera through arbitrary geometry",
+      "parameters": {
+        "duration": {
+          "min": 0.15,
+          "max": 40,
+          "default": 1.5
+        },
+        "progress": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "license": "MIT",
+      "status": "candidate",
+      "digest": "7423bd5ba52558d5b0b464c1c20d2fe14d0fe40a2380381f90704ebc616b8648"
+    }
+  ]
+}

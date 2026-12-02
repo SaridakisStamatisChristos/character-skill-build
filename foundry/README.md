@@ -58,3 +58,7 @@ See [qualification and local commands](../docs/campaign-b/B082-084-QUALIFICATION
 ## B9 Environment and Prop Foundry
 
 See [catalog and local preview](../docs/campaign-b/B09-ENVIRONMENTS.md). Run `node foundry/b9-cli.mjs preview library library.html` to explore the offline scene library.
+
+## B10 acting and cinema
+
+See [native choreography and cinematographic vocabulary](../docs/campaign-b/B10-ACTING-CAMERA.md). Generate the offline atelier with `node foundry/b10-cli.mjs preview acting.html`.
