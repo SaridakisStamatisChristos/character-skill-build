@@ -4,3 +4,5 @@ B10 and the initial B11 Studio slice have green scoped evidence. B11-02 scene br
 
 
 B11.03: 50 environment candidates and 30 expression candidates now implemented, preserving old asset digests. Full rendered/visual acceptance pending.
+
+B11.03 scoped green. B11.04 100 original character candidates and 20 body profiles implemented; visual review and expanded browser qualification pending. Hair/clothing/accessory targets and unified adapters remain open. AetherCartoonStudio main records A8 complete, A9 next; A10 is not accepted. No downstream mutation or final qualification.

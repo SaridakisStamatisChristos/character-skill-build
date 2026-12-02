@@ -148,6 +148,18 @@ jobs:
             done < <(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
             if [[ "$b113" == true ]]; then scoped=true; fi
           fi
+          b114=false
+          if [[ "$HEAD_REF" == "campaign-b/B11-04-character-library" && "$BASE_SHA" == "35b1e09cac840c3c83cc92be5a62b3fc9a98d41c" ]] && git merge-base --is-ancestor "$BASE_SHA" "$HEAD_SHA"; then
+            b114=true
+            while IFS= read -r path; do
+              case "$path" in
+                foundry/b113-library.mjs|foundry/b113-cli.mjs|studio/foundry-studio.mjs|tests/test_b113_people.mjs|tools/check_b113_people.py|docs/campaign-b/B114-ORIGINAL-CAST.md|docs/campaign-b/STATE.md|docs/campaign-b/B12-READINESS.md|foundry/collections/b113-people.json|foundry/collections/b113-people-metadata.json|.github/workflows/check.yml) ;;
+                *) b114=false ;;
+              esac
+            done < <(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
+            if [[ "$b114" == true ]]; then scoped=true; fi
+          fi
+          echo "b114=$b114" >> "$GITHUB_OUTPUT"
           echo "b113=$b113" >> "$GITHUB_OUTPUT"
           echo "b112=$b112" >> "$GITHUB_OUTPUT"
           echo "b10=$b10" >> "$GITHUB_OUTPUT"
@@ -523,6 +535,26 @@ jobs:
         with:
           name: ace-b113-expanded-library
           path: ${{ runner.temp }}/ace-b113-evidence
+          if-no-files-found: warn
+      - name: B11.04 expanded original character qualification
+        if: github.head_ref == 'campaign-b/B11-04-character-library'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "${{ steps.repair.outputs.b114 }}" = true
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          test -n "$CHROME_BIN"
+          mkdir -p "$RUNNER_TEMP/ace-b114-evidence"
+          python tools/build.py --check
+          node --test tests/test_b113_people.mjs tests/test_b7_people.mjs tests/test_b11_cast.mjs | tee "$RUNNER_TEMP/ace-b114-evidence/node.log"
+          python tools/check_b113_people.py --chrome "$CHROME_BIN" --out "$RUNNER_TEMP/ace-b114-evidence/cast"
+          python tools/check_b11.py --chrome "$CHROME_BIN" --out "$RUNNER_TEMP/ace-b114-evidence/studio"
+      - name: Retain B11.04 evidence
+        if: always() && github.head_ref == 'campaign-b/B11-04-character-library'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ace-b114-original-cast
+          path: ${{ runner.temp }}/ace-b114-evidence
           if-no-files-found: warn
       - name: ACE local browser smoke
         if: startsWith(github.head_ref, 'campaign-b/B06-')

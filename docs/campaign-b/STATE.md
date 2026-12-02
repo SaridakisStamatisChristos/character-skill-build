@@ -119,3 +119,5 @@ Refactored the Python builder into a side-effect-free generation function and ex
 - B11 head `35d2986ae5005c4eeffdd683cf620adec0707f7d`: [scoped run 46780875726](https://github.com/SaridakisStamatisChristos/character-skill-build/actions/runs/46780875726) green, including publication security and real-browser Studio. B11-02 successor adds native pinned scene compilation; qualification pending.
 
 - B11.02 `b2e89ef70c86af7f969325684759530c42ef987e`: scoped run 46781919732 green, 22 JS, 5 HTTP, native landscape/portrait composition compile; B11.03 expands environment and expression libraries without changing legacy digests. Qualification pending.
+
+- B11.03 exact run 46784336171 green at 35b1e09cac840c3c83cc92be5a62b3fc9a98d41c: 100 environment renders, 107 screenshots, 30 expression profiles, 18 JS tests. B11.04 adds 83 original core character candidates and 8 body profiles, bringing the cumulative inventory to 100 and 20 respectively. Real-browser motion and wardrobe qualification pending.
