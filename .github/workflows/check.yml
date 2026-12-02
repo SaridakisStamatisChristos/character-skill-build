@@ -192,6 +192,18 @@ jobs:
             done < <(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
             if [[ "$b117" == true ]]; then scoped=true; fi
           fi
+          b118=false
+          if [[ "$HEAD_REF" == "campaign-b/B11-08-portable-local-audio" && "$BASE_SHA" == "c31519603c6a43d68eb5e7282efd534f96e63abc" ]] && git merge-base --is-ancestor "$BASE_SHA" "$HEAD_SHA"; then
+            b118=true
+            while IFS= read -r path; do
+              case "$path" in
+                tools/chrome_run.py|tools/scenelib/timing.py|tools/check_b118_audio.py|docs/campaign-b/B118-PORTABLE-AUDIO.md|docs/campaign-b/STATE.md|docs/campaign-b/B12-READINESS.md|.github/workflows/check.yml|.gitattributes|tools/check_checkout_bytes.py) ;;
+                *) b118=false ;;
+              esac
+            done < <(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
+            if [[ "$b118" == true ]]; then scoped=true; fi
+          fi
+          echo "b118=$b118" >> "$GITHUB_OUTPUT"
           echo "b117=$b117" >> "$GITHUB_OUTPUT"
           echo "b116=$b116" >> "$GITHUB_OUTPUT"
           echo "b115=$b115" >> "$GITHUB_OUTPUT"
@@ -652,6 +664,26 @@ jobs:
           name: ace-b117-world-evidence
           path: ${{ runner.temp }}/ace-b117-evidence
           if-no-files-found: warn
+      - name: B11.08 portable timing and actual local English speech
+        if: github.head_ref == 'campaign-b/B11-08-portable-local-audio'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "${{ steps.repair.outputs.b118 }}" = true
+          python tools/check_checkout_bytes.py
+          python tools/build.py --check
+          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          mkdir -p "$RUNNER_TEMP/ace-b118-evidence"
+          python tools/check_b118_audio.py --out "$RUNNER_TEMP/ace-b118-evidence/audio"
+          python tools/check_b117_world.py --chrome "$CHROME_BIN" --out "$RUNNER_TEMP/ace-b118-evidence/world"
+      - name: Retain B11.08 Linux evidence
+        if: always() && github.head_ref == 'campaign-b/B11-08-portable-local-audio'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ace-b118-linux
+          path: ${{ runner.temp }}/ace-b118-evidence
+          if-no-files-found: warn
       - name: ACE local browser smoke
         if: startsWith(github.head_ref, 'campaign-b/B06-')
         env:
@@ -702,3 +734,37 @@ jobs:
         run: |
           set -f      # "*" là tên, không phải mẫu tệp
           sh tools/lint-examples.sh --check ${{ steps.examples.outputs.names }}
+
+  b118-windows:
+    if: github.event_name == 'pull_request' && github.head_ref == 'campaign-b/B11-08-portable-local-audio' && github.event.pull_request.base.sha == 'c31519603c6a43d68eb5e7282efd534f96e63abc'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Native Windows local speech and world smoke
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:PYTHONUTF8 = '1'
+          $env:CHROME = python -c "import sys; sys.path.insert(0,'tools'); from chrome_run import find_chrome; print(find_chrome() or '')"
+          if (-not $env:CHROME) { throw 'Chrome unavailable' }
+          python tools/check_checkout_bytes.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tools/build.py --check
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tools/check_b118_audio.py --out "$env:RUNNER_TEMP/ace-b118-windows/audio"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tools/check_b117_world.py --chrome "$env:CHROME" --out "$env:RUNNER_TEMP/ace-b118-windows/world"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Retain B11.08 Windows evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ace-b118-windows
+          path: ${{ runner.temp }}/ace-b118-windows
+          if-no-files-found: warn
