@@ -129,3 +129,5 @@ Refactored the Python builder into a side-effect-free generation function and ex
 - B11.06 exact `318dc0df8af1d8ccd090087cb651113509d5c14e`: green 46813747384, pinned visual compiler and native profile reverse seeks both aspects. B11.07 adds native world and separate mechanical timeline bridge; scoped qualification pending.
 
 - B11.07 exact `c31519603c6a43d68eb5e7282efd534f96e63abc`: scoped green 46814766516, 100 environment/aspect compiler combinations, both mechanical rigs actual Chrome ground and reverse seeks. B11.08 portability and local audio qualification candidate.
+
+- B11.08 run 46815150014 Linux green (19 cues/poses per aspect, ten audio negatives, mechanical world smoke), Windows failed at bundle byte parity before speech. F118-01 fixes checkout byte preservation and adds independent Git blob check; scoped requalification pending.

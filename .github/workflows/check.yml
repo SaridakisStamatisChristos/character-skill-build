@@ -197,7 +197,7 @@ jobs:
             b118=true
             while IFS= read -r path; do
               case "$path" in
-                tools/chrome_run.py|tools/scenelib/timing.py|tools/check_b118_audio.py|docs/campaign-b/B118-PORTABLE-AUDIO.md|docs/campaign-b/STATE.md|docs/campaign-b/B12-READINESS.md|.github/workflows/check.yml) ;;
+                tools/chrome_run.py|tools/scenelib/timing.py|tools/check_b118_audio.py|docs/campaign-b/B118-PORTABLE-AUDIO.md|docs/campaign-b/STATE.md|docs/campaign-b/B12-READINESS.md|.github/workflows/check.yml|.gitattributes|tools/check_checkout_bytes.py) ;;
                 *) b118=false ;;
               esac
             done < <(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
@@ -670,6 +670,7 @@ jobs:
         run: |
           set -euo pipefail
           test "${{ steps.repair.outputs.b118 }}" = true
+          python tools/check_checkout_bytes.py
           python tools/build.py --check
           sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng
           export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
@@ -752,6 +753,8 @@ jobs:
           $env:PYTHONUTF8 = '1'
           $env:CHROME = python -c "import sys; sys.path.insert(0,'tools'); from chrome_run import find_chrome; print(find_chrome() or '')"
           if (-not $env:CHROME) { throw 'Chrome unavailable' }
+          python tools/check_checkout_bytes.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python tools/build.py --check
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python tools/check_b118_audio.py --out "$env:RUNNER_TEMP/ace-b118-windows/audio"

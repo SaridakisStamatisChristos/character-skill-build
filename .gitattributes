@@ -1,0 +1,8 @@
+# Integrity inventories and generated bundles hash literal Git blob bytes.
+# Disable newline conversion even with core.autocrlf=true on Windows.
+/runtime/** -text
+/characters/** -text
+/dist/** -text
+/vendor/** -text
+/configs/** -text
+/foundry/** -text
