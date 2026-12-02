@@ -123,7 +123,8 @@ SETUP=r"""(() => {
  function world(id,aspect='16:9',env='classroom'){
    const r=aceB10.worldStage(id,aspect,env),v=rect(r.frame.getBoundingClientRect()),seen=new Map(),poses=[];
    for(const t of [0,.17,.37,.53,.73,1,.37,.17,0]){
-     const pose=r.seek(t),snapshot=[pose,[r.main.rig,r.partner.rig,r.pet.rig].map(sample),document.getElementById('caption').textContent],sig=JSON.stringify(snapshot);
+     const pose=r.seek(t),el=document.getElementById('caption'),snapshot=[pose,[r.main.rig,r.partner.rig,r.pet.rig].map(sample),el.textContent,el.style.opacity,el.style.translate],sig=JSON.stringify(snapshot);
+     if(t===0&&(el.textContent!==''||Number(el.style.opacity)!==0))throw Error('initial silent world frame must have no stale subtitle');
      if(seen.has(t)&&seen.get(t)!==sig){function diff(a,b,path='root'){if(JSON.stringify(a)===JSON.stringify(b))return null;if(a&&b&&typeof a==='object'&&typeof b==='object'){for(const k of new Set([...Object.keys(a),...Object.keys(b)])){const z=diff(a[k],b[k],path+'.'+k);if(z)return z;}}return {path,before:a,after:b};}throw Error(id+' world seek drift '+t+' '+JSON.stringify(diff(JSON.parse(seen.get(t)),snapshot)));}seen.set(t,sig);poses.push(pose);
      for(const a of [r.main,r.partner,r.pet]){
        const h=rect(a.rig.el.dau.getBoundingClientRect());
