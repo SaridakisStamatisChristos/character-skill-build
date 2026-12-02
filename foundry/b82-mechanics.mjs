@@ -46,11 +46,14 @@ const M82=(()=>{
     if(name==='reach'){if(a.length!==1)throw Error('reach arguments');point(a[0],'target');if(!within(a[0].x,0,400)||!within(a[0].y,0,292))throw Error('target outside mechanical frame');}
     return [name,...a];
   }
-  function pose(input,name,args,f){
+  function pose(input,name,args,f,context){
     const d=validate(input),s=get(d.profile),a=validateAction(name,args);
     if(!within(f,0,1))throw Error('invalid progress');
-    const isLegged=!!s.segments.length,env=Math.sin(Math.PI*f),movement=name==='walk'?a[1]:0;
-    let x=200,feet=[],wheel=0,turn=1;
+    const advanced=context!==undefined;
+    if(advanced&&(!exact(context,['heading','wheel','returnReach'])||![-1,1].includes(context.heading)||!within(context.wheel,-1000,1000)||typeof context.returnReach!=='boolean'))throw Error('invalid mechanical pose context');
+    const isLegged=!!s.segments.length,env=advanced&&(f===0||f===1)?0:Math.sin(Math.PI*f),movement=name==='walk'?a[1]:0;
+    const heading=advanced?context.heading:1,phase=advanced?context.wheel:0;
+    let x=200,feet=[],wheel=phase,turn=heading;
     if(isLegged){
       const step=movement/2,t=f*4;
       for(let leg=0;leg<2;leg++){
@@ -63,13 +66,13 @@ const M82=(()=>{
         feet.push({point:pt(200+(leg?16:-16)+dx,s.ankleY-lift),planted});
       }
       x=(feet[0].point.x+feet[1].point.x)/2;
-    }else{x+=movement*f;wheel=movement*f/s.wheelRadius;}
-    if(name==='turn')turn=mix(1,a[1]==='left'?-1:1,smooth(f));
+    }else{x+=movement*f;wheel=phase+movement*f/s.wheelRadius;}
+    if(name==='turn')turn=mix(heading,a[1]==='left'?-1:1,smooth(f));
     const hipY=s.hipY,body=pt(x,hipY-30),head=pt(x+turn*5,body.y-47);
     const legs=isLegged?feet.map((v,i)=>({...solve(pt(x+(i?10:-10),hipY),v.point,...s.segments,i?1:-1,125),planted:v.planted})): [];
     const shoulder=pt(x+turn*23,body.y-9),rest=pt(x+turn*40,body.y+47);
     let target=rest;
-    if(name==='reach')target=pt(mix(rest.x,a[1].x,smooth(f)),mix(rest.y,a[1].y,smooth(f)));
+    if(name==='reach'){const q=advanced&&context.returnReach?smooth(1-Math.abs(2*f-1)):smooth(f);target=pt(mix(rest.x,a[1].x,q),mix(rest.y,a[1].y,q));}
     if(name==='signal')target=pt(rest.x+turn*24*env,rest.y-79*env);
     const arm=solve(shoulder,target,...s.arm,1,150);
     const mood=name==='mood'?a[1]:'neutral',level=name==='mood'?env:0;
@@ -111,7 +114,7 @@ const M82=(()=>{
     const svg=host.ownerDocument.createElementNS('http://www.w3.org/2000/svg','svg');
     svg.setAttribute('viewBox','0 0 400 330');svg.setAttribute('width','100%');svg.setAttribute('height','100%');svg.setAttribute('role','img');svg.setAttribute('aria-label',d.name);host.replaceChildren(svg);
     let current=pose(d,'idle',[2],0);
-    function seek(name,args,f){const next=pose(d,name,args,f);svg.innerHTML=draw(d,next);current=next;return clone(next);}
+    function seek(name,args,f,context){const next=pose(d,name,args,f,context);svg.innerHTML=draw(d,next);current=next;return clone(next);}
     seek('idle',[2],0);
     return Object.freeze({definition:clone(d),svg,seek,pose:()=>clone(current),anchor:name=>{if(!own(current.anchors,name))throw Error('unknown mechanical anchor');return clone(current.anchors[name]);},fingerprint:sha256(canonical({profile:d.profileDigest,palette:d.palette}))});
   }
