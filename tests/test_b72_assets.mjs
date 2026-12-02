@@ -17,15 +17,15 @@ const publicColors={hair:'#332622',hairHighlight:'#967050',skin:'#e3b697',skinSh
 const aliases={hair:'toc',hairHighlight:'tocSang',skin:'da',skinShadow:'daToi',top:'ao',topShadow:'aoToi',accent:'phuKien',lineStroke:'vienNet',trousers:'quan',shoes:'giay',innerShirt:'aoTrong',buttons:'cuc',tie:'caVat',drawstrings:'day',iris:'mat',lips:'mieng',cheeks:'ma',hat:'mu',hatHighlight:'muSang',stethoscope:'ongNghe'};
 const colors={...publicColors,...Object.fromEntries(Object.entries(aliases).map(([k,v])=>[v,publicColors[k]]))};
 const entries=catalog(),by=k=>entries.filter(x=>x.kind===k).map(x=>x.id);
-test('catalog source digest, 58 distinct asset contracts and immutable selections',()=>{
+test('catalog source digest, 284 distinct asset contracts and immutable selections',()=>{
   const stored=load('foundry/collections/b72-catalog.json');
   assert.equal(stored.sourceDigest,createHash('sha256').update(read('foundry/b72-assets.mjs')).digest('hex'));
   assert.deepEqual(stored.assets,entries);
-  assert.deepEqual(Object.fromEntries(['hair','clothing','accessory','face','expression'].map(k=>[k,by(k).length])),{hair:8,clothing:8,accessory:8,face:4,expression:30});
-  assert.equal(new Set(entries.map(e=>e.digest)).size,58);
-  assert.equal(new Set(entries.map(e=>e.id)).size,58);
+  assert.deepEqual(Object.fromEntries(['hair','clothing','accessory','face','expression'].map(k=>[k,by(k).length])),{hair:50,clothing:100,accessory:100,face:4,expression:30});
+  assert.equal(new Set(entries.map(e=>e.digest)).size,284);
+  assert.equal(new Set(entries.map(e=>e.id)).size,284);
   for(const p of pilots)assert.deepEqual(validateSelection(p.selection),p.selection);
-  for(const kind of ['hair','clothing','face','expression'])assert.equal(new Set(pilots.map(p=>p.selection[kind].id)).size,kind==='expression'?6:by(kind).length);
+  for(const kind of ['hair','clothing','face','expression'])assert.equal(new Set(pilots.map(p=>p.selection[kind].id)).size,kind==='expression'?6:kind==='face'?4:8);
   assert.equal(new Set(pilots.flatMap(p=>p.selection.accessories.map(a=>a.id))).size,8);
 });
 test('adversarial selection and compatibility controls',()=>{
@@ -89,7 +89,7 @@ test('real CLI natural invocation, compile and fail-closed output',()=>{
   try{
     const call=(...args)=>spawnSync(process.execPath,['foundry/b72-cli.mjs',...args],{cwd:new URL('../',import.meta.url),encoding:'utf8'});
     const ok=(...args)=>{const r=call(...args);assert.equal(r.status,0,r.stderr);return r.stdout};
-    assert.equal(JSON.parse(ok('list')).assets.length,58);assert.equal(JSON.parse(ok('validate',path)).actors.length,8);
+    assert.equal(JSON.parse(ok('list')).assets.length,284);assert.equal(JSON.parse(ok('validate',path)).actors.length,8);
     ok('preview',path,html);assert.match(readFileSync(html,'utf8'),/Content-Security-Policy/);
     ok('compile',path,js);assert.match(readFileSync(js,'utf8'),/ACEVisualCast/);assert.doesNotThrow(()=>new Function(readFileSync(js,'utf8')));
     assert.notEqual(call('preview',path,html).status,0);

@@ -121,3 +121,5 @@ Refactored the Python builder into a side-effect-free generation function and ex
 - B11.02 `b2e89ef70c86af7f969325684759530c42ef987e`: scoped run 46781919732 green, 22 JS, 5 HTTP, native landscape/portrait composition compile; B11.03 expands environment and expression libraries without changing legacy digests. Qualification pending.
 
 - B11.03 exact run 46784336171 green at 35b1e09cac840c3c83cc92be5a62b3fc9a98d41c: 100 environment renders, 107 screenshots, 30 expression profiles, 18 JS tests. B11.04 adds 83 original core character candidates and 8 body profiles, bringing the cumulative inventory to 100 and 20 respectively. Real-browser motion and wardrobe qualification pending.
+
+- B11.04 `1ed0bc634e3a81d699904326b5202240db97d869`: scoped run 46786016980 green (78 humans, 5 pets, 78 alternate outfits, 44 screenshots, actual Studio authoring). B11.05 authored expansion to 50 hair, 100 clothing, 100 accessories; previous 58 asset records preserved, two-body native geometry pass; scoped visual coverage pending. Manual review and production integration remain open.

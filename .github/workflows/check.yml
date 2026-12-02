@@ -159,6 +159,18 @@ jobs:
             done < <(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
             if [[ "$b114" == true ]]; then scoped=true; fi
           fi
+          b115=false
+          if [[ "$HEAD_REF" == "campaign-b/B11-05-visual-atelier" && "$BASE_SHA" == "1ed0bc634e3a81d699904326b5202240db97d869" ]] && git merge-base --is-ancestor "$BASE_SHA" "$HEAD_SHA"; then
+            b115=true
+            while IFS= read -r path; do
+              case "$path" in
+                tests/test_b72_assets.mjs|tools/check_b115_visual.py|docs/campaign-b/B115-VISUAL-ATELIER.md|docs/campaign-b/STATE.md|docs/campaign-b/B12-READINESS.md|foundry/b72-assets.mjs|foundry/collections/b72-catalog.json|.github/workflows/check.yml) ;;
+                *) b115=false ;;
+              esac
+            done < <(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
+            if [[ "$b115" == true ]]; then scoped=true; fi
+          fi
+          echo "b115=$b115" >> "$GITHUB_OUTPUT"
           echo "b114=$b114" >> "$GITHUB_OUTPUT"
           echo "b113=$b113" >> "$GITHUB_OUTPUT"
           echo "b112=$b112" >> "$GITHUB_OUTPUT"
@@ -555,6 +567,26 @@ jobs:
         with:
           name: ace-b114-original-cast
           path: ${{ runner.temp }}/ace-b114-evidence
+          if-no-files-found: warn
+      - name: B11.05 complete candidate visual inventory and native motion
+        if: github.head_ref == 'campaign-b/B11-05-visual-atelier'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "${{ steps.repair.outputs.b115 }}" = true
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          test -n "$CHROME_BIN"
+          mkdir -p "$RUNNER_TEMP/ace-b115-evidence"
+          python tools/build.py --check
+          node --test tests/test_b72_assets.mjs tests/test_b113_people.mjs | tee "$RUNNER_TEMP/ace-b115-evidence/node.log"
+          python tools/check_b72_assets.py --chrome "$CHROME_BIN" --out "$RUNNER_TEMP/ace-b115-evidence/legacy"
+          python tools/check_b115_visual.py --chrome "$CHROME_BIN" --out "$RUNNER_TEMP/ace-b115-evidence/gallery"
+      - name: Retain B11.05 evidence
+        if: always() && github.head_ref == 'campaign-b/B11-05-visual-atelier'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ace-b115-visual-atelier
+          path: ${{ runner.temp }}/ace-b115-evidence
           if-no-files-found: warn
       - name: ACE local browser smoke
         if: startsWith(github.head_ref, 'campaign-b/B06-')
