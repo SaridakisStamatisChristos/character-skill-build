@@ -2472,8 +2472,8 @@ function accessory(spec,d,c){
   if(spec.style==='scarf')return path('M -15 -99 Q 0 -91 15 -99 L 19 -87 Q 0 -78 -19 -87 Z',a)+path('M 4 -87 L 13 -84 L 18 -60 L 7 -64 Z',a)+stroke('M 8 -83 L 12 -65',s,1.4);
   return path('M -28 -8 H 28 V 0 H -28 Z',s)+path('M -6 -10 H 6 V 2 H -6 Z',a)+path('M -3 -7 H 3 V -1 H -3 Z',s);
 }
-export function createVisualAdapter(foundry,runtime){
-  const baseAdapter=createRuntimeAdapter(foundry,runtime),registered=new Map();
+export function createVisualAdapter(foundry,runtime,baseAdapter=createRuntimeAdapter(foundry,runtime)){
+  const registered=new Map();
   function prepare(definition,selection){
     const d=foundry.validate(definition),s=validateSelection(selection);
     if(d.family!=='human')throw Error('B7.2 assets support biped humans only');
@@ -2510,3 +2510,5 @@ export function expressionTrack(actor,id){
   if(Object.values(initial).some(v=>typeof v!=='number'||!Number.isFinite(v)))throw Error('unsupported expression state');
   return Object.freeze({seek(f){if(typeof f!=='number'||!Number.isFinite(f)||f<0||f>1)throw Error('invalid expression progress');const x=Math.min(f*3,1,(1-f)*3),mix=x*x*(3-2*x);for(const [k,v] of Object.entries(target))state[k]=initial[k]+(v-initial[k])*mix;actor.rig.render();return Object.fromEntries(Object.keys(target).map(k=>[k,state[k]]));}});
 }
+
+export function expressionTarget(id){return cleanData(asset('expression',id).target);}

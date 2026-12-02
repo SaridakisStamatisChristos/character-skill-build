@@ -2,11 +2,14 @@
 import {readFileSync} from 'node:fs';
 import {canonical,cleanData,sha256,parseDefinition,createRuntimeAdapter} from './core.mjs';
 import {createSpeciesAdapter,validateSpeciesPreset,validateSpeciesAction} from './b8-species.mjs';
+import {createVisualAdapter,catalog} from './b72-assets.mjs';
+import {pinVisual,attachVisualProfile} from './b116-look.mjs';
 import {loadTrusted} from './b11-trusted.mjs';
 const {manifest,foundry,runtime}=loadTrusted();
-const core=createRuntimeAdapter(foundry,runtime),species=createSpeciesAdapter(runtime);
+const core=createRuntimeAdapter(foundry,runtime),species=createSpeciesAdapter(runtime),visual=createVisualAdapter(foundry,runtime,core);
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 function pin(input){
+  if(own(input,'selection')||own(input,'base'))return pinVisual(foundry,input);
   const kind=own(input,'speciesId')?'species':'core';
   const definition=kind==='core'?foundry.validate(input):validateSpeciesPreset(input);
   const characterId=kind==='core'?definition.characterId:definition.id;
@@ -14,7 +17,11 @@ function pin(input){
 }
 function action(ref,name,args){
   if(ref.kind==='species')return validateSpeciesAction(ref.definition,name,args);
-  const d=ref.definition;
+  const d=ref.kind==='visual'?ref.definition.base:ref.definition;
+  if(name==='aceProfile'){
+    if(ref.kind!=='visual'||!ref.definition.selection.expression||args.length!==1||typeof args[0]!=='number'||!Number.isFinite(args[0])||args[0]<.5||args[0]>3)throw Error('profile not pinned or invalid duration');
+    return;
+  }
   if(!d.capabilities.actions.includes(name))throw Error('undeclared action '+name);
   const num=(x,lo,hi)=>typeof x==='number'&&Number.isFinite(x)&&x>=lo&&x<=hi;
   if(name==='idle'){if(args.length!==1||!num(args[0],.5,8))throw Error('idle seconds out of range');}
@@ -34,12 +41,29 @@ function compile(input){
     ids.set(ref.characterId,ref.digest);
     if(!Array.isArray(entry.steps)||entry.steps.length>512)throw Error('invalid action list');
     for(const step of entry.steps){if(!Array.isArray(step)||!step.length||typeof step[0]!=='string')throw Error('explicit action tuple required');action(ref,step[0],step.slice(1));}
-    const p=ref.kind==='core'?core.prepare(ref.definition):species.prepare(ref.definition);
-    rows.push({name:entry.name,ref,family:ref.kind==='core'?p.d.family:'pet',base:ref.kind==='core'?(p.d.family==='human'?'default':p.d.species):p.metadata.base,visualFingerprint:ref.kind==='core'?p.d.visualFingerprint:p.visualFingerprint});
+    if(ref.kind==='visual'){
+      const p=visual.prepare(ref.definition.base,ref.definition.selection);
+      rows.push({name:entry.name,ref,family:'human',base:'default',visualFingerprint:p.visualFingerprint});
+    }else{
+      const p=ref.kind==='core'?core.prepare(ref.definition):species.prepare(ref.definition);
+      rows.push({name:entry.name,ref,family:ref.kind==='core'?p.d.family:'pet',base:ref.kind==='core'?(p.d.family==='human'?'default':p.d.species):p.metadata.base,visualFingerprint:ref.kind==='core'?p.d.visualFingerprint:p.visualFingerprint});
+    }
   }
   const sources=['core.mjs','b8-species.mjs'].map(p=>readFileSync(new URL(p,import.meta.url),'utf8').replace(/^import .*;\n/gm,'').replace(/^export /gm,''));
+  const hasVisual=rows.some(r=>r.ref.kind==='visual');
+  if(hasVisual){
+    const raw=readFileSync(new URL('b72-assets.mjs',import.meta.url),'utf8'),stored=JSON.parse(readFileSync(new URL('collections/b72-catalog.json',import.meta.url),'utf8'));
+    if(stored.sourceDigest!==sha256(raw)||canonical(stored.assets)!==canonical(catalog()))throw Error('visual catalog integrity mismatch');
+    const strip=s=>s.replace(/^import .*;\n/gm,'').replace(/^export /gm,'');
+    const look=strip(readFileSync(new URL('b116-look.mjs',import.meta.url),'utf8'));
+    sources.push('const visualModule=(()=>{\n'+strip(raw)+'\n'+look+'\nreturn {createVisualAdapter,attachVisualProfile};\n})();');
+  }
   const payload=Buffer.from(canonical({manifest,rows}),'utf8').toString('base64');
   const loader='(function(){\n"use strict";\n'+sources.join('\n')+'\nconst payload=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob('+JSON.stringify(payload)+'),c=>c.charCodeAt(0))));\nconst f=createFoundry(payload.manifest),a=createRuntimeAdapter(f,window.VGCharacter),b=createSpeciesAdapter(window.VGCharacter);\nconst cast=new Map(payload.rows.map(row=>[row.name,row.ref]));\nfor(const ref of cast.values())(ref.kind==="core"?a:b).prepare(ref.definition);\nwindow.ACEB11Cast=Object.freeze({create(host,name){const ref=cast.get(name);if(!ref)throw Error("unknown pinned cast member");return (ref.kind==="core"?a:b).create(host,ref.definition);}});\n})();\n';
+  if(hasVisual){
+    const integrated=loader.replace('const cast=new Map(payload.rows.map(row=>[row.name,row.ref]));','const v=visualModule.createVisualAdapter(f,window.VGCharacter,a);\nconst cast=new Map(payload.rows.map(row=>[row.name,row.ref]));').replace('for(const ref of cast.values())(ref.kind==="core"?a:b).prepare(ref.definition);','for(const ref of cast.values())if(ref.kind==="visual")v.prepare(ref.definition.base,ref.definition.selection);else (ref.kind==="core"?a:b).prepare(ref.definition);').replace('return (ref.kind==="core"?a:b).create(host,ref.definition);','if(ref.kind==="visual")return visualModule.attachVisualProfile(v.create(host,ref.definition.base,ref.definition.selection),window.gsap);return (ref.kind==="core"?a:b).create(host,ref.definition);');
+    return {rows,loader:integrated,digest:sha256(integrated),sources:sources.map(sha256)};
+  }
   return {rows,loader,digest:sha256(loader),sources:sources.map(sha256)};
 }
 try{

@@ -4,6 +4,7 @@ import json
 import subprocess
 from pathlib import Path
 from .util import ROOT, fail
+from .audio import strict_audio_length
 
 def _contains_target(value, names):
     if isinstance(value, str):
@@ -42,12 +43,29 @@ def prepare_foundry_cast(st, scene):
                 fail('implicit partner actions on Foundry cast are not yet qualified')
             if who not in entries:
                 continue
-            if set(turn) - {'who', 'do', 'say', 'dur', 'view', 'camera'}:
+            if set(turn) - {'who', 'do', 'say', 'dur', 'view', 'camera', 'audio'}:
                 fail(f'Foundry cast {who}: unsupported turn options')
             ref = entries[who]['ref']
             definition = ref.get('definition', {})
             if 'say' in turn and (not isinstance(definition, dict) or definition.get('family') != 'human'):
                 fail('Foundry non-human speech is not supported')
+            if 'audio' in turn:
+                # The local English TTS pipeline supplies a real audio file.
+                # Never invoke voice-tts implicitly or admit external paths.
+                audio = turn['audio']
+                if not isinstance(turn.get('say'), str) or not turn['say'].strip() or not isinstance(audio, str) or not audio:
+                    fail('Foundry audio requires local spoken text and a relative file')
+                base = Path(st.args.scene).resolve().parent
+                relative = Path(audio)
+                if relative.is_absolute() or '..' in relative.parts or '\\' in audio or ':' in audio:
+                    fail('Foundry audio path must remain inside scene directory')
+                try:
+                    path = (base / relative).resolve(strict=True)
+                    if not path.is_relative_to(base):
+                        fail('Foundry audio escaped scene directory')
+                    strict_audio_length(path)
+                except (OSError, ValueError) as exc:
+                    fail(f'Foundry invalid local audio: {exc}')
             if not isinstance(steps, list):
                 fail('Foundry explicit action list required')
             for step in steps:

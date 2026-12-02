@@ -170,6 +170,18 @@ jobs:
             done < <(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
             if [[ "$b115" == true ]]; then scoped=true; fi
           fi
+          b116=false
+          if [[ "$HEAD_REF" == "campaign-b/B11-06-production-visual-bridge" && "$BASE_SHA" == "0c991a33e4e2e09954ac13310820226ed4588b53" ]] && git merge-base --is-ancestor "$BASE_SHA" "$HEAD_SHA"; then
+            b116=true
+            while IFS= read -r path; do
+              case "$path" in
+                foundry/b72-assets.mjs|foundry/collections/b72-catalog.json|foundry/b116-look.mjs|foundry/b11-cast.mjs|tools/scenelib/foundry.py|studio/foundry-studio.mjs|studio/foundry-preview.mjs|tests/test_b116_look.mjs|tools/check_b116_look.py|docs/campaign-b/B116-PRODUCTION-LOOK.md|docs/campaign-b/STATE.md|docs/campaign-b/B12-READINESS.md|.github/workflows/check.yml) ;;
+                *) b116=false ;;
+              esac
+            done < <(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
+            if [[ "$b116" == true ]]; then scoped=true; fi
+          fi
+          echo "b116=$b116" >> "$GITHUB_OUTPUT"
           echo "b115=$b115" >> "$GITHUB_OUTPUT"
           echo "b114=$b114" >> "$GITHUB_OUTPUT"
           echo "b113=$b113" >> "$GITHUB_OUTPUT"
@@ -587,6 +599,27 @@ jobs:
         with:
           name: ace-b115-visual-atelier
           path: ${{ runner.temp }}/ace-b115-evidence
+          if-no-files-found: warn
+      - name: B11.06 native pinned visual production bridge
+        if: github.head_ref == 'campaign-b/B11-06-production-visual-bridge'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "${{ steps.repair.outputs.b116 }}" = true
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          test -n "$CHROME_BIN"
+          mkdir -p "$RUNNER_TEMP/ace-b116-evidence"
+          python tools/build.py --check
+          node --test tests/test_b116_look.mjs tests/test_b11_cast.mjs tests/test_b72_assets.mjs tests/test_b11_studio.mjs | tee "$RUNNER_TEMP/ace-b116-evidence/node.log"
+          python tools/check_b11_cast.py --out "$RUNNER_TEMP/ace-b116-evidence/legacy-cast"
+          python tools/check_b116_look.py --chrome "$CHROME_BIN" --out "$RUNNER_TEMP/ace-b116-evidence/look"
+          python tools/check_b11.py --chrome "$CHROME_BIN" --out "$RUNNER_TEMP/ace-b116-evidence/studio"
+      - name: Retain B11.06 evidence
+        if: always() && github.head_ref == 'campaign-b/B11-06-production-visual-bridge'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ace-b116-production-look
+          path: ${{ runner.temp }}/ace-b116-evidence
           if-no-files-found: warn
       - name: ACE local browser smoke
         if: startsWith(github.head_ref, 'campaign-b/B06-')
