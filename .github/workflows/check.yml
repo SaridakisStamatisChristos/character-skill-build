@@ -214,6 +214,18 @@ jobs:
             done < <(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
             if [[ "$b119" == true ]]; then scoped=true; fi
           fi
+          b1110=false
+          if [[ "$HEAD_REF" == "campaign-b/B11-10-performance-scale" && "$BASE_SHA" == "abf80dc66601c1b6f4e9b0b9ad65d35e276ddd48" ]] && git merge-base --is-ancestor "$BASE_SHA" "$HEAD_SHA"; then
+            b1110=true
+            while IFS= read -r path; do
+              case "$path" in
+                tools/b1110_performance_probe.html|tools/check_b1110_performance.py|docs/campaign-b/B1110-PERFORMANCE.md|docs/campaign-b/STATE.md|docs/campaign-b/B12-READINESS.md|.github/workflows/check.yml) ;;
+                *) b1110=false ;;
+              esac
+            done < <(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
+            if [[ "$b1110" == true ]]; then scoped=true; fi
+          fi
+          echo "b1110=$b1110" >> "$GITHUB_OUTPUT"
           echo "b119=$b119" >> "$GITHUB_OUTPUT"
           echo "b118=$b118" >> "$GITHUB_OUTPUT"
           echo "b117=$b117" >> "$GITHUB_OUTPUT"
@@ -716,6 +728,25 @@ jobs:
         with:
           name: ace-b119-linux
           path: ${{ runner.temp }}/ace-b119-evidence
+          if-no-files-found: warn
+      - name: B11.10 paired legacy workload performance and scale qualification
+        if: github.head_ref == 'campaign-b/B11-10-performance-scale'
+        shell: bash
+        env:
+          ACE_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test "${{ steps.repair.outputs.b1110 }}" = true
+          python tools/check_checkout_bytes.py
+          python tools/build.py --check
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          python tools/check_b1110_performance.py --candidate "$ACE_HEAD" --chrome "$CHROME_BIN" --out "$RUNNER_TEMP/ace-b1110-performance" --rounds 3
+      - name: Retain B11.10 performance evidence
+        if: always() && github.head_ref == 'campaign-b/B11-10-performance-scale'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ace-b1110-performance
+          path: ${{ runner.temp }}/ace-b1110-performance
           if-no-files-found: warn
       - name: ACE local browser smoke
         if: startsWith(github.head_ref, 'campaign-b/B06-')
