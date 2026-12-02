@@ -13,6 +13,7 @@ Standard library only (a small WebSocket client is included). Exit codes: 0 fini
 3 the page never reached a --wait title, 4 Chrome could not be started.
 """
 import argparse, base64, json, os, re, select, shutil, socket, struct, subprocess, sys, tempfile, time
+from pathlib import Path
 
 
 class DevTools:
@@ -87,6 +88,47 @@ class DevTools:
 AWAKE = ['--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--disable-background-timer-throttling']
 
 
+def find_chrome():
+    """Find a local Chrome executable without shell or external discovery."""
+    explicit = os.environ.get('CHROME') or os.environ.get('CHROME_BIN')
+    if explicit:
+        return shutil.which(explicit) or (explicit if os.path.isfile(explicit) else None)
+    candidates = ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+                  '/Applications/Chromium.app/Contents/MacOS/Chromium']
+    if os.name == 'nt':
+        for root in ('PROGRAMFILES', 'PROGRAMFILES(X86)', 'LOCALAPPDATA'):
+            if os.environ.get(root):
+                candidates.append(os.path.join(os.environ[root], 'Google', 'Chrome', 'Application', 'chrome.exe'))
+    for c in candidates + ['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser', 'chrome.exe']:
+        if os.path.isfile(c) and os.access(c, os.X_OK): return c
+        found = shutil.which(c)
+        if found: return found
+    return None
+
+
+def launch_windows(chrome_bin, profile):
+    """Windows cannot select() on anonymous subprocess pipes. Poll Chrome's own port file."""
+    port_file = Path(profile) / 'DevToolsActivePort'
+    for _ in range(3):
+        port_file.unlink(missing_ok=True)
+        chrome = subprocess.Popen([chrome_bin, '--headless=new', '--disable-gpu', '--hide-scrollbars',
+            '--no-first-run', '--no-default-browser-check', *AWAKE, '--remote-debugging-port=0',
+            f'--user-data-dir={profile}', 'about:blank'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        deadline = time.monotonic() + 30
+        while time.monotonic() < deadline and chrome.poll() is None:
+            try:
+                port, path = port_file.read_text(encoding='ascii').splitlines()[:2]
+                if port.isdecimal() and 0 < int(port) < 65536 and path.startswith('/devtools/browser/'):
+                    return chrome, f'ws://127.0.0.1:{port}{path}'
+            except (OSError, ValueError, UnicodeError):
+                pass
+            time.sleep(.1)
+        if chrome.poll() is None: chrome.kill()
+        chrome.wait()
+        shutil.rmtree(profile, ignore_errors=True); os.makedirs(profile, exist_ok=True)
+    return chrome, None
+
+
 def launch(chrome_bin, profile):
     """Khởi động Chrome headless với hồ sơ `profile`; trả về (tiến trình, địa chỉ DevTools — None nếu không khởi động được)."""
     # Chrome đôi khi treo ngay lúc khởi động mà không in gì, không thoát (gặp khi nhiều Chrome khởi động cùng lúc —
@@ -94,6 +136,7 @@ def launch(chrome_bin, profile):
     # macOS: khi màn hình tắt (máy khoá), cửa sổ bị coi là bị che → Chrome thôi vẽ khung → lệnh chụp ảnh treo mãi.
     # Ba cờ AWAKE (như puppeteer) giữ trang luôn được vẽ, kể cả khi màn hình tắt (thử lại được: tắt màn hình giữa lúc
     # acting_check chụp — không có cờ thì "socket.timeout", có cờ thì xong bình thường).
+    if os.name == 'nt': return launch_windows(chrome_bin, profile)
     endpoint, chrome = None, None
     for attempt in range(3):
         chrome = subprocess.Popen([chrome_bin, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--no-default-browser-check',

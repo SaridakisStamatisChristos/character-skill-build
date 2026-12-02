@@ -1,0 +1,3 @@
+# B11.08 portable timing and local English speech
+
+Replace shell-dependent scene timing Chrome discovery and curl polling with standard-library local discovery and HTTP readiness; retain POSIX browser launch, use DevToolsActivePort on Windows. Local English speech test uses eSpeak on Linux and System.Speech on Windows; both are actual offline speech fixtures, not A10/Kokoro acceptance. Verify native compiled audio, spectral cues, visible pose variation, timing and rejected missing/traversal/absolute/remote/corrupt audio before output. Two aspect ratios. No full CI or downstream mutation. Qualification pending.

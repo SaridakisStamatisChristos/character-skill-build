@@ -1,21 +1,32 @@
 """Reading the timings of a built composition in headless Chrome; re-timing a hand-edited index.html."""
 import json, os, re, socket, subprocess, sys, tempfile, time
+from urllib.request import build_opener, ProxyHandler
+from urllib.error import URLError
+from urllib.parse import quote
+from chrome_run import find_chrome
 from .page import place_shows, place_toasts
 from .util import HERE, ROOT, fail
 
 
 def read_timings(folder, target):
     """Load the composition once in headless Chrome and return its window.__sceneTimings."""
-    chrome = subprocess.run(['sh', os.path.join(HERE, 'chrome.sh')], capture_output=True, text=True).stdout.strip()
-    if not chrome: fail('no Chrome found (tools/chrome.sh) — it is needed to time the audio clips')
+    chrome = find_chrome()
+    if not chrome: fail('no Chrome found — set CHROME to a local executable')
     with socket.socket() as probe_socket:                   # một cổng trống do hệ điều hành cấp
         probe_socket.bind(('127.0.0.1', 0)); port = probe_socket.getsockname()[1]
     server = subprocess.Popen([sys.executable, os.path.join(HERE, 'serve.py'), str(port), f'--mount={folder}'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, cwd=ROOT)
     try:
-        url = f'http://127.0.0.1:{port}/__project/{os.path.basename(target)}'
-        for _ in range(50):
-            if subprocess.run(['curl', '-s', '-o', os.devnull, url]).returncode == 0: break
-            time.sleep(0.1)
+        url = f'http://127.0.0.1:{port}/__project/{quote(os.path.basename(target))}'
+        opener = build_opener(ProxyHandler({}))
+        for _ in range(100):
+            if server.poll() is not None: fail('scene timing server stopped')
+            try:
+                with opener.open(url, timeout=.5) as response:
+                    if response.status == 200: break
+            except (URLError, OSError):
+                time.sleep(.1)
+        else:
+            fail('scene timing server not ready')
         with tempfile.TemporaryDirectory() as work:
             log = os.path.join(work, 'log')
             probe = subprocess.run([sys.executable, os.path.join(HERE, 'chrome_run.py'), url, '--chrome', chrome, '--wait-js', 'window.__sceneTimings', '--timeout', '45', '--fail-on-error',
@@ -25,7 +36,10 @@ def read_timings(folder, target):
             fail('the composition did not build:\n  ' + (errors or probe.stderr.strip() or 'no error message').replace('\n', '\n  ') + f'\n  (see {target})')
         return json.loads(probe.stdout)
     finally:
-        server.terminate()
+        if server.poll() is None: server.terminate()
+        try: server.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            server.kill(); server.wait()
 
 
 def retime(target):
