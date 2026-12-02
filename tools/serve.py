@@ -188,6 +188,13 @@ def validate_definition(data, identifier, revision):
     return result.stdout
 
 class H(http.server.SimpleHTTPRequestHandler):
+    # Python's OS-dependent MIME registry can classify .mjs/.js incorrectly on
+    # Windows. Module scripts must have a JavaScript MIME type with nosniff.
+    extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map,
+                      '.js': 'text/javascript', '.mjs': 'text/javascript',
+                      '.json': 'application/json', '.html': 'text/html',
+                      '.css': 'text/css', '.svg': 'image/svg+xml'}
+
     def handle(self):
         try:
             super().handle()

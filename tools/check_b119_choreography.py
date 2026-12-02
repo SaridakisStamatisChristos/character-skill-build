@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Independent real-Chrome choreography, native camera and Studio export checks."""
-import argparse, json, shutil, sys, tempfile
+import argparse, json, shutil, sys, tempfile, subprocess
+from urllib.request import build_opener, ProxyHandler
 from pathlib import Path
 from chrome_run import Page45, find_chrome
 from check_b72_assets import evaluate
@@ -48,13 +49,18 @@ def main():
                     run([sys.executable,'tools/scene.py',str(src),'-o',str(invalid)],False);assert not invalid.exists()
         with isolated_server() as (root,_,origin):
             for directory in ('foundry','dist'):shutil.copytree(ROOT/directory,root/directory)
+            opener=build_opener(ProxyHandler({}))
+            for path in ('/studio/world-choreography.mjs','/foundry/b119-choreography.mjs','/runtime/index.js','/vendor/gsap-3.15.1.min.js'):
+                with opener.open(origin+path,timeout=10) as response:
+                    check(response.status==200 and response.headers.get_content_type()=='text/javascript' and response.headers.get('X-Content-Type-Options')=='nosniff','incorrect local module MIME: '+path+' '+str(response.headers))
+            report['moduleMIME']=4
             with LocalPage(origin+'/studio/world-choreography.html',a.chrome,size=(1440,1000),wait_js="document.getElementById('actions').children.length===3") as page:
                 page.js("document.getElementById('preview').click()")
                 wait(page,"document.getElementById('status').textContent==='Preview ready'")
                 check(page.js("!!document.querySelector('[data-ace-mechanical=robot] svg')"),'missing actual robot')
                 fragment=page.js("JSON.parse(document.getElementById('output').value)")
                 check(len(fragment['mechanicalCast'][0]['steps'])==3 and fragment['cameraTrack'][0]['preset']['id']=='follow_mark','wrong fragment')
-                compiled=__import__('subprocess').run(['node','foundry/b117-world.mjs','compile'],cwd=ROOT,input=json.dumps({'environment':fragment['foundryEnvironment'],'mechanical':fragment['mechanicalCast'],'cameraTrack':fragment['cameraTrack'],'width':1920,'height':1080}),capture_output=True,text=True,timeout=30)
+                compiled=subprocess.run(['node','foundry/b117-world.mjs','compile'],cwd=ROOT,input=json.dumps({'environment':fragment['foundryEnvironment'],'mechanical':fragment['mechanicalCast'],'cameraTrack':fragment['cameraTrack'],'width':1920,'height':1080}),capture_output=True,text=True,timeout=30)
                 check(compiled.returncode==0,'export rejected by production compiler: '+compiled.stderr)
                 check(json.loads(compiled.stdout)['mechanical'][0]['sequence']['end']==3,'wrong exported duration')
                 page.js("(()=>{const e=document.getElementById('scrub');e.value='700';e.dispatchEvent(new Event('input'));return true})()")

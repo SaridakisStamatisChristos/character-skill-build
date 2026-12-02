@@ -24,3 +24,7 @@ No runtime/dist/vendor asset bytes changed. B82 sourceDigest updated because of 
 ## Repair F119-01
 
 Run 46819778960 Linux: legacy and new Node geometry/camera gates passed, native scene browser checks reached Studio. Studio invalidation test failed because a non-bubbling programmatic input event did not reach a delegated bubble listener, leaving a validated export accessible. Earliest invalidation: UI integration. Capture both input and change events, invalidate export and timeline scrub, independently recompile the actual Studio-exported fragment. Retain the original negative-control event and require stale output to be cleared; no lowered thresholds. Requalification pending.
+
+## Repair F119-02
+
+Initial Windows run 46819778960 passed 11 Node tests and reached Studio after both native compositions, but LocalPage initialization timed out. Hypothesis: platform-dependent static module MIME type while nosniff is enabled. Explicitly map trusted script, JSON, HTML, CSS and SVG extensions in the existing loopback handler; retain nosniff and existing path/write validation. Add actual HTTP response preflight on both OS for four script assets. This is a scoped portability repair, not a bypass or a claimed verified root cause until hosted evidence. Requalification pending.
