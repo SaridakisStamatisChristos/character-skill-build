@@ -47,6 +47,6 @@ try{
   if(bytes.length>2000000)throw Error('cast input too large');
   const data=parseDefinition(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
   if(cmd==='pin')process.stdout.write(canonical(pin(data))+'\n');
-  else if(cmd==='compile')process.stdout.write(canonical(compile(data))+'\n');
+  else if(cmd==='compile')process.stdout.write(JSON.stringify(compile(data))+'\n');
   else throw Error('usage: pin definition.json | compile (stdin)');
 }catch(e){console.error(String(e));process.exit(2);}
