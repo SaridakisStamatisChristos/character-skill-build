@@ -22,8 +22,8 @@ function list(){
 async function refreshInventory(){inventory=(await json('/api/foundry/definitions')).definitions;list();}
 async function init(){
  if(foundry){await refreshInventory();return;}
- const [manifest,pilots,people,pets,environments]=await Promise.all(['asset-manifest.json','pilots.json','collections/b7-people.json','collections/b8-pilots.json','collections/b9-environments.json'].map(p=>json('../foundry/'+p)));
- const f=createFoundry(manifest);const c=f.resolveAll([...pilots,...people]);const a=pets.map(validateSpeciesPreset);
+ const [manifest,pilots,people,pets,environments,expansion]=await Promise.all(['asset-manifest.json','pilots.json','collections/b7-people.json','collections/b8-pilots.json','collections/b9-environments.json','collections/b113-people.json'].map(p=>json('../foundry/'+p)));
+ const f=createFoundry(manifest);const c=[...f.resolveAll([...pilots,...people]),...f.resolveAll(expansion)];const a=pets.map(validateSpeciesPreset);
  foundry=f;curated=c;animals=a;
  for(const e of environments.environments)$('environment').append(new Option(e.label,e.id));
  await refreshInventory();
