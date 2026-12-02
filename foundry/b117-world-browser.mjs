@@ -19,9 +19,9 @@ export function createNativeWorld(view,runtime,payload){
      const seq=a.track.sequence;
      tl.fromTo(clock,{f:0},{f:seq?seq.end:1,duration:seq?seq.end:a.track.duration,ease:'none',lazy:false,immediateRender:false},offset+(seq?0:a.track.start));
    }
-   if(payload.cameraTrack.length){
+   if(payload.cameraTrack?.length){
      const track=payload.cameraTrack,end=(track.at(-1).start+track.at(-1).duration)/1000;
-     const clock={_t:0,get t(){return this._t},set t(v){this._t=v;world.look(sampleWorldCameraTrack(track,Math.max(0,Math.min(end,v))));}};
+     const clock={_t:0,get t(){return this._t},set t(v){this._t=v;world.look(sampleWorldCameraTrack(track,Math.max(0,Math.min(end,v)),payload.mechanical));}};
      tl.fromTo(clock,{t:0},{t:end,duration:end,ease:'none',lazy:false,immediateRender:false},offset);
    }
  }});

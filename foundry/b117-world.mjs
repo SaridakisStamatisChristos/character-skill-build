@@ -26,7 +26,7 @@ export function compileWorld(input){
    for(let i=0;i<=120;i++){const p=mechanicalPose(ref.definition,action,args,i/120);if(!within(p.x,100,300))throw Error('mechanical travel outside stage envelope');}
    return {...m,ref,x:mark.x,z:mark.z};
  });
- const cameraTrack=compileWorldCameraTrack(d,q.cameraTrack??[],mechanical);
+ const cameraTrack=compileWorldCameraTrack(d,q.cameraTrack===undefined?[]:q.cameraTrack,mechanical);
  const sources=['core.mjs','b9-catalog.mjs','b9-render.mjs','b82-mechanics.mjs','b10-camera.mjs','b119-choreography.mjs','b117-world-browser.mjs'];
  const raws=sources.map(p=>readFileSync(new URL(p,import.meta.url),'utf8'));
  const stored=JSON.parse(readFileSync(new URL('collections/b9-environments.json',import.meta.url),'utf8')),actual=environmentCatalog();

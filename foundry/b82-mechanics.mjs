@@ -75,9 +75,9 @@ const M82=(()=>{
     if(name==='reach'){const q=advanced&&context.returnReach?smooth(1-Math.abs(2*f-1)):smooth(f);target=pt(mix(rest.x,a[1].x,q),mix(rest.y,a[1].y,q));}
     if(name==='signal')target=pt(rest.x+turn*24*env,rest.y-79*env);
     const arm=solve(shoulder,target,...s.arm,1,150);
-    const mood=name==='mood'?a[1]:'neutral',level=name==='mood'?env:0;
+    const mood=name==='mood'&&(!advanced||env!==0)?a[1]:'neutral',level=name==='mood'?env:0;
     const anchors={gripper:arm.end,head,ground:pt(x,292),dock:pt(x,body.y+13)};
-    return {profile:d.profile,x,body,head,turn,legs,arm,wheel,anchors,mood,level,blink:name==='idle'?Math.pow(Math.sin(Math.PI*f*3),24):0};
+    return {profile:d.profile,x,body,head,turn,legs,arm,wheel,anchors,mood,level,blink:name==='idle'&&(!advanced||f!==0&&f!==1)?Math.pow(Math.sin(Math.PI*f*3),24):0};
   }
   const line=(a,b,c,w)=>'<line x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>';
   const circle=(a,r,c)=>'<circle cx="'+a.x+'" cy="'+a.y+'" r="'+r+'" fill="'+c+'"/>';

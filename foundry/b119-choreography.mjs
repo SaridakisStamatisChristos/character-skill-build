@@ -34,24 +34,31 @@ const catalog=()=>cameraCatalog().filter(x=>x.engine==='native_set');
 function cameraPin(id){
  const p=catalog().find(x=>x.id===id);if(!p)throw Error('unknown world camera preset');return {id:p.id,digest:p.digest};
 }
+function followX(actors,name,t){
+ const a=actors.find(x=>x.name===name);if(!a?.sequence)throw Error('follow_mark requires a named mechanical sequence');
+ const row=sample(a.sequence,Math.min(a.sequence.end,t)),p=mechanicalPose(a.ref.definition,row.action,row.args,row.f,row.context);
+ return (row.offset+p.x-200)*a.height/330;
+}
 function cameraTrack(env,steps,actors){
  if(!Array.isArray(steps)||steps.length>32)throw Error('bounded camera track required');
  let end=0;
  return steps.map(s=>{
-   if(!exact(s,['start','duration','preset'])||!within(s.duration,.15,40))throw Error('invalid camera track entry');
+   const following=s?.preset?.id==='follow_mark';
+   if(!(following?exact(s,['start','duration','preset','target']):exact(s,['start','duration','preset']))||!within(s.duration,.15,40))throw Error('invalid camera track entry');
    const start=ticks(s.start),duration=ticks(s.duration);if(start<end||start+duration>120000)throw Error('overlapping or unbounded camera track');
    const p=cameraPin(s.preset?.id);if(canonical(p)!==canonical(s.preset))throw Error('camera digest mismatch');
-   if(p.id==='follow_mark')throw Error('follow_mark requires explicit target and is not supported in this contract');
-   for(let i=0;i<=120;i++)environmentCamera(env,worldCameraPose(p.id,i/120));
+   if(following){const a=actors.find(a=>a.name===s.target);if(!a?.sequence||typeof s.target!=='string'||a.sequence.min*a.height/330<-55||a.sequence.max*a.height/330>55)throw Error('follow target outside approved camera range');}
+   for(let i=0;i<=120;i++)environmentCamera(env,worldCameraPose(p.id,i/120,following?followX(actors,s.target,(start+duration*i/120)/1000):0));
    end=start+duration;
-   return {start,duration,preset:p};
+   return {start,duration,preset:p,...(following?{target:s.target}:{})};
  });
 }
-function cameraSample(track,t){
+function cameraSample(track,t,actors=[]){
  if(!within(t,0,120))throw Error('invalid camera time');
  let previous=null;const ms=t*1000;
- for(const row of track){if(ms<row.start)break;previous=row;if(ms<row.start+row.duration)return worldCameraPose(row.preset.id,(ms-row.start)/row.duration);}
- return previous?worldCameraPose(previous.preset.id,1):{};
+ const pose=(r,f)=>worldCameraPose(r.preset.id,f,r.target?followX(actors,r.target,(r.start+r.duration*f)/1000):0);
+ for(const row of track){if(ms<row.start)break;previous=row;if(ms<row.start+row.duration)return pose(row,(ms-row.start)/row.duration);}
+ return previous?pose(previous,1):{};
 }
 return Object.freeze({sequence,sample,cameraPin,cameraTrack,cameraSample});
 })();
