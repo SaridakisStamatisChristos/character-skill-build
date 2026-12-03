@@ -45,6 +45,12 @@ not a native Python directory, so calm cases waited the full 1,800-second fallba
 Passing that path through native Python first fixes the handshake (controlled directory test false -> true).
 The older full result is retained at its exact revision; a final exact-head full gate must validate the repair.
 
+Qualification follow-up: `tools/qualify_b12_components.py` and the consolidated workflow now run all added tests
+and all 18 browser components on exact PR heads, rather than only three scoped test files. Required execution
+identities (35 Python / 65 Node subtests) are inventoried; seven negative gate tests pass. No required component
+is skipped by a branch-name condition. Full upstream/HyperFrames, offline Studio adoption, frozen visual/English/
+asset/license review remain separate required gates. No final release verdict or merge authority is inferred.
+
 Next executable action: close the reproduced qualification gaps, inventory all B0–B12 requirements, then qualify
 legacy and new-content integration using real pinned tools. See Studio `docs/campaign-b/STATE.md` for the shared
 execution plan. Preserve all history below; old ACTIVE/pending statements describe their original checkpoint only.

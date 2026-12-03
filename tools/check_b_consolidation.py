@@ -27,6 +27,10 @@ ALLOWED={
  'docs/campaign-b/B12-ENVIRONMENT.md',
  'docs/campaign-b/B12-RECOVERY.json',
  'docs/campaign-b/B12-WINDOWS-FULL.json',
+ 'docs/campaign-b/contracts/B12-required-tests.json',
+ 'tools/qualify_b12_components.py',
+ 'tests/test_b12_inventory.py',
+ 'docs/campaign-b/B12-QUALIFICATION.md',
 }
 def git(*args):
     return subprocess.check_output(['git',*args],cwd=ROOT,text=True).strip()
