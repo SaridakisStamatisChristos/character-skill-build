@@ -58,8 +58,15 @@ test('static DOM text and accessibility updates use textContent/setAttribute', (
   assert.equal(title.textContent,'Save'); assert.equal(aria.attrs['aria-label'],'Undo'); assert.equal(doc.documentElement.lang,'en');
 });
 
+const logicalText = text => text.replace(/\r\n/g, '\n');
+
+test('source comparison permits CRLF only and retains semantic differences', () => {
+  assert.equal(logicalText('r => {\r\nreturn r + 1;\r\n}'), 'r => {\nreturn r + 1;\n}');
+  assert.notEqual(logicalText('r => {\r\nreturn r + 2;\r\n}'), 'r => {\nreturn r + 1;\n}');
+});
+
 function normalize(value,key='') {
-  if (typeof value==='function') return value.toString();
+  if (typeof value==='function') return logicalText(value.toString());
   if (Array.isArray(value)) return key==='kieu'?value.map(([,config])=>normalize(config)):value.map(v=>normalize(v));
   if (value && typeof value==='object') return Object.fromEntries(Object.entries(value).filter(([k])=>k!=='ten'&&k!=='ghiChu').map(([k,v])=>[k,normalize(v,k)]));
   return value;
@@ -89,5 +96,5 @@ test('static IDs, config endpoint and draft key are unchanged; local assets only
   assert(studio.includes("'If-Match':tag") && studio.includes("'If-None-Match':'*'"));
   assert(head(studio).includes('../vendor/gsap-3.15.1.min.js'));
   assert(!/<(?:script|link)[^>]+(?:src|href)="https?:/i.test(head(studio)));
-  assert.equal(old('tools/check.html').replace('<title>đang kiểm…</title>','<title>Checking…</title>'),read('tools/check.html'));
+  assert.equal(logicalText(old('tools/check.html').replace('<title>đang kiểm…</title>','<title>Checking…</title>')),logicalText(read('tools/check.html')));
 });

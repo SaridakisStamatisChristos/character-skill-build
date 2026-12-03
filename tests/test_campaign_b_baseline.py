@@ -105,14 +105,15 @@ class BaselineTests(unittest.TestCase):
                     urllib.request.urlopen(url + path, timeout=2)
                 self.assertEqual(error.exception.code, 403)
 
-    @unittest.skipUnless(os.name == 'posix', 'POSIX process-group test')
     def test_timeout_terminates_descendants(self):
         marker = self.root / 'orphan'
-        child = 'import sys,time;from pathlib import Path;time.sleep(0.7);Path(sys.argv[1]).touch()'
+        child = 'import sys,time;from pathlib import Path;print("CHILD_STARTED",flush=True);time.sleep(1.5);Path(sys.argv[1]).touch()'
         parent = 'import subprocess,sys,time;subprocess.Popen([sys.executable,"-c",sys.argv[1],sys.argv[2]]);time.sleep(10)'
-        result = b.run(self.repo, [sys.executable, '-c', parent, child, str(marker)], self.root / 'tree.log', 0.2)
+        log = self.root / 'tree.log'
+        result = b.run(self.repo, [sys.executable, '-c', parent, child, str(marker)], log, 1.0)
         self.assertEqual(result['status'], 'UNVERIFIED')
-        time.sleep(0.9)
+        self.assertIn('CHILD_STARTED', log.read_text(encoding='utf-8'), 'child must actually start before cleanup can be proven')
+        time.sleep(1.8)
         self.assertFalse(marker.exists(), 'timed-out command left a running descendant')
 
 

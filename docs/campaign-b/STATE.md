@@ -1,5 +1,46 @@
 # ACE Campaign B checkpoint
 
+## Current recovery — 2026-12-03
+
+Campaign ACE-B12-INTEGRATION is ACTIVE. The owner now requests finishing Campaign B and integrating it into
+AetherCartoonStudio, including necessary pin changes. This supersedes historical read-only Studio restrictions;
+HyperFrames and original upstream remain read-only. No new merge/release/rename/relicense or Campaign C authority.
+
+Current repair branch: `campaign-b/B12-studio-integration`, parent/initial HEAD
+`717aaaab9110643390c4b6f7c4f22c794297cd65` (`campaign-b/consolidated`). A separate worktree preserves the installed
+dependency at `59e01db29626fd90a265a8d4b5b30b45a7c4f133`. Studio accepted baseline is
+`573f37a71fc97befc45854223a56ce2272ba121a`, with adoption branch `campaign-b/ace-adoption`.
+No prior milestone or original asset is newly accepted merely from narrative or inventory count.
+
+Owner clarification: finalizing `campaign-b/consolidated` is explicitly part of this work. Repairs are prepared
+as a reviewable successor branch/PR against that branch; no merge to it or main is inferred. Studio adoption
+will select the qualified successor SHA, rather than silently promoting the historical consolidated candidate.
+
+Observed initial checks: dist parity PASS; Python 27 tests, 2 skips; complete Node suite 64 tests, 62 passed,
+2 failed, 0 skipped. The two failures were reproduced as CRLF/LF-only baseline comparisons. The frozen original
+source stays unchanged; logical-text comparisons get a semantic negative control. Windows junction and descendant
+cleanup coverage, complete baseline parity, English audit, all asset contracts and actual Studio films remain open.
+
+Qualification repair observed on Windows / Python 3.11.9 / Node 22.17.0: all 65 Node tests pass (zero skips),
+all 28 Python tests pass with one explicit file-symlink privilege skip. The actual NTFS directory-junction
+read/write rejection and started-descendant timeout cleanup pass. Frozen source blobs remain unchanged;
+CRLF normalization retains a deliberate semantic counterexample. See `B12-RECOVERY.json`.
+
+At immutable `717aaaa`, the twelve real-browser baseline/candidate probes reproduced exactly across interfaces
+and seeks. Versus fork baseline `8e4cfee`, exports, contract and sampled cases all match. Versus Studio pin
+`59e01db`, sampled cases match; API inventory additions belong to the inherited upstream delta and are not
+silently treated as exact inventory equality. Actual offline-mode Studio `hello` using `717aaaa`, Kokoro,
+Rhubarb, HyperFrames 0.9.52 and FFmpeg passed verification and the frozen reference with zero timing differences.
+This is observed offline mode, not a new OS network-isolation claim. Full upstream sweep is running; interaction
+failures in combo37/handover29 require independent baseline reproduction and disposition before final acceptance.
+
+Next executable action: close the reproduced qualification gaps, inventory all B0–B12 requirements, then qualify
+legacy and new-content integration using real pinned tools. See Studio `docs/campaign-b/STATE.md` for the shared
+execution plan. Preserve all history below; old ACTIVE/pending statements describe their original checkpoint only.
+Rollback: installed pin `59e01db` and Studio `573f37a`; feature branches only, no destructive Git operations.
+
+## Historical ledger (preserved)
+
 Campaign: ACE-B-1.0; lifecycle ACTIVE; current milestone B6 candidate implementation; B0–B5 acceptance and B6 browser qualification remain pending.
 
 Owner decision, 2026-12-01: independent fork development authorized before A10, with Studio integration deferred until A10 acceptance. Keep original specification's other invariants, milestone order, and release gates. No Studio/HyperFrames/upstream edits. No merge or release authorization inferred. No heavy hosted CI on intermediate pushes.
