@@ -62,3 +62,15 @@ See [catalog and local preview](../docs/campaign-b/B09-ENVIRONMENTS.md). Run `no
 ## B10 acting and cinema
 
 See [native choreography and cinematographic vocabulary](../docs/campaign-b/B10-ACTING-CAMERA.md). Generate the offline atelier with `node foundry/b10-cli.mjs preview acting.html`.
+
+## Original character visual gallery
+
+The read-only gallery uses the exact 100-character Foundry catalog (95 core human/pet definitions, three species rigs and two mechanical actors). It does not duplicate artwork or change the runtime. Search by name/ID, filter by category or family, page through native SVG thumbnails, and select any card for a supported motion preview. Expanded humans also offer their authored alternate wardrobe; the full Visual Atelier remains in the existing Studio.
+
+From the character repository root:
+
+```sh
+python tools/serve.py 8300
+````
+
+Open <http://127.0.0.1:8300/studio/foundry-gallery.html>. Catalog art remains subject to human review. The gallery is a separate local tool; Cartoon Studio's accepted engine pin is not changed by it.
