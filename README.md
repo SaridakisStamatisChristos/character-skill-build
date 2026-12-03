@@ -64,13 +64,15 @@ And what a scene can do with them:
 ## Install as a skill
 
 ```bash
-git clone https://github.com/tinhthanh/character-skill-build ~/.claude/skills/character-build
+git clone https://github.com/SaridakisStamatisChristos/character-skill-build ~/.claude/skills/character-build
 ```
 
 Any agent that reads `SKILL.md`-style skills can use it the same way; the skill is just this
 folder.
 
 ## Try it
+
+Start with the [English local quickstart](docs/english-quickstart.md) for Windows/Linux, local audio, and English examples without the legacy Vietnamese TTS adapter.
 
 ```bash
 python3 tools/serve.py                          # http://127.0.0.1:8300/studio/
@@ -223,7 +225,7 @@ export default {
 <script>
   VGCharacter.seed(7);
   const rig = VGCharacter.createCharacter(document.getElementById('presenter'), { id: 'pharmacist' }).rig;
-  const act = VGCharacter.sequence(rig, ['enter', 'wave', ['explain', 'Xin chào!', 2.4], ['express', 'happy']]);
+  const act = VGCharacter.sequence(rig, ['enter', 'wave', ['explain', 'Hello!', 2.4], ['express', 'happy']]);
   const tl = gsap.timeline({ paused: true });
   tl.add(act.paused(false), 0);
   window.__timelines = { ...(window.__timelines || {}), 'my-composition': tl };
@@ -249,40 +251,18 @@ the presenter as they speak;
 
 ## Requirements
 
-Python 3 for the tools. Chrome or Chromium for `check.sh` / `shot.sh` / `peek.sh`. GSAP 3 is
-loaded from a CDN by the pages here and by HyperFrames compositions. No Node and no bundler
+Python 3 for the tools. Chrome or Chromium for `check.sh` / `shot.sh` / `peek.sh`. GSAP 3.15.1 is vendored in `vendor/` and loaded locally by the English Studio and current generated compositions. Historical compositions may still reference a CDN. No Node and no bundler
 are needed to build or check characters; only `tools/lint-examples.sh` (and HyperFrames
 itself) uses Node.
 
 ## Notes
 
 - The public API, the definition and config schemas are English. The two rig files keep
-  Vietnamese internal names and comments, and the studio UI is in Vietnamese;
+  Vietnamese internal names and comments; the Campaign B editor uses English presentation labels;
   `runtime/schema.js` is the dictionary between the two.
-- Verified with the HyperFrames CLI 0.9.52: all examples pass `hyperframes lint` and
-  `hyperframes check` (run in CI on every push) and render to 1920 × 1080 MP4s — `examples/hyperframes` 17 s,
-  `examples/conversation` 19 s.
+- Upstream documented successful HyperFrames CLI 0.9.52 checks and renders. Campaign B candidates require separate qualification; consult `docs/campaign-b/STATE.md`. Ordinary campaign branch pushes do not request the expensive full workflow.
 - See `CHANGELOG.md` for what changed between versions.
-- Licensed under the MIT License (`LICENSE`). GSAP is loaded from a CDN and is not part of this
-  repository; it has its own licence.
+- Licensed under the MIT License (`LICENSE`). The vendored GSAP distribution retains its separate license; repository MIT terms do not replace that license.
 
----
 
-## Tiếng Việt
-
-Skill hướng dẫn AI agent **tạo nhân vật 2D tuỳ chỉnh** (SVG thuần, GSAP điều khiển) và
-**dùng lại nhân vật trong video HyperFrames**. Mỗi nhân vật là một tệp định nghĩa nhỏ trong
-`characters/`, thừa hưởng bộ xương, 28 động tác và 5 động tác thế đứng có sẵn. Kèm chó, mèo (năm giống) với bộ
-động tác riêng và hình dáng chỉnh được.
-
-Nhân vật mặc được váy / tạp dề, cầm đồ vật (cốc, bìa hồ sơ, điện thoại), có dáng còng; trong
-cảnh thì ngồi xuống, quay về phía nhau và nói chuyện luân phiên (`sitDown`, `face`), có sẵn
-ghế, bàn, quầy (`createProp`). Ví dụ hai người nói chuyện: `examples/conversation/`.
-
-```bash
-python3 tools/serve.py        # mở studio: http://127.0.0.1:8300/studio/
-sh tools/check.sh             # kiểm mọi nhân vật × mọi động tác
-python3 tools/build.py        # dựng lại dist/ cho HyperFrames (nướng luôn configs/)
-```
-
-Quy trình tạo nhân vật nằm trong `SKILL.md`; bảng khoá và toạ độ ở `references/slots.md`.
+The original Vietnamese README section is retained in [docs/legacy/README-vi.md](docs/legacy/README-vi.md).

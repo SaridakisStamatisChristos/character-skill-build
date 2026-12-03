@@ -1,0 +1,65 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'">
+<title>ACE baseline capture</title>
+<script src="../vendor/gsap-3.15.1.min.js"></script>
+<div id="host" style="width:400px;height:470px"></div><pre id="result"></pre>
+<script type="module">
+const result = {schema: 1, ok: false};
+try {
+  const mode = new URLSearchParams(location.search).get('mode');
+  let api;
+  if (mode === 'esm') api = await import('../runtime/index.js');
+  else if (mode === 'iife' || mode === 'slim') {
+    await new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = '../dist/character.' + (mode === 'iife' ? 'iife' : 'slim') + '.js';
+      script.onload = resolve; script.onerror = reject; document.head.append(script);
+    });
+    api = window.VGCharacter;
+  } else throw Error('Unknown interface');
+  const catalog = api.list();
+  result.exports = Object.keys(api).sort();
+  result.catalog = catalog;
+  result.contract = {
+    people: Object.keys(catalog.people), pets: Object.keys(catalog.pets),
+    personActions: catalog.personActions, petActions: catalog.petActions,
+    expressions: catalog.expressions, props: catalog.props,
+    combos: Object.fromEntries(Object.entries(catalog.combos).map(([k,v]) => [k,v.params]))
+  };
+  const host = document.getElementById('host');
+  const specs = [
+    ['person', 'vet', [['idle', 0.4], 'wave', ['explain', 'Hello!', 1.2]]],
+    ['person', 'girl', [['idle', 0.4], 'wave']],
+    ['pet', 'dog', [['idle', 0.4], 'sitDown', 'standUp']]
+  ];
+  result.cases = [];
+  for (const [kind, id, steps] of specs) {
+    host.replaceChildren(); api.seed(1701);
+    const {rig} = kind === 'person' ? api.createCharacter(host, {id}) : api.createPet(host, {species:id});
+    const timeline = api.sequence(rig, steps, {breathe:false});
+    const duration = timeline.duration();
+    if (!Number.isFinite(duration) || duration <= 0) throw Error('Invalid duration: ' + id);
+    const samples = [];
+    for (const fraction of [0, .25, .5, .75, 1, .5, 0, .75, .25, 1]) {
+      timeline.progress(fraction); rig.render();
+      const state = Object.fromEntries(Object.entries(rig.state));
+      for (const v of Object.values(state)) if (typeof v === 'number' && !Number.isFinite(v)) throw Error('Nonfinite state');
+      const svg = host.querySelector('svg');
+      if (!svg) throw Error('Missing SVG');
+      const geometry = [...svg.querySelectorAll('*')].map(e => [e.tagName, [...e.attributes].map(a=>[a.name,a.value]).sort((a,b)=>a[0].localeCompare(b[0]))]);
+      const box = svg.getBoundingClientRect();
+      samples.push({fraction, state, geometry, box:[box.x,box.y,box.width,box.height]});
+    }
+    const events = timeline.data.steps.map(({name,start,duration,text,speech}) => ({name,start,duration,text,speech}));
+    const seekConsistent = samples.every((sample, i) => {
+      const first = samples.findIndex(s => s.fraction === sample.fraction);
+      return first === i || JSON.stringify(samples[first]) === JSON.stringify(sample);
+    });
+    result.cases.push({kind,id,duration,events,samples,seekConsistent}); timeline.kill();
+  }
+  result.ok = true;
+} catch (error) { result.error = String(error && error.stack || error); }
+document.getElementById('result').textContent = JSON.stringify(result);
+document.title = 'DONE';
+</script>

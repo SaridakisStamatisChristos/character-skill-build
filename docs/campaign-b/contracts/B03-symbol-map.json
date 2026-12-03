@@ -1,0 +1,1603 @@
+{
+  "version": 1,
+  "source": "runtime/schema.js at 80683e7795444b2a6bd136ed55b75032603ce37c",
+  "policy": "Context-sensitive only. Legacy runtime fields and serialized keys are preserved. No global textual replacement.",
+  "symbols": [
+    {
+      "domain": "definition",
+      "canonical": "name",
+      "legacy": "ten",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "colors",
+      "legacy": "mau",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "restPose",
+      "legacy": "nghi",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "hair",
+      "legacy": "toc",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "hat",
+      "legacy": "mu",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "eye",
+      "legacy": "mat",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "nose",
+      "legacy": "mui",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "faceExtras",
+      "legacy": "net",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "beard",
+      "legacy": "beard",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "top",
+      "legacy": "ao",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "sideShading",
+      "legacy": "suon",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "sideShadingOpacity",
+      "legacy": "damSuon",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "collar",
+      "legacy": "coAo",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "accessories",
+      "legacy": "phuKien",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "shoulderAccessories",
+      "legacy": "phuKienTren",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "shoes",
+      "legacy": "giay",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "longSleeves",
+      "legacy": "tayDai",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "backSkullColor",
+      "legacy": "mauSoSau",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "backHair",
+      "legacy": "backHair",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "stoop",
+      "legacy": "stoop",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "skirt",
+      "legacy": "skirt",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "heldItemL",
+      "legacy": "heldItemL",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "heldItemR",
+      "legacy": "heldItemR",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "badgeText",
+      "legacy": "huyHieu",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "extrasFollowEyes",
+      "legacy": "netTheoMat",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "outlineWidth",
+      "legacy": "vienRong",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "headSize",
+      "legacy": "coDau",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "neckDrop",
+      "legacy": "dauLech",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "torsoScale",
+      "legacy": "coThan",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "legScale",
+      "legacy": "coChan",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "torsoWidth",
+      "legacy": "torsoWidth",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "upperArmLength",
+      "legacy": "daiCanhTay",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "forearmLength",
+      "legacy": "daiCangTay",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "armThickness",
+      "legacy": "dayTay",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "handSize",
+      "legacy": "coBanTay",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "thighLength",
+      "legacy": "daiDui",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "shinLength",
+      "legacy": "daiOng",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "legThickness",
+      "legacy": "dayChan",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "legGap",
+      "legacy": "cachChan",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "footSize",
+      "legacy": "coBanChan",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "sleeveLength",
+      "legacy": "daiTayAo",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "sleeveSlant",
+      "legacy": "xeoTayAo",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "sleeveFlare",
+      "legacy": "rongTayAo",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "sleeveHemWidth",
+      "legacy": "vienGau",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "sleeveCornerRadius",
+      "legacy": "boGocTayAo",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "sleeveHemColor",
+      "legacy": "mauGau",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "sleeveHemDash",
+      "legacy": "netGau",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "sleeveHemInset",
+      "legacy": "lechGau",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "faceShape",
+      "legacy": "khuon",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "brows",
+      "legacy": "may",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "browSpacing",
+      "legacy": "mayX",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "browY",
+      "legacy": "mayY",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "eyeSpacing",
+      "legacy": "matX",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "eyeY",
+      "legacy": "matY",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "eyeSize",
+      "legacy": "matCo",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "noseOffsetY",
+      "legacy": "muiY",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "noseSize",
+      "legacy": "muiCo",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "mouthY",
+      "legacy": "miengY",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "mouthWidth",
+      "legacy": "miengRong",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "lipWidth",
+      "legacy": "moiRong",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "cheekX",
+      "legacy": "maX",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "cheekY",
+      "legacy": "maY",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "cheekRadius",
+      "legacy": "maRong",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "earX",
+      "legacy": "taiX",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "featureTurnShift",
+      "legacy": "netLech",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "hairTurnShift",
+      "legacy": "tocLech",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "definition",
+      "canonical": "bunTurnShift",
+      "legacy": "buiLech",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "faceShape",
+      "canonical": "halfWidth",
+      "legacy": "rong",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "faceShape",
+      "canonical": "crownHeight",
+      "legacy": "cao",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "faceShape",
+      "canonical": "chinLength",
+      "legacy": "cam",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "faceShape",
+      "canonical": "widestY",
+      "legacy": "yRong",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "faceShape",
+      "canonical": "foreheadSquareness",
+      "legacy": "tranVuong",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "faceShape",
+      "canonical": "jawSquareness",
+      "legacy": "hamVuong",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "faceShape",
+      "canonical": "foreheadWidth",
+      "legacy": "rongTran",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "faceShape",
+      "canonical": "chinWidth",
+      "legacy": "rongCam",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "brows",
+      "canonical": "halfLength",
+      "legacy": "dai",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "brows",
+      "canonical": "thickness",
+      "legacy": "day",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "brows",
+      "canonical": "arch",
+      "legacy": "cong",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "brows",
+      "canonical": "taper",
+      "legacy": "thon",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "brows",
+      "canonical": "slant",
+      "legacy": "xech",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "colors",
+      "canonical": "skin",
+      "legacy": "da",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "colors",
+      "canonical": "skinShadow",
+      "legacy": "daToi",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "colors",
+      "canonical": "hair",
+      "legacy": "toc",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "colors",
+      "canonical": "hairHighlight",
+      "legacy": "tocSang",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "colors",
+      "canonical": "top",
+      "legacy": "ao",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "colors",
+      "canonical": "topShadow",
+      "legacy": "aoToi",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "colors",
+      "canonical": "trousers",
+      "legacy": "quan",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "colors",
+      "canonical": "shoes",
+      "legacy": "giay",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "colors",
+      "canonical": "iris",
+      "legacy": "mat",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "colors",
+      "canonical": "lips",
+      "legacy": "mieng",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "colors",
+      "canonical": "cheeks",
+      "legacy": "ma",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "colors",
+      "canonical": "accent",
+      "legacy": "phuKien",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "colors",
+      "canonical": "outline",
+      "legacy": "vien",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "colors",
+      "canonical": "lineStroke",
+      "legacy": "vienNet",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "colors",
+      "canonical": "brows",
+      "legacy": "may",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "colors",
+      "canonical": "mouthInside",
+      "legacy": "miengToi",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "colors",
+      "canonical": "tongue",
+      "legacy": "luoi",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "colors",
+      "canonical": "teeth",
+      "legacy": "rang",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "colors",
+      "canonical": "hat",
+      "legacy": "mu",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "colors",
+      "canonical": "hatHighlight",
+      "legacy": "muSang",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "colors",
+      "canonical": "innerShirt",
+      "legacy": "aoTrong",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "colors",
+      "canonical": "stethoscope",
+      "legacy": "ongNghe",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "colors",
+      "canonical": "buttons",
+      "legacy": "cuc",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "colors",
+      "canonical": "tie",
+      "legacy": "caVat",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "colors",
+      "canonical": "drawstrings",
+      "legacy": "day",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "colors",
+      "canonical": "fur",
+      "legacy": "long",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "colors",
+      "canonical": "furLight",
+      "legacy": "longSang",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "colors",
+      "canonical": "furDark",
+      "legacy": "longToi",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "colors",
+      "canonical": "stripes",
+      "legacy": "dom",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "colors",
+      "canonical": "nose",
+      "legacy": "mui",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "colors",
+      "canonical": "collar",
+      "legacy": "vongCo",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "colors",
+      "canonical": "tag",
+      "legacy": "the",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "colors",
+      "canonical": "earInner",
+      "legacy": "taiTrong",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "colors",
+      "canonical": "patches",
+      "legacy": "patch",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "personState",
+      "canonical": "x",
+      "legacy": "x",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "personState",
+      "canonical": "y",
+      "legacy": "y",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "personState",
+      "canonical": "opacity",
+      "legacy": "mo",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "personState",
+      "canonical": "scale",
+      "legacy": "co",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "personState",
+      "canonical": "facing",
+      "legacy": "huong",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "personState",
+      "canonical": "lean",
+      "legacy": "than",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "personState",
+      "canonical": "breath",
+      "legacy": "tho",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "personState",
+      "canonical": "shoulders",
+      "legacy": "vai",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "personState",
+      "canonical": "headTilt",
+      "legacy": "dau",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "personState",
+      "canonical": "headX",
+      "legacy": "dauX",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "personState",
+      "canonical": "headY",
+      "legacy": "dauY",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "personState",
+      "canonical": "upperArmL",
+      "legacy": "batL",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "personState",
+      "canonical": "upperArmR",
+      "legacy": "batR",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "personState",
+      "canonical": "forearmL",
+      "legacy": "cangL",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "personState",
+      "canonical": "forearmR",
+      "legacy": "cangR",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "personState",
+      "canonical": "armSwingL",
+      "legacy": "vungL",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "personState",
+      "canonical": "armSwingR",
+      "legacy": "vungR",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "personState",
+      "canonical": "thighL",
+      "legacy": "duiL",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "personState",
+      "canonical": "thighR",
+      "legacy": "duiR",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "personState",
+      "canonical": "shinL",
+      "legacy": "ongL",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "personState",
+      "canonical": "shinR",
+      "legacy": "ongR",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "personState",
+      "canonical": "kneeLiftL",
+      "legacy": "nhacL",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "personState",
+      "canonical": "kneeLiftR",
+      "legacy": "nhacR",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "personState",
+      "canonical": "seat",
+      "legacy": "seat",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "personState",
+      "canonical": "eyesClosed",
+      "legacy": "matY",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "personState",
+      "canonical": "lookX",
+      "legacy": "nhinX",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "personState",
+      "canonical": "lookY",
+      "legacy": "nhinY",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "personState",
+      "canonical": "browL",
+      "legacy": "mayL",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "personState",
+      "canonical": "browR",
+      "legacy": "mayR",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "personState",
+      "canonical": "mouthOpen",
+      "legacy": "mieng",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "personState",
+      "canonical": "pucker",
+      "legacy": "chum",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "personState",
+      "canonical": "smile",
+      "legacy": "cuoi",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "personState",
+      "canonical": "handL",
+      "legacy": "tayL",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "personState",
+      "canonical": "handR",
+      "legacy": "tayR",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "personState",
+      "canonical": "itemL",
+      "legacy": "itemL",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "personState",
+      "canonical": "itemR",
+      "legacy": "itemR",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "petState",
+      "canonical": "x",
+      "legacy": "x",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "petState",
+      "canonical": "y",
+      "legacy": "y",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "petState",
+      "canonical": "opacity",
+      "legacy": "mo",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "petState",
+      "canonical": "scale",
+      "legacy": "co",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "petState",
+      "canonical": "facing",
+      "legacy": "huong",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "petState",
+      "canonical": "sit",
+      "legacy": "ngoi",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "petState",
+      "canonical": "breath",
+      "legacy": "tho",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "petState",
+      "canonical": "chestX",
+      "legacy": "truocX",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "petState",
+      "canonical": "chestY",
+      "legacy": "truocY",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "petState",
+      "canonical": "hipX",
+      "legacy": "sauX",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "petState",
+      "canonical": "hipY",
+      "legacy": "sauY",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "petState",
+      "canonical": "arch",
+      "legacy": "cong",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "petState",
+      "canonical": "puff",
+      "legacy": "xu",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "petState",
+      "canonical": "headTilt",
+      "legacy": "dau",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "petState",
+      "canonical": "headX",
+      "legacy": "dauX",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "petState",
+      "canonical": "headY",
+      "legacy": "dauY",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "petState",
+      "canonical": "earL",
+      "legacy": "taiL",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "petState",
+      "canonical": "earR",
+      "legacy": "taiR",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "petState",
+      "canonical": "eyesClosed",
+      "legacy": "matY",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "petState",
+      "canonical": "lookX",
+      "legacy": "nhinX",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "petState",
+      "canonical": "lookY",
+      "legacy": "nhinY",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "petState",
+      "canonical": "pupil",
+      "legacy": "dongTu",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "petState",
+      "canonical": "mouthOpen",
+      "legacy": "mieng",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "petState",
+      "canonical": "tongue",
+      "legacy": "luoi",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "petState",
+      "canonical": "smile",
+      "legacy": "cuoi",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "petState",
+      "canonical": "tail",
+      "legacy": "duoi",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "petState",
+      "canonical": "tailCurl",
+      "legacy": "duoiCong",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "handValues",
+      "canonical": "relaxed",
+      "legacy": "mo",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "handValues",
+      "canonical": "fist",
+      "legacy": "nam",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "handValues",
+      "canonical": "thumb",
+      "legacy": "cai",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    },
+    {
+      "domain": "handValues",
+      "canonical": "point",
+      "legacy": "chi",
+      "classification": "compatibility mapping",
+      "migrationStatus": "preserved"
+    }
+  ],
+  "configGroups": {
+    "proportions": [
+      "than",
+      {
+        "neckDrop": "dauLech",
+        "headSize": "coDau",
+        "torsoScale": "coThan",
+        "legScale": "coChan"
+      }
+    ],
+    "arms": [
+      "tay",
+      {
+        "upperArmLength": "daiCanhTay",
+        "forearmLength": "daiCangTay",
+        "armThickness": "dayTay",
+        "handSize": "coBanTay",
+        "restUpperArm": "batNghi",
+        "restForearm": "cangNghi"
+      }
+    ],
+    "sleeves": [
+      "tayAo",
+      {
+        "sleeveLength": "daiTayAo",
+        "sleeveSlant": "xeoTayAo",
+        "sleeveFlare": "rongTayAo",
+        "sleeveHemWidth": "vienGau",
+        "sleeveCornerRadius": "boGocTayAo"
+      }
+    ],
+    "legs": [
+      "chan",
+      {
+        "thighLength": "daiDui",
+        "shinLength": "daiOng",
+        "legThickness": "dayChan",
+        "legGap": "cachChan",
+        "footSize": "coBanChan"
+      }
+    ],
+    "faceShape": [
+      "khuon",
+      {
+        "halfWidth": "rong",
+        "crownHeight": "cao",
+        "chinLength": "cam",
+        "widestY": "yRong",
+        "foreheadSquareness": "tranVuong",
+        "jawSquareness": "hamVuong",
+        "foreheadWidth": "rongTran",
+        "chinWidth": "rongCam"
+      }
+    ],
+    "brows": [
+      "may",
+      {
+        "halfLength": "dai",
+        "thickness": "day",
+        "arch": "cong",
+        "taper": "thon",
+        "slant": "xech"
+      }
+    ],
+    "browPosition": [
+      "viTriMay",
+      {
+        "browSpacing": "mayX",
+        "browY": "mayY"
+      }
+    ],
+    "posture": [
+      "dang",
+      {
+        "stoop": "stoop",
+        "skirtLength": "skirtLength",
+        "skirtFlare": "skirtFlare"
+      }
+    ],
+    "features": [
+      "net",
+      {
+        "eyeSpacing": "matX",
+        "eyeY": "matY",
+        "eyeSize": "matCo",
+        "noseOffsetY": "muiY",
+        "noseSize": "muiCo",
+        "mouthY": "miengY",
+        "mouthWidth": "miengRong"
+      }
+    ]
+  },
+  "requiredIds": [
+    [
+      "hair-front",
+      "tocTruoc"
+    ],
+    [
+      "hair-bun",
+      "tocBui"
+    ],
+    [
+      "eye-L",
+      "matL"
+    ],
+    [
+      "eye-R",
+      "matR"
+    ],
+    [
+      "pupil-L",
+      "nguoiL"
+    ],
+    [
+      "pupil-R",
+      "nguoiR"
+    ],
+    [
+      "accessories",
+      "phuKien"
+    ],
+    [
+      "shoe-L",
+      "banL"
+    ],
+    [
+      "shoe-R",
+      "banR"
+    ]
+  ],
+  "drawingSlots": [
+    "toc",
+    "mu",
+    "mat",
+    "mui",
+    "net",
+    "beard",
+    "coAo",
+    "phuKien",
+    "phuKienTren",
+    "giay",
+    "heldItemL",
+    "heldItemR"
+  ],
+  "localRenames": [
+    {
+      "legacy": "AO_MO",
+      "canonical": "SCRUBS_OUTLINE",
+      "domain": "characters.js",
+      "classification": "private binding",
+      "occurrences": 3
+    },
+    {
+      "legacy": "DO_MO",
+      "canonical": "SCRUBS_OUTFIT",
+      "domain": "characters.js",
+      "classification": "private binding",
+      "occurrences": 4
+    },
+    {
+      "legacy": "AO_DD",
+      "canonical": "PAW_TUNIC_OUTLINE",
+      "domain": "characters.js",
+      "classification": "private binding",
+      "occurrences": 4
+    },
+    {
+      "legacy": "DO_DD",
+      "canonical": "PAW_TUNIC_OUTFIT",
+      "domain": "characters.js",
+      "classification": "private binding",
+      "occurrences": 3
+    },
+    {
+      "legacy": "AO_BL",
+      "canonical": "COAT_OUTLINE",
+      "domain": "characters.js",
+      "classification": "private binding",
+      "occurrences": 3
+    },
+    {
+      "legacy": "DO_BL",
+      "canonical": "COAT_OUTFIT",
+      "domain": "characters.js",
+      "classification": "private binding",
+      "occurrences": 7
+    },
+    {
+      "legacy": "DO_BL_PLAIN",
+      "canonical": "PLAIN_COAT_OUTFIT",
+      "domain": "characters.js",
+      "classification": "private binding",
+      "occurrences": 2
+    },
+    {
+      "legacy": "AO_DRESS",
+      "canonical": "DRESS_OUTLINE",
+      "domain": "characters.js",
+      "classification": "private binding",
+      "occurrences": 2
+    },
+    {
+      "legacy": "AO_SUIT",
+      "canonical": "SUIT_OUTLINE",
+      "domain": "characters.js",
+      "classification": "private binding",
+      "occurrences": 2
+    },
+    {
+      "legacy": "goc",
+      "canonical": "baseDefinition",
+      "domain": "characters.js",
+      "classification": "private binding",
+      "occurrences": 8
+    },
+    {
+      "legacy": "gocTen",
+      "canonical": "baseId",
+      "domain": "characters.js",
+      "classification": "private binding",
+      "occurrences": 3
+    },
+    {
+      "legacy": "m0",
+      "canonical": "baseColors",
+      "domain": "characters.js",
+      "classification": "private binding",
+      "occurrences": 4
+    },
+    {
+      "legacy": "ds",
+      "canonical": "definitions",
+      "domain": "characters.js",
+      "classification": "private binding",
+      "occurrences": 3
+    },
+    {
+      "legacy": "diem",
+      "canonical": "points",
+      "domain": "characters.js:suonTu",
+      "classification": "local binding",
+      "occurrences": 3
+    },
+    {
+      "legacy": "ngoai",
+      "canonical": "outer",
+      "domain": "characters.js:suonTu",
+      "classification": "local binding",
+      "occurrences": 2
+    },
+    {
+      "legacy": "trong",
+      "canonical": "inner",
+      "domain": "characters.js:suonTu",
+      "classification": "local binding",
+      "occurrences": 2
+    },
+    {
+      "legacy": "soc",
+      "canonical": "stripe",
+      "domain": "characters.js:giayKin",
+      "classification": "local binding",
+      "occurrences": 3
+    },
+    {
+      "legacy": "ben",
+      "canonical": "side",
+      "domain": "characters.js:giayKin",
+      "classification": "local binding",
+      "occurrences": 2
+    },
+    {
+      "legacy": "ong",
+      "canonical": "shinY",
+      "domain": "characters.js:giayKin",
+      "classification": "local binding",
+      "occurrences": 3
+    },
+    {
+      "legacy": "mauDai",
+      "canonical": "bandColor",
+      "domain": "characters.js:theTen",
+      "classification": "local binding",
+      "occurrences": 2
+    },
+    {
+      "legacy": "vien",
+      "canonical": "outlineColor",
+      "domain": "characters.js:theTen",
+      "classification": "local binding",
+      "occurrences": 2
+    },
+    {
+      "legacy": "xoay",
+      "canonical": "rotation",
+      "domain": "characters.js:dauChan",
+      "classification": "local binding",
+      "occurrences": 2
+    },
+    {
+      "legacy": "ong",
+      "canonical": "tubeColor",
+      "domain": "characters.js:ongNgheVatCo",
+      "classification": "local binding",
+      "occurrences": 2
+    },
+    {
+      "legacy": "vien",
+      "canonical": "outlineColor",
+      "domain": "characters.js:ongNgheVatCo",
+      "classification": "local binding",
+      "occurrences": 5
+    }
+  ],
+  "preservedExports": [
+    "KIT",
+    "dungDau",
+    "dangKyDau"
+  ],
+  "preservedKitKeys": [
+    "boDo",
+    "AO",
+    "suonTu",
+    "vaiCo",
+    "giayKin",
+    "theTen",
+    "dauChan",
+    "ongNgheVatCo"
+  ]
+}

@@ -1,0 +1,1441 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aether:character-foundry:definition:1",
+  "title": "ACE canonical resolved character definition v1",
+  "description": "Structural contract; core.mjs additionally validates immutable identity, revision inheritance, source digests, species/action/slot compatibility, finite values and canonical fingerprints.",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "characterId": {
+          "type": "string",
+          "pattern": "^ace_[a-z0-9_]{1,60}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "family": {
+          "const": "human"
+        },
+        "species": {
+          "const": "human"
+        },
+        "baseRig": {
+          "const": "default"
+        },
+        "provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "author": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "license": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          },
+          "required": [
+            "author",
+            "license",
+            "source"
+          ]
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "morphology": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "bodyPreset": {
+              "enum": [
+                "child",
+                "teen",
+                "adult",
+                "tall",
+                "stocky"
+              ]
+            },
+            "hairPreset": {
+              "enum": [
+                "crop",
+                "sidePart",
+                "bob",
+                "long",
+                "ponytail",
+                "bun",
+                "pigtails",
+                "curly",
+                "spiky",
+                "tufts",
+                "bald"
+              ]
+            },
+            "faceDetail": {
+              "enum": [
+                "none",
+                "roundGlasses",
+                "wrinkles",
+                "shortBeard",
+                "moustache"
+              ]
+            },
+            "proportions": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "headSize": {
+                  "type": "number",
+                  "minimum": 0.7,
+                  "maximum": 2
+                },
+                "neckDrop": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 30
+                },
+                "torsoScale": {
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 1.5
+                },
+                "legScale": {
+                  "type": "number",
+                  "minimum": 0.35,
+                  "maximum": 1.4
+                },
+                "torsoWidth": {
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 1.6
+                },
+                "upperArmLength": {
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 1.6
+                },
+                "forearmLength": {
+                  "type": "number",
+                  "minimum": 0.4,
+                  "maximum": 1.5
+                },
+                "armThickness": {
+                  "type": "number",
+                  "minimum": 0.4,
+                  "maximum": 1.6
+                },
+                "handSize": {
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 1.5
+                },
+                "thighLength": {
+                  "type": "number",
+                  "minimum": 0.6,
+                  "maximum": 1.8
+                },
+                "shinLength": {
+                  "type": "number",
+                  "minimum": 0.6,
+                  "maximum": 1.8
+                },
+                "legThickness": {
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 1.6
+                },
+                "legGap": {
+                  "type": "number",
+                  "minimum": 5,
+                  "maximum": 30
+                },
+                "footSize": {
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 1.6
+                },
+                "stoop": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "required": []
+            },
+            "faceShape": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "halfWidth": {
+                  "type": "number",
+                  "minimum": 32,
+                  "maximum": 64
+                },
+                "crownHeight": {
+                  "type": "number",
+                  "minimum": 35,
+                  "maximum": 80
+                },
+                "chinLength": {
+                  "type": "number",
+                  "minimum": 32,
+                  "maximum": 80
+                },
+                "widestY": {
+                  "type": "number",
+                  "minimum": -30,
+                  "maximum": 20
+                },
+                "foreheadSquareness": {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                "jawSquareness": {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                "foreheadWidth": {
+                  "type": "number",
+                  "minimum": 0.65,
+                  "maximum": 1.4
+                },
+                "chinWidth": {
+                  "type": "number",
+                  "minimum": 0.65,
+                  "maximum": 1.4
+                }
+              },
+              "required": []
+            },
+            "brows": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "halfLength": {
+                  "type": "number",
+                  "minimum": 5,
+                  "maximum": 18
+                },
+                "thickness": {
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 8
+                },
+                "arch": {
+                  "type": "number",
+                  "minimum": -4,
+                  "maximum": 9
+                },
+                "taper": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "slant": {
+                  "type": "number",
+                  "minimum": -8,
+                  "maximum": 8
+                }
+              },
+              "required": []
+            },
+            "features": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "eyeSpacing": {
+                  "type": "number",
+                  "minimum": 10,
+                  "maximum": 30
+                },
+                "eyeY": {
+                  "type": "number",
+                  "minimum": -15,
+                  "maximum": 20
+                },
+                "eyeSize": {
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 1.6
+                },
+                "noseOffsetY": {
+                  "type": "number",
+                  "minimum": -10,
+                  "maximum": 25
+                },
+                "noseSize": {
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 1.8
+                },
+                "mouthY": {
+                  "type": "number",
+                  "minimum": 15,
+                  "maximum": 45
+                },
+                "mouthWidth": {
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 1.8
+                },
+                "browSpacing": {
+                  "type": "number",
+                  "minimum": 10,
+                  "maximum": 30
+                },
+                "browY": {
+                  "type": "number",
+                  "minimum": -30,
+                  "maximum": 0
+                }
+              },
+              "required": []
+            },
+            "colors": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "skin": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-f]{6}$"
+                },
+                "skinShadow": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-f]{6}$"
+                },
+                "hair": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-f]{6}$"
+                },
+                "hairHighlight": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-f]{6}$"
+                },
+                "iris": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-f]{6}$"
+                },
+                "lips": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-f]{6}$"
+                },
+                "cheeks": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-f]{6}$"
+                },
+                "brows": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-f]{6}$"
+                },
+                "outline": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-f]{6}$"
+                },
+                "lineStroke": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-f]{6}$"
+                }
+              },
+              "required": [
+                "skin",
+                "skinShadow",
+                "hair",
+                "hairHighlight",
+                "iris"
+              ]
+            }
+          },
+          "required": [
+            "bodyPreset",
+            "hairPreset",
+            "faceDetail",
+            "proportions",
+            "faceShape",
+            "brows",
+            "features",
+            "colors"
+          ]
+        },
+        "wardrobe": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "outfitId": {
+              "enum": [
+                "tee",
+                "shirt",
+                "dress",
+                "hoodie",
+                "suit",
+                "plainCoat",
+                "scrubs",
+                "coat",
+                "pawTunic"
+              ]
+            },
+            "shoes": {
+              "enum": [
+                "outfit",
+                "closed"
+              ]
+            },
+            "accessories": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "const": "mask"
+                      },
+                      "slot": {
+                        "const": "face_wear"
+                      },
+                      "zOrder": {
+                        "const": 10
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "slot",
+                      "zOrder"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "const": "gloves"
+                      },
+                      "slot": {
+                        "const": "hands"
+                      },
+                      "zOrder": {
+                        "const": 20
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "slot",
+                      "zOrder"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "const": "cap"
+                      },
+                      "slot": {
+                        "const": "head_wear"
+                      },
+                      "zOrder": {
+                        "const": 30
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "slot",
+                      "zOrder"
+                    ]
+                  }
+                ]
+              },
+              "maxItems": 5,
+              "uniqueItems": true
+            },
+            "colors": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "top": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-f]{6}$"
+                },
+                "topShadow": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-f]{6}$"
+                },
+                "trousers": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-f]{6}$"
+                },
+                "shoes": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-f]{6}$"
+                },
+                "accent": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-f]{6}$"
+                },
+                "innerShirt": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-f]{6}$"
+                },
+                "buttons": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-f]{6}$"
+                },
+                "tie": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-f]{6}$"
+                },
+                "drawstrings": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-f]{6}$"
+                },
+                "skirt": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-f]{6}$"
+                },
+                "collar": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-f]{6}$"
+                },
+                "tag": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-f]{6}$"
+                }
+              },
+              "required": [
+                "top",
+                "topShadow",
+                "trousers",
+                "shoes"
+              ]
+            }
+          },
+          "required": [
+            "outfitId",
+            "shoes",
+            "accessories",
+            "colors"
+          ]
+        },
+        "voice": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "voiceId": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,63}$"
+            },
+            "language": {
+              "type": "string",
+              "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$"
+            },
+            "rate": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 2
+            },
+            "style": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            }
+          },
+          "required": [
+            "voiceId",
+            "language",
+            "rate",
+            "style"
+          ]
+        },
+        "acting": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "defaultPose": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "headTilt": {
+                  "type": "number",
+                  "minimum": -35,
+                  "maximum": 35
+                },
+                "smile": {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                "mouthOpen": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "eyesClosed": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "lookX": {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                "lookY": {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                "upperArmL": {
+                  "type": "number",
+                  "minimum": -120,
+                  "maximum": 120
+                },
+                "upperArmR": {
+                  "type": "number",
+                  "minimum": -120,
+                  "maximum": 120
+                },
+                "forearmL": {
+                  "type": "number",
+                  "minimum": -150,
+                  "maximum": 150
+                },
+                "forearmR": {
+                  "type": "number",
+                  "minimum": -150,
+                  "maximum": 150
+                }
+              },
+              "required": []
+            },
+            "expression": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,63}$"
+            },
+            "motionRanges": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "headTilt": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": -35,
+                    "maximum": 35
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "smile": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": -1,
+                    "maximum": 1
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "mouthOpen": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "eyesClosed": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "lookX": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": -1,
+                    "maximum": 1
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "lookY": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": -1,
+                    "maximum": 1
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "upperArmL": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": -120,
+                    "maximum": 120
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "upperArmR": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": -120,
+                    "maximum": 120
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "forearmL": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": -150,
+                    "maximum": 150
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "forearmR": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": -150,
+                    "maximum": 150
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              },
+              "required": []
+            },
+            "handedness": {
+              "enum": [
+                "left",
+                "right",
+                "ambidextrous"
+              ]
+            },
+            "tags": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "maxItems": 12,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "defaultPose",
+            "expression",
+            "motionRanges",
+            "handedness",
+            "tags"
+          ]
+        },
+        "capabilities": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "skeleton": {
+              "const": "biped"
+            },
+            "actions": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "idle",
+                  "wave",
+                  "walk",
+                  "nod",
+                  "express",
+                  "wagTail",
+                  "tiltHead",
+                  "hop",
+                  "meow",
+                  "purr",
+                  "sitDown",
+                  "standUp"
+                ]
+              },
+              "maxItems": 100,
+              "uniqueItems": true,
+              "minItems": 1
+            },
+            "slots": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "head_wear",
+                  "face_wear",
+                  "hands",
+                  "held_left",
+                  "held_right"
+                ]
+              },
+              "maxItems": 32,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "skeleton",
+            "actions",
+            "slots"
+          ]
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z]+:[A-Za-z0-9_]+$"
+              },
+              "digest": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "slot": {
+                "enum": [
+                  "base",
+                  "body",
+                  "hair",
+                  "face",
+                  "outfit",
+                  "shoes",
+                  "face_wear",
+                  "hands",
+                  "head_wear",
+                  "foreleg"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "digest",
+              "slot"
+            ]
+          },
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "visualFingerprint": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "characterId",
+        "revision",
+        "displayName",
+        "family",
+        "species",
+        "baseRig",
+        "provenance",
+        "seed",
+        "morphology",
+        "wardrobe",
+        "voice",
+        "acting",
+        "capabilities",
+        "assets",
+        "visualFingerprint"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "characterId": {
+          "type": "string",
+          "pattern": "^ace_[a-z0-9_]{1,60}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "family": {
+          "const": "pet"
+        },
+        "species": {
+          "enum": [
+            "dog",
+            "shiba",
+            "corgi",
+            "poodle",
+            "husky",
+            "black_dog",
+            "cat",
+            "orange_cat",
+            "black_cat",
+            "white_cat",
+            "calico",
+            "rabbit"
+          ]
+        },
+        "baseRig": {
+          "enum": [
+            "dog",
+            "shiba",
+            "corgi",
+            "poodle",
+            "husky",
+            "black_dog",
+            "cat",
+            "orange_cat",
+            "black_cat",
+            "white_cat",
+            "calico",
+            "rabbit"
+          ]
+        },
+        "provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "author": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "license": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          },
+          "required": [
+            "author",
+            "license",
+            "source"
+          ]
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "morphology": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "shape": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "headSize": {
+                  "type": "number",
+                  "minimum": 0.6,
+                  "maximum": 1.6
+                },
+                "bodyLength": {
+                  "type": "number",
+                  "minimum": 0.6,
+                  "maximum": 1.6
+                },
+                "bodyThickness": {
+                  "type": "number",
+                  "minimum": 0.6,
+                  "maximum": 1.6
+                },
+                "legLength": {
+                  "type": "number",
+                  "minimum": 0.6,
+                  "maximum": 1.6
+                },
+                "tailLength": {
+                  "type": "number",
+                  "minimum": 0.6,
+                  "maximum": 1.6
+                },
+                "earSize": {
+                  "type": "number",
+                  "minimum": 0.6,
+                  "maximum": 1.6
+                },
+                "tailCurl": {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 2
+                }
+              },
+              "required": []
+            },
+            "colors": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "fur": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-f]{6}$"
+                },
+                "furLight": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-f]{6}$"
+                },
+                "furDark": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-f]{6}$"
+                },
+                "stripes": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-f]{6}$"
+                },
+                "nose": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-f]{6}$"
+                },
+                "earInner": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-f]{6}$"
+                },
+                "patches": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-f]{6}$"
+                },
+                "iris": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-f]{6}$"
+                },
+                "outline": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-f]{6}$"
+                },
+                "lineStroke": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-f]{6}$"
+                }
+              },
+              "required": [
+                "fur",
+                "furLight",
+                "furDark"
+              ]
+            }
+          },
+          "required": [
+            "shape",
+            "colors"
+          ]
+        },
+        "wardrobe": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "outfitId": {
+              "const": "none"
+            },
+            "shoes": {
+              "const": "none"
+            },
+            "accessories": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "const": "cone"
+                      },
+                      "slot": {
+                        "const": "head_wear"
+                      },
+                      "zOrder": {
+                        "const": 10
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "slot",
+                      "zOrder"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "const": "bandage"
+                      },
+                      "slot": {
+                        "const": "foreleg"
+                      },
+                      "zOrder": {
+                        "const": 20
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "slot",
+                      "zOrder"
+                    ]
+                  }
+                ]
+              },
+              "maxItems": 5,
+              "uniqueItems": true
+            },
+            "colors": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "collar": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-f]{6}$"
+                },
+                "tag": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-f]{6}$"
+                }
+              },
+              "required": []
+            }
+          },
+          "required": [
+            "outfitId",
+            "shoes",
+            "accessories",
+            "colors"
+          ]
+        },
+        "voice": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "voiceId": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,63}$"
+            },
+            "language": {
+              "type": "string",
+              "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$"
+            },
+            "rate": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 2
+            },
+            "style": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            }
+          },
+          "required": [
+            "voiceId",
+            "language",
+            "rate",
+            "style"
+          ]
+        },
+        "acting": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "defaultPose": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "headTilt": {
+                  "type": "number",
+                  "minimum": -35,
+                  "maximum": 35
+                },
+                "smile": {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                "mouthOpen": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "eyesClosed": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "lookX": {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                "lookY": {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                "tail": {
+                  "type": "number",
+                  "minimum": -60,
+                  "maximum": 60
+                }
+              },
+              "required": []
+            },
+            "expression": {
+              "const": "neutral"
+            },
+            "motionRanges": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "headTilt": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": -35,
+                    "maximum": 35
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "smile": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": -1,
+                    "maximum": 1
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "mouthOpen": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "eyesClosed": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "lookX": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": -1,
+                    "maximum": 1
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "lookY": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": -1,
+                    "maximum": 1
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "tail": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": -60,
+                    "maximum": 60
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              },
+              "required": []
+            },
+            "handedness": {
+              "const": "none"
+            },
+            "tags": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "maxItems": 12,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "defaultPose",
+            "expression",
+            "motionRanges",
+            "handedness",
+            "tags"
+          ]
+        },
+        "capabilities": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "skeleton": {
+              "const": "quadruped"
+            },
+            "actions": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "idle",
+                  "wave",
+                  "walk",
+                  "nod",
+                  "express",
+                  "wagTail",
+                  "tiltHead",
+                  "hop",
+                  "meow",
+                  "purr",
+                  "sitDown",
+                  "standUp"
+                ]
+              },
+              "maxItems": 100,
+              "uniqueItems": true,
+              "minItems": 1
+            },
+            "slots": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "head_wear",
+                  "foreleg"
+                ]
+              },
+              "maxItems": 32,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "skeleton",
+            "actions",
+            "slots"
+          ]
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z]+:[A-Za-z0-9_]+$"
+              },
+              "digest": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "slot": {
+                "enum": [
+                  "base",
+                  "body",
+                  "hair",
+                  "face",
+                  "outfit",
+                  "shoes",
+                  "face_wear",
+                  "hands",
+                  "head_wear",
+                  "foreleg"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "digest",
+              "slot"
+            ]
+          },
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "visualFingerprint": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "characterId",
+        "revision",
+        "displayName",
+        "family",
+        "species",
+        "baseRig",
+        "provenance",
+        "seed",
+        "morphology",
+        "wardrobe",
+        "voice",
+        "acting",
+        "capabilities",
+        "assets",
+        "visualFingerprint"
+      ]
+    }
+  ]
+}

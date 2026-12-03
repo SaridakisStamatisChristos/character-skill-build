@@ -1,0 +1,316 @@
+{
+  "schema": 1,
+  "base": "26c3c6f90f358054cb1c90b692739617bcbb5997",
+  "scope": "B2 partial localization; not a new grammar or parity claim",
+  "diagnostics": [
+    {
+      "line": 290,
+      "original": "raise ScriptError(f'{where}: nhân vật phải viết \"tên (mã)\" — \"{item}\"')",
+      "english": "raise ScriptError(f'{where}: a cast entry must use \"name (id)\" — \"{item}\"')"
+    },
+    {
+      "line": 338,
+      "original": "raise ScriptError('chưa có dòng nhân vật, ví dụ: bác sĩ (vet) · chó (corgi, trên bàn)')",
+      "english": "raise ScriptError('missing cast line; example: doctor (vet) · dog (corgi, trên bàn)')"
+    },
+    {
+      "line": 340,
+      "original": "raise ScriptError(f'bối cảnh \"{head.get(\"bối cảnh\")}\" chưa có — dùng: {\", \".join(sorted(set(PRESETS)))}')",
+      "english": "raise ScriptError(f'unknown setting \"{head.get(\"bối cảnh\")}\" — use: {\", \".join(sorted(set(PRESETS)))}')"
+    },
+    {
+      "line": 342,
+      "original": "raise ScriptError(f'khung phải là \"ngang\" hoặc \"dọc\" — \"{head.get(\"khung\")}\"')",
+      "english": "raise ScriptError(f'frame must be \"ngang\" (landscape) or \"dọc\" (portrait) — \"{head.get(\"khung\")}\"')"
+    },
+    {
+      "line": 344,
+      "original": "raise ScriptError(f'máy phải là \"tự động\" hoặc \"cố định\" — \"{head.get(\"máy\")}\"')",
+      "english": "raise ScriptError(f'camera must be \"tự động\" (auto) or \"cố định\" (fixed) — \"{head.get(\"máy\")}\"')"
+    },
+    {
+      "line": 360,
+      "original": "raise ScriptError(f'{who[\"where\"]}: người dẫn không hiện hình chỉ nhận tuỳ chọn \"giọng …\" — thấy \"{option}\"')",
+      "english": "raise ScriptError(f'{who[\"where\"]}: off-screen narrator accepts only the \"giọng …\" (voice) option; got \"{option}\"')"
+    },
+    {
+      "line": 371,
+      "original": "raise ScriptError(f'{who[\"where\"]}: bối cảnh này không có \"{word}\" để {who[\"label\"]} lên — có: {\", \".join(boxes) or \"không có hộp nào\"}')",
+      "english": "raise ScriptError(f'{who[\"where\"]}: setting has no \"{word}\" support for {who[\"label\"]}; available: {\", \".join(boxes) or \"no boxes\"}')"
+    },
+    {
+      "line": 378,
+      "original": "raise ScriptError(f'{who[\"where\"]}: không hiểu tuỳ chọn \"{option}\" của {who[\"label\"]} (trên bàn, ngồi, đeo loa, băng chân, giọng …)')",
+      "english": "raise ScriptError(f'{who[\"where\"]}: unknown option \"{option}\" for {who[\"label\"]} (trên bàn, ngồi, đeo loa, băng chân, giọng …)')"
+    },
+    {
+      "line": 409,
+      "original": "raise ScriptError(f'{where}: \"{label.strip()}\" không có trong dòng nhân vật ({\", \".join(c[\"label\"] for c in cast)})')",
+      "english": "raise ScriptError(f'{where}: \"{label.strip()}\" is not in the cast line ({\", \".join(c[\"label\"] for c in cast)})')"
+    },
+    {
+      "line": 423,
+      "original": "raise ScriptError(f'{where}: không hiểu \"{word}\" trong \"cùng lúc (…)\" — viết \"quay mèo\" hay \"quay mèo và mẹ\", rồi cận / trung / toàn: \"cùng lúc (quay mèo, cận): …\"')",
+      "english": "raise ScriptError(f'{where}: unknown option \"{word}\" in simultaneous turns (\"cùng lúc (…)\"); write \"quay mèo\" hay \"quay mèo và mẹ\", then cận / trung / toàn (close / medium / wide): \"cùng lúc (quay mèo, cận): …\"')"
+    },
+    {
+      "line": 424,
+      "original": "raise ScriptError(f'{where}: \"cùng lúc (…)\" cần \"quay <ai>\" — ví dụ \"cùng lúc (quay mèo): mẹ: Mèo nhà mình… | mèo: [chui hộp]\"')",
+      "english": "raise ScriptError(f'{where}: \"cùng lúc (…)\" requires \"quay <subject>\" — example \"cùng lúc (quay mèo): mẹ: Mèo nhà mình… | mèo: [chui hộp]\"')"
+    },
+    {
+      "line": 427,
+      "original": "raise ScriptError(f'{where}: nhóm này không có ai hiện trên hình để máy quay — thêm một nhân vật diễn')",
+      "english": "raise ScriptError(f'{where}: this group has no visible camera subject; add an acting character')"
+    },
+    {
+      "line": 428,
+      "original": "raise ScriptError(f'{where}: người dẫn không hiện hình, máy không quay được — \"quay …\" phải là một người hay con vật trong cảnh')",
+      "english": "raise ScriptError(f'{where}: an off-screen narrator cannot be framed; \"quay …\" must name a visible person or pet')"
+    },
+    {
+      "line": 437,
+      "original": "raise ScriptError(f'{where}: người dẫn không hiện hình chỉ nói được — \"{m.group(1).strip()}: <lời>\"')",
+      "english": "raise ScriptError(f'{where}: an off-screen narrator can only speak — \"{m.group(1).strip()}: <dialogue>\"')"
+    },
+    {
+      "line": 443,
+      "original": "raise ScriptError(f'{where}: \"{verb}\" cần {len(params)} đích ({\", \".join(params) or \"không có\"}) — ví dụ: \"bác sĩ → chó → bé trai: trả thú\"')",
+      "english": "raise ScriptError(f'{where}: \"{verb}\" requires {len(params)} targets ({\", \".join(params) or \"none\"}) — example: \"bác sĩ → chó → bé trai: trả thú\"')"
+    },
+    {
+      "line": 448,
+      "original": "raise ScriptError(f'{where}: người dẫn không hiện hình chỉ nói được — \"{m.group(1).strip()}: <lời>\"')",
+      "english": "raise ScriptError(f'{where}: an off-screen narrator can only speak — \"{m.group(1).strip()}: <dialogue>\"')"
+    },
+    {
+      "line": 452,
+      "original": "raise ScriptError(f'{where}: \"{verb}\" là việc của người — thú không cầm điện thoại')",
+      "english": "raise ScriptError(f'{where}: \"{verb}\" requires a person; pets cannot hold a phone')"
+    },
+    {
+      "line": 453,
+      "original": "raise ScriptError(f'{where}: \"{verb}\" cùng một người khác — \"bác sĩ → bé trai: {verb}\"')",
+      "english": "raise ScriptError(f'{where}: \"{verb}\" requires a different participant — \"bác sĩ → bé trai: {verb}\"')"
+    },
+    {
+      "line": 457,
+      "original": "raise ScriptError(f'{where}: \"{verb}\" là việc của người cầm dây — \"bé → chó: dắt đi dạo\"')",
+      "english": "raise ScriptError(f'{where}: \"{verb}\" requires a person holding the leash — \"bé → chó: dắt đi dạo\"')"
+    },
+    {
+      "line": 459,
+      "original": "raise ScriptError(f'{where}: không biết \"{verb}\" — dùng: {\", \".join(TARGETED)}')",
+      "english": "raise ScriptError(f'{where}: unknown targeted action \"{verb}\" — use: {\", \".join(TARGETED)}')"
+    },
+    {
+      "line": 464,
+      "original": "raise ScriptError(f'{where}: không hiểu dòng này — viết \"tên: lời\", \"tên: [hành động]\" hay \"tên → tên khác: hành động\"')",
+      "english": "raise ScriptError(f'{where}: invalid script line; use \"name: dialogue\", \"name: [action]\" or \"name → other: action\"')"
+    },
+    {
+      "line": 467,
+      "original": "raise ScriptError(f'{where}: \"{m.group(1).strip()}\" là người dẫn không hiện hình — chỉ có lời (\"{m.group(1).strip()}: <lời>\"), không tâm trạng, không [hành động]')",
+      "english": "raise ScriptError(f'{where}: \"{m.group(1).strip()}\" is an off-screen narrator; dialogue only (\"{m.group(1).strip()}: <dialogue>\"), no mood or action')"
+    },
+    {
+      "line": 471,
+      "original": "raise ScriptError(f'{where}: tâm trạng \"{mood_word}\" chưa có — dùng: {\", \".join(table)}')",
+      "english": "raise ScriptError(f'{where}: unknown mood \"{mood_word}\" — use: {\", \".join(table)}')"
+    },
+    {
+      "line": 475,
+      "original": "raise ScriptError(f'{where}: {m.group(1).strip()} là thú — không cầm điện thoại')",
+      "english": "raise ScriptError(f'{where}: {m.group(1).strip()} is a pet and cannot hold a phone')"
+    },
+    {
+      "line": 476,
+      "original": "raise ScriptError(f'{where}: người dẫn không hiện hình không cầm điện thoại')",
+      "english": "raise ScriptError(f'{where}: an off-screen narrator cannot hold a phone')"
+    },
+    {
+      "line": 484,
+      "original": "raise ScriptError(f'{where}: \"{pov51.group(1)}\" cần người gửi và ít nhất một tin — \"[mở tin nhắn: PHÒNG KHÁM THÚ Y MẪU | Nhắc lịch: bé Mít tiêm mũi 2 ngày 15/12]\"')",
+      "english": "raise ScriptError(f'{where}: \"{pov51.group(1)}\" requires a sender and at least one message — \"[mở tin nhắn: PHÒNG KHÁM THÚ Y MẪU | Nhắc lịch: bé Mít tiêm mũi 2 ngày 15/12]\"')"
+    },
+    {
+      "line": 488,
+      "original": "raise ScriptError(f'{where}: thiếu \"]\"')",
+      "english": "raise ScriptError(f'{where}: missing closing \"]\"')"
+    },
+    {
+      "line": 495,
+      "original": "raise ScriptError(f'{where}: hai tâm trạng trong một lượt')",
+      "english": "raise ScriptError(f'{where}: two moods in one turn')"
+    },
+    {
+      "line": 502,
+      "original": "raise ScriptError(f'{where}: \"{word}\" cần đích — viết \"tên → con vật: {word}\"')",
+      "english": "raise ScriptError(f'{where}: \"{word}\" requires a target; write \"name → pet: {word}\"')"
+    },
+    {
+      "line": 504,
+      "original": "raise ScriptError(f'{where}: {m.group(1).strip()} là thú — \"{word}\" chỉ dành cho người')",
+      "english": "raise ScriptError(f'{where}: {m.group(1).strip()} is a pet; \"{word}\" is for people only')"
+    },
+    {
+      "line": 506,
+      "original": "raise ScriptError(f'{where}: \"giơ bảng\" cần chữ trên bảng — \"{m.group(1).strip()}: [giơ bảng: Giảm 20%]\" (1–3 dòng ngắn, ngắt bằng |)')",
+      "english": "raise ScriptError(f'{where}: \"giơ bảng\" (hold sign) requires sign text — \"{m.group(1).strip()}: [giơ bảng: Giảm 20%]\" (1–3 short lines, separated by |)')"
+    },
+    {
+      "line": 510,
+      "original": "raise ScriptError(f'{where}: không biết hành động \"{word}\" — ví dụ: {\", \".join(list(ACTIONS)[:14])}…')",
+      "english": "raise ScriptError(f'{where}: unknown action \"{word}\" — examples: {\", \".join(list(ACTIONS)[:14])}…')"
+    },
+    {
+      "line": 512,
+      "original": "raise ScriptError(f'{where}: {m.group(1).strip()} là thú, không nói được — dùng [sủa], [kêu] hay một cảm xúc [vui]')",
+      "english": "raise ScriptError(f'{where}: {m.group(1).strip()} is a pet and cannot speak; use [sủa] (bark), [kêu] (meow) or a mood such as [vui]')"
+    },
+    {
+      "line": 529,
+      "original": "raise ScriptError(f'{where}: \"thông báo:\" cần một tiêu đề — \"thông báo: Nhắc lịch tái khám | Thứ Bảy 9:00\"')",
+      "english": "raise ScriptError(f'{where}: \"thông báo:\" (notification) requires a title — \"thông báo: Nhắc lịch tái khám | Thứ Bảy 9:00\"')"
+    },
+    {
+      "line": 540,
+      "original": "raise ScriptError(f'{where}: \"cùng lúc:\" cần ít nhất hai lượt, cách nhau bằng \"|\"')",
+      "english": "raise ScriptError(f'{where}: \"cùng lúc:\" requires at least two turns separated by \"|\"')"
+    },
+    {
+      "line": 545,
+      "original": "raise ScriptError('thông báo: không có nhân vật nào trên hình để gắn thẻ — đặt nó trước lượt của một người hay con vật')",
+      "english": "raise ScriptError('notification: no visible character to attach the card to; place it before a person or pet turn')"
+    },
+    {
+      "line": 546,
+      "original": "raise ScriptError('kịch bản chưa có dòng thoại / hành động nào')",
+      "english": "raise ScriptError('script has no dialogue or action lines')"
+    },
+    {
+      "line": 553,
+      "original": "raise ScriptError('chỉ có người dẫn không hiện hình — cần ít nhất một nhân vật trên hình')",
+      "english": "raise ScriptError('only off-screen narrators are present; at least one visible character is required')"
+    },
+    {
+      "line": 654,
+      "original": "raise ScriptError(f'ánh sáng phải là {\", \".join(LIGHTS)}, hay \"chiều → tối\" — \"{head[\"ánh sáng\"]}\"')",
+      "english": "raise ScriptError(f'lighting must be {\", \".join(LIGHTS)}, or \"chiều → tối\" (dusk to night) — \"{head[\"ánh sáng\"]}\"')"
+    },
+    {
+      "line": 665,
+      "original": "raise ScriptError('\"mở đầu: hook | Tiêu đề | dòng phụ\" — thiếu tiêu đề')",
+      "english": "raise ScriptError('\"mở đầu: hook | Tiêu đề | dòng phụ\" — missing title')"
+    },
+    {
+      "line": 684,
+      "original": "raise ScriptError(f'{loose[0][0]}: dòng kịch bản nằm trước cảnh đầu tiên — đặt nó sau một dòng \"=== tên cảnh · bối cảnh: …\"')",
+      "english": "raise ScriptError(f'{loose[0][0]}: script line occurs before the first scene; place it after a line such as \"=== tên cảnh · bối cảnh: …\"')"
+    },
+    {
+      "line": 693,
+      "original": "raise ScriptError(f'dòng {start + 1}: không hiểu \"{key.strip()}\" — dùng: {\", \".join(HEAD_KEYS)}')",
+      "english": "raise ScriptError(f'line {start + 1}: unknown header \"{key.strip()}\" — use: {\", \".join(HEAD_KEYS)}')"
+    },
+    {
+      "line": 707,
+      "original": "raise ScriptError(f'âm lượng nhạc phải là một số (0.2) — \"{head[\"âm lượng nhạc\"]}\"')",
+      "english": "raise ScriptError(f'music volume must be numeric (0.2) — \"{head[\"âm lượng nhạc\"]}\"')"
+    }
+  ],
+  "examples": [
+    {
+      "legacy": "examples/scene/scene.json",
+      "english": "examples/scene/scene.en.json",
+      "translatedFields": 3,
+      "speechTurns": 3
+    },
+    {
+      "legacy": "examples/scene-interact/scene.json",
+      "english": "examples/scene-interact/scene.en.json",
+      "translatedFields": 5,
+      "speechTurns": 5
+    },
+    {
+      "legacy": "examples/scene-presenter/scene.json",
+      "english": "examples/scene-presenter/scene.en.json",
+      "translatedFields": 10,
+      "speechTurns": 3
+    },
+    {
+      "legacy": "examples/scene-vertical/scene.json",
+      "english": "examples/scene-vertical/scene.en.json",
+      "translatedFields": 1,
+      "speechTurns": 1
+    },
+    {
+      "legacy": "examples/scene-3d/scene.json",
+      "english": "examples/scene-3d/scene.en.json",
+      "translatedFields": 2,
+      "speechTurns": 2
+    },
+    {
+      "legacy": "examples/scene-ride/scene.json",
+      "english": "examples/scene-ride/scene.en.json",
+      "translatedFields": 0,
+      "speechTurns": 0
+    }
+  ],
+  "assertions": [
+    "all ScriptError sites translated",
+    "parser control flow and grammar exact after diagnostic normalization",
+    "preserve action/camera structure scene",
+    "no external TTS/audio dependency scene",
+    "preserve action/camera structure scene-interact",
+    "no external TTS/audio dependency scene-interact",
+    "preserve action/camera structure scene-presenter",
+    "no external TTS/audio dependency scene-presenter",
+    "preserve action/camera structure scene-vertical",
+    "no external TTS/audio dependency scene-vertical",
+    "preserve action/camera structure scene-3d",
+    "no external TTS/audio dependency scene-3d",
+    "preserve action/camera structure scene-ride",
+    "no external TTS/audio dependency scene-ride"
+  ],
+  "residual": "Original shorthand keywords, example fixtures, proper names and upstream historical changelog are retained. Exhaustive remaining diagnostic/comment/reference audit and actual command/render execution pending.",
+  "repair": {
+    "failure": "Existing negative tests assert localized diagnostic substrings. Six assertions in four test modules would otherwise fail on intentional English text.",
+    "updatedNeedles": {
+      "tools/ci/w15.py": [
+        [
+          "'dòng 2'",
+          "'line 2'"
+        ],
+        [
+          "\\nchó: Gâu!\\n', 'thú'",
+          "\\nchó: Gâu!\\n', 'is a pet and cannot speak'"
+        ]
+      ],
+      "tools/ci/w39.py": [
+        [
+          "'cần chữ'",
+          "'requires sign text'"
+        ],
+        [
+          "'chỉ dành cho người'",
+          "'is for people only'"
+        ]
+      ],
+      "tools/ci/w49c.py": [
+        [
+          "'người cầm dây' not in",
+          "'requires a person holding the leash' not in"
+        ]
+      ],
+      "tools/ci/w51.py": [
+        [
+          "'cần người gửi và ít nhất một tin' not in",
+          "'requires a sender and at least one message' not in"
+        ]
+      ]
+    },
+    "controlFlow": "Only expected diagnostic substring literals changed; test inputs and exit/traceback assertions unchanged.",
+    "additional": "Translated line-number context and remaining conjunction. Actual Python runtime tests are pending."
+  }
+}

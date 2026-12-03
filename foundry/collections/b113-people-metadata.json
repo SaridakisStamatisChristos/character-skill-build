@@ -1,0 +1,1116 @@
+{
+  "schemaVersion": 1,
+  "collectionId": "b11_original_cast",
+  "status": "candidate_pending_visual_review",
+  "entries": [
+    {
+      "characterId": "ace_b11_juniper_wren",
+      "category": "everyday",
+      "role": "kite_maker",
+      "age": "child",
+      "bodyProfileId": "b11_body_petite_child",
+      "alternateOutfit": "shirt",
+      "designNotes": "Short-limbed petite child; pigtails hair, none face detail, kite maker costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_theo_flint",
+      "category": "everyday",
+      "role": "model_builder",
+      "age": "child",
+      "bodyProfileId": "b7_body_tavi",
+      "alternateOutfit": "shirt",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; crop hair, none face detail, model builder costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_maya_cove",
+      "category": "everyday",
+      "role": "storyteller",
+      "age": "child",
+      "bodyProfileId": "b7_body_lina",
+      "alternateOutfit": "shirt",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; bob hair, none face detail, storyteller costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_finn_reed",
+      "category": "everyday",
+      "role": "birdwatcher",
+      "age": "child",
+      "bodyProfileId": "b11_body_petite_child",
+      "alternateOutfit": "hoodie",
+      "designNotes": "Short-limbed petite child; tufts hair, none face detail, birdwatcher costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_asha_grove",
+      "category": "everyday",
+      "role": "puzzle_solver",
+      "age": "child",
+      "bodyProfileId": "b7_body_tavi",
+      "alternateOutfit": "shirt",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; curly hair, none face detail, puzzle solver costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_leo_marsh",
+      "category": "everyday",
+      "role": "cyclist",
+      "age": "teen",
+      "bodyProfileId": "b7_body_milo",
+      "alternateOutfit": "shirt",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; spiky hair, none face detail, cyclist costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_nia_lake",
+      "category": "everyday",
+      "role": "diarist",
+      "age": "teen",
+      "bodyProfileId": "b7_body_rhea",
+      "alternateOutfit": "shirt",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; long hair, none face detail, diarist costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_eli_penn",
+      "category": "everyday",
+      "role": "chess_player",
+      "age": "teen",
+      "bodyProfileId": "b11_body_compact_teen",
+      "alternateOutfit": "hoodie",
+      "designNotes": "Compact adolescent; sidePart hair, roundGlasses face detail, chess player costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_zoe_briar",
+      "category": "everyday",
+      "role": "skater",
+      "age": "teen",
+      "bodyProfileId": "b7_body_milo",
+      "alternateOutfit": "shirt",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; ponytail hair, none face detail, skater costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_remy_moss",
+      "category": "everyday",
+      "role": "photographer",
+      "age": "teen",
+      "bodyProfileId": "b11_body_compact_teen",
+      "alternateOutfit": "hoodie",
+      "designNotes": "Compact adolescent; bob hair, none face detail, photographer costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_ada_birch",
+      "category": "everyday",
+      "role": "neighbour",
+      "age": "adult",
+      "bodyProfileId": "b11_body_compact_adult",
+      "alternateOutfit": "shirt",
+      "designNotes": "Short compact adult; bun hair, none face detail, neighbour costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_hugo_vale",
+      "category": "everyday",
+      "role": "walker",
+      "age": "adult",
+      "bodyProfileId": "b11_body_broad_adult",
+      "alternateOutfit": "shirt",
+      "designNotes": "Broad torso and robust extremities; crop hair, shortBeard face detail, walker costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_mina_alder",
+      "category": "everyday",
+      "role": "book_club",
+      "age": "adult",
+      "bodyProfileId": "b11_body_lean_adult",
+      "alternateOutfit": "hoodie",
+      "designNotes": "Narrow torso and long arms; bob hair, roundGlasses face detail, book club costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_noel_pike",
+      "category": "everyday",
+      "role": "commuter",
+      "age": "adult",
+      "bodyProfileId": "b11_body_long_limber",
+      "alternateOutfit": "shirt",
+      "designNotes": "Long limber adult; sidePart hair, none face detail, commuter costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_lila_brook",
+      "category": "everyday",
+      "role": "gardening_club",
+      "age": "adult",
+      "bodyProfileId": "b7_body_amira",
+      "alternateOutfit": "shirt",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; ponytail hair, none face detail, gardening club costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_arun_fen",
+      "category": "everyday",
+      "role": "home_cook",
+      "age": "adult",
+      "bodyProfileId": "b7_body_oren",
+      "alternateOutfit": "hoodie",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; curly hair, moustache face detail, home cook costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_tessa_rowan",
+      "category": "everyday",
+      "role": "community_volunteer",
+      "age": "adult",
+      "bodyProfileId": "b7_body_nelly",
+      "alternateOutfit": "shirt",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; long hair, none face detail, community volunteer costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_ivo_hale",
+      "category": "everyday",
+      "role": "runner",
+      "age": "adult",
+      "bodyProfileId": "b7_body_dario",
+      "alternateOutfit": "shirt",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; crop hair, none face detail, runner costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_sana_willow",
+      "category": "everyday",
+      "role": "painter",
+      "age": "adult",
+      "bodyProfileId": "b7_body_yasmin",
+      "alternateOutfit": "shirt",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; curly hair, none face detail, painter costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_galen_quill",
+      "category": "everyday",
+      "role": "retired_teacher",
+      "age": "elder",
+      "bodyProfileId": "b11_body_slender_elder",
+      "alternateOutfit": "shirt",
+      "designNotes": "Slender elder with forward stoop; sidePart hair, wrinkles face detail, retired teacher costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_elsa_fern",
+      "category": "everyday",
+      "role": "knitter",
+      "age": "elder",
+      "bodyProfileId": "b11_body_sturdy_elder",
+      "alternateOutfit": "shirt",
+      "designNotes": "Sturdy elder with bent posture; bun hair, wrinkles face detail, knitter costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_omar_ash",
+      "category": "everyday",
+      "role": "grandfather",
+      "age": "elder",
+      "bodyProfileId": "b7_body_basil",
+      "alternateOutfit": "hoodie",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; bald hair, shortBeard face detail, grandfather costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_vera_snow",
+      "category": "everyday",
+      "role": "bird_feeder",
+      "age": "elder",
+      "bodyProfileId": "b7_body_iris",
+      "alternateOutfit": "shirt",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; bob hair, wrinkles face detail, bird feeder costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_bram_keel",
+      "category": "everyday",
+      "role": "hobby_carpenter",
+      "age": "adult",
+      "bodyProfileId": "b11_body_broad_adult",
+      "alternateOutfit": "shirt",
+      "designNotes": "Broad torso and robust extremities; tufts hair, moustache face detail, hobby carpenter costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_inez_copper",
+      "category": "professional",
+      "role": "potter",
+      "age": "adult",
+      "bodyProfileId": "b11_body_compact_adult",
+      "alternateOutfit": "hoodie",
+      "designNotes": "Short compact adult; bun hair, none face detail, potter costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_malik_stern",
+      "category": "professional",
+      "role": "train_guard",
+      "age": "adult",
+      "bodyProfileId": "b11_body_broad_adult",
+      "alternateOutfit": "shirt",
+      "designNotes": "Broad torso and robust extremities; crop hair, shortBeard face detail, train guard costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_celia_prism",
+      "category": "professional",
+      "role": "astronomer",
+      "age": "adult",
+      "bodyProfileId": "b7_body_sora",
+      "alternateOutfit": "shirt",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; long hair, roundGlasses face detail, astronomer costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_ravi_loom",
+      "category": "professional",
+      "role": "tailor",
+      "age": "adult",
+      "bodyProfileId": "b11_body_lean_adult",
+      "alternateOutfit": "hoodie",
+      "designNotes": "Narrow torso and long arms; sidePart hair, moustache face detail, tailor costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_kira_saffron",
+      "category": "professional",
+      "role": "chef",
+      "age": "adult",
+      "bodyProfileId": "b7_body_nelly",
+      "alternateOutfit": "shirt",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; ponytail hair, none face detail, chef costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_enzo_gale",
+      "category": "professional",
+      "role": "mechanic",
+      "age": "adult",
+      "bodyProfileId": "b7_body_oren",
+      "alternateOutfit": "shirt",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; spiky hair, none face detail, mechanic costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_mara_slate",
+      "category": "professional",
+      "role": "architect",
+      "age": "adult",
+      "bodyProfileId": "b11_body_long_limber",
+      "alternateOutfit": "shirt",
+      "designNotes": "Long limber adult; bob hair, none face detail, architect costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_seth_alder",
+      "category": "professional",
+      "role": "museum_keeper",
+      "age": "elder",
+      "bodyProfileId": "b11_body_slender_elder",
+      "alternateOutfit": "shirt",
+      "designNotes": "Slender elder with forward stoop; bald hair, wrinkles face detail, museum keeper costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_dina_bay",
+      "category": "professional",
+      "role": "harbor_master",
+      "age": "adult",
+      "bodyProfileId": "b7_body_amira",
+      "alternateOutfit": "hoodie",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; crop hair, none face detail, harbor master costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_aelia_stone",
+      "category": "historical",
+      "role": "courtyard_scribe",
+      "age": "adult",
+      "bodyProfileId": "b11_body_lean_adult",
+      "alternateOutfit": "shirt",
+      "designNotes": "Narrow torso and long arms; bun hair, none face detail, courtyard scribe costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_nestor_reed",
+      "category": "historical",
+      "role": "story_keeper",
+      "age": "elder",
+      "bodyProfileId": "b11_body_slender_elder",
+      "alternateOutfit": "shirt",
+      "designNotes": "Slender elder with forward stoop; bald hair, shortBeard face detail, story keeper costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_thalia_grove",
+      "category": "historical",
+      "role": "mosaic_apprentice",
+      "age": "teen",
+      "bodyProfileId": "b7_body_rhea",
+      "alternateOutfit": "shirt",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; long hair, none face detail, mosaic apprentice costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_damon_clay",
+      "category": "historical",
+      "role": "stone_carver",
+      "age": "adult",
+      "bodyProfileId": "b11_body_broad_adult",
+      "alternateOutfit": "hoodie",
+      "designNotes": "Broad torso and robust extremities; crop hair, shortBeard face detail, stone carver costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_selene_vale",
+      "category": "historical",
+      "role": "herbalist",
+      "age": "adult",
+      "bodyProfileId": "b11_body_compact_adult",
+      "alternateOutfit": "shirt",
+      "designNotes": "Short compact adult; bun hair, none face detail, herbalist costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_cyrus_fenn",
+      "category": "historical",
+      "role": "mapmaker",
+      "age": "adult",
+      "bodyProfileId": "b7_body_dario",
+      "alternateOutfit": "shirt",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; sidePart hair, moustache face detail, mapmaker costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_runa_hearth",
+      "category": "historical",
+      "role": "weaver",
+      "age": "adult",
+      "bodyProfileId": "b7_body_nelly",
+      "alternateOutfit": "shirt",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; ponytail hair, none face detail, weaver costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_belen_ford",
+      "category": "historical",
+      "role": "messenger",
+      "age": "teen",
+      "bodyProfileId": "b7_body_milo",
+      "alternateOutfit": "hoodie",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; tufts hair, none face detail, messenger costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_ianthe_vale",
+      "category": "historical",
+      "role": "archivist",
+      "age": "elder",
+      "bodyProfileId": "b7_body_iris",
+      "alternateOutfit": "shirt",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; bun hair, wrinkles face detail, archivist costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_timon_brass",
+      "category": "historical",
+      "role": "metalworker",
+      "age": "adult",
+      "bodyProfileId": "b7_body_oren",
+      "alternateOutfit": "hoodie",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; curly hair, shortBeard face detail, metalworker costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_lysia_dove",
+      "category": "historical",
+      "role": "market_helper",
+      "age": "child",
+      "bodyProfileId": "b7_body_lina",
+      "alternateOutfit": "shirt",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; pigtails hair, none face detail, market helper costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_pavel_flint",
+      "category": "historical",
+      "role": "clockmaker",
+      "age": "adult",
+      "bodyProfileId": "b11_body_lean_adult",
+      "alternateOutfit": "shirt",
+      "designNotes": "Narrow torso and long arms; sidePart hair, roundGlasses face detail, clockmaker costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_sabina_oak",
+      "category": "historical",
+      "role": "traveler",
+      "age": "adult",
+      "bodyProfileId": "b7_body_sora",
+      "alternateOutfit": "shirt",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; long hair, none face detail, traveler costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_gero_salt",
+      "category": "historical",
+      "role": "harbor_keeper",
+      "age": "elder",
+      "bodyProfileId": "b11_body_sturdy_elder",
+      "alternateOutfit": "hoodie",
+      "designNotes": "Sturdy elder with bent posture; bald hair, moustache face detail, harbor keeper costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_amal_linden",
+      "category": "historical",
+      "role": "garden_keeper",
+      "age": "adult",
+      "bodyProfileId": "b7_body_amira",
+      "alternateOutfit": "shirt",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; curly hair, none face detail, garden keeper costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_elowen_moon",
+      "category": "fantasy",
+      "role": "moon_gardener",
+      "age": "adult",
+      "bodyProfileId": "b11_body_lean_adult",
+      "alternateOutfit": "shirt",
+      "designNotes": "Narrow torso and long arms; long hair, none face detail, moon gardener costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_borin_root",
+      "category": "fantasy",
+      "role": "rune_carver",
+      "age": "adult",
+      "bodyProfileId": "b11_body_broad_adult",
+      "alternateOutfit": "shirt",
+      "designNotes": "Broad torso and robust extremities; curly hair, shortBeard face detail, rune carver costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_pip_lantern",
+      "category": "fantasy",
+      "role": "star_collector",
+      "age": "child",
+      "bodyProfileId": "b11_body_petite_child",
+      "alternateOutfit": "shirt",
+      "designNotes": "Short-limbed petite child; tufts hair, none face detail, star collector costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_neris_tide",
+      "category": "fantasy",
+      "role": "shell_reader",
+      "age": "teen",
+      "bodyProfileId": "b7_body_rhea",
+      "alternateOutfit": "shirt",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; bob hair, none face detail, shell reader costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_orla_ember",
+      "category": "fantasy",
+      "role": "lantern_keeper",
+      "age": "adult",
+      "bodyProfileId": "b11_body_compact_adult",
+      "alternateOutfit": "shirt",
+      "designNotes": "Short compact adult; ponytail hair, none face detail, lantern keeper costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_thorn_ash",
+      "category": "fantasy",
+      "role": "forest_warden",
+      "age": "adult",
+      "bodyProfileId": "b11_body_long_limber",
+      "alternateOutfit": "shirt",
+      "designNotes": "Long limber adult; spiky hair, none face detail, forest warden costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_mira_mist",
+      "category": "fantasy",
+      "role": "cloud_weaver",
+      "age": "elder",
+      "bodyProfileId": "b11_body_slender_elder",
+      "alternateOutfit": "shirt",
+      "designNotes": "Slender elder with forward stoop; bun hair, wrinkles face detail, cloud weaver costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_kestrel_rook",
+      "category": "fantasy",
+      "role": "sky_courier",
+      "age": "adult",
+      "bodyProfileId": "b7_body_sora",
+      "alternateOutfit": "hoodie",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; sidePart hair, none face detail, sky courier costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_fable_reed",
+      "category": "fantasy",
+      "role": "spell_student",
+      "age": "teen",
+      "bodyProfileId": "b11_body_compact_teen",
+      "alternateOutfit": "shirt",
+      "designNotes": "Compact adolescent; curly hair, roundGlasses face detail, spell student costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_moss_alder",
+      "category": "fantasy",
+      "role": "mushroom_keeper",
+      "age": "adult",
+      "bodyProfileId": "b7_body_nelly",
+      "alternateOutfit": "shirt",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; bob hair, none face detail, mushroom keeper costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_arden_flint",
+      "category": "fantasy",
+      "role": "crystal_miner",
+      "age": "adult",
+      "bodyProfileId": "b7_body_oren",
+      "alternateOutfit": "shirt",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; crop hair, shortBeard face detail, crystal miner costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_lumen_pearl",
+      "category": "fantasy",
+      "role": "mirror_mender",
+      "age": "adult",
+      "bodyProfileId": "b7_body_yasmin",
+      "alternateOutfit": "shirt",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; long hair, none face detail, mirror mender costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_briar_moss",
+      "category": "fantasy",
+      "role": "seed_guardian",
+      "age": "child",
+      "bodyProfileId": "b7_body_tavi",
+      "alternateOutfit": "hoodie",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; pigtails hair, none face detail, seed guardian costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_sable_night",
+      "category": "fantasy",
+      "role": "night_librarian",
+      "age": "adult",
+      "bodyProfileId": "b7_body_dario",
+      "alternateOutfit": "shirt",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; bald hair, moustache face detail, night librarian costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_tova_bell",
+      "category": "fantasy",
+      "role": "bell_keeper",
+      "age": "elder",
+      "bodyProfileId": "b11_body_sturdy_elder",
+      "alternateOutfit": "shirt",
+      "designNotes": "Sturdy elder with bent posture; curly hair, wrinkles face detail, bell keeper costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_ari_zenith",
+      "category": "science_fiction",
+      "role": "navigation_officer",
+      "age": "adult",
+      "bodyProfileId": "b11_body_long_limber",
+      "alternateOutfit": "shirt",
+      "designNotes": "Long limber adult; crop hair, none face detail, navigation officer costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_nova_ray",
+      "category": "science_fiction",
+      "role": "orbital_apprentice",
+      "age": "teen",
+      "bodyProfileId": "b7_body_milo",
+      "alternateOutfit": "shirt",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; spiky hair, none face detail, orbital apprentice costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_cyra_vale",
+      "category": "science_fiction",
+      "role": "signal_analyst",
+      "age": "adult",
+      "bodyProfileId": "b11_body_lean_adult",
+      "alternateOutfit": "shirt",
+      "designNotes": "Narrow torso and long arms; bob hair, roundGlasses face detail, signal analyst costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_jax_helio",
+      "category": "science_fiction",
+      "role": "habitat_mechanic",
+      "age": "adult",
+      "bodyProfileId": "b11_body_broad_adult",
+      "alternateOutfit": "hoodie",
+      "designNotes": "Broad torso and robust extremities; tufts hair, shortBeard face detail, habitat mechanic costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_eden_quark",
+      "category": "science_fiction",
+      "role": "botanical_researcher",
+      "age": "adult",
+      "bodyProfileId": "b7_body_amira",
+      "alternateOutfit": "shirt",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; ponytail hair, none face detail, botanical researcher costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_suri_comet",
+      "category": "science_fiction",
+      "role": "habitat_student",
+      "age": "child",
+      "bodyProfileId": "b11_body_petite_child",
+      "alternateOutfit": "shirt",
+      "designNotes": "Short-limbed petite child; pigtails hair, none face detail, habitat student costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_odin_vector",
+      "category": "science_fiction",
+      "role": "flight_instructor",
+      "age": "elder",
+      "bodyProfileId": "b11_body_slender_elder",
+      "alternateOutfit": "shirt",
+      "designNotes": "Slender elder with forward stoop; bald hair, wrinkles face detail, flight instructor costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_lyra_flux",
+      "category": "science_fiction",
+      "role": "robotics_engineer",
+      "age": "adult",
+      "bodyProfileId": "b7_body_yasmin",
+      "alternateOutfit": "shirt",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; bun hair, none face detail, robotics engineer costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_kai_atlas",
+      "category": "science_fiction",
+      "role": "survey_lead",
+      "age": "adult",
+      "bodyProfileId": "b7_body_dario",
+      "alternateOutfit": "shirt",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; sidePart hair, moustache face detail, survey lead costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_zara_ion",
+      "category": "science_fiction",
+      "role": "medical_officer",
+      "age": "adult",
+      "bodyProfileId": "b11_body_compact_adult",
+      "alternateOutfit": "shirt",
+      "designNotes": "Short compact adult; curly hair, none face detail, medical officer costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_rex_beacon",
+      "category": "science_fiction",
+      "role": "drone_operator",
+      "age": "teen",
+      "bodyProfileId": "b11_body_compact_teen",
+      "alternateOutfit": "shirt",
+      "designNotes": "Compact adolescent; crop hair, none face detail, drone operator costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_mina_pulsar",
+      "category": "science_fiction",
+      "role": "geologist",
+      "age": "adult",
+      "bodyProfileId": "b7_body_nelly",
+      "alternateOutfit": "shirt",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; bob hair, none face detail, geologist costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_taro_nebula",
+      "category": "science_fiction",
+      "role": "communications_lead",
+      "age": "adult",
+      "bodyProfileId": "b7_body_sora",
+      "alternateOutfit": "hoodie",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; long hair, roundGlasses face detail, communications lead costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_eira_sol",
+      "category": "science_fiction",
+      "role": "mission_historian",
+      "age": "elder",
+      "bodyProfileId": "b11_body_sturdy_elder",
+      "alternateOutfit": "shirt",
+      "designNotes": "Sturdy elder with bent posture; bun hair, wrinkles face detail, mission historian costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_vega_finch",
+      "category": "science_fiction",
+      "role": "cargo_pilot",
+      "age": "adult",
+      "bodyProfileId": "b7_body_oren",
+      "alternateOutfit": "shirt",
+      "designNotes": "Use only schema-v1 bounds; require new render review after changes.; spiky hair, none face detail, cargo pilot costume and authored facial geometry."
+    },
+    {
+      "characterId": "ace_b11_pebble",
+      "category": "non_human",
+      "role": "compact tracking dog",
+      "age": "adult",
+      "bodyProfileId": null,
+      "alternateOutfit": null,
+      "designNotes": "compact tracking dog; authored geometry with native species locomotion."
+    },
+    {
+      "characterId": "ace_b11_junco",
+      "category": "non_human",
+      "role": "long-stride sled dog",
+      "age": "adult",
+      "bodyProfileId": null,
+      "alternateOutfit": null,
+      "designNotes": "long-stride sled dog; authored geometry with native species locomotion."
+    },
+    {
+      "characterId": "ace_b11_saffy",
+      "category": "non_human",
+      "role": "round-faced curious house cat",
+      "age": "adult",
+      "bodyProfileId": null,
+      "alternateOutfit": null,
+      "designNotes": "round-faced curious house cat; authored geometry with native species locomotion."
+    },
+    {
+      "characterId": "ace_b11_fig",
+      "category": "non_human",
+      "role": "long-bodied garden cat",
+      "age": "adult",
+      "bodyProfileId": null,
+      "alternateOutfit": null,
+      "designNotes": "long-bodied garden cat; authored geometry with native species locomotion."
+    },
+    {
+      "characterId": "ace_b11_mallow",
+      "category": "non_human",
+      "role": "large-eared burrowing rabbit",
+      "age": "adult",
+      "bodyProfileId": null,
+      "alternateOutfit": null,
+      "designNotes": "large-eared burrowing rabbit; authored geometry with native species locomotion."
+    }
+  ],
+  "bodyProfiles": [
+    {
+      "id": "b7_body_lina",
+      "family": "biped",
+      "basePreset": "child",
+      "proportions": {
+        "headSize": 1.55,
+        "legScale": 0.48,
+        "torsoWidth": 0.83,
+        "upperArmLength": 0.75,
+        "armThickness": 0.9,
+        "handSize": 0.78,
+        "stoop": 0,
+        "legGap": 12
+      },
+      "license": "MIT",
+      "source": "Curated parametric enhancement of existing body template",
+      "variation": "Use only schema-v1 bounds; require new render review after changes."
+    },
+    {
+      "id": "b7_body_tavi",
+      "family": "biped",
+      "basePreset": "child",
+      "proportions": {
+        "headSize": 1.43,
+        "legScale": 0.59,
+        "torsoWidth": 1.12,
+        "upperArmLength": 0.86,
+        "armThickness": 1.1,
+        "handSize": 0.94,
+        "stoop": 0,
+        "legGap": 14
+      },
+      "license": "MIT",
+      "source": "Curated parametric enhancement of existing body template",
+      "variation": "Use only schema-v1 bounds; require new render review after changes."
+    },
+    {
+      "id": "b7_body_rhea",
+      "family": "biped",
+      "basePreset": "teen",
+      "proportions": {
+        "headSize": 1.32,
+        "legScale": 0.81,
+        "torsoWidth": 0.78,
+        "upperArmLength": 0.97,
+        "armThickness": 0.78,
+        "handSize": 0.85,
+        "stoop": 0,
+        "legGap": 13
+      },
+      "license": "MIT",
+      "source": "Curated parametric enhancement of existing body template",
+      "variation": "Use only schema-v1 bounds; require new render review after changes."
+    },
+    {
+      "id": "b7_body_milo",
+      "family": "biped",
+      "basePreset": "teen",
+      "proportions": {
+        "headSize": 1.23,
+        "legScale": 0.95,
+        "torsoWidth": 0.9,
+        "upperArmLength": 1.11,
+        "armThickness": 0.92,
+        "handSize": 1.02,
+        "stoop": 0,
+        "legGap": 17
+      },
+      "license": "MIT",
+      "source": "Curated parametric enhancement of existing body template",
+      "variation": "Use only schema-v1 bounds; require new render review after changes."
+    },
+    {
+      "id": "b7_body_amira",
+      "family": "biped",
+      "basePreset": "adult",
+      "proportions": {
+        "headSize": 1.15,
+        "legScale": 1,
+        "torsoWidth": 0.95,
+        "upperArmLength": 1.1,
+        "armThickness": 0.9,
+        "handSize": 0.94,
+        "stoop": 0,
+        "legGap": 16
+      },
+      "license": "MIT",
+      "source": "Curated parametric enhancement of existing body template",
+      "variation": "Use only schema-v1 bounds; require new render review after changes."
+    },
+    {
+      "id": "b7_body_oren",
+      "family": "biped",
+      "basePreset": "stocky",
+      "proportions": {
+        "headSize": 1.09,
+        "legScale": 0.86,
+        "torsoWidth": 1.28,
+        "upperArmLength": 1.05,
+        "armThickness": 1.27,
+        "handSize": 1.2,
+        "stoop": 0,
+        "legGap": 20
+      },
+      "license": "MIT",
+      "source": "Curated parametric enhancement of existing body template",
+      "variation": "Use only schema-v1 bounds; require new render review after changes."
+    },
+    {
+      "id": "b7_body_sora",
+      "family": "biped",
+      "basePreset": "tall",
+      "proportions": {
+        "headSize": 1.03,
+        "legScale": 1.1,
+        "torsoWidth": 0.78,
+        "upperArmLength": 1.13,
+        "armThickness": 0.77,
+        "handSize": 0.91,
+        "stoop": 0,
+        "legGap": 14
+      },
+      "license": "MIT",
+      "source": "Curated parametric enhancement of existing body template",
+      "variation": "Use only schema-v1 bounds; require new render review after changes."
+    },
+    {
+      "id": "b7_body_dario",
+      "family": "biped",
+      "basePreset": "tall",
+      "proportions": {
+        "headSize": 0.98,
+        "legScale": 1.15,
+        "torsoWidth": 1.03,
+        "upperArmLength": 1.08,
+        "armThickness": 1.02,
+        "handSize": 1.04,
+        "stoop": 0,
+        "legGap": 18
+      },
+      "license": "MIT",
+      "source": "Curated parametric enhancement of existing body template",
+      "variation": "Use only schema-v1 bounds; require new render review after changes."
+    },
+    {
+      "id": "b7_body_nelly",
+      "family": "biped",
+      "basePreset": "stocky",
+      "proportions": {
+        "headSize": 1.17,
+        "legScale": 0.75,
+        "torsoWidth": 1.36,
+        "upperArmLength": 0.95,
+        "armThickness": 1.24,
+        "handSize": 1.06,
+        "stoop": 0.08,
+        "legGap": 21
+      },
+      "license": "MIT",
+      "source": "Curated parametric enhancement of existing body template",
+      "variation": "Use only schema-v1 bounds; require new render review after changes."
+    },
+    {
+      "id": "b7_body_yasmin",
+      "family": "biped",
+      "basePreset": "adult",
+      "proportions": {
+        "headSize": 1.07,
+        "legScale": 1.05,
+        "torsoWidth": 0.89,
+        "upperArmLength": 1.13,
+        "armThickness": 0.83,
+        "handSize": 0.9,
+        "stoop": 0,
+        "legGap": 15
+      },
+      "license": "MIT",
+      "source": "Curated parametric enhancement of existing body template",
+      "variation": "Use only schema-v1 bounds; require new render review after changes."
+    },
+    {
+      "id": "b7_body_iris",
+      "family": "biped",
+      "basePreset": "adult",
+      "proportions": {
+        "headSize": 1.22,
+        "legScale": 0.78,
+        "torsoWidth": 1.12,
+        "upperArmLength": 0.88,
+        "armThickness": 1.03,
+        "handSize": 1.02,
+        "stoop": 0.58,
+        "legGap": 19
+      },
+      "license": "MIT",
+      "source": "Curated parametric enhancement of existing body template",
+      "variation": "Use only schema-v1 bounds; require new render review after changes."
+    },
+    {
+      "id": "b7_body_basil",
+      "family": "biped",
+      "basePreset": "stocky",
+      "proportions": {
+        "headSize": 1.14,
+        "legScale": 0.8,
+        "torsoWidth": 1.2,
+        "upperArmLength": 0.92,
+        "armThickness": 1.18,
+        "handSize": 1.11,
+        "stoop": 0.35,
+        "legGap": 23
+      },
+      "license": "MIT",
+      "source": "Curated parametric enhancement of existing body template",
+      "variation": "Use only schema-v1 bounds; require new render review after changes."
+    },
+    {
+      "id": "b11_body_petite_child",
+      "family": "biped",
+      "basePreset": "child",
+      "proportions": {
+        "headSize": 1.63,
+        "legScale": 0.43,
+        "torsoWidth": 0.73,
+        "upperArmLength": 0.68,
+        "armThickness": 0.72,
+        "handSize": 0.69,
+        "stoop": 0,
+        "legGap": 10
+      },
+      "license": "MIT",
+      "source": "Individually authored enhanced body profile on native rig",
+      "variation": "Short-limbed petite child"
+    },
+    {
+      "id": "b11_body_compact_teen",
+      "family": "biped",
+      "basePreset": "teen",
+      "proportions": {
+        "headSize": 1.38,
+        "legScale": 0.73,
+        "torsoWidth": 1.04,
+        "upperArmLength": 0.91,
+        "armThickness": 1.06,
+        "handSize": 0.96,
+        "stoop": 0.04,
+        "legGap": 18
+      },
+      "license": "MIT",
+      "source": "Individually authored enhanced body profile on native rig",
+      "variation": "Compact adolescent"
+    },
+    {
+      "id": "b11_body_lean_adult",
+      "family": "biped",
+      "basePreset": "adult",
+      "proportions": {
+        "headSize": 1.02,
+        "legScale": 1.07,
+        "torsoWidth": 0.72,
+        "upperArmLength": 1.19,
+        "armThickness": 0.67,
+        "handSize": 0.91,
+        "stoop": 0,
+        "legGap": 12
+      },
+      "license": "MIT",
+      "source": "Individually authored enhanced body profile on native rig",
+      "variation": "Narrow torso and long arms"
+    },
+    {
+      "id": "b11_body_broad_adult",
+      "family": "biped",
+      "basePreset": "stocky",
+      "proportions": {
+        "headSize": 1.06,
+        "legScale": 0.94,
+        "torsoWidth": 1.43,
+        "upperArmLength": 1.07,
+        "armThickness": 1.38,
+        "handSize": 1.28,
+        "stoop": 0,
+        "legGap": 24
+      },
+      "license": "MIT",
+      "source": "Individually authored enhanced body profile on native rig",
+      "variation": "Broad torso and robust extremities"
+    },
+    {
+      "id": "b11_body_long_limber",
+      "family": "biped",
+      "basePreset": "tall",
+      "proportions": {
+        "headSize": 0.95,
+        "legScale": 1.2,
+        "torsoWidth": 0.83,
+        "upperArmLength": 1.24,
+        "armThickness": 0.85,
+        "handSize": 1.02,
+        "stoop": 0,
+        "legGap": 15
+      },
+      "license": "MIT",
+      "source": "Individually authored enhanced body profile on native rig",
+      "variation": "Long limber adult"
+    },
+    {
+      "id": "b11_body_compact_adult",
+      "family": "biped",
+      "basePreset": "adult",
+      "proportions": {
+        "headSize": 1.3,
+        "legScale": 0.73,
+        "torsoWidth": 0.99,
+        "upperArmLength": 0.83,
+        "armThickness": 0.88,
+        "handSize": 0.86,
+        "stoop": 0.06,
+        "legGap": 17
+      },
+      "license": "MIT",
+      "source": "Individually authored enhanced body profile on native rig",
+      "variation": "Short compact adult"
+    },
+    {
+      "id": "b11_body_sturdy_elder",
+      "family": "biped",
+      "basePreset": "stocky",
+      "proportions": {
+        "headSize": 1.19,
+        "legScale": 0.69,
+        "torsoWidth": 1.34,
+        "upperArmLength": 0.83,
+        "armThickness": 1.14,
+        "handSize": 1.12,
+        "stoop": 0.44,
+        "legGap": 25
+      },
+      "license": "MIT",
+      "source": "Individually authored enhanced body profile on native rig",
+      "variation": "Sturdy elder with bent posture"
+    },
+    {
+      "id": "b11_body_slender_elder",
+      "family": "biped",
+      "basePreset": "adult",
+      "proportions": {
+        "headSize": 1.18,
+        "legScale": 0.88,
+        "torsoWidth": 0.77,
+        "upperArmLength": 0.94,
+        "armThickness": 0.73,
+        "handSize": 0.83,
+        "stoop": 0.65,
+        "legGap": 13
+      },
+      "license": "MIT",
+      "source": "Individually authored enhanced body profile on native rig",
+      "variation": "Slender elder with forward stoop"
+    }
+  ]
+}

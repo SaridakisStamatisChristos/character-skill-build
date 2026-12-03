@@ -71,4 +71,4 @@ def leash49c(work, problems, part):
         text = os.path.join(work, 'bad49c.txt')
         open(text, 'w', encoding='utf-8').write('chó (dog) · bé (boy)\n\nchó → bé: dắt đi dạo\n')
         done = subprocess.run([sys.executable, os.path.join(HERE, 'script.py'), text, '--no-build'], capture_output=True, text=True)
-        if done.returncode == 0 or 'người cầm dây' not in (done.stderr + done.stdout): problems.append('leash49c:refuse: script.py "chó → bé: dắt đi dạo" is not refused clearly')
+        if done.returncode == 0 or 'requires a person holding the leash' not in (done.stderr + done.stdout): problems.append('leash49c:refuse: script.py "chó → bé: dắt đi dạo" is not refused clearly')

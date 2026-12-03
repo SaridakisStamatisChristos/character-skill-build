@@ -179,7 +179,7 @@ scene file (`examples/scene-vertical/scene.json` a vertical one). The tool needs
   VGCharacter.createCharacter(host, { id: 'surgeon', config: null });   // definition defaults only
   ```
 
-  The studio's ⋯ menu has **Chép mã nhúng HyperFrames** ("copy HyperFrames embed code"), which
+  The studio's ⋯ menu has **Copy HyperFrames embed code**, which
   produces a snippet with the current, possibly unsaved, config inlined.
 - **Seed before building.** `VGCharacter.seed(n)` must run before the first action method is
   called. Change `n` to get a different (still reproducible) pattern of blinks and gestures.

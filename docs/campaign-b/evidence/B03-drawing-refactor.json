@@ -1,0 +1,16 @@
+{
+  "base": "80683e7795444b2a6bd136ed55b75032603ce37c",
+  "stage": "B3 drawing helpers and private bindings",
+  "assertions": 2108,
+  "svgComparisons": 1575,
+  "sourceModules": [
+    "runtime/characters.js"
+  ],
+  "baselineWrapperExact": true,
+  "baselineSlimExact": true,
+  "fullAndSlimExecuted": true,
+  "pythonBuild": "not executed in connector environment",
+  "browserParity": "pending",
+  "symbolEntries": 181,
+  "privateRenames": 24
+}

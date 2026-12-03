@@ -3,6 +3,8 @@ import json, os, re, shutil, subprocess, sys
 from .actions import CHART_ACTIONS, FLOOR_ACTIONS, GESTURES, WHOLE_BODY, PAIR_PARTNER, PET_ACTS, PREP_ACTIONS, REACH_ACTIONS
 from . import shop50b          # đợt 50 B
 from .audio import place_sounds
+from .foundry import write_foundry_assets
+from .world import write_foundry_world
 from .lighting import light_moments
 from .notes import fingerprint, framing_notes, quiet_notes, shot_notes
 from .page import place_shows, place_toasts
@@ -29,6 +31,8 @@ def copy_runtime(st):
 
     # ── ghi tệp ──
     os.makedirs(out, exist_ok=True)
+    write_foundry_assets(st, out)
+    write_foundry_world(st, out)
     bundle = os.path.join(ROOT, 'dist', 'character.slim.js')
     if not os.path.isfile(bundle): fail('dist/character.slim.js is missing — run python3 tools/build.py first')
     shutil.copy(bundle, os.path.join(out, 'character.slim.js'))
@@ -53,6 +57,9 @@ def write_page(st):
     # Đợt 49 A: con vật vào / ra chuồng đổi chiều sâu lúc đang trên tay (tools/scenelib/cage.py).
     cage_code = ('\n    // Pets put into / taken out of a cage move between its two layers while they are in the arms.\n' + '\n'.join(st.__dict__.get('cage_lines', [])) + '\n') if st.__dict__.get('cage_lines') else ''
     cast_list = ', '.join(names)                             # { vet, dog, … } — tên nhân vật của mỗi lượt (âm thanh theo động tác)
+    foundry_script = f'\n  <script src="{st.foundry_asset}"></script>' if getattr(st, 'foundry_asset', None) else ''
+    world_script = f'\n  <script src="{st.foundry_world_asset}"></script>' if getattr(st, 'foundry_world_asset', None) else ''
+    world_install = ' aceWorld.install(tl, T0);' if world_script else ''
     cue_scripts = ''.join(f'\n  <script src="{voice["key"]}.cues.js"></script>' for voice in voices)
     html = f'''<!doctype html>
 <html lang="en">
@@ -71,7 +78,7 @@ def write_page(st):
 {chr(10).join(body)}
 
   <script src="gsap.min.js"></script>
-  <script src="character.slim.js"></script>{cue_scripts}
+  <script src="character.slim.js"></script>{foundry_script}{world_script}{cue_scripts}
   <script>
     VGCharacter.seed({int(scene.get('seed', 7))});
     const $ = (id) => document.getElementById(id);
@@ -84,7 +91,7 @@ def write_page(st):
 
     const tl = gsap.timeline({{ paused: true{timeline_hook} }});
 {t0_code}
-    talk.addTo(tl, T0);{ride_code}
+    talk.addTo(tl, T0);{world_install}{ride_code}
 {depth_code}{cage_code}{view_code}{settle_code}{caption_code}{card_code}{drive_code}
 {framing_code}    window.__timelines = window.__timelines || {{}};
     window.__timelines[{js(scene_id)}] = tl;

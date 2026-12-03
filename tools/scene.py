@@ -294,7 +294,7 @@ from scenelib.util import fail, html_text, js, slug  # noqa: E402
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)     # --help in đủ định dạng tệp kịch bản
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)     # --help prints the complete script format
     parser.add_argument('scene', nargs='?')
     parser.add_argument('--retime', metavar='INDEX_HTML', help='re-time a generated composition after hand edits: fix every <audio> clip and the total duration in place')
     parser.add_argument('-o', '--output', help='output folder (default: <scene folder>/<id>)')

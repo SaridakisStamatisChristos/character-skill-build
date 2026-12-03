@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "assets": {
+    "base:default": {
+      "path": "runtime/rig-svg.js",
+      "digest": "95820685158052ea5d21d06327616250745ee42b2abb26c20086a0847b789334",
+      "slot": "base"
+    },
+    "species:dog": {
+      "path": "runtime/rig-thu.js",
+      "digest": "b46fa8646550992aea1ce14b258f3b21b4c567f5a89ed5f5bfa8b0a6ff5cc3c2",
+      "slot": "base"
+    },
+    "species:shiba": {
+      "path": "runtime/rig-thu.js",
+      "digest": "b46fa8646550992aea1ce14b258f3b21b4c567f5a89ed5f5bfa8b0a6ff5cc3c2",
+      "slot": "base"
+    },
+    "species:corgi": {
+      "path": "runtime/rig-thu.js",
+      "digest": "b46fa8646550992aea1ce14b258f3b21b4c567f5a89ed5f5bfa8b0a6ff5cc3c2",
+      "slot": "base"
+    },
+    "species:poodle": {
+      "path": "runtime/rig-thu.js",
+      "digest": "b46fa8646550992aea1ce14b258f3b21b4c567f5a89ed5f5bfa8b0a6ff5cc3c2",
+      "slot": "base"
+    },
+    "species:husky": {
+      "path": "runtime/rig-thu.js",
+      "digest": "b46fa8646550992aea1ce14b258f3b21b4c567f5a89ed5f5bfa8b0a6ff5cc3c2",
+      "slot": "base"
+    },
+    "species:black_dog": {
+      "path": "runtime/rig-thu.js",
+      "digest": "b46fa8646550992aea1ce14b258f3b21b4c567f5a89ed5f5bfa8b0a6ff5cc3c2",
+      "slot": "base"
+    },
+    "species:cat": {
+      "path": "runtime/rig-thu.js",
+      "digest": "b46fa8646550992aea1ce14b258f3b21b4c567f5a89ed5f5bfa8b0a6ff5cc3c2",
+      "slot": "base"
+    },
+    "species:orange_cat": {
+      "path": "runtime/rig-thu.js",
+      "digest": "b46fa8646550992aea1ce14b258f3b21b4c567f5a89ed5f5bfa8b0a6ff5cc3c2",
+      "slot": "base"
+    },
+    "species:black_cat": {
+      "path": "runtime/rig-thu.js",
+      "digest": "b46fa8646550992aea1ce14b258f3b21b4c567f5a89ed5f5bfa8b0a6ff5cc3c2",
+      "slot": "base"
+    },
+    "species:white_cat": {
+      "path": "runtime/rig-thu.js",
+      "digest": "b46fa8646550992aea1ce14b258f3b21b4c567f5a89ed5f5bfa8b0a6ff5cc3c2",
+      "slot": "base"
+    },
+    "species:calico": {
+      "path": "runtime/rig-thu.js",
+      "digest": "b46fa8646550992aea1ce14b258f3b21b4c567f5a89ed5f5bfa8b0a6ff5cc3c2",
+      "slot": "base"
+    },
+    "species:rabbit": {
+      "path": "runtime/rig-thu.js",
+      "digest": "b46fa8646550992aea1ce14b258f3b21b4c567f5a89ed5f5bfa8b0a6ff5cc3c2",
+      "slot": "base"
+    },
+    "body:child": {
+      "path": "runtime/bodies.js",
+      "digest": "7411569085643a170c61b816e95d7b0742635f27c790ad439fff31ed752248e7",
+      "slot": "body"
+    },
+    "body:teen": {
+      "path": "runtime/bodies.js",
+      "digest": "7411569085643a170c61b816e95d7b0742635f27c790ad439fff31ed752248e7",
+      "slot": "body"
+    },
+    "body:adult": {
+      "path": "runtime/bodies.js",
+      "digest": "7411569085643a170c61b816e95d7b0742635f27c790ad439fff31ed752248e7",
+      "slot": "body"
+    },
+    "body:tall": {
+      "path": "runtime/bodies.js",
+      "digest": "7411569085643a170c61b816e95d7b0742635f27c790ad439fff31ed752248e7",
+      "slot": "body"
+    },
+    "body:stocky": {
+      "path": "runtime/bodies.js",
+      "digest": "7411569085643a170c61b816e95d7b0742635f27c790ad439fff31ed752248e7",
+      "slot": "body"
+    },
+    "hair:crop": {
+      "path": "runtime/hair.js",
+      "digest": "81165ba6e71c75485bf6720b36d9b89e80a033f287216633fd05dc8ed5b445fe",
+      "slot": "hair"
+    },
+    "hair:sidePart": {
+      "path": "runtime/hair.js",
+      "digest": "81165ba6e71c75485bf6720b36d9b89e80a033f287216633fd05dc8ed5b445fe",
+      "slot": "hair"
+    },
+    "hair:bob": {
+      "path": "runtime/hair.js",
+      "digest": "81165ba6e71c75485bf6720b36d9b89e80a033f287216633fd05dc8ed5b445fe",
+      "slot": "hair"
+    },
+    "hair:long": {
+      "path": "runtime/hair.js",
+      "digest": "81165ba6e71c75485bf6720b36d9b89e80a033f287216633fd05dc8ed5b445fe",
+      "slot": "hair"
+    },
+    "hair:ponytail": {
+      "path": "runtime/hair.js",
+      "digest": "81165ba6e71c75485bf6720b36d9b89e80a033f287216633fd05dc8ed5b445fe",
+      "slot": "hair"
+    },
+    "hair:bun": {
+      "path": "runtime/hair.js",
+      "digest": "81165ba6e71c75485bf6720b36d9b89e80a033f287216633fd05dc8ed5b445fe",
+      "slot": "hair"
+    },
+    "hair:pigtails": {
+      "path": "runtime/hair.js",
+      "digest": "81165ba6e71c75485bf6720b36d9b89e80a033f287216633fd05dc8ed5b445fe",
+      "slot": "hair"
+    },
+    "hair:curly": {
+      "path": "runtime/hair.js",
+      "digest": "81165ba6e71c75485bf6720b36d9b89e80a033f287216633fd05dc8ed5b445fe",
+      "slot": "hair"
+    },
+    "hair:spiky": {
+      "path": "runtime/hair.js",
+      "digest": "81165ba6e71c75485bf6720b36d9b89e80a033f287216633fd05dc8ed5b445fe",
+      "slot": "hair"
+    },
+    "hair:tufts": {
+      "path": "runtime/hair.js",
+      "digest": "81165ba6e71c75485bf6720b36d9b89e80a033f287216633fd05dc8ed5b445fe",
+      "slot": "hair"
+    },
+    "hair:bald": {
+      "path": "runtime/hair.js",
+      "digest": "81165ba6e71c75485bf6720b36d9b89e80a033f287216633fd05dc8ed5b445fe",
+      "slot": "hair"
+    },
+    "face:roundGlasses": {
+      "path": "runtime/parts.js",
+      "digest": "6510730376b96a7e24008b7eb0ba74fc0bddedabc851221cabb645a067023e1e",
+      "slot": "face"
+    },
+    "face:wrinkles": {
+      "path": "runtime/parts.js",
+      "digest": "6510730376b96a7e24008b7eb0ba74fc0bddedabc851221cabb645a067023e1e",
+      "slot": "face"
+    },
+    "face:shortBeard": {
+      "path": "runtime/parts.js",
+      "digest": "6510730376b96a7e24008b7eb0ba74fc0bddedabc851221cabb645a067023e1e",
+      "slot": "face"
+    },
+    "face:moustache": {
+      "path": "runtime/parts.js",
+      "digest": "6510730376b96a7e24008b7eb0ba74fc0bddedabc851221cabb645a067023e1e",
+      "slot": "face"
+    },
+    "outfit:tee": {
+      "path": "runtime/characters.js",
+      "digest": "aab492124e863982f7ecc9e481ed6b5d3c2bf0a8b757a3fd117df6c8173bdcdf",
+      "slot": "outfit"
+    },
+    "outfit:shirt": {
+      "path": "runtime/characters.js",
+      "digest": "aab492124e863982f7ecc9e481ed6b5d3c2bf0a8b757a3fd117df6c8173bdcdf",
+      "slot": "outfit"
+    },
+    "outfit:dress": {
+      "path": "runtime/characters.js",
+      "digest": "aab492124e863982f7ecc9e481ed6b5d3c2bf0a8b757a3fd117df6c8173bdcdf",
+      "slot": "outfit"
+    },
+    "outfit:hoodie": {
+      "path": "runtime/characters.js",
+      "digest": "aab492124e863982f7ecc9e481ed6b5d3c2bf0a8b757a3fd117df6c8173bdcdf",
+      "slot": "outfit"
+    },
+    "outfit:suit": {
+      "path": "runtime/characters.js",
+      "digest": "aab492124e863982f7ecc9e481ed6b5d3c2bf0a8b757a3fd117df6c8173bdcdf",
+      "slot": "outfit"
+    },
+    "outfit:plainCoat": {
+      "path": "runtime/characters.js",
+      "digest": "aab492124e863982f7ecc9e481ed6b5d3c2bf0a8b757a3fd117df6c8173bdcdf",
+      "slot": "outfit"
+    },
+    "outfit:scrubs": {
+      "path": "runtime/characters.js",
+      "digest": "aab492124e863982f7ecc9e481ed6b5d3c2bf0a8b757a3fd117df6c8173bdcdf",
+      "slot": "outfit"
+    },
+    "outfit:coat": {
+      "path": "runtime/characters.js",
+      "digest": "aab492124e863982f7ecc9e481ed6b5d3c2bf0a8b757a3fd117df6c8173bdcdf",
+      "slot": "outfit"
+    },
+    "outfit:pawTunic": {
+      "path": "runtime/characters.js",
+      "digest": "aab492124e863982f7ecc9e481ed6b5d3c2bf0a8b757a3fd117df6c8173bdcdf",
+      "slot": "outfit"
+    },
+    "shoes:closed": {
+      "path": "runtime/characters.js",
+      "digest": "aab492124e863982f7ecc9e481ed6b5d3c2bf0a8b757a3fd117df6c8173bdcdf",
+      "slot": "shoes"
+    },
+    "wear:mask": {
+      "path": "runtime/rig-svg.js",
+      "digest": "95820685158052ea5d21d06327616250745ee42b2abb26c20086a0847b789334",
+      "slot": "face_wear"
+    },
+    "wear:gloves": {
+      "path": "runtime/rig-svg.js",
+      "digest": "95820685158052ea5d21d06327616250745ee42b2abb26c20086a0847b789334",
+      "slot": "hands"
+    },
+    "wear:cap": {
+      "path": "runtime/rig-svg.js",
+      "digest": "95820685158052ea5d21d06327616250745ee42b2abb26c20086a0847b789334",
+      "slot": "head_wear"
+    },
+    "wear:cone": {
+      "path": "runtime/rig-thu.js",
+      "digest": "b46fa8646550992aea1ce14b258f3b21b4c567f5a89ed5f5bfa8b0a6ff5cc3c2",
+      "slot": "head_wear"
+    },
+    "wear:bandage": {
+      "path": "runtime/rig-thu.js",
+      "digest": "b46fa8646550992aea1ce14b258f3b21b4c567f5a89ed5f5bfa8b0a6ff5cc3c2",
+      "slot": "foreleg"
+    }
+  }
+}

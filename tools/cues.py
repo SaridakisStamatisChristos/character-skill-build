@@ -114,13 +114,13 @@ def samples_of(path, top_rate=12000):
     else:
         data = [int.from_bytes(raw[i * step:i * step + width], 'little', signed=True) for i in range(count)]
     duration = count / rate
-    while rate > top_rate:                                   # trung bình từng cặp mẫu = lọc thô + giảm nửa tần số
+    while rate > top_rate:                                   # average sample pairs = coarse low-pass filter and halve the rate
         data = [(data[i] + data[i + 1]) / 2 for i in range(0, len(data) - 1, 2)]
         rate //= 2
     return data, rate, duration
 
 
-# Bốn dải tần của tiếng nói (Hz): đáy · vùng mở miệng · giữa · vùng âm trước / âm xát.
+# Four speech frequency bands (Hz): low, open-mouth, middle, front vowels / fricatives.
 BANDS = ((200, 275, 350, 425), (500, 600, 700, 800, 900), (1050, 1250, 1450, 1650), (1900, 2150, 2400, 2650, 2900))
 
 
@@ -137,20 +137,20 @@ def spectral_shape(frame, emphasised, rate, level):
     """Mouth shape of one voiced frame. `level` is its loudness, 0…1+ against the loud parts."""
     size = len(frame)
     crossings = sum(1 for i in range(1, size) if (frame[i] >= 0) != (frame[i - 1] >= 0)) * rate / (2 * size)
-    if crossings > 1800:                                     # tiếng xì (s, t, ch, sh): răng gần khít
+    if crossings > 1800:                                     # fricatives (s, t, ch, sh): teeth nearly closed
         return 'B'
     usable = [[f for f in band if f < rate * 0.45] for band in BANDS]
     power = [sum(band_power(emphasised, rate, f) for f in band) for band in usable]
     total = sum(power) or 1.0
     low, open_, mid, front = (p / total for p in power)
-    if front >= 0.35:                                        # e, i: miệng bè ngang
+    if front >= 0.35:                                        # e, i: mouth spread horizontally
         return 'C' if level >= 0.38 else 'B'
-    if open_ >= 0.45 or (open_ + mid >= 0.6 and mid >= 0.25):  # a, o: miệng mở
+    if open_ >= 0.45 or (open_ + mid >= 0.6 and mid >= 0.25):  # a, o: open mouth
         return 'D' if level >= 0.6 else 'C' if level >= 0.22 else 'B'
-    if low >= 0.6:                                           # chỉ có đáy: u / oo (to) hoặc m, n (nhỏ)
-        if level < 0.14:                                     # gần như im: môi khép (m, b, p)
+    if low >= 0.6:                                           # low frequencies only: loud u / oo or quiet m, n
+        if level < 0.14:                                     # almost silent: closed lips (m, b, p)
             return 'A'
-        if level < 0.34:                                     # nhỏ: n, l, nguyên âm lướt — miệng hé chứ không mím
+        if level < 0.34:                                     # quiet n, l, glides: slightly open rather than pursed lips
             return 'B'
         return 'F' if level >= 0.55 and open_ + mid < 0.12 else 'E'
     return 'D' if level >= 0.65 else 'C' if level >= 0.28 else 'B'
@@ -162,21 +162,21 @@ def spectral_cues(path):
     count = len(data) // size
     if not count:
         return [{'start': 0.0, 'end': round(duration, 2), 'value': 'X'}], duration
-    emphasised = [data[i] - 0.95 * data[i - 1] if i else data[0] for i in range(len(data))]   # nâng tần cao cho phổ bớt dốc
+    emphasised = [data[i] - 0.95 * data[i - 1] if i else data[0] for i in range(len(data))]   # pre-emphasize high frequencies to flatten the spectrum
     levels = [math.sqrt(sum(v * v for v in data[n * size:(n + 1) * size]) / size) for n in range(count)]
     ranked = sorted(levels)
     loud = ranked[min(count - 1, int(count * 0.95))] or max(levels) or 1.0
     floor = ranked[int(count * 0.1)]
     gate = floor + (loud - floor) * 0.12
-    # Độ to được so với CỤM LỜI của chính nó, không chỉ với chỗ to nhất của cả tệp: người nói nhỏ dần về
-    # cuối câu, so với đỉnh toàn tệp thì nửa sau của câu chỉ còn là miệng hé — nhân vật thành ra nói lí nhí.
-    # Một cụm = các khung có tiếng liền nhau, cách nhau bởi quãng im dài hơn PAUSE.
+    # Normalize loudness within each speech phrase, not solely against the loudest point of the file:
+    # otherwise speech that fades toward the end of a sentence produces unrealistically small mouth movements.
+    # A phrase is a run of voiced frames separated by silence longer than PAUSE.
     phrase_peak = [loud] * count
     start, quiet, pause_frames = None, 0, int(PAUSE / FRAME)
     def close(first, last):
         voiced = sorted(levels[i] for i in range(first, last + 1) if levels[i] >= gate)
         if voiced:
-            peak = max(voiced[min(len(voiced) - 1, int(len(voiced) * 0.9))], gate + (loud - gate) * 0.35)   # cụm rất nhỏ thì không thổi phồng quá
+            peak = max(voiced[min(len(voiced) - 1, int(len(voiced) * 0.9))], gate + (loud - gate) * 0.35)   # do not over-amplify very quiet phrases
             for i in range(first, last + 1): phrase_peak[i] = peak
     for n in range(count + 1):
         voiced = n < count and levels[n] >= gate
@@ -194,7 +194,7 @@ def spectral_cues(path):
         else:
             level = max((levels[n] - gate) / max(1e-9, loud - gate), (levels[n] - gate) / max(1e-9, phrase_peak[n] - gate))
             shapes.append(spectral_shape(data[n * size:(n + 1) * size], emphasised[n * size:(n + 1) * size], rate, level))
-    # Một khung lạc giữa hai khung giống nhau là nhiễu: theo hàng xóm.
+    # An isolated frame between two identical shapes is noise: use its neighbors.
     for n in range(1, count - 1):
         if shapes[n - 1] == shapes[n + 1] != shapes[n]:
             shapes[n] = shapes[n - 1]
@@ -269,7 +269,7 @@ def main():
         if args.js or output.endswith('.js'):
             f.write('// Generated by tools/cues.py — mouth cues for rig.speakCues(). Include with <script src>.\n')
             f.write('window.VOICE_CUES = window.VOICE_CUES || {};\n')
-            f.write(f'window.VOICE_CUES[{json.dumps(name)}] = {json.dumps(data, separators=(",", ":"), ensure_ascii=False)};\n')     # chữ có dấu ghi nguyên dạng, đọc được
+            f.write(f'window.VOICE_CUES[{json.dumps(name)}] = {json.dumps(data, separators=(",", ":"), ensure_ascii=False)};\n')     # preserve readable Unicode
         else:
             json.dump(data, f, indent=1, ensure_ascii=False)
             f.write('\n')

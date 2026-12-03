@@ -70,6 +70,13 @@ if [ "$PAGE" = auto ]; then
   fi
 fi
 
+# Pixel/contact checks need Pillow. Without it, acting_check can emit partial
+# measurements; reject the incomplete environment before starting the sweep.
+if ! python3 -c 'from PIL import Image, ImageChops' >/dev/null 2>&1; then
+  echo "check: Pillow is required; install requirements-qualification.txt using the Python selected by python3" >&2
+  exit 2
+fi
+python3 -c 'import sys, PIL; print("check: Python " + sys.version.split()[0] + ", Pillow " + PIL.__version__)'
 python3 tools/build.py >/dev/null
 FAIL=0
 # Công cụ tạo cue nhép miệng (Python thuần) có bài tự kiểm riêng.
@@ -113,7 +120,14 @@ fi
 
 # Công cụ dựng cảnh từ kịch bản: dựng kịch bản mẫu, và kịch bản sai phải bị từ chối (các trường hợp trong tools/ci/).
 # Các trường hợp `calm` (seek46, so ảnh từng điểm ảnh) đợi trang kiểm tra chạy xong: CHECK_PAGE_DONE=<thư mục>:<số phần>.
-DONE=; [ "$PAGE" = yes ] && DONE="$OUT:$SHARDS"
+DONE=
+if [ "$PAGE" = yes ]; then
+  # Git-sh's /tmp path is not a native Windows Python path when embedded in an
+  # environment variable. Pass it as an argument first (MSYS converts that),
+  # then publish the resolved native path for the completion-file handshake.
+  PAGE_DIR="$(python3 -c 'import os, sys; print(os.path.abspath(sys.argv[1]))' "$OUT")"
+  DONE="$PAGE_DIR:$SHARDS"
+fi
 CHECK_PAGE_DONE="$DONE" CHECK_SCENE_NO_BUILD=1 python3 tools/check_scene.py "$@" || FAIL=1
 
 if [ "$PAGE" = yes ]; then

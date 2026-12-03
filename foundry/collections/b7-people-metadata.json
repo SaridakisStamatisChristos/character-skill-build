@@ -1,0 +1,322 @@
+{
+  "schemaVersion": 1,
+  "collectionId": "b7_people_pilot",
+  "status": "candidate_pending_visual_review",
+  "source": "Original fictional character designs composed from existing licensed SVG rig templates; no external art or celebrity references.",
+  "entries": [
+    {
+      "characterId": "ace_b7_lina",
+      "role": "explorer",
+      "age": "child",
+      "bodyProfileId": "b7_body_lina",
+      "alternateOutfit": "hoodie",
+      "designNotes": "child silhouette, pigtails hair, unadorned face, tailored proportions and face geometry."
+    },
+    {
+      "characterId": "ace_b7_tavi",
+      "role": "builder",
+      "age": "child",
+      "bodyProfileId": "b7_body_tavi",
+      "alternateOutfit": "tee",
+      "designNotes": "child silhouette, spiky hair, unadorned face, tailored proportions and face geometry."
+    },
+    {
+      "characterId": "ace_b7_rhea",
+      "role": "artist",
+      "age": "teen",
+      "bodyProfileId": "b7_body_rhea",
+      "alternateOutfit": "shirt",
+      "designNotes": "teen silhouette, bob hair, roundGlasses, tailored proportions and face geometry."
+    },
+    {
+      "characterId": "ace_b7_milo",
+      "role": "athlete",
+      "age": "teen",
+      "bodyProfileId": "b7_body_milo",
+      "alternateOutfit": "tee",
+      "designNotes": "teen silhouette, tufts hair, unadorned face, tailored proportions and face geometry."
+    },
+    {
+      "characterId": "ace_b7_amira",
+      "role": "medic",
+      "age": "adult",
+      "bodyProfileId": "b7_body_amira",
+      "alternateOutfit": "shirt",
+      "designNotes": "adult silhouette, ponytail hair, unadorned face, tailored proportions and face geometry."
+    },
+    {
+      "characterId": "ace_b7_oren",
+      "role": "craftsperson",
+      "age": "adult",
+      "bodyProfileId": "b7_body_oren",
+      "alternateOutfit": "tee",
+      "designNotes": "stocky silhouette, crop hair, shortBeard, tailored proportions and face geometry."
+    },
+    {
+      "characterId": "ace_b7_sora",
+      "role": "librarian",
+      "age": "adult",
+      "bodyProfileId": "b7_body_sora",
+      "alternateOutfit": "plainCoat",
+      "designNotes": "tall silhouette, bun hair, roundGlasses, tailored proportions and face geometry."
+    },
+    {
+      "characterId": "ace_b7_dario",
+      "role": "engineer",
+      "age": "adult",
+      "bodyProfileId": "b7_body_dario",
+      "alternateOutfit": "shirt",
+      "designNotes": "tall silhouette, sidePart hair, moustache, tailored proportions and face geometry."
+    },
+    {
+      "characterId": "ace_b7_nelly",
+      "role": "baker",
+      "age": "adult",
+      "bodyProfileId": "b7_body_nelly",
+      "alternateOutfit": "shirt",
+      "designNotes": "stocky silhouette, curly hair, unadorned face, tailored proportions and face geometry."
+    },
+    {
+      "characterId": "ace_b7_yasmin",
+      "role": "scientist",
+      "age": "adult",
+      "bodyProfileId": "b7_body_yasmin",
+      "alternateOutfit": "hoodie",
+      "designNotes": "adult silhouette, long hair, unadorned face, tailored proportions and face geometry."
+    },
+    {
+      "characterId": "ace_b7_iris",
+      "role": "gardener",
+      "age": "elder",
+      "bodyProfileId": "b7_body_iris",
+      "alternateOutfit": "dress",
+      "designNotes": "adult silhouette, bob hair, wrinkles, tailored proportions and face geometry."
+    },
+    {
+      "characterId": "ace_b7_basil",
+      "role": "sailor",
+      "age": "elder",
+      "bodyProfileId": "b7_body_basil",
+      "alternateOutfit": "coat",
+      "designNotes": "stocky silhouette, bald hair, moustache, tailored proportions and face geometry."
+    }
+  ],
+  "bodyProfiles": [
+    {
+      "id": "b7_body_lina",
+      "family": "biped",
+      "basePreset": "child",
+      "proportions": {
+        "headSize": 1.55,
+        "legScale": 0.48,
+        "torsoWidth": 0.83,
+        "upperArmLength": 0.75,
+        "armThickness": 0.9,
+        "handSize": 0.78,
+        "stoop": 0,
+        "legGap": 12
+      },
+      "license": "MIT",
+      "source": "Curated parametric enhancement of existing body template",
+      "variation": "Use only schema-v1 bounds; require new render review after changes."
+    },
+    {
+      "id": "b7_body_tavi",
+      "family": "biped",
+      "basePreset": "child",
+      "proportions": {
+        "headSize": 1.43,
+        "legScale": 0.59,
+        "torsoWidth": 1.12,
+        "upperArmLength": 0.86,
+        "armThickness": 1.1,
+        "handSize": 0.94,
+        "stoop": 0,
+        "legGap": 14
+      },
+      "license": "MIT",
+      "source": "Curated parametric enhancement of existing body template",
+      "variation": "Use only schema-v1 bounds; require new render review after changes."
+    },
+    {
+      "id": "b7_body_rhea",
+      "family": "biped",
+      "basePreset": "teen",
+      "proportions": {
+        "headSize": 1.32,
+        "legScale": 0.81,
+        "torsoWidth": 0.78,
+        "upperArmLength": 0.97,
+        "armThickness": 0.78,
+        "handSize": 0.85,
+        "stoop": 0,
+        "legGap": 13
+      },
+      "license": "MIT",
+      "source": "Curated parametric enhancement of existing body template",
+      "variation": "Use only schema-v1 bounds; require new render review after changes."
+    },
+    {
+      "id": "b7_body_milo",
+      "family": "biped",
+      "basePreset": "teen",
+      "proportions": {
+        "headSize": 1.23,
+        "legScale": 0.95,
+        "torsoWidth": 0.9,
+        "upperArmLength": 1.11,
+        "armThickness": 0.92,
+        "handSize": 1.02,
+        "stoop": 0,
+        "legGap": 17
+      },
+      "license": "MIT",
+      "source": "Curated parametric enhancement of existing body template",
+      "variation": "Use only schema-v1 bounds; require new render review after changes."
+    },
+    {
+      "id": "b7_body_amira",
+      "family": "biped",
+      "basePreset": "adult",
+      "proportions": {
+        "headSize": 1.15,
+        "legScale": 1,
+        "torsoWidth": 0.95,
+        "upperArmLength": 1.1,
+        "armThickness": 0.9,
+        "handSize": 0.94,
+        "stoop": 0,
+        "legGap": 16
+      },
+      "license": "MIT",
+      "source": "Curated parametric enhancement of existing body template",
+      "variation": "Use only schema-v1 bounds; require new render review after changes."
+    },
+    {
+      "id": "b7_body_oren",
+      "family": "biped",
+      "basePreset": "stocky",
+      "proportions": {
+        "headSize": 1.09,
+        "legScale": 0.86,
+        "torsoWidth": 1.28,
+        "upperArmLength": 1.05,
+        "armThickness": 1.27,
+        "handSize": 1.2,
+        "stoop": 0,
+        "legGap": 20
+      },
+      "license": "MIT",
+      "source": "Curated parametric enhancement of existing body template",
+      "variation": "Use only schema-v1 bounds; require new render review after changes."
+    },
+    {
+      "id": "b7_body_sora",
+      "family": "biped",
+      "basePreset": "tall",
+      "proportions": {
+        "headSize": 1.03,
+        "legScale": 1.1,
+        "torsoWidth": 0.78,
+        "upperArmLength": 1.13,
+        "armThickness": 0.77,
+        "handSize": 0.91,
+        "stoop": 0,
+        "legGap": 14
+      },
+      "license": "MIT",
+      "source": "Curated parametric enhancement of existing body template",
+      "variation": "Use only schema-v1 bounds; require new render review after changes."
+    },
+    {
+      "id": "b7_body_dario",
+      "family": "biped",
+      "basePreset": "tall",
+      "proportions": {
+        "headSize": 0.98,
+        "legScale": 1.15,
+        "torsoWidth": 1.03,
+        "upperArmLength": 1.08,
+        "armThickness": 1.02,
+        "handSize": 1.04,
+        "stoop": 0,
+        "legGap": 18
+      },
+      "license": "MIT",
+      "source": "Curated parametric enhancement of existing body template",
+      "variation": "Use only schema-v1 bounds; require new render review after changes."
+    },
+    {
+      "id": "b7_body_nelly",
+      "family": "biped",
+      "basePreset": "stocky",
+      "proportions": {
+        "headSize": 1.17,
+        "legScale": 0.75,
+        "torsoWidth": 1.36,
+        "upperArmLength": 0.95,
+        "armThickness": 1.24,
+        "handSize": 1.06,
+        "stoop": 0.08,
+        "legGap": 21
+      },
+      "license": "MIT",
+      "source": "Curated parametric enhancement of existing body template",
+      "variation": "Use only schema-v1 bounds; require new render review after changes."
+    },
+    {
+      "id": "b7_body_yasmin",
+      "family": "biped",
+      "basePreset": "adult",
+      "proportions": {
+        "headSize": 1.07,
+        "legScale": 1.05,
+        "torsoWidth": 0.89,
+        "upperArmLength": 1.13,
+        "armThickness": 0.83,
+        "handSize": 0.9,
+        "stoop": 0,
+        "legGap": 15
+      },
+      "license": "MIT",
+      "source": "Curated parametric enhancement of existing body template",
+      "variation": "Use only schema-v1 bounds; require new render review after changes."
+    },
+    {
+      "id": "b7_body_iris",
+      "family": "biped",
+      "basePreset": "adult",
+      "proportions": {
+        "headSize": 1.22,
+        "legScale": 0.78,
+        "torsoWidth": 1.12,
+        "upperArmLength": 0.88,
+        "armThickness": 1.03,
+        "handSize": 1.02,
+        "stoop": 0.58,
+        "legGap": 19
+      },
+      "license": "MIT",
+      "source": "Curated parametric enhancement of existing body template",
+      "variation": "Use only schema-v1 bounds; require new render review after changes."
+    },
+    {
+      "id": "b7_body_basil",
+      "family": "biped",
+      "basePreset": "stocky",
+      "proportions": {
+        "headSize": 1.14,
+        "legScale": 0.8,
+        "torsoWidth": 1.2,
+        "upperArmLength": 0.92,
+        "armThickness": 1.18,
+        "handSize": 1.11,
+        "stoop": 0.35,
+        "legGap": 23
+      },
+      "license": "MIT",
+      "source": "Curated parametric enhancement of existing body template",
+      "variation": "Use only schema-v1 bounds; require new render review after changes."
+    }
+  ]
+}
