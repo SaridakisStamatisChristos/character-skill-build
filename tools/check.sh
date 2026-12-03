@@ -70,6 +70,13 @@ if [ "$PAGE" = auto ]; then
   fi
 fi
 
+# Pixel/contact checks need Pillow. Without it, acting_check can emit partial
+# measurements; reject the incomplete environment before starting the sweep.
+if ! python3 -c 'from PIL import Image, ImageChops' >/dev/null 2>&1; then
+  echo "check: Pillow is required; install requirements-qualification.txt using the Python selected by python3" >&2
+  exit 2
+fi
+python3 -c 'import sys, PIL; print("check: Python " + sys.version.split()[0] + ", Pillow " + PIL.__version__)'
 python3 tools/build.py >/dev/null
 FAIL=0
 # Công cụ tạo cue nhép miệng (Python thuần) có bài tự kiểm riêng.

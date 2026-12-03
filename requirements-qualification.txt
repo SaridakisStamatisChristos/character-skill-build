@@ -1,0 +1,2 @@
+# Image/contact oracles used by the full upstream check (not a runtime dependency).
+Pillow==13.0.0
