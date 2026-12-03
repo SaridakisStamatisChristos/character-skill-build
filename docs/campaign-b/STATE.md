@@ -31,8 +31,19 @@ and seeks. Versus fork baseline `8e4cfee`, exports, contract and sampled cases a
 `59e01db`, sampled cases match; API inventory additions belong to the inherited upstream delta and are not
 silently treated as exact inventory equality. Actual offline-mode Studio `hello` using `717aaaa`, Kokoro,
 Rhubarb, HyperFrames 0.9.52 and FFmpeg passed verification and the frozen reference with zero timing differences.
-This is observed offline mode, not a new OS network-isolation claim. Full upstream sweep is running; interaction
-failures in combo37/handover29 require independent baseline reproduction and disposition before final acceptance.
+This is observed offline mode, not a new OS network-isolation claim. Initial interaction failures reproduced on
+the fork baseline with missing Pillow. Both handover29/combo37 pass with the provisioned Python. The incomplete
+exploratory sweep was interrupted and is not qualification evidence.
+
+Full Windows upstream check at `1dc791a558c33487d19943cdab85db2f47e108fb`: exit 0; all 149 scene cases passed,
+and the complete unsharded browser check passed (29 rigs, 2,029 reported character/action executions). Exact dist
+parity also passed. See `B12-WINDOWS-FULL.json`. No skipped scene cases or page shards. This does not close
+HyperFrames lint/check, Linux, all new component browser galleries, English/content audit or final adoption gates.
+
+The run included a reproduced Windows Git-sh completion-path defect: an embedded `/tmp` environment path was
+not a native Python directory, so calm cases waited the full 1,800-second fallback despite page completion.
+Passing that path through native Python first fixes the handshake (controlled directory test false -> true).
+The older full result is retained at its exact revision; a final exact-head full gate must validate the repair.
 
 Next executable action: close the reproduced qualification gaps, inventory all B0–B12 requirements, then qualify
 legacy and new-content integration using real pinned tools. See Studio `docs/campaign-b/STATE.md` for the shared

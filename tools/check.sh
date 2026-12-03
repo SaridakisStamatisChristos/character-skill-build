@@ -120,7 +120,14 @@ fi
 
 # Công cụ dựng cảnh từ kịch bản: dựng kịch bản mẫu, và kịch bản sai phải bị từ chối (các trường hợp trong tools/ci/).
 # Các trường hợp `calm` (seek46, so ảnh từng điểm ảnh) đợi trang kiểm tra chạy xong: CHECK_PAGE_DONE=<thư mục>:<số phần>.
-DONE=; [ "$PAGE" = yes ] && DONE="$OUT:$SHARDS"
+DONE=
+if [ "$PAGE" = yes ]; then
+  # Git-sh's /tmp path is not a native Windows Python path when embedded in an
+  # environment variable. Pass it as an argument first (MSYS converts that),
+  # then publish the resolved native path for the completion-file handshake.
+  PAGE_DIR="$(python3 -c 'import os, sys; print(os.path.abspath(sys.argv[1]))' "$OUT")"
+  DONE="$PAGE_DIR:$SHARDS"
+fi
 CHECK_PAGE_DONE="$DONE" CHECK_SCENE_NO_BUILD=1 python3 tools/check_scene.py "$@" || FAIL=1
 
 if [ "$PAGE" = yes ]; then

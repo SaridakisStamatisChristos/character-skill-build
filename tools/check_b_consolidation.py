@@ -18,6 +18,15 @@ ALLOWED={
  'tests/test_b1111_acting.mjs',
  'tools/check_b1111_acting.py',
  'tools/check_b_consolidation.py',
+ # Owner-authorized B12 consolidation repairs (2026-12-03); ancestry stays frozen.
+ 'tests/test_b11_server.py',
+ 'tests/test_campaign_b_baseline.py',
+ 'tests/test_campaign_b_localization.mjs',
+ 'tools/check.sh',
+ 'requirements-qualification.txt',
+ 'docs/campaign-b/B12-ENVIRONMENT.md',
+ 'docs/campaign-b/B12-RECOVERY.json',
+ 'docs/campaign-b/B12-WINDOWS-FULL.json',
 }
 def git(*args):
     return subprocess.check_output(['git',*args],cwd=ROOT,text=True).strip()
