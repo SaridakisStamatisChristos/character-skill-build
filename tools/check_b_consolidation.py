@@ -35,6 +35,11 @@ ALLOWED={
  'tools/check_locale.py',
  'tools/check_b11.py',
  'docs/campaign-b/B12-AUTHORING.md',
+ 'tools/serve.py',
+ 'docs/campaign-b/B12-CI-RECOVERY.md',
+ '.github/workflows/check.yml',
+ 'tools/b12_recovery_scope.py',
+ 'tests/test_b12_recovery_scope.py',
 }
 def git(*args):
     return subprocess.check_output(['git',*args],cwd=ROOT,text=True).strip()

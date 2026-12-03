@@ -73,7 +73,7 @@ def isolated_server():
                 else:
                     super().do_POST()
 
-        with http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Handler, directory=str(root))) as server:
+        with module.StudioServer(('127.0.0.1', 0), functools.partial(Handler, directory=str(root))) as server:
             thread = threading.Thread(target=server.serve_forever, daemon=True)
             thread.start()
             try:

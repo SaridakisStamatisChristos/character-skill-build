@@ -208,3 +208,18 @@ edits during publication. Busy-state control locking and deterministic delay,
 Next: commit this repair, collect exact-clean-head qualification, then continue
 Studio adoption and remaining B12 gates. No remote writes or merge pending.
 Rollback: revert this focused repair; preserve original FAIL and baseline evidence.
+
+## Hosted CI recovery — 2026-12-03
+
+Branch `campaign-b/B12-studio-integration`; parent `1187f6e3`; lifecycle RECOVERY.
+Full upstream run `47128338555` finished SUCCESS, including 149 cases and
+HyperFrames lint/check. Component run `47128338187` failed Linux missing eSpeak
+and Windows initial catalog fetch. Linux speech provisioning is added. A real
+Windows socket regression fails with queue size five and passes with 64; shared
+production/test server capacity and failure diagnostics are repaired. Original
+hosted socket errno was not recorded, so its exact cause is still unconfirmed.
+See `B12-CI-RECOVERY.md` for evidence limits and owner-approved scoped gates.
+Next: commit, collect local checks, push scoped both-platform component CI, then
+update Studio's candidate pin and run units/offline production on both platforms.
+Pending: no merge/release; preserve full-run evidence at its actual revision.
+Rollback: revert recovery commits; installed baseline worktrees remain untouched.

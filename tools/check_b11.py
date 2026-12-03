@@ -27,7 +27,13 @@ def main():
                 busy:document.getElementById('ace-foundry-dialog')?.getAttribute('aria-busy'),
                 disabled:Object.fromEntries(['save','apply','undo','redo'].map(k=>[k,document.getElementById('ace-'+k)?.disabled]))
             })""")
-            (args.out/'failure.json').write_text(json.dumps({'condition':condition,**state},indent=2),encoding='utf-8')
+            requests={e['params']['requestId']:e['params']['request']['url']
+                      for e in page.tools.events if e.get('method')=='Network.requestWillBeSent'}
+            network=[{'url':requests.get(e['params']['requestId']),
+                      'error':e['params'].get('errorText'),'canceled':e['params'].get('canceled',False)}
+                     for e in page.tools.events if e.get('method')=='Network.loadingFailed']
+            (args.out/'failure.json').write_text(json.dumps({'condition':condition,**state,
+                'networkFailures':network,'browserErrors':page.errors()},indent=2),encoding='utf-8')
             raise
     with isolated_server() as (root, faults, origin):
         for directory in ('foundry','dist'):

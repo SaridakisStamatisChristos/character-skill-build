@@ -245,9 +245,16 @@ jobs:
           echo "visual=$visual" >> "$GITHUB_OUTPUT"
           echo "B7.2 visual scope: $visual (exact green B7.1 base and named file whitelist)"
           echo "pilot=$pilot" >> "$GITHUB_OUTPUT"
+          # Owner requested scoped recovery after the full run at this anchor
+          # passed. Unlisted compiler/runtime/catalog changes fall back to full.
+          if [[ "$HEAD_REF" == "campaign-b/B12-studio-integration" ]] &&
+             python tools/b12_recovery_scope.py "$HEAD_SHA"; then
+            scoped=true
+            echo 'B12 component recovery: full upstream is preserved at the anchor; both-platform component workflow is required.'
+          fi
           echo "scoped=$scoped" >> "$GITHUB_OUTPUT"
           echo "B7 pilot scope: $pilot (exact B6 base; explicit changed-file whitelist)"
-          echo "Scoped B6 repair: $scoped (prior run 46681549711; only Foundry CLI/probe/workflow changes allowed)"
+          echo "Scoped repair: $scoped (explicit branch, revision and changed-file conditions reported above)"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

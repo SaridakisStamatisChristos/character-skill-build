@@ -22,6 +22,36 @@ with patch.object(sys, 'argv', ['serve.py']):
     spec.loader.exec_module(server_module)
 
 class ServerTests(unittest.TestCase):
+    def test_six_catalog_connections_survive_accept_delay(self):
+        """Exercise the real socket queue while the serving thread is paused.
+
+        Six connections model the browser's parallel Foundry catalog requests;
+        this reproduces the Windows failure with the former five-entry queue.
+        """
+        expected = b'{"khuon":{"rong":46}}'
+        (self.root / 'configs' / 'vet.json').write_bytes(expected)
+        handler = functools.partial(server_module.H, directory=str(self.root))
+        server = server_module.StudioServer(('127.0.0.1', 0), handler)
+        connections, thread = [], None
+        try:
+            for _ in range(6):
+                client = http.client.HTTPConnection('127.0.0.1', server.server_port, timeout=.5)
+                connections.append(client)
+                client.request('GET', self.url)
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            for client in connections:
+                client.sock.settimeout(5)
+                response = client.getresponse()
+                self.assertEqual((response.status, response.read()), (200, expected))
+        finally:
+            for client in connections:
+                client.close()
+            if thread is not None:
+                server.shutdown()
+                thread.join()
+            server.server_close()
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
