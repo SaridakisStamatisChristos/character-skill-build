@@ -40,14 +40,19 @@ function guardDiscard(){return !state?.dirty||confirm('Discard the unpublished a
 function freshId(id){if(!LOCAL_ID.test(id)||inventory.some(x=>x.characterId===id))throw Error('Choose an unused ace_local_ identifier');return id;}
 function load(d){clearLook();state=history(foundry,d);animal=null;$('name').value=d.displayName;$('seed').value=d.seed;sync(true);}
 function loadAnimal(d){clearLook();state=null;animal=d;sync(true);}
+function controls(){
+ dialog.setAttribute('aria-busy',String(busy));open.disabled=busy;
+ for(const el of dialog.querySelectorAll('input,select,button'))if(!el.classList.contains('ace-close'))el.disabled=busy;
+ const d=state?.value||animal,human=!!state&&d.family==='human'&&local();
+ for(const el of $('look').querySelectorAll('input,select,button'))el.disabled=busy||!state||d.family!=='human';
+ for(const el of $('edit').querySelectorAll('input,select,button'))el.disabled=busy||!human;
+ $('undo').disabled=busy||!human||!state.canUndo;$('redo').disabled=busy||!human||!state.canRedo;
+ $('save').disabled=busy||!local();$('duplicate').disabled=busy||!state;$('export').disabled=busy||!state;$('compare').disabled=busy||!state;
+}
 function sync(preview=false){
+ controls();
  const d=state?.value||animal;if(!d)return;
- const human=state&&d.family==='human'&&local();
- for(const el of $('look').querySelectorAll('select,button'))el.disabled=!state||d.family!=='human';
- for(const el of $('edit').querySelectorAll('input,select,button'))el.disabled=!human;
  if(state&&d.family==='human'){const m=d.morphology;$('body').value=m.bodyPreset;$('hair').value=m.hairPreset;$('face').value=m.faceDetail;$('outfit').value=d.wardrobe.outfitId;$('head').value=m.proportions.headSize??1;$('width').value=m.faceShape.halfWidth??44;$('color').value=d.wardrobe.colors.top;}
- $('undo').disabled=!human||!state.canUndo;$('redo').disabled=!human||!state.canRedo;
- $('save').disabled=!local();$('duplicate').disabled=!state;$('export').disabled=!state;$('compare').disabled=!state;
  const actions=(animal?speciesCatalog().find(s=>s.speciesId===d.speciesId).capabilities:d.capabilities.actions).filter(a=>['idle','walk','wave','nod','express','sitDown','standUp'].includes(a));
  if(state&&d.family==='human'&&lookSelection().expression)actions.push('aceProfile');
  const previous=$('action').value;fill($('action'),actions);if(actions.includes(previous))$('action').value=previous;
@@ -72,7 +77,7 @@ window.addEventListener('message',e=>{
  if(failed)say('Preview error: '+failed.message);
  else if(previewResults.size===frames.size)say('Preview ready');
 });
-function run(fn){return async()=>{if(busy)return;busy=true;try{await fn();}catch(e){say(String(e.message||e));}finally{busy=false;}};}
+function run(fn){return async()=>{if(busy)return;busy=true;controls();try{await fn();}catch(e){say(String(e.message||e));}finally{busy=false;controls();}};}
 open.addEventListener('click',run(async()=>{dialog.showModal();say('Loading local catalogs…');await init();if(!state&&!animal&&curated.length)load(curated[0]);else render();}));
 dialog.addEventListener('close',()=>{frames.clear();$('previews').replaceChildren();open.focus();});
 $('search').addEventListener('input',list);

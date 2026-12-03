@@ -1,5 +1,63 @@
 # ACE Campaign B checkpoint
 
+## Current recovery — 2026-12-03
+
+Campaign ACE-B12-INTEGRATION is ACTIVE. The owner now requests finishing Campaign B and integrating it into
+AetherCartoonStudio, including necessary pin changes. This supersedes historical read-only Studio restrictions;
+HyperFrames and original upstream remain read-only. No new merge/release/rename/relicense or Campaign C authority.
+
+Current repair branch: `campaign-b/B12-studio-integration`, parent/initial HEAD
+`717aaaab9110643390c4b6f7c4f22c794297cd65` (`campaign-b/consolidated`). A separate worktree preserves the installed
+dependency at `59e01db29626fd90a265a8d4b5b30b45a7c4f133`. Studio accepted baseline is
+`573f37a71fc97befc45854223a56ce2272ba121a`, with adoption branch `campaign-b/ace-adoption`.
+No prior milestone or original asset is newly accepted merely from narrative or inventory count.
+
+Owner clarification: finalizing `campaign-b/consolidated` is explicitly part of this work. Repairs are prepared
+as a reviewable successor branch/PR against that branch; no merge to it or main is inferred. Studio adoption
+will select the qualified successor SHA, rather than silently promoting the historical consolidated candidate.
+
+Observed initial checks: dist parity PASS; Python 27 tests, 2 skips; complete Node suite 64 tests, 62 passed,
+2 failed, 0 skipped. The two failures were reproduced as CRLF/LF-only baseline comparisons. The frozen original
+source stays unchanged; logical-text comparisons get a semantic negative control. Windows junction and descendant
+cleanup coverage, complete baseline parity, English audit, all asset contracts and actual Studio films remain open.
+
+Qualification repair observed on Windows / Python 3.11.9 / Node 22.17.0: all 65 Node tests pass (zero skips),
+all 28 Python tests pass with one explicit file-symlink privilege skip. The actual NTFS directory-junction
+read/write rejection and started-descendant timeout cleanup pass. Frozen source blobs remain unchanged;
+CRLF normalization retains a deliberate semantic counterexample. See `B12-RECOVERY.json`.
+
+At immutable `717aaaa`, the twelve real-browser baseline/candidate probes reproduced exactly across interfaces
+and seeks. Versus fork baseline `8e4cfee`, exports, contract and sampled cases all match. Versus Studio pin
+`59e01db`, sampled cases match; API inventory additions belong to the inherited upstream delta and are not
+silently treated as exact inventory equality. Actual offline-mode Studio `hello` using `717aaaa`, Kokoro,
+Rhubarb, HyperFrames 0.9.52 and FFmpeg passed verification and the frozen reference with zero timing differences.
+This is observed offline mode, not a new OS network-isolation claim. Initial interaction failures reproduced on
+the fork baseline with missing Pillow. Both handover29/combo37 pass with the provisioned Python. The incomplete
+exploratory sweep was interrupted and is not qualification evidence.
+
+Full Windows upstream check at `1dc791a558c33487d19943cdab85db2f47e108fb`: exit 0; all 149 scene cases passed,
+and the complete unsharded browser check passed (29 rigs, 2,029 reported character/action executions). Exact dist
+parity also passed. See `B12-WINDOWS-FULL.json`. No skipped scene cases or page shards. This does not close
+HyperFrames lint/check, Linux, all new component browser galleries, English/content audit or final adoption gates.
+
+The run included a reproduced Windows Git-sh completion-path defect: an embedded `/tmp` environment path was
+not a native Python directory, so calm cases waited the full 1,800-second fallback despite page completion.
+Passing that path through native Python first fixes the handshake (controlled directory test false -> true).
+The older full result is retained at its exact revision; a final exact-head full gate must validate the repair.
+
+Qualification follow-up: `tools/qualify_b12_components.py` and the consolidated workflow now run all added tests
+and all 18 browser components on exact PR heads, rather than only three scoped test files. Required execution
+identities (35 Python / 65 Node subtests) are inventoried; seven negative gate tests pass. No required component
+is skipped by a branch-name condition. Full upstream/HyperFrames, offline Studio adoption, frozen visual/English/
+asset/license review remain separate required gates. No final release verdict or merge authority is inferred.
+
+Next executable action: close the reproduced qualification gaps, inventory all B0–B12 requirements, then qualify
+legacy and new-content integration using real pinned tools. See Studio `docs/campaign-b/STATE.md` for the shared
+execution plan. Preserve all history below; old ACTIVE/pending statements describe their original checkpoint only.
+Rollback: installed pin `59e01db` and Studio `573f37a`; feature branches only, no destructive Git operations.
+
+## Historical ledger (preserved)
+
 Campaign: ACE-B-1.0; lifecycle ACTIVE; current milestone B6 candidate implementation; B0–B5 acceptance and B6 browser qualification remain pending.
 
 Owner decision, 2026-12-01: independent fork development authorized before A10, with Studio integration deferred until A10 acceptance. Keep original specification's other invariants, milestone order, and release gates. No Studio/HyperFrames/upstream edits. No merge or release authorization inferred. No heavy hosted CI on intermediate pushes.
@@ -137,3 +195,31 @@ Refactored the Python builder into a side-effect-free generation function and ex
 - B11.09 exact abf80dc66601c1b6f4e9b0b9ad65d35e276ddd48 green on both OS run 46820244977; persistent mechanical state, 10 native world camera presets, real Studio export/compiler and MIME verification. B11.10 baseline performance and scale qualification candidate; evidence pending.
 
 - B11.10 exact f9b4b8a green run 46827014381, NO_TRIGGER and exact sampled ESM/IIFE/slim parity. Owner authorized consolidated branch from this exact tree; all 17 historical PRs preserved. B11.11 stationary production acting candidate on campaign-b/consolidated; branch-only qualification pending. No main merge or B12 full CI.
+
+## B12 authoring recovery — 2026-12-03
+
+Campaign B remains in qualification on `campaign-b/B12-studio-integration`, parent
+`0d3092e59d7940aaf6df472d985ed3457f9a1c05`. The parent's clean-head component run
+passed unit/build/inventory checks and 17/18 browser collectors; B11 revision-2
+publication timed out. Its exact intermittent cause remains unconfirmed. A held
+real HTTP request independently reproduced enabled controls silently ignoring
+edits during publication. Busy-state control locking and deterministic delay,
+503/draft-preservation/retry checks now pass locally. See `B12-AUTHORING.md`.
+Next: commit this repair, collect exact-clean-head qualification, then continue
+Studio adoption and remaining B12 gates. No remote writes or merge pending.
+Rollback: revert this focused repair; preserve original FAIL and baseline evidence.
+
+## Hosted CI recovery — 2026-12-03
+
+Branch `campaign-b/B12-studio-integration`; parent `1187f6e3`; lifecycle RECOVERY.
+Full upstream run `47128338555` finished SUCCESS, including 149 cases and
+HyperFrames lint/check. Component run `47128338187` failed Linux missing eSpeak
+and Windows initial catalog fetch. Linux speech provisioning is added. A real
+Windows socket regression fails with queue size five and passes with 64; shared
+production/test server capacity and failure diagnostics are repaired. Original
+hosted socket errno was not recorded, so its exact cause is still unconfirmed.
+See `B12-CI-RECOVERY.md` for evidence limits and owner-approved scoped gates.
+Next: commit, collect local checks, push scoped both-platform component CI, then
+update Studio's candidate pin and run units/offline production on both platforms.
+Pending: no merge/release; preserve full-run evidence at its actual revision.
+Rollback: revert recovery commits; installed baseline worktrees remain untouched.

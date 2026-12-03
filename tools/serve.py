@@ -16,6 +16,13 @@ LOCK = threading.RLock()
 CONFIG = re.compile(r'/api/character/config/([a-z][a-z0-9_]{0,63})')
 DEFINITION = re.compile(r'/api/foundry/definitions/(ace_local_[a-z0-9_]{1,48})/([1-9][0-9]{0,9})')
 REVISION = re.compile(r'(ace_local_[a-z0-9_]{1,48})--([1-9][0-9]{0,9})\.json')
+
+
+class StudioServer(http.server.ThreadingHTTPServer):
+    # Six parallel Foundry catalog requests must fit even while accept is
+    # briefly descheduled. Keep a bounded queue above the browser's fan-out.
+    request_queue_size = 64
+
 # Derived from runtime/schema.js and the exact native registry.
 CONTRACT = json.loads("{\"person\":{\"proportions\":[\"neckDrop\",\"headSize\",\"torsoScale\",\"legScale\"],\"arms\":[\"upperArmLength\",\"forearmLength\",\"armThickness\",\"handSize\",\"restUpperArm\",\"restForearm\"],\"sleeves\":[\"sleeveLength\",\"sleeveSlant\",\"sleeveFlare\",\"sleeveHemWidth\",\"sleeveCornerRadius\"],\"legs\":[\"thighLength\",\"shinLength\",\"legThickness\",\"legGap\",\"footSize\"],\"faceShape\":[\"halfWidth\",\"crownHeight\",\"chinLength\",\"widestY\",\"foreheadSquareness\",\"jawSquareness\",\"foreheadWidth\",\"chinWidth\"],\"brows\":[\"halfLength\",\"thickness\",\"arch\",\"taper\",\"slant\"],\"browPosition\":[\"browSpacing\",\"browY\"],\"posture\":[\"stoop\",\"skirtLength\",\"skirtFlare\"],\"features\":[\"eyeSpacing\",\"eyeY\",\"eyeSize\",\"noseOffsetY\",\"noseSize\",\"mouthY\",\"mouthWidth\"],\"restPose\":[\"x\",\"y\",\"opacity\",\"scale\",\"facing\",\"lean\",\"breath\",\"shoulders\",\"headTilt\",\"headX\",\"headY\",\"upperArmL\",\"upperArmR\",\"forearmL\",\"forearmR\",\"armSwingL\",\"armSwingR\",\"thighL\",\"thighR\",\"shinL\",\"shinR\",\"kneeLiftL\",\"kneeLiftR\",\"seat\",\"eyesClosed\",\"lookX\",\"lookY\",\"browL\",\"browR\",\"mouthOpen\",\"pucker\",\"smile\",\"handL\",\"handR\",\"itemL\",\"itemR\"]},\"pet\":{\"shape\":[\"headSize\",\"bodyLength\",\"bodyThickness\",\"legLength\",\"tailLength\",\"tailCurl\",\"earSize\"]},\"hands\":[\"relaxed\",\"fist\",\"thumb\",\"point\"],\"pets\":[\"dog\",\"cat\",\"shiba\",\"orange_cat\",\"rabbit\",\"corgi\",\"poodle\",\"husky\",\"black_dog\",\"white_cat\",\"calico\",\"black_cat\"],\"people\":[\"default\",\"vet\",\"surgeon\",\"nurse\",\"doctor\",\"receptionist\",\"barista\",\"granny\",\"grandpa\",\"clerk\",\"girl\",\"boy\",\"manager\",\"owner_woman\",\"owner_man\",\"mother\",\"pharmacist\"]}")
 
@@ -371,7 +378,7 @@ class H(http.server.SimpleHTTPRequestHandler):
         self._tra(201, {'status': 'ok', 'characterId': identifier, 'revision': revision}, {'ETag': etag(content)})
 
 if __name__ == '__main__':
-    srv = http.server.ThreadingHTTPServer(('127.0.0.1', CONG), functools.partial(H, directory=GOC))
+    srv = StudioServer(('127.0.0.1', CONG), functools.partial(H, directory=GOC))
     print(f'studio:  http://127.0.0.1:{srv.server_port}/studio/', flush=True)
     try:
         srv.serve_forever()

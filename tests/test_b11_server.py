@@ -8,6 +8,7 @@ import importlib.util
 import json
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 import tempfile
 import threading
@@ -21,6 +22,36 @@ with patch.object(sys, 'argv', ['serve.py']):
     spec.loader.exec_module(server_module)
 
 class ServerTests(unittest.TestCase):
+    def test_six_catalog_connections_survive_accept_delay(self):
+        """Exercise the real socket queue while the serving thread is paused.
+
+        Six connections model the browser's parallel Foundry catalog requests;
+        this reproduces the Windows failure with the former five-entry queue.
+        """
+        expected = b'{"khuon":{"rong":46}}'
+        (self.root / 'configs' / 'vet.json').write_bytes(expected)
+        handler = functools.partial(server_module.H, directory=str(self.root))
+        server = server_module.StudioServer(('127.0.0.1', 0), handler)
+        connections, thread = [], None
+        try:
+            for _ in range(6):
+                client = http.client.HTTPConnection('127.0.0.1', server.server_port, timeout=.5)
+                connections.append(client)
+                client.request('GET', self.url)
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            for client in connections:
+                client.sock.settimeout(5)
+                response = client.getresponse()
+                self.assertEqual((response.status, response.read()), (200, expected))
+        finally:
+            for client in connections:
+                client.close()
+            if thread is not None:
+                server.shutdown()
+                thread.join()
+            server.server_close()
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
@@ -108,7 +139,7 @@ class ServerTests(unittest.TestCase):
             path.symlink_to(outside)
         except (OSError,NotImplementedError):
             if sys.platform=='win32':
-                self.skipTest('Windows symlink privilege unavailable; explicit junction test still required')
+                self.skipTest('File symlink privilege unavailable; directory junction confinement is tested separately')
             raise
         self.assertEqual(self.request('POST',self.url,self.config)[0],403)
         self.assertEqual(outside.read_bytes(),b'unchanged')
@@ -119,6 +150,21 @@ class ServerTests(unittest.TestCase):
         (self.root/'configs').symlink_to(outside_dir,target_is_directory=True)
         self.assertEqual(self.request('POST',self.url,self.config)[0],403)
         self.assertEqual(list(outside_dir.iterdir()),[])
+
+    @unittest.skipUnless(sys.platform == 'win32', 'NTFS junction boundary is Windows-specific')
+    def test_junction_confinement_without_symlink_privilege(self):
+        configs = self.root / 'configs'
+        outside = self.root / 'outside'
+        outside.mkdir()
+        original = b'{"faceShape":{"halfWidth":46}}'
+        (outside / 'vet.json').write_bytes(original)
+        configs.rmdir()  # empty, synthetic test directory only
+        subprocess.run(['cmd', '/c', 'mklink', '/J', str(configs), str(outside)],
+                       check=True, capture_output=True)
+        self.assertEqual(self.request('GET', self.url)[0], 403)
+        self.assertEqual(self.request('POST', self.url, self.config)[0], 403)
+        self.assertEqual((outside / 'vet.json').read_bytes(), original)
+        self.assertEqual(sorted(p.name for p in outside.iterdir()), ['vet.json'])
 
     def test_actual_definition_validator_and_immutable_versions(self):
         for directory in ('foundry','runtime','characters','dist','vendor'):

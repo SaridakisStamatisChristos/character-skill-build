@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "candidate": "717aaaab9110643390c4b6f7c4f22c794297cd65",
+  "scope": "qualification test repairs; runtime bytes unchanged",
+  "platform": "Windows x64",
+  "python": "3.11.9",
+  "node": "22.17.0",
+  "initialNode": {
+    "tests": 64,
+    "pass": 62,
+    "fail": 2,
+    "skip": 0
+  },
+  "repairedNode": {
+    "tests": 65,
+    "pass": 65,
+    "fail": 0,
+    "skip": 0
+  },
+  "repairedPython": {
+    "tests": 28,
+    "fail": 0,
+    "skip": 1
+  },
+  "skip": "Windows file symlink privilege unavailable; actual directory junction boundary tested separately",
+  "controls": [
+    "CRLF-only equivalence retains semantic differences",
+    "outside junction files unchanged after rejected GET/POST",
+    "child launch witnessed before timeout; delayed marker absent"
+  ],
+  "rawEvidence": "local ignored Studio reports/a10/campaign-b-20261203; not published raw paths/logs",
+  "logs": {
+    "node-initial.log": "02229dbf732602b998cfbfd9b06403d46265db9b5127a7cd699784bcc2794367",
+    "node-repaired.log": "94bd3bbeea37a41dce9ebea591b1fd1a79930be0c71ef7f3a149beaeb809e066",
+    "python-repaired.log": "7fba55b5bce8b6580e1ba2c1fe9b3e863959779e446cb3ccea03fdeb877e1044",
+    "localization-repair.log": "027ea1172ec6a0e7271a9fc73358817e2cee2a9edaf9f0aa8ffe8fbfcff1a620",
+    "server-junction.log": "c413e3beabfc60f62f8e6eec761558192faabd5c64d115836280fd4f48f10fc7",
+    "process-cleanup.log": "f5779eceaa3ff01a6f9619ddc485ea235a79c1235f89031e84a8afce97b9d535"
+  },
+  "fullCampaignVerdict": "UNVERIFIED"
+}
