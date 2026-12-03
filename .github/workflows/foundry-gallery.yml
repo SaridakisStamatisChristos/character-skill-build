@@ -1,0 +1,49 @@
+name: Foundry visual gallery
+on:
+  pull_request:
+    paths:
+      - 'studio/foundry-gallery.*'
+      - '.github/workflows/foundry-gallery.yml'
+      - 'foundry/**'
+      - 'runtime/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gallery:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Native browser gallery and contact sheets
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --check studio/foundry-gallery.mjs
+          mkdir -p gallery-evidence
+          python tools/serve.py 8300 >gallery-evidence/server.log 2>&1 &
+          srv=$!
+          trap 'kill "$srv" 2>/dev/null || true' EXIT
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:8300/studio/foundry-gallery.html >/dev/null; then break; fi
+            sleep 1
+          done
+          python - <<'PY'
+          import json
+          steps = []
+          for i in range(5):
+              if i: steps.append({"eval": "document.getElementById('next').click()"})
+              steps.append({"screenshot": f"gallery-evidence/cast-page-{i+1}.png"})
+          with open("gallery-evidence/steps.json", "w") as f: json.dump(steps, f)
+          PY
+          python tools/chrome_run.py 'http://127.0.0.1:8300/studio/foundry-gallery.html?verify=1' --wait DONE --timeout 120 --fail-on-error --size 1440x1400 --steps gallery-evidence/steps.json --log gallery-evidence/browser.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: foundry-gallery-evidence
+          path: gallery-evidence/
