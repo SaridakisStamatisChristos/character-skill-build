@@ -57,10 +57,17 @@ def isolated_server():
             spec.loader.exec_module(module)
         finally:
             sys.argv = previous
-        faults = {'save': False}
+        faults = {'save': False, 'publication_gate': None}
 
         class Handler(module.H):
             def do_POST(self):
+                gate = faults['publication_gate']
+                if gate is not None and self.path.startswith('/api/foundry/definitions/'):
+                    entered, release = gate
+                    entered.set()
+                    if not release.wait(10):
+                        self._tra(504, {'error': 'publication test gate timed out'})
+                        return
                 if faults['save']:
                     self._tra(503, {'error': 'intentional B1 negative control'})
                 else:
@@ -72,6 +79,8 @@ def isolated_server():
             try:
                 yield root, faults, f'http://127.0.0.1:{server.server_port}'
             finally:
+                if faults['publication_gate'] is not None:
+                    faults['publication_gate'][1].set()
                 server.shutdown()
                 thread.join()
 

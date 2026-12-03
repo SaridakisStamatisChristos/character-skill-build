@@ -195,3 +195,16 @@ Refactored the Python builder into a side-effect-free generation function and ex
 - B11.09 exact abf80dc66601c1b6f4e9b0b9ad65d35e276ddd48 green on both OS run 46820244977; persistent mechanical state, 10 native world camera presets, real Studio export/compiler and MIME verification. B11.10 baseline performance and scale qualification candidate; evidence pending.
 
 - B11.10 exact f9b4b8a green run 46827014381, NO_TRIGGER and exact sampled ESM/IIFE/slim parity. Owner authorized consolidated branch from this exact tree; all 17 historical PRs preserved. B11.11 stationary production acting candidate on campaign-b/consolidated; branch-only qualification pending. No main merge or B12 full CI.
+
+## B12 authoring recovery — 2026-12-03
+
+Campaign B remains in qualification on `campaign-b/B12-studio-integration`, parent
+`0d3092e59d7940aaf6df472d985ed3457f9a1c05`. The parent's clean-head component run
+passed unit/build/inventory checks and 17/18 browser collectors; B11 revision-2
+publication timed out. Its exact intermittent cause remains unconfirmed. A held
+real HTTP request independently reproduced enabled controls silently ignoring
+edits during publication. Busy-state control locking and deterministic delay,
+503/draft-preservation/retry checks now pass locally. See `B12-AUTHORING.md`.
+Next: commit this repair, collect exact-clean-head qualification, then continue
+Studio adoption and remaining B12 gates. No remote writes or merge pending.
+Rollback: revert this focused repair; preserve original FAIL and baseline evidence.

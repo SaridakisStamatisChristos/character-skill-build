@@ -31,6 +31,10 @@ ALLOWED={
  'tools/qualify_b12_components.py',
  'tests/test_b12_inventory.py',
  'docs/campaign-b/B12-QUALIFICATION.md',
+ 'studio/foundry-studio.mjs',
+ 'tools/check_locale.py',
+ 'tools/check_b11.py',
+ 'docs/campaign-b/B12-AUTHORING.md',
 }
 def git(*args):
     return subprocess.check_output(['git',*args],cwd=ROOT,text=True).strip()
